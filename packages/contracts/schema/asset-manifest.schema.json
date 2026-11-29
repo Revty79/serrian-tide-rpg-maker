@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "assetId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+    },
+    "revision": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "character",
+        "terrain",
+        "building",
+        "prop",
+        "animation",
+        "material"
+      ]
+    },
+    "file": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_/-]*\\.glb$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "licenseRecord": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "assetId",
+    "revision",
+    "kind",
+    "file",
+    "sha256",
+    "licenseRecord"
+  ],
+  "additionalProperties": false
+}

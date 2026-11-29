@@ -1,0 +1,50 @@
+# Verified toolchain
+
+Verified **2026-11-29**, using official sources plus live npm registry metadata.
+Exact direct versions live in package.json files; transitives are frozen by
+package-lock.json. `npm ci` is the reproducible installation command.
+
+| Component | Pin | Compatibility evidence |
+| --- | --- | --- |
+| Node / npm | 24.18.0 / 12.2.1 | Installed versions exercised; Node 24 is LTS; Next requires Node ≥20.9 |
+| CI actions | checkout 7.0.1 / setup-node 7.1.0, commit-pinned | Official release/tag/README verified; hosted ubuntu-latest requires runner ≥2.327.1; CI explicitly installs pinned npm |
+| Godot / templates | 4.7.2-stable / 4.7.2.stable Standard | Official stable release and matching release assets; downloaded Windows editor SHA-256 verified |
+| Next / React / React DOM | 16.4.6 / 19.3.1 / 19.3.1 | Live peer metadata accepts React 19; DOM requires React ^19.3.1 |
+| TypeScript | 6.0.3 | Next ≥5.1; typescript-eslint 8.74.0 supports ≥4.8.4 and <6.1.0; TS 7.0.2 excluded |
+| ESLint / typescript-eslint | 9.39.5 / 8.74.0 | React, JSX-a11y and import lint plugins currently declare ESLint support through 9; ESLint 10 excluded |
+| Zod / ws / pg | 4.6.7 / 8.23.1 / 8.23.1 | Live package metadata, Node engines and runtime tests/builds |
+| PostgreSQL | 18.7-bookworm + digest in toolchain.json | Supported stable major with current maintenance release; Docker Hub tag/digest checked |
+| Blender / Python | Not selected for asset pipeline | Python 3.14 present; Blender absent. No Blender API/version claim before first asset experiment |
+
+The Godot archive lists 4.8-rc1 as a prerelease, so it was excluded. PostgreSQL
+19.0 is stable but the maintained 18.7 line is selected as the conservative initial
+baseline. The Docker image is a verified artifact, not an exercised local engine.
+The Node Docker image tag/digest was also verified in the official Docker Hub
+metadata; container recipes explicitly install the pinned npm version before ci.
+
+ESLint 9.39.5 carries an upstream deprecation warning. It is retained as the
+compatible pinned set because the current Next lint plugins do not all declare
+ESLint 10 support. An attempted 10 upgrade produced peer conflicts and was
+rejected; no `--force` or `--legacy-peer-deps` override is used. Review the lint
+stack's support/security status before the next upgrade.
+
+Official sources:
+
+- [Godot 4.7.2 release and downloads](https://godotengine.org/download/archive/4.7.2-stable/)
+- [Official Godot release assets and digests](https://api.github.com/repos/godotengine/godot-builds/releases/tags/4.7.2-stable)
+- [Godot Web export requirements](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)
+- [Next installation and Node/TS requirements](https://nextjs.org/docs/app/getting-started/installation)
+- [Node release support](https://nodejs.org/en/about/previous-releases)
+- [PostgreSQL support policy](https://www.postgresql.org/support/versioning/)
+- [Postgres image metadata](https://hub.docker.com/v2/repositories/library/postgres/tags/18.7-bookworm)
+- [npm package metadata](https://registry.npmjs.org/next) (also queried for every direct dependency)
+- [Official checkout release](https://github.com/actions/checkout/releases/tag/v7.0.1) and [setup-node release](https://github.com/actions/setup-node/releases/tag/v7.1.0)
+- [Node image metadata](https://hub.docker.com/v2/repositories/library/node/tags/24.18.0-bookworm-slim)
+
+Godot Standard Windows archive SHA-256:
+`731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953`.
+Matching Standard templates archive SHA-256:
+`f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011`.
+The template archive is not bundled or installed by this repository. Download
+from the same official release and verify its hash before installation. Never
+substitute a different Godot patch, prerelease, .NET build or template version.

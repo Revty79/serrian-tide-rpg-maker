@@ -1,0 +1,59 @@
+{
+  "name": "serrian-tide-rpg-maker",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "npm@12.2.1",
+  "engines": {
+    "node": ">=24.18.0 <25",
+    "npm": ">=12.2.1 <13"
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/server",
+    "packages/contracts",
+    "packages/database"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build:shared": "npm run build -w @serrian/contracts && npm run build -w @serrian/database",
+    "predev": "npm run build:shared",
+    "dev": "concurrently --kill-others --names website,server \"npm run dev:web\" \"npm run dev:server\"",
+    "dev:web": "npm run dev -w @serrian/web",
+    "dev:server": "npm run dev -w @serrian/server",
+    "build": "npm run build:shared && npm run build -w @serrian/server && npm run build -w @serrian/web",
+    "typecheck": "npm run build:shared && tsc -p tsconfig.json && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run build:shared && tsx --test tests/*.test.ts",
+    "contracts:generate": "npm run build -w @serrian/contracts && node scripts/contracts.mjs --write",
+    "contracts:check": "npm run build -w @serrian/contracts && node scripts/contracts.mjs",
+    "validate": "npm run lint && npm run typecheck && npm test && npm run contracts:check && npm run build",
+    "smoke": "tsx scripts/smoke.ts",
+    "db:up": "docker compose --env-file .env.local up -d db",
+    "db:down": "docker compose --env-file .env.local down",
+    "db:check": "node --env-file=.env.local --import tsx scripts/database.ts check",
+    "db:migrate": "node --env-file=.env.local --import tsx scripts/database.ts migrate",
+    "godot:check": "node scripts/godot.mjs check",
+    "godot:open": "node scripts/godot.mjs open",
+    "godot:export": "node scripts/godot.mjs export",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.2",
+    "concurrently": "10.0.7",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "verifiedOn": "2026-11-29",
+  "node": "24.18.0",
+  "npm": "12.2.1",
+  "nodeImage": "node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d",
+  "ci": {
+    "checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "setupNode": "949feb2413d6458794dcd2491c4babbbce0c15c1"
+  },
+  "godot": {
+    "version": "4.7.2",
+    "release": "4.7.2-stable",
+    "edition": "standard",
+    "templatesVersion": "4.7.2.stable",
+    "windowsArchiveSha256": "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953",
+    "templatesArchiveSha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011"
+  },
+  "postgres": {
+    "version": "18.7",
+    "image": "postgres:18.7-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35"
+  }
+}

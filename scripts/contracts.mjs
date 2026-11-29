@@ -1,0 +1,17 @@
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { z } from "zod";
+import { clientHelloSchema, serverHelloSchema, healthSchema, assetManifestSchema } from "@serrian/contracts";
+
+const schemas = { "client-hello": clientHelloSchema, "server-hello": serverHelloSchema, health: healthSchema, "asset-manifest": assetManifestSchema };
+let stale = false;
+await mkdir("packages/contracts/schema", { recursive: true });
+for (const [name, schema] of Object.entries(schemas)) {
+  const path = `packages/contracts/schema/${name}.schema.json`;
+  const expected = `${JSON.stringify(z.toJSONSchema(schema), null, 2)}\n`;
+  if (process.argv.includes("--write")) { await writeFile(path, expected); continue; }
+  let actual = "";
+  try { actual = await readFile(path, "utf8"); } catch { /* Missing is stale. */ }
+  if (actual !== expected) { console.error(`Stale schema: ${path}. Run npm run contracts:generate.`); stale = true; }
+}
+if (stale) process.exitCode = 1;
+else console.log(process.argv.includes("--write") ? "Generated JSON schemas." : "JSON schemas match source contracts.");

@@ -1,0 +1,14 @@
+{
+  "client": {
+    "type": "client.hello",
+    "protocolVersion": "0.0.0",
+    "requestId": "67b180a2-4a83-4d78-a152-ac2a2b798aaa"
+  },
+  "server": {
+    "type": "server.hello",
+    "protocolVersion": "0.0.0",
+    "requestId": "67b180a2-4a83-4d78-a152-ac2a2b798aaa",
+    "serverVersion": "0.0.0",
+    "capabilities": []
+  }
+}

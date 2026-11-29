@@ -1,0 +1,28 @@
+:root { color-scheme: dark; --ink: #edf2ef; --muted: #acbbb7; --gold: #d9b773; --line: #30464b; --sea: #10282e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1b21; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; font-size: 1rem; line-height: 1.65; }
+main { max-width: 1440px; margin: auto; padding: 0 5vw; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.masthead { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+.wordmark { font-family: Georgia, serif; font-size: 1.25rem; letter-spacing: .1em; text-decoration: none; }
+.wordmark span { display: block; font: .875rem "Segoe UI", sans-serif; letter-spacing: .25em; color: var(--gold); }
+.version { color: var(--muted); font-size: .875rem; }
+.hero { padding: 5.5rem 0 4.5rem; max-width: 950px; }
+.eyebrow { color: var(--gold); font-size: .875rem; letter-spacing: .15em; text-transform: uppercase; }
+h1 { font-family: Georgia, serif; font-size: clamp(3.25rem, 6.8vw, 6.5rem); line-height: 1.08; font-weight: 400; letter-spacing: -.035em; margin: 1.5rem 0 2rem; }
+h1 em { font-weight: 400; color: var(--gold); }
+.intro { font-size: 1.25rem; color: #c6d3ce; max-width: 650px; }
+.notice { border-left: 2px solid var(--gold); padding-left: 1rem; color: var(--muted); max-width: 620px; margin-top: 2rem; }
+.environments { border-top: 1px solid var(--line); padding: 2rem 0 4rem; }
+.section-heading { margin-bottom: 2rem; }
+h2 { font: 400 1.9rem/1.3 Georgia, serif; margin: .5rem 0; }
+.section-heading p, .environment > p:not(.environment-name) { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.environment { padding: 1.5rem; background: var(--sea); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.environment-name { color: var(--gold); margin: 0; font-size: .875rem; }
+h3 { font: 400 1.5rem/1.35 Georgia, serif; margin: 1.5rem 0 .5rem; }
+.planned { align-self: flex-start; margin-top: auto; font-size: .875rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .75rem; width: 100%; }
+footer { border-top: 1px solid var(--line); padding: 1.75rem 0; color: var(--muted); font-size: .875rem; display: flex; gap: 1rem; justify-content: space-between; }
+@media (max-width: 1050px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .masthead, footer { align-items: flex-start; flex-direction: column; } .hero { padding: 3rem 0; } main { padding: 0 1.25rem; } }

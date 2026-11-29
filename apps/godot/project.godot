@@ -1,0 +1,19 @@
+; Godot Standard 4.7.2 stable. Matching 4.7.2.stable templates only.
+config_version=5
+
+[application]
+config/name="Serrian Tide RPG Maker"
+config/version="0.0.0"
+run/main_scene="res://scenes/foundation.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.043, 0.106, 0.129, 1)

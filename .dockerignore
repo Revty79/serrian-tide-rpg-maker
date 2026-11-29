@@ -1,0 +1,14 @@
+.git
+node_modules
+**/node_modules
+**/dist
+**/.next
+**/*.tsbuildinfo
+**/.env.local
+.env
+.tools
+.local
+.playwright-mcp
+apps/godot/.godot
+apps/web/public/game/*
+!apps/web/public/game/README.md
