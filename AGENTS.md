@@ -3,6 +3,11 @@
 ## Authorized boundary
 
 - V0.0.0 foundation only. Stop for owner review before implementing V0.0.1.
+- Architectural Supplement 001 is the current owner-approved visual direction:
+  fully animated customizable 3D characters in predominantly 2D illustrated
+  environments with lightweight 3D support, within a 3D coordinate space. It
+  supersedes fully modeled environment requirements and the prior 32×32 pixel-art
+  standard. Preserve compatible foundation work; do not restart components.
 - Work only in this independent repository. Never read credentials from, import,
   modify, link to, or use the database of the existing Serrian Tide website.
 - No Atlas integration and no experimental 2D prototype as a foundation.
@@ -16,6 +21,14 @@
 - Website: primary user-facing application. Godot: rendering/input/animation/camera.
 - Game server: future sole authority for rules, permissions and campaign state.
 - Shared contracts define messages and portable content, never client authority.
+- Design one catalog for PNG/WebP artwork, GLB/glTF models, animations, materials,
+  textures and collision/navigation support. The current GLB-only manifest is an
+  implemented foundation subset, not the final hybrid catalog; do not claim
+  unsupported formats work or silently change the schema during a docs-only pass.
+- Appearance is independent of mechanical progression. Support rigged base bodies
+  and removable/layered equipment without invented character-class restrictions.
+- A fixed/restricted elevated camera with zoom is a recommendation, not a final
+  specification. Do not assume free rotation or finalize projection/occlusion.
 - Only database operator scripts may use PostgreSQL in V0.0.0. The server and
   website have no database dependency or connection string.
 - Godot Standard 4.7.2 stable and exactly matching 4.7.2.stable export templates.
@@ -39,6 +52,9 @@
   node_modules or .godot caches. Track Godot .gd.uid files.
 - Keep commits scoped, inspect staged files and diff, and record limitations.
 - No mass asset generation. Record provenance before adding external content.
+- Owner visual approval of the full graphical demonstration is required before
+  mass asset production or full Creator Studio development. Roadmap numbering
+  alone authorizes no implementation. See docs/ACCEPTANCE-CRITERIA.md.
 
 ## Commands
 

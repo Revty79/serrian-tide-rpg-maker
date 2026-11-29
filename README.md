@@ -2,11 +2,18 @@
 
 **V0.0.0 — independent project foundation, ready for review.**
 
-A browser-first interactive 3D virtual tabletop and RPG creation platform. The
-website is the main application; a Godot client will visualize a world controlled
-by an independent authoritative game server. This repository implements foundation
+A browser-first interactive virtual tabletop and RPG creation platform with
+fully animated, customizable **3D characters in predominantly 2D illustrated
+environments**, supported by lightweight 3D geometry in a 3D coordinate space.
+The website is the main application; Godot presents the world controlled by an
+independent authoritative game server. This repository implements foundation
 infrastructure only. Play, authentication, campaign persistence and the embedded
-client are future work. V0.0.1 requires owner approval.
+hybrid client are future work. V0.0.1 requires owner approval.
+
+[Architectural Supplement 001](docs/specifications/ARCHITECTURAL-SUPPLEMENT-001.md)
+is the approved rendering direction. It supersedes fully modeled environmental
+requirements and the prior 32×32 pixel-art standard. Final camera/perspective and
+the combined visual pipeline still require a demonstration and owner approval.
 
 ## Start locally
 
@@ -34,7 +41,7 @@ first run `npm run build:shared`, then `npm run dev:web` / `npm run dev:server`.
 | `apps/web` | Next.js / React / TypeScript primary application shell |
 | `apps/server` | Independent Node/TypeScript service; HTTP liveness and bounded WS probe |
 | `apps/godot` | Minimal Godot Standard / GDScript / Compatibility 3D project |
-| `packages/contracts` | Strict runtime schemas, TS types, generated JSON Schema, golden messages |
+| `packages/contracts` | Strict runtime schemas, TS types, JSON Schema and fixtures; current asset manifest is a GLB-only subset of the planned hybrid catalog |
 | `packages/database` | Local target guard; PostgreSQL is server-side infrastructure only |
 | `database/migrations` | Numbered immutable SQL; foundation metadata only |
 | `assets` | Source/runtime/export organization, provenance and revision conventions |
@@ -93,6 +100,9 @@ Review [completion evidence](docs/COMPLETION-V0.0.0.md),
 [acceptance criteria](docs/ACCEPTANCE-CRITERIA.md), the
 [decision register](docs/DECISION-REGISTER.md), and the
 [V0.0.1 implementation plan](docs/V0.0.1-PLAN.md).
+The revised next build is a browser-based hybrid rendering environment. The
+complete graphical demonstration spans later milestones and must be approved
+before mass asset production or full Creator Studio development.
 
 Before committing, run the relevant checks, update the ledger, inspect
 `git status --short`, `git diff --check` and the staged diff, then commit only

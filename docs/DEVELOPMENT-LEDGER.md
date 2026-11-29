@@ -81,3 +81,68 @@ empty. No remote writes/push/CI/deployment were performed. The local foundation
 checkpoint is identified by `foundation-v0.0.0-review`; resolve that tag's commit
 for the final SHA. CI action releases/tags and Node image metadata were verified;
 actions and container images are immutable commit/digest pins.
+
+## 2026-11-29 — Architectural Supplement 001
+
+Authorization: continue V0.0.0 and incorporate the owner's hybrid direction into
+the architecture, roadmap, decisions, asset standards, ledger and completion
+report. The verbatim supplement is preserved in
+specifications/ARCHITECTURAL-SUPPLEMENT-001.md. The original request remains
+historical source; the supplement overrides conflicting visual requirements and
+early milestone numbering while preserving compatible requirements.
+
+Significant documentation changes:
+
+1. Adopt animated/customizable 3D characters in predominantly 2D illustrated
+   environments with lightweight 3D support and mixed assets in 3D coordinates.
+   Supersede fully modeled surroundings and the prior 32×32 pixel-art standard;
+   keep physical measurements/grids independent of art resolution.
+2. Expand asset design to PNG/WebP, GLB/glTF, skeletal resources, materials/textures
+   and physical support in one versioned/licensed catalog. Specify dimensions,
+   anchors, footprints, offsets, rendering/orientation, quality and compatibility;
+   art-only updates require no application recompilation. Explicitly retain the
+   actual GLB-only executable schema as a subset requiring a future reviewed
+   contract/loader extension, not an already working hybrid catalog.
+3. Record rigged adult base bodies, races/proportions, appearance customization,
+   removable/layered equipment, reusable animation, fit/coverage/mesh visibility
+   and live swaps. Separate visual presentation from mechanical progression and
+   classless canon; do not invent class filters or gameplay effects.
+4. Keep a restricted/fixed elevated camera with zoom as a recommendation; final
+   projection/angle/orientation/limits require owner approval after demonstration.
+   Record open perspective, alpha/depth, ground contact/light/shadow, stairs and
+   interior decisions and their browser/memory risks.
+5. Replace early roadmap numbering with the supplied V0.0.1–V0.0.8 and V0.1.0
+   sequence; retain all later major objectives and early security/network/persistence
+   architecture. Revise the V0.0.1 plan to minimal hybrid environment/runtime-art
+   proof with the compatible embed and nonprivileged transport work.
+6. Add all ten graphical demonstration criteria and the owner's approval gate
+   before mass asset production or full Creator Studio. Direction approval,
+   foundation acceptance, final camera and full graphical acceptance are distinct.
+7. Update related README/contributor/product/browser/protocol/risk/acceptance docs,
+   add ADR-025–ADR-035 and mark ADR-015/019's retained/clarified roles. Preserve
+   prior source/checkpoint evidence without claiming fresh hybrid runtime proof.
+
+Preserved implementation: all apps, Godot scene/preset, packages/executable
+schemas/fixtures, database migrations/config, scripts, dependency pins/lockfile
+and CI remain outside this documentation patch. No components restarted, runtime
+features built, new assets made, databases touched, public pushes or deployments.
+V0.0.1 remains unimplemented until explicit foundation approval.
+
+Validation/results and final documentation checkpoint are recorded below. Prior
+foundation receipts above retain their original meaning; no graphical/camera or
+hardware acceptance is implied by this supplement.
+
+| Supplement verification | Result |
+| --- | --- |
+| Preserved owner source | SHA-256 comparison confirmed the saved supplement is byte-identical to the attachment; original V0.0.0 request unchanged |
+| Scope assertion | Exactly 16 Markdown paths changed/added; no app code, executable schema, asset artifact, dependency, migration or runtime configuration changes |
+| Documentation integrity | ADR-001–035 and R-01–28 unique/in order; roadmap versions exactly match the supplied sequence; all ten visual criteria remain Pending; seven local Markdown links resolve |
+| git diff --check | Passed; staged scope/diff inspected before checkpoint |
+| npm run validate | Passed ESLint, strict shared/app/tool/test types, Next route type generation, 10/10 tests, schema drift checks, server compilation and Next production build |
+| Hybrid runtime / graphical acceptance | Not implemented or tested; no new browser export, camera, image/model integration, rig/equipment, performance or hardware proof claimed |
+| Operational changes | No database operations, service restarts, public pushes or deployments; prior unavailable Docker/templates/hardware limits remain |
+
+Local documentation checkpoint: commit `docs: adopt hybrid rendering supplement
+001`, tagged `foundation-v0.0.0-supplement-001-review`. The original
+`foundation-v0.0.0-review` tag and implementation history are preserved. This
+checkpoint records documentation adoption only; stop for V0.0.0 owner review.

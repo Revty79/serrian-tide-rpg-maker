@@ -2,6 +2,8 @@
 
 As of V0.0.0, 2026-11-29. These are explicit next-review inputs, not capability
 claims or permission to expand scope.
+Updated for Architectural Supplement 001. Hybrid direction is approved; the
+camera, rendering technique, combined visual demonstration and next build are not.
 
 | ID | Risk / dependency | Present evidence and next resolution |
 | --- | --- | --- |
@@ -23,6 +25,16 @@ claims or permission to expand scope.
 | R-16 | Toolchain security/support drift | Exact lockfile and dated verification; audit and review before upgrades; do not force incompatible peer dependencies |
 | R-17 | Configured remote is public and initially empty | Local checkpoint only; public origin verified as Revty79/serrian-tide-rpg-maker; no public push or remote CI performed |
 | R-18 | Owner acceptance remains pending | Technical checks do not grant visual/product or next-build approval |
+| R-19 | Illustrated scenery and 3D characters may disagree in perspective under zoom/rotation | Fixed/restricted elevated view recommended, no free-rotation assumption; projection/angle/orientations/final camera require a visual demonstration and owner approval |
+| R-20 | Alpha edges, transparency sorting and depth/occlusion around buildings/vegetation | Investigate split art, masks or depth/geometry support in Compatibility Web; no technique chosen or proven |
+| R-21 | Baked illustration lighting, runtime character light, ground contact and shadows may disagree | Define/test a shared visual policy, including stairs/elevation, interiors and floor visibility; no natural-lighting claim from primitives |
+| R-22 | Detailed images can impose download/decoded/texture memory and overlapping-pixel costs | Measure art quality variants, chunk residency and simultaneous rigged characters on named browsers/integrated GPUs; hybrid does not establish 4 GB support |
+| R-23 | Logical footprints/anchors may drift with pixel resolution, transparent margins or art updates | Separate physical dimensions, placement anchors, visual offsets, orientation and quality metadata; test revisions/resolution changes and chunk seams |
+| R-24 | Present GLB-only asset manifest is insufficient for the unified catalog | Preserve its implemented subset; review schema evolution, format validation, package/dependency bounds and cross-language fixtures before PNG/WebP/glTF/animation loader claims |
+| R-25 | Layered equipment and varied adult bodies can clip, expose hidden regions or break animations | Demonstrate rig/body/garment fit, coverage, mesh visibility, sockets and live swaps; exact profiles unresolved; appearance remains independent of progression/class |
+| R-26 | A new art revision could silently change collision/navigation or campaign history | Immutable visual/physical package dependencies and pinned references; runtime art-only update proof must preserve placement, physical behavior and state |
+| R-27 | Roadmap or partial visual proof could be mistaken for mass-production approval | All ten combined graphical criteria and final camera need recorded owner approval; full Creator Studio and mass assets remain gated |
+| R-28 | Late networking/persistence/security design could force visual prototypes to become client authority | Preserve early contracts/data ownership; review new commands, identity/permissions and state before dependent features, not only at V0.0.8/V0.1.0 |
 
 No open choice is silently settled by a placeholder value. In particular, asset
 scale does not establish canonical body dimensions, the transport hello does not

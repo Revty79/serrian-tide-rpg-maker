@@ -1,65 +1,163 @@
-# Portable asset standards
+# Hybrid asset standards
 
-V0.0.0 establishes conventions. Do not mass-produce assets. The only current
-visuals are original Godot primitive meshes/materials in the foundation scene;
-they are infrastructure placeholders, not art direction or skeletal acceptance.
+Architectural Supplement 001 governs this design. V0.0.0 records conventions;
+no new artwork, runtime loader, catalog service or character system is implemented.
+The existing original Godot primitives and small SVG favicon remain infrastructure
+placeholders, not approval of the illustrated environment or character pipeline.
 
-## Organization, identity and provenance
+## Organization and supported catalog scope
 
-- `assets/source`: editable source (.blend and supporting files when approved).
-- `assets/runtime`: portable approved GLB/glTF artifacts, grouped by kind.
-- `assets/manifests`: runtime metadata referring to immutable artifacts.
-- `assets/licenses`: provenance, attribution and permission evidence.
-- `assets/previews`: small approved reference previews only, not QA dumps.
+One unified catalog must describe the following, without rigidly separating asset
+types that belong in the same 3D environment:
 
-Use logical IDs `serrian.<kind>.<descriptive-name>` and positive immutable integer
-revisions. Never reuse an ID for a different concept; never silently replace
-revision bytes. Store SHA-256, schema version, license-record ID and repo-relative
-runtime path in an asset manifest. The shared strict manifest schema is a
-foundation minimum, not a complete skeleton/animation format. Do not instantiate
-a live manifest until its referenced artifact/hash/provenance exists.
+| Resource family | Intended artifacts and role |
+| --- | --- |
+| Environmental illustration | PNG/WebP terrain, buildings/architecture, trees/vegetation, furniture, decorations, dungeon art and scenery; icons and portraits |
+| 3D models | GLB/glTF characters, creatures, rigged base bodies, clothing/armor, weapons/shields, hair/accessories; selected environmental models |
+| Skeletal animation | Reusable clips/resources with skeleton/profile compatibility, semantic clip names and loop/root-motion metadata; exact package format pending |
+| Materials/textures | Model materials and textures, illustrated surfaces and quality variants with explicit color/alpha policy |
+| Physical support | Lightweight terrain/elevation/walls/stairs/water/depth support and collision/navigation geometry or data, separate from visible artwork |
 
-GLB is the default portable runtime artifact (glTF 2.0); .blend files are source,
-not runtime content. Avoid external texture paths when GLB can embed them.
-Distribution licensing must cover both source and runtime use. Record author,
-source URL or original creation evidence, exact license/version, acquisition date,
-allowed uses, modifications, attribution and content hash. Unknown provenance
-blocks import. No public license is granted to Serrian Tide assets by this pass.
+GLB/glTF remains the portable 3D interchange direction; it is no longer the
+exclusive asset-catalog file family. The existing assetManifestSchema only accepts
+.glb and a limited kind enum. It remains an implemented foundation subset.
+Versioned schema extension, additional format validation, loader implementation
+and browser tests require a later authorized pass; this document does not make
+PNG/WebP/glTF/animation loading operational.
 
-## Adopted interchange conventions
+Keep assets/source for editable illustration/model sources; assets/runtime for
+approved portable artifacts; assets/manifests for metadata/package references;
+assets/licenses for provenance; and assets/previews for approved small references.
+Do not add empty production packs or fabricate hashes/licenses for missing assets.
 
-| Area | Foundation convention | Approval still needed |
-| --- | --- | --- |
-| Scale | 1 Godot/glTF unit = 1 metre; apply Blender object scale before export | Race/body heights and proportions are canon/visual inputs |
-| Coordinates | Right-handed runtime, +Y up; documented root orientation; engine camera forward −Z | Character visual front (glTF convention differs); prove importer/attachments with an orientation test asset |
-| Placement | Ground-contact pivot for static props; root origin/identity transform unless documented | Modular snap grid, terrain elevations, tile/chunk size |
-| Skeleton | Name/version a skeleton profile; no assumed cross-race compatibility | Hierarchy, rest pose, bone axes, deformation/retarget rules, body variation |
-| Equipment | Stable named attachment sockets in the approved skeleton profile | Hand, back, hair, garment layering and hide-mask behavior |
-| Materials | Small shared PBR set; opaque first; no custom executable shaders in uploaded content | Stylized palette, skin/hair system, alpha policy and shader features |
-| Textures | Embedded portable textures; explicit color-space and dimension metadata | Per-class texture, draw-call and VRAM budgets after device measurement |
-| Animation | Lowercase semantic clip names; record loop/root-motion flags | Final clip vocabulary, timing, blending and combat requirements |
-| Collision | Separate simplified collision metadata; no automatic visual-mesh authority | Server collision representation, navigation and physics rules |
-| LOD | Explicit named revision/profile per level; visual mesh separate from collision | LOD ratios, switch distances and browser quality profiles |
+## Identity, packages, provenance and independent updates
 
-Suggested animation labels such as `idle` and `walk` are asset vocabulary only;
-they define no movement/combat mechanics. No skeleton, animation pack, race body,
-weapon dimensions or camera-relative facing is silently finalized. Blender is
-Z-up; use the glTF exporter's conversion, then verify with an axis/scale fixture
-rather than applying multiple manual rotations. An approved front-axis test is a
-gate before modular-character asset production.
+Use permanent logical IDs of the form `serrian.<kind>.<descriptive-name>` and
+positive immutable revisions. Retain artifact SHA-256 and license-record identity.
+A versioned package groups catalog entries, artifact hashes, dependencies and
+compatible profiles; exact package format/schema is unresolved. Logical identity,
+package/artifact revision, content schema and application/protocol version are
+separate. Never silently replace revision bytes or reuse an ID for another concept.
 
-## Import/revision procedure
+Record creator, source URL or original creation evidence, exact license/version,
+acquisition date, permitted use/distribution, changes, attribution and hashes.
+Verify rights for artwork, model, texture and animation dependencies. Unknown
+provenance blocks import. This pass grants no public Serrian Tide asset license.
 
-1. Review license and canonical applicability; record provenance.
-2. Prepare source non-destructively; apply scale, simplify materials, name clips
-   and attachment profile, and export GLB using a later pinned Blender version.
-3. Check units/axes, pivots, texture references, animations, skeleton profile,
-   collision and expected LODs in Godot Compatibility and in a Web export.
-4. Measure bytes, surfaces/draw calls, texture memory, visible quality and runtime
-   loading on the agreed target. Reject oversized/unbounded content.
-5. Hash and publish a new immutable revision with its manifest/license entry.
-   Existing campaigns keep their pinned versions until explicit upgrade.
+Art-only updates must publish new immutable artifact/package references and load
+at runtime without recompiling Next, Node or the Godot client. Existing templates
+and campaigns pin their revisions until explicit upgrade. Loading a newer
+illustration must not alter physical placement, collision, canonical mechanics
+or historical campaign state. Engine/renderer code changes remain application
+changes. Version mismatch, failed fetch or unsupported resources must fail
+explicitly rather than silently substituting incompatible art.
 
-Blender/Python pipeline code is intentionally absent until a minimal reviewed
-asset is chosen. Python is reserved for deterministic export/validation helpers;
-Godot resources/scripts are not accepted as untrusted runtime content.
+Future loaders must enforce approved origins/paths, resource type, dimensions,
+download/decoded-size limits, dependency bounds and hashes before use. GLB/glTF
+external dependencies must not escape approved package paths or fetch arbitrary
+hosts. No user-supplied scripts, executable Godot resources or unrestricted
+shaders. These are requirements for later implementation, not current protection
+claims for a nonexistent runtime loader.
+
+## Required metadata design
+
+The following are semantic requirements, not a committed field-name or database
+schema. Review versioned definitions and cross-language fixtures before coding.
+
+| Metadata | Required meaning / separation |
+| --- | --- |
+| Identity/provenance | Permanent asset ID, immutable package/artifact revision, hash, schema version, license/attribution and dependencies |
+| Physical dimensions | World-space width/depth/height in metres; distinct from pixel width/height and visible transparent margins |
+| Placement anchors | Ground/contact or attachment reference; explicit units and coordinate convention for 3D anchors and normalized image anchors |
+| Collision footprints | Physical footprint/volume or reference, elevation/floor relation and navigation support; never inferred solely from image bounds/alpha |
+| Visual offsets | Rendering transform relative to physical anchor; distinguish world-space offsets from image crop/anchor data |
+| Rendering type | Illustrated surface/cutout, model, support geometry or reviewed mixture; exact enum and compositing method pending |
+| Orientation restrictions | Supported views/perspective, permitted rotations and mirror policy; no arbitrary camera-facing assumption |
+| Quality variants | Per-variant artifact/hash/bytes/pixel dimensions/material or model detail; same identity, physical dimensions and anchor semantics |
+| Compatibility | Skeleton/body/garment/attachment/animation and material/render-profile versions, dependencies and coverage/hide-region information |
+| Animation | Semantic clip names, profile, loop/root-motion flags and supported transitions; no canonical movement speed/combat effect implied |
+
+One Godot/glTF world unit remains one metre; the 3D runtime is right-handed with
++Y up and a documented root orientation. Verify Blender Z-up conversion and
+character visual front through an axis/scale fixture before production. No race
+heights, body dimensions, chunk sizes or final character-facing convention are
+invented here.
+
+Logical grids, snap spacing, world measurements and collision are independent
+of art resolution. The prior 32×32 pixel-art standard is superseded. Do not choose
+a replacement fixed pixel tile size or bind pixels-per-metre into world identity.
+Terrain may use large illustrations, blended regions and modular components as
+reviewed; avoid visibly repetitive small tiles and verify seamless chunk edges.
+
+## Character composition
+
+Build from customizable rigged adult base bodies, not permanently dressed models.
+Accommodate multiple adult body types/proportions, races, skin/hair/facial choices,
+independently removable clothing, interchangeable armor, visible weapons/shields,
+layered accessories and real-time appearance updates. No particular race, anatomy,
+skeleton hierarchy or canonical measurements are selected by this document.
+
+Each approved body/skeleton profile must define rest pose/axes, bone hierarchy,
+attachments and supported animation compatibility. Garments/equipment must declare
+technical fit, body/skeleton dependencies, layering and coverage/mesh-visibility
+rules to prevent clipping and maintain appropriate body coverage during swaps.
+Do not assume one skeleton, retargeter or garment fits every body/race. Exact
+profiles, fit strategies, visibility masks and animation vocabulary require proof.
+
+Appearance is independent of mechanical progression. Catalog compatibility is
+technical/visual, not a character-class filter. Do not invent class restrictions
+or grant mechanical equipment/stats from a visual swap. Future canonical mechanical
+eligibility/effects remain separately reviewed server authority.
+
+## Illustration, camera and physical support
+
+Aim for high-quality illustrated fantasy environments, detailed natural characters,
+smooth animation, seamless terrain and a modern interface. A fixed/restricted
+elevated view with adjustable zoom is the initial recommendation. Projection,
+angle, zoom limits, permitted rotations, interior cutaways and final camera are
+unresolved until owner approval following a visual demonstration.
+
+Art must record its intended perspective/orientations. Test that character
+proportions, ground contact, shadows and lighting agree with the illustration.
+Determine baked-light vs runtime-light policy, alpha edge/filtering behavior,
+layer splitting/depth/geometry proxies, behind-object occlusion, elevation/stairs
+and interior/floor visibility in the actual browser pipeline. No alpha/sorting/
+billboard/shadow method is finalized merely by naming these risks.
+
+Lightweight geometry may support ground, terrain relief, walls, stairs, water,
+collision, navigation, lighting and depth. Environmental full 3D is allowed when
+it offers a meaningful advantage; record the rationale/quality cost rather than
+enforcing an all-2D/all-3D environment. Keep visual and physical support revisions
+explicit so an art update does not silently change navigability.
+
+Texture dimensions/filtering/compression/alpha, illustration detail variants,
+model LOD and animation quality must be measured on the named browser/device.
+Quality changes must preserve physical placement, anchors and gameplay state.
+Draw-call, texture/decoded memory, download, chunk-residency and animation budgets
+remain unresolved until measurement; hybrid art is not proof of 4 GB support.
+
+## Bounded import and approval procedure
+
+1. Review license, intended camera/view and any canonical applicability. Record
+   provenance before importing the minimum test assets.
+2. Prepare editable source non-destructively. Export portable images/models and
+   animation/profile references; do not pin a Blender/illustration pipeline without
+   compatibility evidence.
+3. Review the catalog contract and verify dimensions, anchors, offsets, permitted
+   rotations, visual bounds, footprints and quality/rig dependencies.
+4. Test runtime loading and independently revised art in Godot Compatibility Web;
+   inspect perspective, alpha edges, terrain seams, depth, lighting, attachments,
+   garment coverage and relevant physical support.
+5. Measure source/transfer/decoded/texture bytes, visible quality, frame times,
+   loading/eviction and multiple animated characters as they become available.
+   Record unsupported browsers/hardware and failed evidence honestly.
+6. Publish only a reviewed immutable revision with manifests/provenance; pin
+   existing content and campaign references until an explicit upgrade.
+7. Obtain owner approval of all ten combined graphical criteria in
+   ACCEPTANCE-CRITERIA.md before mass asset production or full Creator Studio.
+   Initial hybrid direction approval is already recorded; final visual/camera
+   approval is not. Use bounded test assets until that gate passes.
+
+No asset-production or Blender/Python automation is added by this supplement.
+The primitive foundation scene is preserved; V0.0.1 implementation remains gated
+on explicit V0.0.0 review and approval.

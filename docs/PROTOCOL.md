@@ -36,3 +36,19 @@ identities. Do not silently accept unsupported versions or reinterpret canon.
 JSON Schema export alone does not establish GDScript validation parity. V0.0.1
 must exercise fixtures and invalid messages on both clients. Do not implement an
 ad hoc second authoritative rules layer in GDScript.
+
+## Hybrid content boundary — design requirement
+
+Supplement 001 does not change these executable messages or protocol 0.0.0.
+Future catalog/appearance contracts must identify mixed rendering resources by
+immutable ID/revision/hash and preserve world-space placement independently of
+art resolution. Review and version a hybrid catalog extension before use: the
+current asset manifest only supports GLB, not PNG/WebP or all compatibility data.
+Asset/schema/package versions remain separate from the game-wire version.
+
+Camera/quality/appearance presentation changes must not grant mechanical items,
+statistics or server authority. Technical body/garment compatibility must not
+invent character-class restrictions. Canonical equipment effects, navigation and
+movement decisions remain future authoritative server work under reviewed specs.
+Review security, networking and persistence contracts before dependent features;
+do not wait for the V0.0.8 multiplayer or V0.1.0 production-session milestones.

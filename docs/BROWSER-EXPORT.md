@@ -2,6 +2,10 @@
 
 V0.0.0 establishes the Godot project and Web preset and documents the approach.
 It does **not** implement an embedded client, browser bridge, or Godot networking.
+Supplement 001 revises V0.0.1 to a browser-based hybrid rendering environment:
+2D environmental artwork and 3D placeholders sharing 3D coordinates. The existing
+engine/template/export/embed boundaries remain compatible; no rendering code or
+dependency is changed by the documentation supplement.
 
 ## Verified upstream constraints
 
@@ -66,6 +70,21 @@ scripts. Do not silently weaken isolation to make a browser pass.
 
 ## Acceptance and risks
 
+For the hybrid pipeline, measure environmental texture/download/decoded memory,
+transparent overlap and quality variants alongside 3D geometry, rigged-character
+animation and chunk residency. Fewer environmental polygons alone cannot establish
+lower memory use or good browser performance. Multiple simultaneous animated
+characters must be measured as soon as the animation slice exists, with consolidated
+quality/performance validation at V0.0.7.
+
+Validate consistent image/model perspective at the candidate restricted elevated
+camera and zoom range; do not assume free rotation. Test transparency/edge quality,
+ground contact/shadows, characters behind scenery, terrain seams, stairs/elevation
+and interior/floor visibility as their milestones arrive. Image dimensions and
+texture-quality changes must not alter world measurements, anchors or footprints.
+Prove independently revised runtime artwork can load without an application/export
+rebuild; the current GLB-only manifest is not a working hybrid loader.
+
 Exercise Chromium/Edge, Firefox and Safari on actual supported systems; confirm
 WebGL2 context, rendering, resize, keyboard focus, pointer lock release, audio
 user gesture, reload/unmount/re-entry and failed-load recovery. Safari/mobile
@@ -77,3 +96,8 @@ GPU constraints/context loss and low-quality settings on a named integrated-GPU
 device near 4 GB RAM. Define an agreed test scene before setting budgets. The
 placeholder is not a scalability benchmark or artistic approval. See RISKS.md
 and V0.0.1-PLAN.md for the required next gate.
+
+The ten-item combined graphical demonstration in ACCEPTANCE-CRITERIA.md requires
+owner approval before mass asset production or full Creator Studio development.
+The supplement approves the hybrid direction, while final camera specification,
+demonstration acceptance and V0.0.1 implementation remain separate pending gates.

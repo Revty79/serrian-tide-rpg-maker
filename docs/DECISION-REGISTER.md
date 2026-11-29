@@ -2,7 +2,10 @@
 
 All entries recorded 2026-11-29. “Adopted foundation” means an implementation
 default under the owner's V0.0.0 authorization; it does not mean owner review has
-occurred. “Proposed” requires later review. Original boundaries override defaults.
+occurred. “Owner-approved direction” records Architectural Supplement 001, not
+approval of the final camera, visual demonstration, foundation or next build.
+“Proposed” requires later review. The supplement supersedes conflicting visual
+requirements and early numbering; all compatible original boundaries remain.
 
 | ID | Status | Decision and rationale | Revisit trigger |
 | --- | --- | --- | --- |
@@ -20,16 +23,27 @@ occurred. “Proposed” requires later review. Original boundaries override def
 | ADR-012 | Adopted foundation | Append-only numbered SQL with hashes, transaction, advisory lock and identity/read probe | Domain migrations after reviewed data design |
 | ADR-013 | Adopted foundation | No root/shared DB URL available to web/server. Missing DB does not block foundation launch | Approved persistent feature |
 | ADR-014 | Required | No invented Serrian Tide mechanics/canon; specifications and imports separately reviewed | Reviewed canonical package supplied |
-| ADR-015 | Adopted foundation | GLB/glTF runtime portability; original primitive-only placeholder; provenance registry and immutable revision/hash | First approved asset import |
+| ADR-015 | Retained subset; broadened by ADR-027 | GLB/glTF remains portable 3D interchange; original primitives/provenance/revision/hash remain valid. A GLB-only catalog is insufficient for the approved hybrid direction | Reviewed hybrid schema/loader extension |
 | ADR-016 | Proposed | Same-origin dedicated game HTML iframe with narrow validated postMessage bridge; direct WSS from Godot | V0.0.1 browser integration spike |
 | ADR-017 | Proposed | Immutable template revisions, pinned campaign instances, bounded chunk streaming, declarative content vocabulary | Reviewed content model and measured prototype |
 | ADR-018 | Proposed | Shared intent authorization pipeline for human, AI and hybrid GOD; AI never bypasses rules | Reviewed AI scope and privacy model |
-| ADR-019 | Required | Stylized quality, browser support and ~4 GB integrated-GPU target require measurement | Reference hardware/scene selected |
+| ADR-019 | Required; clarified by ADR-035 | Illustrated fantasy quality, detailed natural characters, browser support and ~4 GB integrated-GPU target require measurement | Reference hardware/scene selected; no achieved-target claim |
 | ADR-020 | Deferred | Skeleton, body variation, retargeting, textures/LOD budgets, chunk dimensions, physics/tick/prediction rates | Measured technical/visual approvals; no guessed rules |
 | ADR-021 | Deferred | Identity provider, invitations, campaign permissions, reconnect security and desktop credentials | Approved session/auth design |
 | ADR-022 | Deferred | Hosting, public TLS topology, object storage, backup retention, public licensing | Deployment/legal scope authorized |
 | ADR-023 | Required | Complete V0.0.0 only; owner review before V0.0.1 | Explicit owner approval |
 | ADR-024 | Adopted foundation | ESLint 9.39.5 retained for declared React/JSX/import plugin compatibility; ESLint 10 excluded despite latest status | Compatible plugin upgrade; upstream ESLint 9 deprecation tracked |
+| ADR-025 | Owner-approved direction | Animated customizable 3D characters in predominantly 2D illustrated environments with lightweight 3D support. Supersedes fully modeled environmental requirements; preserves compatible foundation/components | Owner changes direction; no restart or implementation implied |
+| ADR-026 | Owner-approved direction | Shared 3D coordinates support mixed assets; physical dimensions/placement grids are independent of image resolution; selective full 3D environments remain allowed | Reviewed coordinate/placement contracts; not a pixel grid |
+| ADR-027 | Required design; implementation deferred | Unified catalog for PNG/WebP, GLB/glTF, animations, materials/textures and collision support; permanent IDs, versioned packages, licenses, dimensions/anchors/footprints/offsets/render type/orientation/quality/compatibility; art updates without application recompilation | Current GLB-only schema remains a subset; review versioned extension/loader and browser proof |
+| ADR-028 | Owner-approved direction | Rigged customizable adult base bodies; removable/layered equipment, fit/coverage/mesh visibility, attachments and reusable animation. Appearance independent of progression; no invented class restrictions | Skeleton/body/garment compatibility and live-update demonstration |
+| ADR-029 | Recommendation; final owner approval pending | Fixed/restricted elevated camera with adjustable zoom; free rotation not assumed. Projection, angle, bounds, orientations and interiors remain open | Owner approves camera after visual demonstration |
+| ADR-030 | Deferred technical choice | Investigate image surfaces/cutouts and supporting geometry, perspective, lighting/shadows, transparency, occlusion, stairs/elevation and interior visibility in Compatibility Web | Valid visual/browser experiments; no method silently finalized |
+| ADR-031 | Owner-approved roadmap | V0.0.1 hybrid browser environment → .2 detailed 2D environments → .3 animated movement → .4 customization → .5 collision/light/depth → .6 village → .7 graphics/performance → .8 multiplayer → V0.1.0 production accounts/campaigns/sessions | Each milestone needs bounded authorization; retain subsequent major objectives |
+| ADR-032 | Required owner gate; pending | All ten graphical demonstration criteria need owner approval before mass asset production or full Creator Studio. Direction approval/V0.0.1 proof does not satisfy the gate | Recorded owner decision on combined demonstration |
+| ADR-033 | Owner-approved direction; implementation deferred | Creator Studio assembles premade mixed assets, permitted transforms, footprints, doors/stairs/transitions/floors/NPCs without Godot; large maps require chunk storage/loading/rendering | Approved content/authoring schemas and graphical gate; no Atlas/prototype reuse |
+| ADR-034 | Required from foundation | Introduce security boundaries, networking contracts and persistence architecture before dependent features rather than waiting for V0.0.8/V0.1.0 | Review actual new commands/state/identity before feature implementation |
+| ADR-035 | Owner-approved quality direction | High-quality illustrated environments, detailed natural characters, smooth animation, seamless terrain, consistent perspective/light/depth and modern UI; prior 32×32 pixel-art standard superseded; avoid small repetitive tiles | Measured visual demonstration, texture/quality budgets and owner approval |
 
 Version verification sources, metadata and constraints are recorded in
 TOOLCHAIN.md and toolchain.json. A later patch may supersede a pin; no claim of

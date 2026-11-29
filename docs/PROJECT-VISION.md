@@ -1,10 +1,16 @@
 # Project vision
 
-Serrian Tide RPG Maker is a new, standalone, browser-first interactive 3D virtual
+Serrian Tide RPG Maker is a new, standalone, browser-first interactive virtual
 tabletop and RPG creation platform. It combines tabletop freedom, RPG Maker-style
 creative tools, persistent multiplayer campaigns and an explorable rendered RPG.
 Players will control characters, interact with environments and objects, and
 experience adventures together.
+
+The owner-approved graphical direction is fully animated, customizable **3D
+characters within predominantly 2D illustrated environments**, supported by
+lightweight 3D geometry. The environment retains three-dimensional coordinates
+and may mix both asset types wherever useful. This supersedes fully modeled 3D
+environment requirements; it does not reduce the product to a token-based VTT.
 
 The website is the primary application. Godot provides visualization, animation,
 input, cameras and interactive presentation. An independent game server owns
@@ -24,6 +30,29 @@ Graphics should be attractive, optimized and stylized. Inexpensive integrated-GP
 computers with about 4 GB RAM are an **aspirational measured player target**, not a
 capability claim. Browser compatibility is a continuing release gate.
 
+The visual target is high-quality illustrated fantasy environments, detailed
+characters with natural adult proportions, smooth animation, seamless terrain
+transitions, consistent perspective, appropriate lighting/shadows, natural depth
+and occlusion, and a clean modern interface. Avoid visibly repetitive small tiles
+and a low-resolution 1990s RPG appearance. The prior 32×32 pixel-art standard is
+superseded; world measurements and placement grids are independent of artwork
+resolution. Final camera specification follows owner review of a demonstration;
+a restricted elevated view with adjustable zoom is the initial recommendation.
+
+Characters use rigged customizable base bodies, independently removable clothing,
+interchangeable armor, visible weapons/shields and layered accessories. Body,
+race, skin, hair and facial variation, reusable animations, attachments, coverage
+and clothing compatibility must support live appearance updates. Appearance is
+separate from mechanical progression; asset choices must not invent classes or
+class restrictions in Serrian Tide's classless system.
+
+Creator Studio will eventually assemble premade artwork and mixed-dimensional
+assets, collision footprints, doors/stairs/transitions and multiple floors without
+requiring the Godot editor. Chunked storage/loading/rendering and a unified,
+versioned, licensed runtime asset catalog must support artwork updates without
+recompiling the application. The full graphical demonstration must receive owner
+approval before mass asset production or full Creator Studio development.
+
 The existing Serrian Tide website, its databases, Atlas, and experimental 2D
 prototype are outside the foundation. Canonical content/mechanics will enter
 only through separately reviewed specifications and migration packages. No
@@ -32,4 +61,7 @@ replacement mechanics are authorized.
 V0.0.0 creates the repository, component boundaries, schemas, tooling, minimal
 launchable applications, database isolation, assets conventions and documentation.
 It stops for foundation review. The owner's original request is preserved in
-`specifications/V0.0.0-REQUEST.md`.
+`specifications/V0.0.0-REQUEST.md`. The later
+`specifications/ARCHITECTURAL-SUPPLEMENT-001.md` takes precedence where its visual
+direction and milestone sequence differ. All compatible original requirements
+remain in effect. Approval of that direction does not approve V0.0.1 implementation.
