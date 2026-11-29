@@ -4,6 +4,9 @@ Status: V0.0.1 technical preview, for owner review. V0.0.0 and Supplement 001 ar
 approved; decisions are numbered in DECISION-REGISTER.md. Stop before V0.0.2.
 Architectural Supplement 001 governs the visual direction and early milestone
 sequence. Compatible component, authority and isolation decisions remain in force.
+Supplement 002 adds required future AI capabilities and the planning boundaries
+below. No AI runtime, provider connection, command schema or database change is
+implemented by this documentation update.
 
 ```mermaid
 flowchart LR
@@ -66,7 +69,148 @@ Security boundaries, networking contracts and persistence separation begin in
 the foundation and evolve before their dependent features. The V0.0.8 multiplayer
 and V0.1.0 production-session milestones do not defer those design obligations.
 Visual previews grant no account/session/gameplay capabilities. No public service
-or persistent campaign is introduced by adopting this supplement.
+or persistent campaign is introduced by adopting either supplement.
+
+## AI integration architecture — required future design
+
+Intelligent NPCs (V0.11.0), autonomous AI GOD and hybrid human/AI GOD operation
+(V0.12.0), and persistent living world simulation (V0.13.0) are core requirements.
+Campaign AI remains optional. Human-led campaigns and human GOD tools must work
+without an AI account, provider connection or inference service. Detailed AI
+implementation subversions are provisional pending each build's review; the
+[roadmap](MASTER-ROADMAP.md) assigns incremental prerequisites to earlier work.
+
+The following is a future dependency flow, not an implemented service diagram:
+
+```mermaid
+flowchart LR
+  Human[Human player or GOD] --> Gate[Authoritative server command and permission gate]
+  Behavior[Deterministic NPC or world controller] --> Gate
+  Context[Server-filtered campaign and actor knowledge] --> AI[Server AI orchestration]
+  AI --> Adapter[Independent provider interface]
+  Adapter --> Local[Local AI provider]
+  Adapter --> Cloud[Cloud AI provider]
+  Local --> Proposal[Untrusted structured proposal]
+  Cloud --> Proposal
+  Proposal --> Gate
+  Gate --> Rules[Reviewed mechanics and state validation]
+  Rules --> State[Accepted campaign state and event history]
+  State --> Context
+```
+
+### Actions, authority and human control
+
+AI proposes intentions through the authoritative game server's validated,
+versioned action interfaces. It cannot directly mutate a database, run arbitrary
+code/SQL, bypass Serrian Tide mechanics or treat generated narrative as an
+accepted state change. The server owns execution, persistence and rejection.
+Provider output and instructions embedded in player dialogue, memories or world
+content are untrusted; none can grant a capability or broaden knowledge access.
+
+Before the first feature accepts gameplay actions, review command identity,
+actor and delegation, campaign-instance scope, action/version, target, state
+preconditions, permission checks, rules-package revision and accepted/rejected
+outcomes. Include bounded retries, idempotency and ordering/conflict handling.
+These are design obligations, not new executable fields in the current hello
+protocol. NPC movement/interaction uses the same permitted action controls and
+server validation as other controllers; rendering/animation does not decide rules.
+
+Autonomous AI GOD operation requires explicit campaign-scoped delegation with
+bounded capabilities and revocable authority. Hybrid operation requires clear
+human/AI ownership of pending work, human intervention/override and handoff,
+approval policies for delegated actions, and server arbitration of conflicting
+commands. Human GOD world-intervention tools use reviewed permissions and
+applicable mechanics too. No AI or human presentation tool gains a direct-write
+exception. Exact orchestration and approval policies await the V0.12.0 review.
+
+### Campaign knowledge, NPC memory and epistemic status
+
+Structured world/character knowledge, personality, relationships, schedules,
+memories and quest/adventure/consequence records belong to an authorized campaign
+instance and its entities. Separate immutable shared content/rules revisions from
+instance history and learned knowledge. Campaigns cloned from one template must
+not share mutable NPC memories, AI GOD knowledge or derived retrieval stores.
+
+Filter retrieval and generated context by campaign instance, actor/viewpoint and
+current grants before contacting a provider. Recheck permissions and relevant
+state when executing a proposed command. AI GOD receives only the knowledge
+explicitly authorized by its delegation; it is not an unrestricted world reader.
+NPCs receive their permitted observations and memories, not another NPC's private
+thoughts, player secrets or GOD-only records. Apply the same partitioning to
+summaries, embeddings, retrieval caches, provider conversation state and audit
+access. No cross-campaign recall or provider session reuse may leak instance data.
+
+| Knowledge distinction | Required interpretation |
+| --- | --- |
+| Established fact | Supported by authoritative campaign events or approved content, with source/revision and relevant observation history; AI assertions alone cannot establish facts |
+| Belief | Attributed to a character or other viewpoint; may be mistaken and must not overwrite authoritative truth |
+| Rumor | Attributed report with source and uncertainty; not silently promoted to fact or universally known information |
+| Secret | Explicit disclosure/permission restriction, independent of truth status: a fact, belief or rumor can also be secret; only authorized observers receive it |
+
+Future records must preserve source/provenance, observer/owner, when something
+happened and when it was learned, scope and disclosure rules. Exact schemas,
+confidence/forgetting/retention policies and memory summarization are provisional.
+Provider-generated recollections require validation; summaries cannot erase
+attribution or turn uncertainty into canon. Persistent accepted event history
+records actual actions/consequences; an AI memory or story draft is not that ledger.
+
+Reviewed machine-readable Serrian Tide mechanics supply server validation and
+versioned references for AI planning. They come from separately approved canon,
+not model improvisation, and must not create a second authoritative rules engine.
+Quest/adventure definitions and instance progress track prerequisites, accepted
+outcomes and consequences so generated storytelling stays grounded in authorized
+events. Human GOD tools expose the same structured records under their grants.
+
+### Provider independence, privacy and bounded operation
+
+Keep local/cloud provider adapters behind an independent server-owned interface.
+Godot, browser presentation, mechanics and persisted campaign records must not
+depend on a provider SDK, vendor conversation format or provider-specific tool
+authority. The boundary will accept a scoped task/context and allowed action
+descriptions and return a bounded structured proposal or normalized failure,
+usage and cancellation outcome. Exact interfaces, models and SDKs are deferred;
+no provider is selected or connected in the graphical milestones.
+
+Campaign configuration must control enablement, allowed providers/models, data
+eligible for transmission and retention, and usage limits. Budget controls must
+cover applicable token/cost limits, request frequency, concurrency and task time;
+local inference also needs compute/resource limits. Enforce limits before and
+during work as applicable, with bounded retries and cancellation. No fixed prices,
+token allowances or inference frequency are adopted by this supplement.
+
+Minimize provider context and keep credentials server-side. Cloud transmission,
+provider retention/deletion capabilities and any logging of sensitive content
+require explicit policy review; local providers obey the same knowledge and
+permission boundaries. Scope audit records to authorized campaign viewers and
+record initiator/delegation, task and provider/model/config versions, permitted
+context references, usage, errors and proposed/accepted/rejected commands linked
+to event/consequence IDs. Audit must remain useful without indiscriminately
+copying private prompts, memories or secrets into unrestricted logs.
+
+Timeouts, invalid output, exhausted budgets, cancellation and provider outages
+must fail without unauthorized changes or duplicate accepted actions. Preserve
+human controls and explain unavailable AI. A campaign may disable AI entirely;
+pending AI work must stop or wait safely under reviewed policy while human-led
+play remains usable. No inference dependency may be required for ordinary core
+play, loading a campaign or saving accepted state.
+
+### Deterministic behavior and persistent living worlds
+
+Use traditional deterministic behavior for ordinary NPC navigation, schedules,
+routine interactions and simulation updates wherever practical. Invoke inference
+selectively for meaningful dialogue, decisions, storytelling and proposed
+authorized actions. Do not continuously ask a model to process every NPC or
+replace deterministic mechanics with generated outcomes.
+
+Persistent living world simulation is server-owned, campaign-isolated work driven
+by durable state, schedules and accepted events/consequences. Plan bounded jobs,
+pause/resume, recovery and resource accounting; simulation must not depend on a
+browser tab remaining open or loading the entire rendered world. Offline
+progression/catch-up, tick rates, activation budgets and conflict policies remain
+provisional until review. Where practical deterministic simulation continues
+without inference; AI-dependent work pauses or falls back to human control under
+explicit policy rather than inventing results. No campaign instance may mutate
+another instance or its shared template through simulation.
 
 ## Hybrid scene and camera direction
 

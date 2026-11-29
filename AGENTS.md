@@ -6,6 +6,10 @@
   hybrid preview, runtime artwork and communication proof in the preserved request
   docs/specifications/V0.0.1-REQUEST.md. Commit and push its reviewed checkpoint.
   Stop before V0.0.2 until owner review and approval; no public deployment.
+- Architectural Supplement 002 authorizes AI roadmap/architecture planning only:
+  V0.11.0 intelligent NPCs, V0.12.0 AI/hybrid GOD and V0.13.0 persistent living
+  worlds. Introduce prerequisites in earlier reviewed milestones; detailed AI
+  subversions stay provisional. Do not implement AI during this documentation pass.
 - Architectural Supplement 001 is the current owner-approved visual direction:
   fully animated customizable 3D characters in predominantly 2D illustrated
   environments with lightweight 3D support, within a 3D coordinate space. It
@@ -24,6 +28,12 @@
 - Website: primary user-facing application. Godot: rendering/input/animation/camera.
 - Game server: future sole authority for rules, permissions and campaign state.
 - Shared contracts define messages and portable content, never client authority.
+- AI is optional for campaign play and uses the authoritative server's validated
+  command/permission interfaces; no direct DB writes, mechanics bypass or
+  unrestricted knowledge. Isolate NPC memory/AI GOD knowledge by campaign instance
+  and viewpoint; preserve facts, beliefs, rumors and secret-disclosure distinctions.
+  Plan independent local/cloud providers, deterministic routine behavior,
+  configurable limits/privacy/audit/failure and usable human-led play without AI.
 - Design one catalog for PNG/WebP artwork, GLB/glTF models, animations, materials,
   textures and collision/navigation support. The current GLB-only manifest is an
   implemented foundation subset, not the final hybrid catalog; do not claim

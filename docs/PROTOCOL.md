@@ -70,3 +70,22 @@ remote-close condition, allowing a one-shot server to close between browser
 frames. Each explicit check has at most two attempts, a 3.5-second deadline per
 attempt and a bounded pause. A failed probe reports an error without granting
 capabilities or discarding the rendered environment. No automatic infinite retry.
+
+## Future AI action interfaces — planning only
+
+Supplement 002 requires versioned authoritative action interfaces before the
+first dependent gameplay/AI feature. Human, deterministic NPC and AI controllers
+submit intentions through the same server validation boundary. Review actor and
+delegation, campaign-instance scope, action/version, applicable mechanics and
+state preconditions, command identity/idempotency, ordering and rejection semantics.
+AI/provider output never directly mutates a database or grants itself permissions.
+
+Server context retrieval must enforce campaign and viewpoint visibility before
+provider use; proposed actions are revalidated against current permissions/state.
+Facts, beliefs, rumors and secret disclosure remain distinct. Provider adapters
+are independent of game wire schemas and accept no unrestricted world reader or
+arbitrary execution authority. See [the AI architecture](ARCHITECTURE.md).
+
+This is a future contract requirement, not an executable schema extension. The
+probe stays wire 0.0.0 with empty gameplay capabilities; bridge/catalog contracts,
+fixtures and current runtime behavior are unchanged.

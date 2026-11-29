@@ -5,6 +5,8 @@ claims or permission to expand scope.
 Updated through V0.0.1. Foundation/supplement and V0.0.1 implementation are
 authorized; final camera/visual acceptance and V0.0.2 are not. Prototype rendering
 choices and current browser evidence are separate from owner acceptance.
+Supplement 002 adds future AI design requirements only; all AI runtime evidence
+and detailed implementation choices remain deferred to reviewed builds.
 
 | ID | Risk / dependency | Present evidence and next resolution |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ choices and current browser evidence are separate from owner acceptance.
 | R-10 | Identity, invitations, permissions and reconnect ticket security | No accounts/session state; current Origin restriction is not authentication; public exposure prohibited |
 | R-11 | DB SQL and container build execution unavailable on workstation | Docker/psql absent; run documented isolated checks before persistence work |
 | R-12 | Export-template availability and identical editor/export versions | Exact Standard 4.7.2 archive/template hashes verified, matching Web templates installed and exports exercised; bootstrap reproduces Windows tooling |
-| R-13 | Generated content, uploads and AI operations can cross trust/canon/privacy boundaries | Declarative reviewed content and same authorized intent pipeline proposed; policies require review |
+| R-13 | Generated content, uploads and AI operations can cross trust/canon/privacy boundaries | Supplement 002 requires server-validated actions, filtered context and no mechanics/DB bypass; generated content grants no authority. Concrete policies/contracts and AI runtime proof remain deferred |
 | R-14 | Backups, restore, storage/CDN, TLS, secrets and deployment topology | Deferred before real campaign data or external hosting; Dockerfiles are not deployment acceptance |
 | R-15 | Licensing of engine/export dependencies, source assets and future third-party content | Original primitives plus three registered AI test PNGs with prompts/hashes/provenance; UNLICENSED project status retained; future distribution inventory/rights review outstanding |
 | R-16 | Toolchain security/support drift | Exact lockfile and dated verification; audit and review before upgrades; do not force incompatible peer dependencies |
@@ -37,6 +39,12 @@ choices and current browser evidence are separate from owner acceptance.
 | R-27 | Roadmap or partial visual proof could be mistaken for mass-production approval | All ten combined graphical criteria and final camera need recorded owner approval; full Creator Studio and mass assets remain gated |
 | R-28 | Late networking/persistence/security design could force visual prototypes to become client authority | Preserve early contracts/data ownership; review new commands, identity/permissions and state before dependent features, not only at V0.0.8/V0.1.0 |
 | R-29 | Browser differences can hide CSP/compression/close-timing defects or pause offscreen rendering | Corrected double gzip handling, queued reply/close race and Firefox Zod evaluation attempt; sticky viewport keeps WebKit visible during narrow-layout control use. Actual browser regression suite retains strict CSP and per-browser errors; background simulation remains unproven |
+| R-30 | NPC memory or AI GOD retrieval can leak campaign/role secrets through derived stores or provider sessions | Require campaign-instance and viewpoint partitioning, current permission checks, scoped summaries/caches/embeddings/audit; verify cross-instance and revoked-access rejection before AI use |
+| R-31 | Generated beliefs/rumors can be mistaken for facts, canon or accepted consequences | Preserve provenance/observer and epistemic/disclosure status; server events and reviewed content establish facts; validate AI proposals and machine-readable mechanics independently of narrative |
+| R-32 | Provider coupling or cloud retention can breach privacy boundaries | Independent server-owned local/cloud adapters, minimal scoped context, reviewed transmission/retention/deletion policies and credential/audit access; no provider selected or connected |
+| R-33 | Unbounded inference cost/latency or outages can prevent human play | Configurable token/cost/rate/concurrency/time/compute limits, selective inference, bounded retries/cancellation and safe failure; demonstrate AI-disabled and unavailable-provider human-led play |
+| R-34 | Autonomous/hybrid GOD can exceed delegation or race human intervention | Explicit campaign-scoped revocable capabilities, human override/handoff and authoritative command arbitration/idempotency; exact V0.12.0 policies require review |
+| R-35 | Persistent simulation can duplicate events, overwhelm resources or cross campaign boundaries during catch-up | Deterministic routine behavior, bounded server jobs and campaign-isolated history; V0.13.0 must review pause/resume/offline/recovery/conflict policies and measure budgets; no simulation proof now |
 
 No open choice is silently settled by a placeholder value. In particular, asset
 scale does not establish canonical body dimensions, the transport hello does not

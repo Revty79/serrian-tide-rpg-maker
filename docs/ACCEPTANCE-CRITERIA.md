@@ -85,3 +85,28 @@ No successful headless import, website-only screenshot, primitive scene or parti
 milestone passes this combined gate. Record actual browser/device limits, failed
 evidence and owner decisions. Approximate 4 GB/integrated-GPU support remains an
 aspirational measurement target; it has not been achieved by this supplement.
+
+## Supplement 002 planning and future AI gates
+
+Supplement 002 adopts required future capabilities and boundaries only. It does
+not approve V0.0.2, change graphical acceptance, or prove that gameplay/AI systems
+already exist. Detailed AI implementation subversions remain provisional until
+their builds are reviewed. The incremental prerequisites are mapped in
+[MASTER-ROADMAP.md](MASTER-ROADMAP.md).
+
+Before enabling the respective AI feature, its approved build must demonstrate:
+
+| Required future gate | Evidence required | Current state |
+| --- | --- | --- |
+| V0.11.0 intelligent NPCs | Reviewed navigation/actions, personality/relationships/schedules/memory, authorized world/character knowledge and machine-readable canon; deterministic routine activity and selective bounded inference | Required; AI systems unimplemented |
+| V0.12.0 autonomous/hybrid GOD | Human GOD tools, explicit revocable delegation, intervention/override/handoff and server arbitration; structured quest/adventure progress and accepted consequences | Required; AI systems unimplemented |
+| V0.13.0 persistent living worlds | Campaign-isolated durable events/schedules/consequences; bounded deterministic work, optional AI, pause/resume/recovery and reviewed offline/catch-up behavior | Required; simulation unimplemented |
+| Authoritative action validation | Version/actor/campaign/delegation/mechanics/state checks; reject invalid actions, direct DB access and unauthorized tools; retries never duplicate accepted actions | Design requirement; gameplay command contracts deferred |
+| Campaign/viewpoint knowledge isolation | Cross-campaign and role/secret leakage rejection across memory, retrieval, summaries/caches and provider sessions; source attribution and fact/belief/rumor distinctions preserved | Design requirement; schemas and runtime proof deferred |
+| Local/cloud provider independence and operations | Interchangeable scoped adapters, configurable usage/privacy limits, attributable restricted audit and cancellation; invalid outputs/timeouts/outages/budget exhaustion fail safely | Design requirement; no provider selected or connected |
+| Optional AI and human-led continuity | Campaign works without an AI account/service; disabling or losing AI preserves human controls, core play and accepted state; deterministic routines do not require continuous inference | Required future acceptance, not a claim of current playable campaigns |
+
+The documentation pass is complete when the three named milestones, all earlier
+prerequisites and these boundaries agree across roadmap, architecture, decision
+register and preserved source. Validation of unchanged foundation code does not
+constitute any of the future AI runtime acceptance above.

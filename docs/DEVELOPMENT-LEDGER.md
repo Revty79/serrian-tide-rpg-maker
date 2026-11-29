@@ -246,3 +246,56 @@ delivery after publication. This authorizes source push only. No application
 deployment, existing Serrian Tide application/database access, V0.0.2, character
 system or gameplay work. Stop for owner review; all ten combined graphical
 approval criteria and final camera remain pending.
+
+## 2026-11-29 — Architectural Supplement 002
+
+Authorization: roadmap and architectural planning for intelligent NPCs,
+autonomous AI GOD, hybrid human/AI GOD and persistent living world simulation.
+The supplied requirements are preserved in
+[specifications/ARCHITECTURAL-SUPPLEMENT-002.md](specifications/ARCHITECTURAL-SUPPLEMENT-002.md).
+This pass does not authorize AI implementation, V0.0.2 or deployment.
+
+Planning changes:
+
+1. Added V0.11.0 intelligent NPCs, V0.12.0 AI GOD and hybrid GOD operation, and
+   V0.13.0 persistent living world simulation without renumbering the approved
+   graphical/session sequence. Detailed AI subversions remain provisional until
+   their builds are reviewed; intervening unassigned versions remain unassigned.
+2. Mapped all eight requested prerequisites to earlier reviewed feature homes:
+   authoritative action contracts, navigation/character controls, campaign
+   permissions/event history, structured knowledge, machine-readable canon,
+   NPC personality/relationships/schedules/memory, human GOD interventions and
+   structured quest/adventure/consequence tracking. Added the independent
+   local/cloud provider boundary before first AI integration.
+3. Required AI proposals to use authoritative server validation and campaign
+   delegation, with no direct DB mutation, mechanics bypass or unrestricted
+   knowledge. Campaign/viewpoint isolation covers memories and derived retrieval
+   stores/provider sessions. Facts, beliefs and rumors retain attribution;
+   secret disclosure is independent of truth status.
+4. Planned local/cloud adapters, configurable usage/privacy limits, scoped audit,
+   cancellation and graceful failure; deterministic ordinary NPC/simulation work
+   and selective inference; optional AI with human-led continuity, explicit
+   autonomous delegation and hybrid intervention/handoff/arbitration.
+5. Added ADR-047–055 and clarified ADR-018's now-required design status. Updated
+   future acceptance gates, R-30–35, protocol design notes and contributor/product
+   summaries to agree. All new runtime claims remain explicitly unimplemented.
+
+Preserved: V0.0.1 implementation, hybrid rendering/camera direction and pending
+visual gate, all source assets/provenance, executable contracts/fixtures,
+dependency pins/lockfile, database SQL/config, tooling and CI. No AI SDK/provider
+connection, inference, data migration, browser/export/runtime change or service
+restart. Original source specifications and V0.0.1 tags/history remain unchanged.
+
+| Supplement verification | Result |
+| --- | --- |
+| Documentation scope | Exactly 11 Markdown paths changed/added; no executable source/schema/fixture, asset, dependency, migration, tooling or CI changes |
+| Documentation integrity | All 36 local Markdown links resolve; ADR-001–055 and R-01–35 unique/in order; all three AI milestones present; original early milestone sequence preserved |
+| Hybrid/review preservation | Existing hybrid/character/content architecture, concrete V0.0.1 choices and complete ten-item graphical acceptance gate match the prior checkpoint |
+| npm run validate | Passed in the existing isolated checkout of 4a07a62, whose executable tree is identical to this documentation pass: lint/types, 16/16 tests, schema drift, server compile and Next production build |
+| AI/browser/device/persistence proof | No AI systems, providers or simulation implemented/tested; no new browser, Godot, hardware or database acceptance claimed |
+| Operational scope | No service restart, inference, provider connection, database operation, push or deployment in this pass |
+
+Local documentation checkpoint: `docs: adopt AI integration roadmap supplement
+002`. Prior V0.0.1 source publication and CI receipts retain their original
+meaning; this local supplement makes no new remote-CI claim. Stop for owner
+review at V0.0.1. Future AI builds and V0.0.2 require their own reviewed scope.

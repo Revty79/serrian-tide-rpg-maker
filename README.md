@@ -16,6 +16,13 @@ is the approved rendering direction. It supersedes fully modeled environmental
 requirements and the prior 32×32 pixel-art standard. Final camera/perspective and
 the combined visual pipeline still require a demonstration and owner approval.
 
+[Architectural Supplement 002](docs/specifications/ARCHITECTURAL-SUPPLEMENT-002.md)
+adds required future intelligent NPCs (V0.11.0), AI/hybrid GOD (V0.12.0) and
+persistent living worlds (V0.13.0). AI use remains optional, campaign-isolated
+and subject to authoritative server permissions/mechanics. Earlier prerequisites
+are mapped in [the roadmap](docs/MASTER-ROADMAP.md); this is planning only and
+adds no AI system to the graphical preview.
+
 ## Start locally
 
 Use **Node 24.18.0** and **npm 12.2.1** (pinned in `.nvmrc`, `.node-version`,

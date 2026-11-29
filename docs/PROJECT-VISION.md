@@ -26,6 +26,22 @@ reconnection and persistence for 2–12 players plus the GOD; human, AI and hybr
 GOD operation; browser and desktop play; adjustable graphics quality; and the
 existing classless Serrian Tide system supplied through reviewed specifications.
 
+Architectural Supplement 002 makes intelligent NPCs (V0.11.0), autonomous AI GOD
+and hybrid human/AI GOD operation (V0.12.0), and persistent living world simulation
+(V0.13.0) explicit core requirements. Campaign AI is optional: human-led play
+remains usable without an AI service. Routine NPC activity should be deterministic
+where practical; inference serves meaningful dialogue, decisions, storytelling
+and authorized actions. Local/cloud providers sit behind an independent server
+interface with configurable limits, privacy, audit and graceful failure.
+
+All AI actions pass authoritative command/permission/mechanics validation. AI
+cannot directly mutate databases or receive unrestricted knowledge. NPC memory
+and AI GOD knowledge stay within authorized campaign instances and viewpoints,
+with established facts distinguished from beliefs, rumors and secret disclosure.
+The roadmap introduces prerequisite structures during earlier reviewed work;
+detailed AI subversions remain provisional. This planning update preserves the
+hybrid direction and authorizes no AI implementation in graphical milestones.
+
 Graphics should be attractive, optimized and stylized. Inexpensive integrated-GPU
 computers with about 4 GB RAM are an **aspirational measured player target**, not a
 capability claim. Browser compatibility is a continuing release gate.
@@ -68,3 +84,6 @@ remain in effect. The subsequent specifications/V0.0.1-REQUEST.md explicitly
 authorizes the first hybrid preview and its checkpoint push, while excluding
 public deployment and V0.0.2. Chrome, Edge, Firefox and Safari are intended browser
 targets; actual cross-browser and hardware evidence remains a continuing gate.
+The AI supplement is preserved in
+[specifications/ARCHITECTURAL-SUPPLEMENT-002.md](specifications/ARCHITECTURAL-SUPPLEMENT-002.md);
+it does not supersede the current graphical review/authorization boundaries.

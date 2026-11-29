@@ -4,6 +4,9 @@ Architectural Supplement 001 supplies the revised early sequence. Only
 **V0.0.1** is authorized by docs/specifications/V0.0.1-REQUEST.md; V0.0.0 and
 Supplement 001 are approved. Each later build needs its own approved scope.
 Version numbers describe outcomes, not permission, dates or capability claims.
+Architectural Supplement 002 adds the required AI milestones and incremental
+prerequisites below. It authorizes planning only; the approved hybrid direction,
+V0.0.1 review boundary and each later build's approval gate remain in force.
 
 | Milestone | Intended outcome | Gate/dependency |
 | --- | --- | --- |
@@ -17,6 +20,50 @@ Version numbers describe outcomes, not permission, dates or capability claims.
 | V0.0.7 | Browser performance and graphical quality validation | Named hardware/browser matrix, texture/quality settings, download/memory/frame-time measurements and simultaneous animated characters |
 | V0.0.8 | Multiplayer demonstration | Reviewed identity/session/permission and synchronization contracts, limited persistence as needed, reconnection and measured load; demo is not production-session acceptance |
 | V0.1.0 | Production accounts, campaigns and session foundation | Hardened identity, invitations/readiness, authorization, durable state/reconnect, audit, backup/restore and operational acceptance |
+
+## Required later AI milestones
+
+Intelligent NPCs, autonomous AI GOD and hybrid human/AI GOD operation are core
+product requirements. Their use is optional for a campaign: human-led play must
+remain available without an AI service. These milestones do not renumber the
+approved early sequence or assign the still-unreviewed intervening builds.
+
+| Milestone | Required outcome | Gate/dependency |
+| --- | --- | --- |
+| V0.11.0 | Intelligent NPCs | Campaign-scoped personality, relationships, schedules, memory and filtered knowledge; navigation/action controls; reviewed machine-readable mechanics; deterministic ordinary behavior with bounded inference for meaningful dialogue and decisions; validated server actions only |
+| V0.12.0 | AI GOD and hybrid GOD operation | Explicitly delegated autonomous operation and shared human/AI operation; human GOD intervention, handoff/override and command arbitration; structured quest/adventure/consequence tracking; permission-filtered knowledge, provider limits and audit; human-led fallback without AI |
+| V0.13.0 | Persistent living world simulation | Campaign-isolated durable schedules, events and consequences; bounded deterministic simulation with optional selective AI; reviewed pause/resume, offline catch-up, recovery and resource policies; no continuous inference for every NPC |
+
+Detailed V0.11.x, V0.12.x and V0.13.x implementation subversions are **provisional**
+until their respective builds are reviewed. Candidate slices are knowledge and
+NPC behavior, then delegated/hybrid orchestration, then durable simulation and
+recovery. Exact patch numbers, schemas, providers, budgets and scheduling rates
+are unassigned; these candidate slices authorize no implementation.
+
+## Incremental AI prerequisites
+
+Introduce these foundations in the earlier feature that needs them, under that
+build's approved scope. This is a dependency plan, not an instruction to add AI
+services, gameplay commands or persistence to the current graphical preview.
+
+| Prerequisite | Earlier milestone or feature home | Required before AI depends on it |
+| --- | --- | --- |
+| Versioned authoritative action interfaces | Foundation contract design; reviewed character/action features and V0.0.8 multiplayer | Server checks actor/delegation, campaign instance, version, permissions, applicable mechanics, state preconditions and command identity; accepted/rejected outcomes and retry/idempotency semantics. Current hello/preview controls grant no gameplay authority |
+| NPC navigation and character action controls | V0.0.3 presentation/action boundaries and V0.0.5 collision/navigation; server validation before gameplay use | Reusable movement/interaction controls for humans and NPC controllers; validated routes/actions and deterministic execution, without invented Serrian Tide rules |
+| Campaign permissions and persistent event history | V0.1.0 accounts/campaigns/session foundation | Instance-scoped grants, durable accepted events and attributable actor/action/consequence records; reviewed recovery and read filtering |
+| Structured world and character knowledge | Earlier content foundation, character records and campaign-instance models | Stable entity/content revisions, sources and visibility; authorized facts and viewpoint-specific beliefs/rumors/secrets, with retrieval scoped to the campaign and actor |
+| Machine-readable Serrian Tide mechanics | Earlier canonical mechanics/import milestone, before applicable AI actions | Separately supplied and reviewed versioned rules packages executed by the server; no inferred canon or second AI rules engine |
+| NPC personality, relationships, schedules and memory | Earlier NPC authoring and persistent campaign models, before V0.11.0 | Explicit instance ownership, provenance and visibility; deterministic schedules/behavior first; memory derived from permitted observations and events |
+| Human GOD world intervention interfaces | Earlier human GOD environment and permissioned server commands, before V0.12.0 | Human-led tools work independently; reviewed intervention permissions/mechanics, event history, human override and conflict handling are reused by AI delegation |
+| Structured quest, adventure and consequence tracking | Earlier content authoring and persistent campaign workflows, before dependent V0.11.0/V0.12.0 features | Versioned definitions and campaign-instance progress, dependencies and accepted consequences; generated proposals do not become state or established facts until validated |
+| Independent local/cloud provider boundary | Design before the first reviewed AI integration | Server-owned adapters, scoped context and structured proposals; configurable budgets/privacy/audit, cancellation and bounded failure; disabled/unavailable provider leaves human-led play usable |
+
+Content, NPC authoring, canonical mechanics and human GOD work retain their
+required places among the intervening major objectives. Their exact versions
+remain unassigned until review; they must precede the AI features that consume
+them. Architecture details and future evidence gates are in
+[ARCHITECTURE.md](ARCHITECTURE.md) and
+[ACCEPTANCE-CRITERIA.md](ACCEPTANCE-CRITERIA.md).
 
 ## Work that begins before dedicated milestones
 
@@ -45,8 +92,9 @@ Use only the bounded original/licensed assets needed to test and review the pipe
 
 ## Retained subsequent major objectives
 
-Later version numbers/dependencies will be assigned through reviewed build plans.
-The following objectives from the original roadmap remain required:
+Except for the explicit AI milestones above, later version numbers/dependencies
+will be assigned through reviewed build plans. The following objectives from the
+original roadmap remain required:
 
 | Objective | Dependency / retained scope |
 | --- | --- |
@@ -56,8 +104,10 @@ The following objectives from the original roadmap remain required:
 | Canonical mechanics | Implement separately supplied/reviewed classless Serrian Tide specifications and migration packages on the authoritative server |
 | Persistent multiplayer campaigns | Expand V0.0.8/V0.1.0 proof toward measured 2–12 players plus GOD, invitations, readiness, reconnection and durable campaign operation |
 | Player, GOD and Administration environments | Preserve the four-environment product alongside Creator Studio, with reviewed role/permission boundaries |
-| Human, AI and hybrid GOD | Reviewed orchestration through the same authoritative command/permission pipeline; canon/privacy/tool boundaries and audit |
+| Intelligent NPCs, human/AI/hybrid GOD and living worlds | Human GOD tools and incremental prerequisites precede the explicit V0.11.0/V0.12.0/V0.13.0 sequence; optional AI through the authoritative pipeline, campaign-isolated knowledge and audit |
 | Expansion and release | Larger expandable worlds, browser and desktop play, adjustable quality, distribution licensing, security/restore/operations and explicitly authorized deployment |
 
 No experimental 2D prototype, existing website/database or Atlas integration is
 introduced. Current stop is V0.0.1 owner review; do not begin V0.0.2.
+Supplement 002 is preserved in
+[specifications/ARCHITECTURAL-SUPPLEMENT-002.md](specifications/ARCHITECTURAL-SUPPLEMENT-002.md).
