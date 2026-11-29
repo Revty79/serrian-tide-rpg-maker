@@ -1,20 +1,21 @@
 # Architecture
 
-Status: V0.0.0 foundation. Decisions are numbered in DECISION-REGISTER.md.
+Status: V0.0.1 technical preview, for owner review. V0.0.0 and Supplement 001 are
+approved; decisions are numbered in DECISION-REGISTER.md. Stop before V0.0.2.
 Architectural Supplement 001 governs the visual direction and early milestone
 sequence. Compatible component, authority and isolation decisions remain in force.
 
 ```mermaid
 flowchart LR
   User[Browser user] --> Website[Next.js website]
-  Website -. planned same-origin embed .-> Godot[Godot Web client]
-  Website -->|HTTP health proxy now; authenticated API later| Server[Independent Node game server]
-  Godot -. planned WSS commands and snapshots .-> Server
+  Website -->|same-origin iframe and strict lifecycle bridge| Godot[Godot Web client]
+  Website -->|HTTP health and read-only artwork proxy| Server[Independent Node game server]
+  Godot -->|bounded local WS compatibility probe| Server
   Server -. future authorized persistence .-> DB[(Dedicated PostgreSQL)]
   Operator[Local migration operator] -->|guarded infrastructure SQL now| DB
   Contracts[Versioned contracts] --> Website
   Contracts --> Server
-  Contracts -. JSON Schema and fixtures later .-> Godot
+  Contracts -->|bundled browser schema adapter| Godot
 ```
 
 Solid runtime connections exist in V0.0.0; dashed connections are future work.
@@ -23,19 +24,22 @@ receives database credentials. The game server currently has no DB connection.
 
 ## Components and dependency direction
 
-- `apps/web`: navigation/product shell, future accounts/session lifecycle and
-  creator forms. Its only foundation upstream is the server's HTTP liveness.
-- `apps/godot`: minimal static 3D scene; eventually reads approved content and
-  server snapshots, presents animated/customizable 3D characters with illustrated
-  environments and supporting 3D geometry, and emits intents. No client rules.
-  The current plane/cube is retained as infrastructure, not a hybrid visual demo.
+- `apps/web`: main navigation plus /preview lifecycle, focus, controls and partial
+  diagnostics. Proxies server liveness and validated read-only preview assets.
+- `apps/godot`: actual exported hybrid scene: illustrated ground/tree cutouts,
+  original 3D support objects, restricted camera/zoom, runtime PNG loading and
+  one-shot server probe. Original foundation scene remains available in source.
+  Animated/customizable characters, intents and game rules are future work.
 - `apps/server`: HTTP + WS service independent of the Next.js lifecycle. Future
   modules separate transport, identity, authorization, session orchestration,
   authoritative domain logic, persistence and AI adapters. Only the protocol
-  probe exists now; no domain simulation or rules engine is implemented.
+  probe and nonpersistent read-only artwork delivery exist now; no domain
+  simulation or rules engine is implemented.
 - `packages/contracts`: source of message/manifest types and strict schemas.
-  JSON Schema is a portable artifact for future GDScript validation/codegen;
-  TS types do not execute inside Godot. Schema drift is checked in validation.
+  JSON Schema remains portable; the Web adapter bundles the same strict runtime
+  validators for bridge/catalog/replies, with Zod JIT disabled for CSP. GDScript
+  separately verifies downloaded PNG bytes/hash/dimensions before ImageTexture.
+  TS types do not execute in GDScript. Native-client parity remains future work.
 - `packages/database`: target isolation guard. `scripts/database.ts` alone runs
   numbered, checksum-verified, transactional SQL migrations.
 
@@ -136,11 +140,14 @@ rendering type, permitted orientation, quality variants and compatibility. New
 artwork packages must be loadable without rebuilding the website/server/Godot
 application; rendering code changes remain an application version change.
 
-The implemented `assetManifestSchema` accepts only `.glb` files and a small kind
-enum. It is retained as a foundation subset, not represented as the unified
-catalog. A reviewed versioned contract/loader extension, portable fixtures and
-runtime browser proof are needed before claiming PNG/WebP, glTF or other resource
-loading. This supplement changes documentation, not that executable schema.
+V0.0.1 retains the GLB-only manifest as schema v1 and adds bounded PNG artwork
+schema v2 to the discriminated asset union. Catalog schema v1 and a strict
+PREVIEW-001 provenance record register three test artifacts. The independent
+server rereads these files on request, validates provenance and image bytes, and
+the website proxies them without caching. Godot fetches/validates/decodes images
+at runtime. CLI revision changes require no app/export/server rebuild or restart.
+This is not the full catalog: WebP/glTF/animation loading, package installation,
+uploads, skeletons and production compatibility remain unimplemented.
 
 Runtime creation edits validated data and references approved assets through a
 reviewed component vocabulary rather than compiling arbitrary scripts or uploading
@@ -186,6 +193,47 @@ performance. It spans the revised early milestones; V0.0.1 alone is the hybrid
 environment foundation, not proof of this entire system.
 
 Owner approval of that demonstration is required before mass asset production or
-full Creator Studio development. Current headless/project and website checks do
-not satisfy it. See ACCEPTANCE-CRITERIA.md and MASTER-ROADMAP.md. V0.0.1 remains
-unimplemented until the foundation is reviewed and explicitly approved.
+full Creator Studio development. V0.0.1 supplies an initial environment slice;
+its primitive 3D marker is not an animated/customizable character. See
+ACCEPTANCE-CRITERIA.md and MASTER-ROADMAP.md. Foundation approval authorized
+V0.0.1; this pass stops before V0.0.2.
+
+## V0.0.1 concrete implementation choices
+
+- One same-origin iframe per preview. Explicit launch/progress/ready/error/retry/
+  exit states; a 60-second startup ceiling; iframe removal on error, exit or
+  navigation. Escape returns focus to the website controls. Browser visitors need
+  WebAssembly and WebGL 2, not an editor installation. Unsupported graphics fail
+  with a readable error before allocating an engine.
+- Bridge v0.0.1 checks exact origin, source window, instance UUID, message type
+  and strict payload shape in both directions. Only enumerated controls are
+  exposed; no arbitrary GDScript/JavaScript methods. The direct game WS protocol
+  remains 0.0.0 and exposes no game capabilities. Two attempts per explicit probe;
+  process queued replies before reacting to a remote close between frames.
+- Preview HTML has a scoped CSP with external configuration/script files and
+  WebAssembly compilation permission; generic JavaScript eval is not enabled.
+  Shared schema validators run with JIT disabled. Same-origin executable content
+  is trusted application code; the iframe is not an untrusted-content sandbox.
+  No global COOP/COEP is added for this single-thread export.
+- Candidate orthographic camera: elevation about 35°, azimuth 0°, target origin,
+  default size 12 m, bounds 8–18 m, no orbit/rotation control. Tree planes face +Z
+  toward the candidate camera and permit yaw 0 only. This is a test specification,
+  pending owner visual approval, not a permanent camera standard.
+- A 14×12 m illustrated ground plane, two tree cutouts, a 3D marker/plinth/steps
+  and an overlapping 3D block share metre-based coordinates. Trees use an unlit
+  alpha-scissor material (0.18 threshold) for preliminary depth/edge behavior;
+  they do not cast geometric canopy shadows. Ground/3D objects receive basic
+  directional/ambient lighting. This does not implement V0.0.5's full solution.
+- PNG source dimensions are 1254×1254. Lower-memory mode decodes validated source
+  and resizes textures to at most 512 px with mipmaps, preserving physical mesh
+  dimensions and normalized anchors. The trunk anchor uses the opaque base row;
+  transparent margins do not define world height or placement-grid resolution.
+- Both services are independent, loopback-only and nonpersistent. Catalog/art
+  proxies reject redirects. Catalog metadata, provenance, hashes, PNG headers,
+  byte limits (8 MiB/artifact), image bounds (2048²) and rendering/placement fields
+  are checked; Godot verifies/decode-checks bytes again. Runtime reload swaps both
+  validated textures together; a failed reload keeps the previous visual state.
+
+Chrome, Edge, Firefox and WebKit-engine evidence is recorded individually in the
+V0.0.1 report; a Chromium pass does not stand in for Google Chrome or Safari.
+Actual Safari/macOS/iOS and low-end reference devices require separate validation.

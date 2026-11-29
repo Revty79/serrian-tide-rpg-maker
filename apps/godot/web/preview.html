@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Serrian Tide hybrid environment</title>
+  <style>
+    html,body,canvas{margin:0;width:100%;height:100%;overflow:hidden;background:#172b2d}
+    canvas{display:block;outline:none}#engine-notice{position:absolute;inset:0;display:grid;place-items:center;color:#edf2ef;font:16px system-ui;padding:2rem;pointer-events:none}
+    [hidden]{display:none!important}
+  </style>
+  $GODOT_HEAD_INCLUDE
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="Hybrid environment. Mouse wheel or the website controls adjust zoom. Escape returns focus to the website." role="application"></canvas>
+  <div id="engine-notice" role="status">Preparing the environment…</div>
+  <script src="$GODOT_URL"></script>
+  <script>window.PreviewEngineConfig = $GODOT_CONFIG;</script>
+  <script src="./preview-bridge.js"></script>
+</body>
+</html>

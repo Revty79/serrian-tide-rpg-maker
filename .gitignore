@@ -12,6 +12,7 @@ coverage/
 .local/
 .playwright-mcp/
 apps/godot/.godot/
+assets/runtime/preview/preview-r3-*.png
 apps/web/public/game/*
 !apps/web/public/game/README.md
 *.log

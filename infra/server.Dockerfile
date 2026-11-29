@@ -11,5 +11,6 @@ WORKDIR /app
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/packages ./packages
 COPY --from=build --chown=node:node /app/apps/server ./apps/server
+COPY --from=build --chown=node:node /app/assets ./assets
 USER node
 CMD ["node", "apps/server/dist/index.js"]

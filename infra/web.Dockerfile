@@ -2,7 +2,7 @@ FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd3
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY . .
-RUN npm install --global npm@12.2.1 && npm ci && npm run build:shared && npm run build -w @serrian/web
+RUN test -f apps/web/public/game/index.html && npm install --global npm@12.2.1 && npm ci && npm run build:shared && npm run build -w @serrian/web
 
 FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d AS runtime
 WORKDIR /app

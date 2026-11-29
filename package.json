@@ -1,6 +1,6 @@
 {
   "name": "serrian-tide-rpg-maker",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -36,17 +36,23 @@
     "db:migrate": "node --env-file=.env.local --import tsx scripts/database.ts migrate",
     "godot:check": "node scripts/godot.mjs check",
     "godot:open": "node scripts/godot.mjs open",
-    "godot:export": "node scripts/godot.mjs export",
-    "doctor": "node scripts/doctor.mjs"
+    "godot:export": "npm run build:shared && node scripts/godot.mjs export",
+    "doctor": "node scripts/doctor.mjs",
+    "artwork:manifest": "node scripts/artwork.mjs generate",
+    "artwork:revision": "node scripts/artwork.mjs revision",
+    "preview:test": "tsx scripts/preview-browser.ts",
+    "godot:bootstrap": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-godot.ps1"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
+    "@playwright/test": "1.65.1",
     "@types/node": "24.19.4",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/ws": "8.18.2",
     "concurrently": "10.0.7",
+    "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
     "tsx": "4.23.15",

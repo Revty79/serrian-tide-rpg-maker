@@ -1,0 +1,20 @@
+{
+  "recordId": "PREVIEW-001",
+  "sourceTool": "OpenAI imagegen built-in",
+  "promptRecord": "assets/source/preview-art-prompts.md",
+  "rightsStatus": "project-unlicensed-test-only",
+  "artifacts": [
+    {
+      "file": "ground-r1.png",
+      "sha256": "f0724c640e0a28d56133bc6ace86a0c91904610300754b7ee4e9a64b8c0d9e4a"
+    },
+    {
+      "file": "tree-r1.png",
+      "sha256": "4b4273168e28af2e555b074bc6b19a043990cf466b0e6160dfedb92cc114e86f"
+    },
+    {
+      "file": "tree-r2.png",
+      "sha256": "dcf43874b7dd29073547c6d4a45b283b9f331a0915b20ef469ef79479ce8669a"
+    }
+  ]
+}

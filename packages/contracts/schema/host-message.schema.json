@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "host.initialize"
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "host.command"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "zoom-in",
+            "zoom-out",
+            "tree-r1",
+            "tree-r2",
+            "reload-artwork",
+            "quality-standard",
+            "quality-low",
+            "probe",
+            "focus",
+            "exit"
+          ]
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type",
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

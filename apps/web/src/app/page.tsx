@@ -10,12 +10,13 @@ const environments = [
 
 export default function Home() {
   return <main>
-    <header className="masthead"><Link className="wordmark" href="/">SERRIAN TIDE <span>RPG MAKER</span></Link><span className="version">Foundation · V{APP_VERSION}</span></header>
+    <header className="masthead"><Link className="wordmark" href="/">SERRIAN TIDE <span>RPG MAKER</span></Link><span className="version">Graphical preview · V{APP_VERSION}</span></header>
     <section className="hero" aria-labelledby="hero-title">
       <p className="eyebrow">A place for worlds to become adventures</p>
       <h1 id="hero-title">Your world.<br /><em>A shared adventure.</em></h1>
       <p className="intro">The freedom of tabletop roleplaying, brought into an interactive 3D world. Build the places you imagine. Experience them together.</p>
-      <p className="notice">The project foundation is ready for review. Play and creation tools will arrive in later builds.</p>
+      <Link className="primary-button preview-launch-link" href="/preview">Open graphical preview</Link>
+      <p className="notice">Explore our first hybrid environment study. Play and creation tools will arrive in later builds.</p>
     </section>
     <section className="environments" aria-labelledby="environments-title">
       <div className="section-heading"><h2 id="environments-title">One world. Many ways to shape it.</h2><p>The environments planned for Serrian Tide RPG Maker.</p></div>

@@ -13,6 +13,8 @@ package-lock.json. `npm ci` is the reproducible installation command.
 | TypeScript | 6.0.3 | Next ≥5.1; typescript-eslint 8.74.0 supports ≥4.8.4 and <6.1.0; TS 7.0.2 excluded |
 | ESLint / typescript-eslint | 9.39.5 / 8.74.0 | React, JSX-a11y and import lint plugins currently declare ESLint support through 9; ESLint 10 excluded |
 | Zod / ws / pg | 4.6.7 / 8.23.1 / 8.23.1 | Live package metadata, Node engines and runtime tests/builds |
+| Playwright test tooling | 1.65.1 | Live registry engine requirement Node ≥20; actual Windows Chrome/Edge and managed browser channels exercised in V0.0.1 |
+| esbuild (explicit bridge bundler) | 0.28.2 | Live registry requires Node ≥18; same exact installation helper already approved in foundation; browser bridge build exercised |
 | PostgreSQL | 18.7-bookworm + digest in toolchain.json | Supported stable major with current maintenance release; Docker Hub tag/digest checked |
 | Blender / Python | Not selected for asset pipeline | Python 3.14 present; Blender absent. No Blender API/version claim before first asset experiment |
 
@@ -48,3 +50,13 @@ Matching Standard templates archive SHA-256:
 The template archive is not bundled or installed by this repository. Download
 from the same official release and verify its hash before installation. Never
 substitute a different Godot patch, prerelease, .NET build or template version.
+
+V0.0.1's Windows bootstrap now downloads/verifies the two full official archives
+and installs only their matching Web entries. The extracted single-thread release
+ZIP hash is d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0;
+debug ZIP hash is 08962aefef811b603541d7951ac67ef00413aad2d978855183c28adee98f626a.
+These were derived from the already SHA-256-verified official Standard archive.
+Every export checks the engine version and the actual selected release-template
+bytes. SDK downloads, installed templates, browser engines and generated exports
+remain outside Git. This preset uses Godot's normal per-user versioned templates
+directory; custom/self-contained template-directory overrides are not implemented.

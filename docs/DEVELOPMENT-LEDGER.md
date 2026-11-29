@@ -146,3 +146,93 @@ Local documentation checkpoint: commit `docs: adopt hybrid rendering supplement
 001`, tagged `foundation-v0.0.0-supplement-001-review`. The original
 `foundation-v0.0.0-review` tag and implementation history are preserved. This
 checkpoint records documentation adoption only; stop for V0.0.0 owner review.
+
+## 2026-11-29 — V0.0.1 browser hybrid environment
+
+Authorization: the owner approved V0.0.0/Supplement 001 and explicitly requested
+the bounded V0.0.1 implementation and checkpoint push to the established origin.
+The verbatim request is preserved in specifications/V0.0.1-REQUEST.md. Subsequent
+steering explicitly requires Google Chrome and broad browser compatibility.
+Actual browser versions and unavailable platforms are recorded separately.
+
+Implementation:
+
+1. Preserved the foundation and original Godot scene; added a dedicated website
+   /preview with one real Standard 4.7.2 Compatibility single-thread Web iframe,
+   launch/loading/ready/error/retry/exit, responsive controls, focus and navigation
+   teardown. Matching official SDK/templates are SHA-256 verified; each export
+   verifies the actual selected per-user release-template ZIP.
+2. Added original illustrated ground/green/autumn tree test PNGs, 3D marker,
+   plinth/steps/partial overlap block, basic lighting and candidate orthographic
+   elevated camera (~35°, azimuth 0, zoom 8–18m). Built-in imagegen creation/edit
+   prompts, final paths/hashes and provenance are recorded; no mass art pipeline.
+3. Extended the retained GLB contract with bounded PNG/catalog/provenance schemas,
+   validated read-only server resources, same-origin website proxies and Godot
+   hash/header/dimension/decode checks. Runtime art swaps are atomic; failed reload
+   retains validated art. Physical metadata/anchors remain independent of pixels.
+4. Added strict versioned origin/source/instance bridge messages, actual Godot
+   WebSocketPeer-to-Node correlation, at most two attempts and readable failures.
+   Scoped CSP permits WASM compilation without generic JavaScript eval; validators
+   use Zod jitless mode. Existing empty gameplay capabilities/wire version remain.
+5. Added verified Windows bootstrap/export tooling, runtime revision CLI, six
+   behavioral tests, real-browser/fault/performance harness, exact owner commands,
+   architecture/decision/risk/acceptance/roadmap updates and completion report.
+   Workspace packages are 0.0.1; exact added tooling pins are Playwright 1.65.1
+   and esbuild 0.28.2. No migration, persistence or external deployment was added.
+
+Executed evidence:
+
+| Check | Result |
+| --- | --- |
+| Reproduced foundation before extension | Original lint/types/10 tests/schema/build and headless Godot import/run passed |
+| Current source validation | ESLint, strict app/shared/tool/test types, 16/16 behavioral tests, schema drift, compiled server and production Next builds passed; clean publication-checkout receipt follows in final delivery |
+| Engine/tooling | Official editor/template archive SHA-256 verified, selected Web release ZIP guarded, Windows bootstrap exercised, headless import/run and actual Web export passed |
+| Live production transport | Listener command lines verified actual Next standalone and compiled Node; smoke passed website/proxy/liveness/correlated WS with no gameplay capabilities |
+| Google Chrome 134.0.6998.166 | 15/15 checkpoint groups; zero healthy errors; cold 12.02s, four warm entries 3.76–3.95s, sampled 56 FPS |
+| Edge 158.0.4370.45 | 15/15; zero healthy errors; cold 12.31s, warm 3.76–3.95s, sampled 56 FPS |
+| Firefox 159.0 | 15/15; zero healthy errors; cold 13.07s, warm 10.77–11.78s, sampled 34–56 FPS; slower result retained |
+| Windows Playwright WebKit 27.2 | 15/15; zero healthy errors; cold 11.69s, warm 11.48–12.37s, sampled 60 FPS; supporting engine coverage, not actual Safari |
+| Independent runtime updates | All four loaded r1→r2 and a newly registered post-build r3 at a unique filename with identical WASM/PCK/JS/config/bridge, website BUILD_ID and compiled server hashes; source catalog/provenance restored and temporary copy removed |
+| Quality/placement | 1254→512px textures preserve actual 14m ground and 3.6m tree mesh widths |
+| Rejection/recovery/lifecycle | Invalid catalog, corrupt/missing PNG, initial failure/retry, bad bridge version/action/source, unsupported server replies with exactly two attempts, focus, repeated entry/exit/navigation and unavailable WebGL2 passed |
+| Screenshots/measurements | Three final Chrome screenshots visually inspected; exact four-browser samples/bytes/frame percentiles/partial memory/hashes in docs/evidence/v0.0.1/measurements.json and PERFORMANCE-V0.0.1.md |
+| Database/container | Docker/psql unavailable; guarded dedicated db:check failed to connect; no migration or foreign database access. Docker recipes updated but container execution remains unverified |
+
+Testing used Windows 11 Home 10.0.26300, Ryzen 5 5600G, 32,898,056 KiB visible
+RAM. Chrome/Edge reported the RX 6600 D3D11 path. Firefox's adjusted R9 label and
+Windows WebKit's Apple GPU label are reported verbatim, not physical-hardware
+claims. Initial game transfer was approximately 14.84 MiB; detailed encoded/
+decoded bytes, frame-time percentiles and partial memory methods are in the
+performance report. No Safari/macOS/iOS, physical mobile, 4GB/integrated-GPU,
+complete memory-reclamation or multiplayer capability is inferred.
+
+Corrected failures and excluded receipts:
+
+- HTTPRequest initially attempted gzip decompression after the browser had already
+  decoded the response. Disabling that extra step fixed loading; corrupt bytes
+  still fail actual SHA/PNG validation.
+- The one-shot WS server can close before the next browser frame. Consuming its
+  queued packet before testing CLOSED fixed a valid-reply/close race.
+- Firefox exposed a caught Zod JIT evaluation attempt under the strict CSP.
+  Explicit jitless configuration removed it without weakening script policy.
+- WebKit paused rendering when the narrow-layout controls scrolled the iframe
+  fully offscreen. A sticky scene viewport keeps it visible during control use;
+  final narrow/retry assertions pass. Background simulation remains unproven.
+- Early production attempts still had owned development watchers on the ports
+  after pipe Ctrl+C. Their measurements and interrupted runs were excluded.
+  Final service identities were checked. A Windows EBUSY rebuild was resolved by
+  stopping the owned standalone server before a successful Next rebuild; the
+  owner instructions document this constraint.
+- Interrupted harness registration data was restored and unused test copies
+  retained only in ignored local storage. The final four-browser suite completed
+  normally, restored the canonical three-asset catalog/provenance and removed its
+  temporary copies. Bulk/failure evidence stays ignored.
+
+Delivery: [COMPLETION-V0.0.1.md](COMPLETION-V0.0.1.md),
+[WINDOWS-V0.0.1.md](WINDOWS-V0.0.1.md) and
+[PERFORMANCE-V0.0.1.md](PERFORMANCE-V0.0.1.md). The checkpoint is tagged
+v0.0.1-review; its resolved SHA and remote/CI verification are reported in final
+delivery after publication. This authorizes source push only. No application
+deployment, existing Serrian Tide application/database access, V0.0.2, character
+system or gameplay work. Stop for owner review; all ten combined graphical
+approval criteria and final camera remain pending.

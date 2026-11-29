@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { WebSocketServer } from "ws";
 import { APP_VERSION, PROTOCOL_VERSION, MAX_MESSAGE_BYTES, clientHelloSchema, healthSchema, serverHelloSchema } from "@serrian/contracts";
 import type { ServerConfig } from "./config.js";
+import { readPreviewArtwork, readPreviewCatalog } from "./artwork.js";
 
 export function createFoundationServer(config: ServerConfig) {
   const server = createServer((request, response) => {
@@ -13,6 +14,25 @@ export function createFoundationServer(config: ServerConfig) {
         service: "serrian-rpg-maker-server", version: APP_VERSION,
         protocolVersion: PROTOCOL_VERSION, status: "ok", database: "not-connected",
       })));
+      return;
+    }
+    if (request.method === "GET" && (request.url === "/preview/catalog" || /^\/preview\/artwork\/[a-z0-9-]+\.png$/.test(request.url ?? ""))) {
+      void (async () => {
+        try {
+          if (request.url === "/preview/catalog") {
+            const catalog = await readPreviewCatalog();
+            response.writeHead(200, { "Content-Type": "application/json" });
+            response.end(JSON.stringify(catalog));
+          } else {
+            const { bytes, asset } = await readPreviewArtwork(request.url!.split("/").at(-1)!);
+            response.writeHead(200, { "Content-Type": "image/png", "Content-Length": bytes.length, "ETag": `"${asset.sha256}"` });
+            response.end(bytes);
+          }
+        } catch {
+          response.writeHead(422, { "Content-Type": "application/json" });
+          response.end(JSON.stringify({ error: "Preview artwork is missing or invalid. Check the local asset catalog." }));
+        }
+      })();
       return;
     }
     response.writeHead(404);

@@ -1,13 +1,14 @@
 # Master roadmap
 
 Architectural Supplement 001 supplies the revised early sequence. Only
-**V0.0.0** is authorized now; each later build needs its own approved scope.
+**V0.0.1** is authorized by docs/specifications/V0.0.1-REQUEST.md; V0.0.0 and
+Supplement 001 are approved. Each later build needs its own approved scope.
 Version numbers describe outcomes, not permission, dates or capability claims.
 
 | Milestone | Intended outcome | Gate/dependency |
 | --- | --- | --- |
-| V0.0.0 | Application architecture, independent repository and development environment, revised for hybrid rendering | Current pass; review evidence, decisions, supplement and next plan |
-| V0.0.1 | Browser-based hybrid rendering environment: illustrated and 3D placeholders in one 3D scene inside the website | Explicit foundation approval; V0.0.1-PLAN.md; no animation/customization system implied |
+| V0.0.0 | Application architecture, independent repository and development environment, revised for hybrid rendering | Approved for progression; unavailable database/hardware evidence remains explicit |
+| V0.0.1 | Browser-based hybrid rendering environment: illustrated assets and 3D geometry inside the website, runtime art revisions, zoom and bounded transport | Implemented for owner review; COMPLETION-V0.0.1.md; no animation/customization system implied |
 | V0.0.2 | Detailed 2D terrain and environmental asset rendering | Bounded licensed/original test art; seamless transitions, perspective, anchors, runtime loading and chunk boundaries |
 | V0.0.3 | Animated 3D character movement | Reviewed rig/animation test asset, input/authority contracts and natural visual motion; no invented RPG movement rules |
 | V0.0.4 | Character customization and equipment swapping | Rigged base bodies, removable/layered equipment, fit/coverage/attachments; appearance separate from progression |
@@ -24,8 +25,8 @@ Retain isolated data ownership, versioned contracts, server authority and explic
 trust boundaries from V0.0.0. Before any feature uses new state or commands, review
 its schemas, validation, permission/identity requirements and persistence behavior.
 Do not defer these to V0.0.8 or V0.1.0, and do not turn visual previews into public
-or privileged game APIs. No new networking or database implementation is authorized
-by this documentation update.
+or privileged game APIs. V0.0.1 implements only its nonprivileged probe and
+read-only artwork delivery; later networking/state capabilities are not implied.
 
 Browser export/compatibility is a gate throughout, with incremental performance
 measurements from the first render slice. V0.0.7 consolidates evidence rather than
@@ -59,4 +60,4 @@ The following objectives from the original roadmap remain required:
 | Expansion and release | Larger expandable worlds, browser and desktop play, adjustable quality, distribution licensing, security/restore/operations and explicitly authorized deployment |
 
 No experimental 2D prototype, existing website/database or Atlas integration is
-introduced. Current stop remains V0.0.0 foundation review; do not begin V0.0.1.
+introduced. Current stop is V0.0.1 owner review; do not begin V0.0.2.

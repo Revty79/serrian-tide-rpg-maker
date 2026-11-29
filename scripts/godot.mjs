@@ -1,6 +1,9 @@
 import { spawnSync, spawn } from "node:child_process";
-import { readFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
+import { build } from "esbuild";
+import { createHash } from "node:crypto";
+import { homedir } from "node:os";
 
 const toolchain = JSON.parse(readFileSync("toolchain.json", "utf8"));
 const local = resolve(`.tools/godot/Godot_v${toolchain.godot.release}_win64_console.exe`);
@@ -12,6 +15,17 @@ if (version.error || version.status !== 0 || !version.stdout.trim().startsWith(`
 }
 const project = resolve("apps/godot");
 const mode = process.argv[2];
+if (mode === "export") {
+  const templatesRoot = process.platform === "win32"
+    ? resolve(process.env.APPDATA ?? "", "Godot/export_templates")
+    : process.platform === "darwin" ? resolve(homedir(), "Library/Application Support/Godot/export_templates")
+      : resolve(process.env.XDG_DATA_HOME ?? resolve(homedir(), ".local/share"), "godot/export_templates");
+  const template = resolve(templatesRoot, toolchain.godot.templatesVersion, "web_nothreads_release.zip");
+  if (!existsSync(template) || createHash("sha256").update(readFileSync(template)).digest("hex") !== toolchain.godot.webReleaseTemplateSha256) {
+    console.error("The matching verified single-thread Web release template is missing or altered. Run npm run godot:bootstrap on Windows or install the exact pinned templates.");
+    process.exit(1);
+  }
+}
 if (mode === "open") {
   const child = spawn(executable, ["--path", project, "--editor"], { detached: true, stdio: "ignore", windowsHide: true });
   child.on("error", () => { process.exitCode = 1; });
@@ -30,5 +44,15 @@ if (mode === "open") {
       console.error("Godot validation failed. Exports require the matching 4.7.2.stable Standard templates.");
       process.exit(1);
     }
+  }
+  if (mode === "export") {
+    const htmlPath = "apps/web/public/game/index.html";
+    const html = readFileSync(htmlPath, "utf8");
+    const inline = html.match(/<script>(window\.PreviewEngineConfig = [\s\S]*?;)<\/script>/);
+    if (!inline) throw new Error("Exported shell configuration was not found.");
+    writeFileSync("apps/web/public/game/preview-config.js", inline[1]);
+    writeFileSync(htmlPath, html.replace(inline[0], '<script src="./preview-config.js"></script>'));
+    await build({ entryPoints: ["apps/web/src/lib/game-bridge.ts"], bundle: true, minify: true, platform: "browser", target: "es2022", outfile: "apps/web/public/game/preview-bridge.js" });
+    console.log("Built the strictly versioned browser bridge alongside the Godot export.");
   }
 }

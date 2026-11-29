@@ -1,8 +1,8 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { z } from "zod";
-import { clientHelloSchema, serverHelloSchema, healthSchema, assetManifestSchema } from "@serrian/contracts";
+import { clientHelloSchema, serverHelloSchema, healthSchema, assetManifestSchema, artworkManifestSchema, previewCatalogSchema, previewProvenanceSchema, hostMessageSchema, clientMessageSchema } from "@serrian/contracts";
 
-const schemas = { "client-hello": clientHelloSchema, "server-hello": serverHelloSchema, health: healthSchema, "asset-manifest": assetManifestSchema };
+const schemas = { "client-hello": clientHelloSchema, "server-hello": serverHelloSchema, health: healthSchema, "asset-manifest": assetManifestSchema, artwork: artworkManifestSchema, "preview-catalog": previewCatalogSchema, provenance: previewProvenanceSchema, "host-message": hostMessageSchema, "client-message": clientMessageSchema };
 let stale = false;
 await mkdir("packages/contracts/schema", { recursive: true });
 for (const [name, schema] of Object.entries(schemas)) {

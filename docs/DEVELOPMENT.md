@@ -37,6 +37,9 @@ optional website health-proxy endpoint returns 503 when the game server is absen
 | `npm run smoke` | Live dev website/proxy/server/WS exchange; requires both dev processes |
 | `npm run godot:check` | Exact engine pin, headless editor import and scene execution |
 | `npm run godot:export` | Web export using matching templates; not automatic in npm build |
+| `npm run godot:bootstrap` | Windows editor/template download and matching SHA-256 verification; ignored tooling only |
+| `npm run artwork:revision -- 1` / `-- 2` | Explicit local catalog pointer update, visible through Reload active artwork without app rebuild |
+| `npm run preview:test` | Actual Playwright WebGL/Godot/lifecycle/bridge/resource/camera/runtime-art tests and scoped performance observations |
 | `npm run db:check` / `db:migrate` | Dedicated DB identity/read check / explicit guarded SQL writes |
 | `npm audit --omit=dev --audit-level=high` | Dated runtime advisory check, not a blanket security guarantee |
 
@@ -58,12 +61,14 @@ CI runs JS gates; configured jobs are not remote execution evidence until run.
    remote exists or a push occurred without verified evidence. A local annotated
    version tag may mark the review checkpoint; it does not imply release approval.
 
-The workspace's configured origin was verified as the initially empty public
-`Revty79/serrian-tide-rpg-maker` repository. This pass creates a local review
-checkpoint; publishing it publicly was not performed. Confirm the intended
-audience/destination when publication is authorized; never select an existing
-Serrian Tide app repository as a shortcut. Remote CI, push and deployment are
-independent outcomes and need their own receipts.
+The workspace's established origin is public Revty79/serrian-tide-rpg-maker.
+V0.0.1 explicitly authorizes its reviewed checkpoint commit/push to this repository.
+Verify the target/ref and staged paths, preserve original tags/history and exclude
+private env, SDK downloads, generated exports/caches and bulk diagnostics. The
+request also asks for screenshots: only a small reviewed report set belongs in
+docs/evidence/v0.0.1; bulk/failure evidence stays ignored. Never select another
+Serrian Tide app repository. Remote CI, push and deployment are independent
+outcomes; record actual receipts. Public application deployment is not authorized.
 
 ## Containers
 
@@ -75,3 +80,25 @@ These definitions require Docker validation on a supported host. The foundation
 server deliberately binds loopback even inside a container; no public listener
 or full multi-container runtime topology is claimed. Opening nonlocal service
 bindings requires reviewed authentication/TLS/authorization scope.
+
+The V0.0.1 web image expects the matching Web export to be built on the host
+before docker build; .dockerignore now allows that intentional build input.
+The server image copies the registered preview assets/provenance. Neither image
+was executed here because Docker is unavailable; no container preview deployment
+or topology acceptance is claimed.
+
+## V0.0.1 review workflow
+
+Follow WINDOWS-V0.0.1.md for exact commands. Build/export before production
+review, run both services in owned terminals, and check that the listeners really
+belong to the intended production processes. An interrupted tool-managed command
+can leave its dev watcher alive: do not call timings production evidence until
+the reserved ports are verified against the standalone/compiled server commands.
+Stop only owned project processes; never indiscriminately kill Node or browsers.
+
+Run browser jobs sequentially: PREVIEW_BROWSER accepts chrome, msedge, firefox,
+webkit or chromium. Playwright WebKit on Windows is not Safari/macOS/iOS proof.
+Use actual Google Chrome as a separate target, as requested by the owner. Resource
+fault injection is expected to log failures; report healthy errors separately.
+The browser suite restores its initial catalog bytes, and records exactly which
+renderer/quality/device context produced each measurement.

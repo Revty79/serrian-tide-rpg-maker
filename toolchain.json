@@ -12,6 +12,8 @@
     "release": "4.7.2-stable",
     "edition": "standard",
     "templatesVersion": "4.7.2.stable",
+    "webReleaseTemplateSha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0",
+    "webDebugTemplateSha256": "08962aefef811b603541d7951ac67ef00413aad2d978855183c28adee98f626a",
     "windowsArchiveSha256": "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953",
     "templatesArchiveSha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011"
   },

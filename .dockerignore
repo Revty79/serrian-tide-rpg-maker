@@ -10,5 +10,3 @@ node_modules
 .local
 .playwright-mcp
 apps/godot/.godot
-apps/web/public/game/*
-!apps/web/public/game/README.md

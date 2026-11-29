@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.loading"
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type",
+        "progress"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.booted"
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.ready"
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.return-focus"
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.error"
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "ENGINE",
+            "GRAPHICS",
+            "ARTWORK",
+            "BRIDGE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type",
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.status"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "artwork",
+            "server"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "loading",
+            "ok",
+            "error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type",
+        "scope",
+        "state",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.metrics"
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "fps": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "frameP50Ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "frameP95Ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "staticMemoryBytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "textureMemoryBytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 18
+            },
+            "treeRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "textureMaxDimension": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2048
+            },
+            "groundWidthM": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 32
+            },
+            "treeWidthM": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 32
+            }
+          },
+          "required": [
+            "fps",
+            "frameP50Ms",
+            "frameP95Ms",
+            "staticMemoryBytes",
+            "textureMemoryBytes",
+            "zoom",
+            "treeRevision",
+            "textureMaxDimension",
+            "groundWidthM",
+            "treeWidthM"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type",
+        "metrics"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

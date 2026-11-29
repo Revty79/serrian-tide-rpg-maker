@@ -2,7 +2,10 @@
 
 ## Authorized boundary
 
-- V0.0.0 foundation only. Stop for owner review before implementing V0.0.1.
+- V0.0.0 and Supplement 001 are approved for V0.0.1. Implement the bounded browser
+  hybrid preview, runtime artwork and communication proof in the preserved request
+  docs/specifications/V0.0.1-REQUEST.md. Commit and push its reviewed checkpoint.
+  Stop before V0.0.2 until owner review and approval; no public deployment.
 - Architectural Supplement 001 is the current owner-approved visual direction:
   fully animated customizable 3D characters in predominantly 2D illustrated
   environments with lightweight 3D support, within a 3D coordinate space. It
@@ -24,12 +27,13 @@
 - Design one catalog for PNG/WebP artwork, GLB/glTF models, animations, materials,
   textures and collision/navigation support. The current GLB-only manifest is an
   implemented foundation subset, not the final hybrid catalog; do not claim
-  unsupported formats work or silently change the schema during a docs-only pass.
+  unsupported formats work. The V0.0.1 bounded image contract/loader must be
+  validated independently of the future complete production catalog.
 - Appearance is independent of mechanical progression. Support rigged base bodies
   and removable/layered equipment without invented character-class restrictions.
 - A fixed/restricted elevated camera with zoom is a recommendation, not a final
   specification. Do not assume free rotation or finalize projection/occlusion.
-- Only database operator scripts may use PostgreSQL in V0.0.0. The server and
+- Only database operator scripts may use PostgreSQL in V0.0.0/V0.0.1. The server and
   website have no database dependency or connection string.
 - Godot Standard 4.7.2 stable and exactly matching 4.7.2.stable export templates.
   Compatibility renderer, GDScript, single-thread Web preset. No .NET builds.
@@ -48,8 +52,10 @@
   owner approval, remote CI, database migrations or physical-device support.
 - Run database commands only against the guarded dedicated local target. Never
   weaken the target guard just to make a check pass. Applied SQL is immutable.
-- Do not commit secrets, generated exports, downloads, DB volumes, screenshots,
-  node_modules or .godot caches. Track Godot .gd.uid files.
+- Do not commit secrets, generated exports, downloads, DB volumes, bulk screenshots,
+  node_modules or .godot caches. The V0.0.1 delivery explicitly requests browser
+  screenshots: keep only its small reviewed report set in docs/evidence/v0.0.1;
+  bulk/failure/temporary evidence stays ignored in .local. Track Godot .gd.uid files.
 - Keep commits scoped, inspect staged files and diff, and record limitations.
 - No mass asset generation. Record provenance before adding external content.
 - Owner visual approval of the full graphical demonstration is required before

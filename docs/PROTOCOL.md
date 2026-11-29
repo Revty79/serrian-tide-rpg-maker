@@ -1,6 +1,7 @@
 # Communication contracts
 
-Current application and protocol version: **0.0.0**. Source:
+Current application: **0.0.1**; game probe protocol: **0.0.0**; website bridge:
+**0.0.1**; PNG artwork schema: **2**; preview catalog schema: **1**. Source:
 `packages/contracts/src/index.ts`; generated portable schemas: `schema/`; golden
 messages: `fixtures/handshake.json`. Both directions reject unknown properties.
 Neither TS nor JSON Schema is an authoritative rules implementation.
@@ -10,7 +11,8 @@ Neither TS nor JSON Schema is an authoritative rules implementation.
 | Website → server | GET `/healthz` via server-only `/api/foundation` proxy | Authenticated account/content/session HTTP API |
 | Client probe → server | WS `/protocol`, text JSON `client.hello` | Authenticated WSS game transport, separately reviewed |
 | Server → probe | `server.hello`, same requestId, empty capabilities, then close | Accepted commands, errors, snapshots and deltas |
-| Website ↔ Godot | No runtime bridge yet | Versioned narrow `postMessage` bridge with origin/source/schema checks |
+| Website ↔ Godot | Strict bridge v0.0.1: initialize, bounded controls, lifecycle/status/metrics; exact origin/source/instance | Future reviewed gameplay/session channels |
+| Godot → website → server | GET `/api/preview/catalog` and `/api/preview/artwork/<registered-file>.png` → read-only `/preview/...` | Future versioned content/asset API |
 | Server → PostgreSQL | No application runtime persistence yet | Server-owned repositories/transactions |
 | Operator → PostgreSQL | Explicit guarded migration/check commands | Separately approved environment-specific operations |
 
@@ -39,12 +41,13 @@ ad hoc second authoritative rules layer in GDScript.
 
 ## Hybrid content boundary — design requirement
 
-Supplement 001 does not change these executable messages or protocol 0.0.0.
-Future catalog/appearance contracts must identify mixed rendering resources by
+Supplement 001's design was implemented in the bounded V0.0.1 scope; the game
+probe wire version remains 0.0.0. Catalog/appearance contracts identify resources by
 immutable ID/revision/hash and preserve world-space placement independently of
-art resolution. Review and version a hybrid catalog extension before use: the
-current asset manifest only supports GLB, not PNG/WebP or all compatibility data.
-Asset/schema/package versions remain separate from the game-wire version.
+art resolution. Asset manifest v1 retains GLB metadata; v2 validates the preview's
+PNG metadata. Catalog v1 registers ground r1 and tree r1/r2 with matching strict
+PREVIEW-001 provenance. WebP/glTF/animation loading and full compatibility/package
+contracts are not implemented. Schema/package versions remain separate from the wire.
 
 Camera/quality/appearance presentation changes must not grant mechanical items,
 statistics or server authority. Technical body/garment compatibility must not
@@ -52,3 +55,18 @@ invent character-class restrictions. Canonical equipment effects, navigation and
 movement decisions remain future authoritative server work under reviewed specs.
 Review security, networking and persistence contracts before dependent features;
 do not wait for the V0.0.8 multiplayer or V0.1.0 production-session milestones.
+
+Bridge envelopes require bridgeVersion, UUID instanceId and an allowed type.
+Host initialization occurs once; controls are an enumerated action set, never
+arbitrary methods/eval. Client lifecycle/error/status and finite bounded metric
+shapes reject unknown fields/types. Both sides check origin and source; stale
+instances and forged/wrong-version messages are ignored. The shared validators
+are bundled into the iframe adapter; GDScript calls that adapter for catalog and
+server-reply validation and independently checks PNG bytes/hash/dimensions/decoding.
+
+The actual Godot WebSocketPeer sends the strict hello, correlates the reply UUID
+and rejects unsupported server replies. It consumes queued packets before a
+remote-close condition, allowing a one-shot server to close between browser
+frames. Each explicit check has at most two attempts, a 3.5-second deadline per
+attempt and a bounded pause. A failed probe reports an error without granting
+capabilities or discarding the rendered environment. No automatic infinite retry.

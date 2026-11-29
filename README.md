@@ -1,14 +1,15 @@
 # Serrian Tide RPG Maker
 
-**V0.0.0 — independent project foundation, ready for review.**
+**V0.0.1 — browser-based hybrid rendering environment, ready for owner review.**
 
 A browser-first interactive virtual tabletop and RPG creation platform with
 fully animated, customizable **3D characters in predominantly 2D illustrated
 environments**, supported by lightweight 3D geometry in a 3D coordinate space.
 The website is the main application; Godot presents the world controlled by an
 independent authoritative game server. This repository implements foundation
-infrastructure only. Play, authentication, campaign persistence and the embedded
-hybrid client are future work. V0.0.1 requires owner approval.
+infrastructure and a working embedded hybrid preview. Play, character systems,
+authentication and campaign persistence are future work. V0.0.0 and Supplement
+001 are approved; stop after V0.0.1 until the owner approves V0.0.2.
 
 [Architectural Supplement 001](docs/specifications/ARCHITECTURAL-SUPPLEMENT-001.md)
 is the approved rendering direction. It supersedes fully modeled environmental
@@ -24,10 +25,18 @@ than the aspirational 4 GB player-device target.
 ```powershell
 npm ci
 npm run setup
+npm run godot:bootstrap
+npm run godot:export
 npm run dev
 ```
 
 Website: http://127.0.0.1:3100. Server: http://127.0.0.1:4100/healthz.
+Graphical preview: http://127.0.0.1:3100/preview. Launch it from the website.
+The Windows bootstrap verifies and installs the pinned build editor and matching
+Web templates (initial template archive approximately 1.3 GB). Browser visitors
+download the Web export and do **not** install Godot. The build tools/exports are
+ignored; after a fresh clone, export once before launching the preview. On other
+development systems install the same Standard editor/templates and set GODOT_BIN.
 Setup creates missing ignored `.env.local` files and a unique local database
 password without overwriting existing configuration. No database is required to
 start the website or server. `npm run dev` builds shared packages once and starts
@@ -39,9 +48,9 @@ first run `npm run build:shared`, then `npm run dev:web` / `npm run dev:server`.
 | Path | Responsibility |
 | --- | --- |
 | `apps/web` | Next.js / React / TypeScript primary application shell |
-| `apps/server` | Independent Node/TypeScript service; HTTP liveness and bounded WS probe |
-| `apps/godot` | Minimal Godot Standard / GDScript / Compatibility 3D project |
-| `packages/contracts` | Strict runtime schemas, TS types, JSON Schema and fixtures; current asset manifest is a GLB-only subset of the planned hybrid catalog |
+| `apps/server` | Independent Node/TypeScript service; HTTP liveness, validated read-only preview artwork and bounded WS probe |
+| `apps/godot` | Godot Standard / GDScript / Compatibility hybrid scene, fixed camera/zoom, runtime PNG loading and bridge/WS proof |
+| `packages/contracts` | Strict schemas/types/JSON Schema/fixtures; retained GLB v1 plus bounded PNG artwork v2, catalog/provenance and bridge contracts |
 | `packages/database` | Local target guard; PostgreSQL is server-side infrastructure only |
 | `database/migrations` | Numbered immutable SQL; foundation metadata only |
 | `assets` | Source/runtime/export organization, provenance and revision conventions |
@@ -71,8 +80,30 @@ Production startup after building: `npm run start -w @serrian/server` and
 `godot:check` verifies the engine pin, imports the project in the headless editor
 and runs the scene. `godot:open` opens the editor. `godot:export` requires matching
 Standard export templates and writes ignored artifacts into
-`apps/web/public/game`. V0.0.0 documents the embed approach without implementing
-the embed or JavaScript bridge.
+`apps/web/public/game`. Export builds the narrow shared-schema browser bridge too.
+The iframe hosts the actual engine and is removed on exit/retry/navigation. One
+engine is allowed per preview. The source PNG catalog loads independently through
+the server and website proxy; a failed reload retains the last validated artwork.
+
+To prove an artwork-only update while both services are running:
+
+```powershell
+npm run artwork:revision -- 2
+# Click Reload active artwork in the preview. No export/build/restart.
+npm run artwork:revision -- 1
+# Click Reload active artwork again to restore the default.
+```
+
+Green/Autumn controls choose a test revision locally; Texture quality reduces
+texture resolution without changing physical dimensions. Escape returns focus to
+the website controls. See [exact Windows acceptance instructions](docs/WINDOWS-V0.0.1.md)
+and [the completion report](docs/COMPLETION-V0.0.1.md).
+
+For repeatable browser checks, install Playwright browsers if absent with
+`npx playwright install chromium firefox`, run both production services, then
+`npm run preview:test`. On Windows set `PREVIEW_BROWSER=msedge` in the process
+environment to test the installed Edge channel. Bulk reports/screenshots are
+ignored under `.local/evidence/v0.0.1`.
 
 ## Isolated development database
 
@@ -96,18 +127,19 @@ migration/container checks are recorded as unverified, not passed.
 
 ## Review and checkpoints
 
-Review [completion evidence](docs/COMPLETION-V0.0.0.md),
+Review [V0.0.1 completion evidence](docs/COMPLETION-V0.0.1.md),
 [acceptance criteria](docs/ACCEPTANCE-CRITERIA.md), the
 [decision register](docs/DECISION-REGISTER.md), and the
 [V0.0.1 implementation plan](docs/V0.0.1-PLAN.md).
-The revised next build is a browser-based hybrid rendering environment. The
-complete graphical demonstration spans later milestones and must be approved
+V0.0.1 implements the browser-based hybrid rendering environment. The complete
+graphical demonstration spans later milestones and must be approved
 before mass asset production or full Creator Studio development.
 
 Before committing, run the relevant checks, update the ledger, inspect
 `git status --short`, `git diff --check` and the staged diff, then commit only
 the reviewed scope. Keep secrets/exports/downloads ignored. Configure a remote
-only when authorized; no remote, push or deployment is assumed. See
+only when authorized. The V0.0.1 request explicitly authorizes its checkpoint push
+to the established repository; public deployment remains excluded. See
 [development procedures](docs/DEVELOPMENT.md).
 
 This project has no public redistribution license yet (`UNLICENSED`); asset and

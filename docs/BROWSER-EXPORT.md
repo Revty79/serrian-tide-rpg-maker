@@ -1,11 +1,12 @@
 # Browser export and proposed integration
 
-V0.0.0 establishes the Godot project and Web preset and documents the approach.
-It does **not** implement an embedded client, browser bridge, or Godot networking.
+V0.0.0 established the project/preset. V0.0.1 implements the embedded client,
+strict lifecycle/control bridge, runtime PNG loading and direct bounded Godot
+WebSocket probe. See COMPLETION-V0.0.1.md for actual evidence and limitations.
 Supplement 001 revises V0.0.1 to a browser-based hybrid rendering environment:
 2D environmental artwork and 3D placeholders sharing 3D coordinates. The existing
-engine/template/export/embed boundaries remain compatible; no rendering code or
-dependency is changed by the documentation supplement.
+engine/template boundaries remain compatible. The subsequent V0.0.1 request
+authorized implementing that scope; the supplement alone did not.
 
 ## Verified upstream constraints
 
@@ -40,13 +41,20 @@ generated exports and caches are excluded from Git. Rebuild before `next build`
 when packaging an approved future Web client. No export is needed to build the
 foundation website.
 
-## Proposed V0.0.1 integration (ADR-016)
+## Implemented V0.0.1 integration (ADR-016)
 
 Host a dedicated generated HTML shell under a versioned game path on the
 website's origin. A Next.js client component mounts one iframe after an explicit
 user action, starts a versioned load/ready/error lifecycle, and can fully destroy
 the engine/canvas on exit. Keep React responsible for surrounding navigation and
 accessibility; keep Godot responsible for its rendering loop and gameplay input.
+
+The current path is /game/index.html with per-launch instance UUIDs, launched
+through /preview. Custom HTML, generated external preview-config.js and the
+bundled shared-schema preview-bridge.js use a scoped CSP without generic JS eval.
+Only WebAssembly compilation is allowed by wasm-unsafe-eval; Zod runs jitless.
+The iframe is destroyed on exit/error/navigation, and timeout/retry never creates
+two active frames. The script bridge keeps its Godot callback alive explicitly.
 
 Use a narrow `postMessage` bridge; validate exact origin, source window, envelope
 type, protocol and payload in both directions. Avoid `eval`, arbitrary engine
@@ -85,7 +93,7 @@ texture-quality changes must not alter world measurements, anchors or footprints
 Prove independently revised runtime artwork can load without an application/export
 rebuild; the current GLB-only manifest is not a working hybrid loader.
 
-Exercise Chromium/Edge, Firefox and Safari on actual supported systems; confirm
+Exercise Google Chrome, Edge, Firefox and Safari on actual supported systems; confirm
 WebGL2 context, rendering, resize, keyboard focus, pointer lock release, audio
 user gesture, reload/unmount/re-entry and failed-load recovery. Safari/mobile
 quirks and background-tab throttling require explicit results. Desktop does not
@@ -100,4 +108,8 @@ and V0.0.1-PLAN.md for the required next gate.
 The ten-item combined graphical demonstration in ACCEPTANCE-CRITERIA.md requires
 owner approval before mass asset production or full Creator Studio development.
 The supplement approves the hybrid direction, while final camera specification,
-demonstration acceptance and V0.0.1 implementation remain separate pending gates.
+demonstration acceptance remain pending. V0.0.1 implementation is authorized and
+recorded in its completion report. Windows Playwright WebKit is engine coverage;
+it does not replace Safari on macOS/iOS. Browser identity, version, GPU path and
+actual errors/results are reported separately rather than treating Chromium as
+proof for all browsers.

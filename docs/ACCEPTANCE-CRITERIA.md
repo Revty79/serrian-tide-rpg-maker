@@ -1,8 +1,11 @@
 # Acceptance criteria
 
-V0.0.0 is implemented and ready for owner review. Evidence is dated 2026-11-29;
-technical checks do not replace owner acceptance. See COMPLETION-V0.0.0.md and
-DEVELOPMENT-LEDGER.md for actual results and limits.
+V0.0.0 and Supplement 001 were approved for V0.0.1. The foundation receipts below
+are historical, dated 2026-11-29. V0.0.1 is implemented for owner review; see its
+matrix below, COMPLETION-V0.0.1.md and DEVELOPMENT-LEDGER.md. Technical checks do
+not replace owner visual/camera acceptance or authorize V0.0.2.
+
+## V0.0.0 historical receipts
 
 | Owner criterion | Evidence / result | Status |
 | --- | --- | --- |
@@ -17,7 +20,7 @@ DEVELOPMENT-LEDGER.md for actual results and limits.
 | Reproducible V0.0.1 plan ready for review | Prerequisites, ordered work packages, acceptance matrix, scope and stop condition | Passed document; implementation not started |
 | Architectural Supplement 001 incorporated | Current vision/architecture, exact early roadmap, asset/catalog standards, decisions, risks and next plan revised; original request and compatible runtime preserved | Documentation adopted; hybrid implementation and visual acceptance pending |
 
-## Explicit unverified or pending outcomes
+## Foundation snapshot limits (historical)
 
 - Docker/Compose execution, PostgreSQL SQL/repeat migration/restore and container
   builds: unavailable on this workstation. `db:check` confirmed no running target;
@@ -32,14 +35,35 @@ DEVELOPMENT-LEDGER.md for actual results and limits.
 - Owner foundation/visual/canonical acceptance, remote repository/push/CI and
   deployment are pending or outside scope.
 
-V0.0.1 acceptance criteria are proposed in V0.0.1-PLAN.md. Owner approval of the
-foundation must be explicit; these tables do not authorize the next version.
+The V0.0.1 request explicitly approved the foundation and authorized the scoped
+plan. Existing unavailable database/hardware outcomes remain unverified.
+
+## V0.0.1 implementation acceptance
+
+| Requirement | Evidence / result | Review state |
+| --- | --- | --- |
+| Website launches; Godot runs inside it | /preview mounts actual matching Standard 4.7.2 single-thread Web export; ready and live Godot/server exchange | Technical checks passed; owner review pending |
+| Illustrated 2D and 3D share space | Detailed ground/tree PNGs, metre-based plane/cutouts, 3D marker/steps/overlap block | Screenshots and real rendering; owner quality approval pending |
+| Candidate camera/zoom | Orthographic ~35°/yaw 0, size 12m bounded 8–18m; wheel and website buttons | Function checked; final camera pending |
+| Artwork resolution independent of placement | 1254px vs 512px textures retain actual ground width 14m and tree width 3.6m | Browser assertion passed |
+| Artwork updates without app rebuild | Active r1→r2 and newly registered post-build r3 filename load live; hash equality across game bundles, website BUILD_ID and compiled server | Four-browser assertions passed; catalog/provenance restored after tests |
+| Strict bounded communication | Origin/source/version/UUID checks, direct Godot WS hello, invalid requests/replies and exactly two retries | Unit + actual browser rejection cases passed |
+| Resource failure/retry | Bad catalog, corrupt/missing image, failed initial load; prior validated art retained or engine removed; retry recovers | Browser cases passed |
+| Single instance, focus, exit/relaunch/navigation | One iframe while active, zero after exit; Escape/launch focus; repeated entries and return to website; narrow layout | Browser cases passed; physical touch devices unverified |
+| Performance/browser evidence | Separate browser versions/renderers, cold/warm timings, FPS/frame times, transfer/decoded sizes, partial memory and screenshots | Report measured results; no 4GB/Safari assumption |
+| Foundation checks | npm validate: lint/types, 16 tests, schema drift and builds; Godot project/export; live smoke | Passed; isolated DB execution still blocked/unverified |
+| Exact Windows owner instructions | WINDOWS-V0.0.1.md: fresh clone/export/dev, production terminals, UI/CLI checks and recovery | Ready for owner execution |
+
+The requested Git checkpoint push is authorized; public application deployment
+is excluded. Completion of this matrix stops at V0.0.1 owner review.
 
 ## First graphical acceptance demonstration — all pending
 
-The owner approved the hybrid direction through Supplement 001. This is not
-approval of a final camera, demonstrated visuals, V0.0.1 implementation, mass
-asset production or full Creator Studio. The combined demonstration must satisfy
+The owner approved the hybrid direction through Supplement 001 and subsequently
+authorized V0.0.1 through its implementation request. Final camera/full graphical
+acceptance, mass assets and full Creator Studio remain separate. Pending below
+refers to the combined owner approval gate, not a claim that V0.0.1's working
+zoom/art/quality controls are absent. The combined demonstration must satisfy
 every item below and receive a recorded owner decision before mass production or
 full Creator Studio development. Bounded licensed/original pipeline-test assets
 remain the planned approach until then.

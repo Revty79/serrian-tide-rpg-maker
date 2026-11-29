@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "serrian.preview.garden",
+  "activeTreeRevision": 1,
+  "assets": [
+    {
+      "schemaVersion": 2,
+      "assetId": "serrian.preview.ground",
+      "revision": 1,
+      "file": "ground-r1.png",
+      "format": "png",
+      "sha256": "f0724c640e0a28d56133bc6ace86a0c91904610300754b7ee4e9a64b8c0d9e4a",
+      "image": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 3322874
+      },
+      "physical": {
+        "width": 14,
+        "height": 0,
+        "depth": 12
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.5
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "ground",
+      "permittedOrientations": [
+        0
+      ],
+      "license": {
+        "recordId": "PREVIEW-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/preview-art-prompts.md"
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "assetId": "serrian.preview.tree",
+      "revision": 1,
+      "file": "tree-r1.png",
+      "format": "png",
+      "sha256": "4b4273168e28af2e555b074bc6b19a043990cf466b0e6160dfedb92cc114e86f",
+      "image": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1864590
+      },
+      "physical": {
+        "width": 3.6,
+        "height": 4.4,
+        "depth": 0.1
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.9904306220095693
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "license": {
+        "recordId": "PREVIEW-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/preview-art-prompts.md"
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "assetId": "serrian.preview.tree",
+      "revision": 2,
+      "file": "tree-r2.png",
+      "format": "png",
+      "sha256": "dcf43874b7dd29073547c6d4a45b283b9f331a0915b20ef469ef79479ce8669a",
+      "image": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1876297
+      },
+      "physical": {
+        "width": 3.6,
+        "height": 4.4,
+        "depth": 0.1
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.9904306220095693
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "license": {
+        "recordId": "PREVIEW-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/preview-art-prompts.md"
+      }
+    }
+  ]
+}

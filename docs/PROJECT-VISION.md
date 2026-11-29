@@ -60,8 +60,11 @@ replacement mechanics are authorized.
 
 V0.0.0 creates the repository, component boundaries, schemas, tooling, minimal
 launchable applications, database isolation, assets conventions and documentation.
-It stops for foundation review. The owner's original request is preserved in
+The foundation was reviewed and approved for V0.0.1. The owner's original request is preserved in
 `specifications/V0.0.0-REQUEST.md`. The later
 `specifications/ARCHITECTURAL-SUPPLEMENT-001.md` takes precedence where its visual
 direction and milestone sequence differ. All compatible original requirements
-remain in effect. Approval of that direction does not approve V0.0.1 implementation.
+remain in effect. The subsequent specifications/V0.0.1-REQUEST.md explicitly
+authorizes the first hybrid preview and its checkpoint push, while excluding
+public deployment and V0.0.2. Chrome, Edge, Firefox and Safari are intended browser
+targets; actual cross-browser and hardware evidence remains a continuing gate.

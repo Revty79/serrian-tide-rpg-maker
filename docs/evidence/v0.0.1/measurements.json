@@ -1,0 +1,1033 @@
+{
+  "formatVersion": 1,
+  "milestone": "0.0.1",
+  "hardware": {
+    "os": "Windows 11 Home 10.0.26300",
+    "cpu": "AMD Ryzen 5 5600G with Radeon Graphics",
+    "visibleRamKiB": 32898056,
+    "enumeratedGpus": [
+      "AMD Radeon RX 6600",
+      "AMD Radeon(TM) Graphics"
+    ],
+    "note": "Per-browser renderer strings below are reported values. Firefox/WebKit labels do not establish different physical hardware or an Apple/Safari device."
+  },
+  "method": {
+    "services": "Verified production Next standalone website on 127.0.0.1:3100 and compiled Node server on 127.0.0.1:4100; sequential headless browser jobs.",
+    "startup": "Wall clock from Launch click through ready, correlated independent-server success and observed positive FPS. Cold uses a new browser context/profile cache, not a cold OS/GPU/Internet cache. Four warm entries share that context.",
+    "frames": "Metrics sampled after four seconds settling per entry, from the Godot rolling window of up to 600 process-frame deltas. p50/p95 are per-window delta percentiles, not GPU timings or long-session distributions.",
+    "downloads": "Resource Timing at the first settled entry. Game includes engine/bridge/config/PCK/WASM and initial catalog/PNG requests; website excludes its document and HTTP headers not exposed by this API. Transfer/encoded/decoded totals are observations, not full Internet bandwidth.",
+    "memory": "Godot static/texture counters and Chromium performance.memory only. Zero static memory means unavailable. JS heap estimates do not include complete WASM/browser/GPU/OS residency or prove reclamation after exit.",
+    "revisions": "Registered r1 to r2 replacement plus newly registered post-build r3 at a unique runtime-only filename. All listed application/server artifact hashes remained identical; catalog/provenance restored and unique test copy removed.",
+    "unavailable": [
+      "Actual Safari on macOS/iOS",
+      "Physical mobile/touch devices",
+      "Approximately 4 GB RAM / integrated-GPU reference hardware",
+      "Total browser/WASM/GPU residency and OS reclamation",
+      "Docker/PostgreSQL migration/repeat/restore and container execution"
+    ],
+    "interpretation": "Functional passes do not grant owner camera/visual acceptance. Browser versions are the actual available versions, not a claim to have tested every current or future release."
+  },
+  "commonChecks": [
+    "real browser Godot/WASM/WebGL2, illustrated ground/cutouts and 3D geometry ready; correlated Godot/server probe",
+    "camera zoom changes 12 → 11 → 12 metres",
+    "live manifest active revision 1 → 2 with identical JS/WASM/PCK/config/bridge, website BUILD_ID and compiled server hashes; no rebuild or restart",
+    "newly registered post-build revision 3 at a unique runtime-only filename loaded with unchanged application/server bundles",
+    "1254 → 512 texture dimensions preserve actual 14 m ground and 3.6 m tree meshes",
+    "wrong bridge version, unknown action and wrong source window safely ignored",
+    "invalid-catalog: previous validated art retained, failure shown, retry recovered",
+    "corrupt-bytes: previous validated art retained, failure shown, retry recovered",
+    "missing-artwork: previous validated art retained, failure shown, retry recovered",
+    "Escape returns focus; exit removes iframe/runtime and restores launch focus",
+    "three additional warm entries/exits; exactly one iframe while active and none after exit",
+    "initial missing artwork tears down engine; explicit retry recovers",
+    "actual Godot client rejects unsupported server replies, stops after two attempts, and retains environment",
+    "390 px responsive preview and website navigation teardown",
+    "simulated unavailable WebGL2 reports actionable error without creating engine"
+  ],
+  "applicationArtifactSha256": {
+    "apps/web/public/game/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "apps/web/public/game/index.pck": "59ec1ec103cddab63c034c411421790124b2ef34ee2583a89c34aced8cf251db",
+    "apps/web/public/game/index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+    "apps/web/public/game/preview-bridge.js": "e08dc9c43c50dfc663dd982173e5aa68ad0caea2a0fff626ee9b250a37244235",
+    "apps/web/public/game/preview-config.js": "3349bd1c0cbcbb268d28bfff4a484a209707ec53df9e5853ba82a1a8e1da9f21",
+    "apps/web/.next/BUILD_ID": "b63546f65d7f477bae7b944d2aab44b7f548fe3fa6a890fc89ea34ce8fe8b06b",
+    "apps/server/dist/index.js": "71874b616c70eedf0a0df0f52b9bedb74e84a41133f05a6749654685daffc48e",
+    "apps/server/dist/server.js": "c3ff9215b9ad8e8683dbab5a62b0b655e17fcb8cc7e234582cc08da1b85d1e75",
+    "apps/server/dist/artwork.js": "64beba75908b1c83f9b6b11e5bf732bf15bce601245f3e0c667fd08e2fd8f43c"
+  },
+  "artifactSizes": [
+    {
+      "path": "apps/web/public/game/index.wasm",
+      "bytes": 39514754
+    },
+    {
+      "path": "apps/web/public/game/index.pck",
+      "bytes": 20700
+    },
+    {
+      "path": "apps/web/public/game/index.js",
+      "bytes": 279815
+    },
+    {
+      "path": "apps/web/public/game/preview-bridge.js",
+      "bytes": 461098
+    },
+    {
+      "path": "apps/web/public/game/preview-config.js",
+      "bytes": 284
+    },
+    {
+      "path": "apps/web/.next/BUILD_ID",
+      "bytes": 21
+    },
+    {
+      "path": "apps/server/dist/index.js",
+      "bytes": 699
+    },
+    {
+      "path": "apps/server/dist/server.js",
+      "bytes": 4207
+    },
+    {
+      "path": "apps/server/dist/artwork.js",
+      "bytes": 2435
+    }
+  ],
+  "browsers": [
+    {
+      "browser": "chrome",
+      "version": "134.0.6998.166",
+      "measuredOn": "2026-11-29T20:54:56.909Z",
+      "mode": "headless browser, actual WebGL renderer recorded",
+      "renderer": {
+        "renderer": "ANGLE (AMD, AMD Radeon RX 6600 (0x000073FF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (AMD)"
+      },
+      "checksPassed": 15,
+      "healthyErrors": [],
+      "expectedFaultInjectionErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "startups": [
+        {
+          "kind": "cold-new-context",
+          "wallMs": 12016,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 18,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 87256901,
+            "totalJSHeapSize": 91605725,
+            "jsHeapSizeLimit": 4294705152
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15561821,
+              "encodedBytes": 15559421,
+              "decodedBytes": 45465954
+            },
+            "website": {
+              "transferBytes": 183626,
+              "encodedBytes": 179426,
+              "decodedBytes": 601059
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-1",
+          "wallMs": 3954,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 18,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 87503553,
+            "totalJSHeapSize": 90034009,
+            "jsHeapSizeLimit": 4294705152
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15375849,
+              "encodedBytes": 15559421,
+              "decodedBytes": 45465954
+            },
+            "website": {
+              "transferBytes": 185156,
+              "encodedBytes": 180356,
+              "decodedBytes": 601989
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-2",
+          "wallMs": 3812,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 18,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 87511216,
+            "totalJSHeapSize": 89247404,
+            "jsHeapSizeLimit": 4294705152
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15375849,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 186686,
+              "encodedBytes": 181286,
+              "decodedBytes": 602919
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-3",
+          "wallMs": 3804,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 17.9,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 87574462,
+            "totalJSHeapSize": 91344882,
+            "jsHeapSizeLimit": 4294705152
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15375849,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 188216,
+              "encodedBytes": 182216,
+              "decodedBytes": 603849
+            }
+          }
+        },
+        {
+          "kind": "responsive-check",
+          "wallMs": 3760,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 18,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 87649293,
+            "totalJSHeapSize": 89771889,
+            "jsHeapSizeLimit": 4294705152
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15375849,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 192806,
+              "encodedBytes": 185006,
+              "decodedBytes": 606639
+            }
+          }
+        }
+      ],
+      "initialGameResources": [
+        {
+          "path": "/game/index.js",
+          "transferBytes": 69448,
+          "encodedBytes": 69148,
+          "decodedBytes": 279815,
+          "durationMs": 189.5
+        },
+        {
+          "path": "/game/preview-config.js",
+          "transferBytes": 584,
+          "encodedBytes": 284,
+          "decodedBytes": 284,
+          "durationMs": 5.199999928474426
+        },
+        {
+          "path": "/game/preview-bridge.js",
+          "transferBytes": 96140,
+          "encodedBytes": 95840,
+          "decodedBytes": 461098,
+          "durationMs": 91.09999990463257
+        },
+        {
+          "path": "/game/index.wasm",
+          "transferBytes": 10185694,
+          "encodedBytes": 10185394,
+          "decodedBytes": 39514754,
+          "durationMs": 887.1999999284744
+        },
+        {
+          "path": "/game/index.pck",
+          "transferBytes": 21000,
+          "encodedBytes": 20700,
+          "decodedBytes": 20700,
+          "durationMs": 8.799999952316284
+        },
+        {
+          "path": "/api/preview/catalog",
+          "transferBytes": 891,
+          "encodedBytes": 591,
+          "decodedBytes": 1839,
+          "durationMs": 54.200000047683716
+        },
+        {
+          "path": "/api/preview/artwork/ground-r1.png",
+          "transferBytes": 3323174,
+          "encodedBytes": 3322874,
+          "decodedBytes": 3322874,
+          "durationMs": 75.80000007152557
+        },
+        {
+          "path": "/api/preview/artwork/tree-r1.png",
+          "transferBytes": 1864890,
+          "encodedBytes": 1864590,
+          "decodedBytes": 1864590,
+          "durationMs": 27.700000047683716
+        }
+      ]
+    },
+    {
+      "browser": "msedge",
+      "version": "158.0.4370.45",
+      "measuredOn": "2026-11-29T20:56:17.553Z",
+      "mode": "headless browser, actual WebGL renderer recorded",
+      "renderer": {
+        "renderer": "ANGLE (AMD, AMD Radeon RX 6600 (0x000073FF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (AMD)"
+      },
+      "checksPassed": 15,
+      "healthyErrors": [],
+      "expectedFaultInjectionErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "startups": [
+        {
+          "kind": "cold-new-context",
+          "wallMs": 12315,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 18,
+            "frameP95Ms": 18.3333333333333,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 46465892,
+            "totalJSHeapSize": 51112360,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15561821,
+              "encodedBytes": 15559421,
+              "decodedBytes": 45465954
+            },
+            "website": {
+              "transferBytes": 183626,
+              "encodedBytes": 179426,
+              "decodedBytes": 601059
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-1",
+          "wallMs": 3952,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 18,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 49109965,
+            "totalJSHeapSize": 59404337,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15375849,
+              "encodedBytes": 15559421,
+              "decodedBytes": 45465954
+            },
+            "website": {
+              "transferBytes": 185156,
+              "encodedBytes": 180356,
+              "decodedBytes": 601989
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-2",
+          "wallMs": 3805,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 18,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 31459558,
+            "totalJSHeapSize": 43350134,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15375849,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 186686,
+              "encodedBytes": 181286,
+              "decodedBytes": 602919
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-3",
+          "wallMs": 3757,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 18,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 31505671,
+            "totalJSHeapSize": 40728767,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15375849,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 188216,
+              "encodedBytes": 182216,
+              "decodedBytes": 603849
+            }
+          }
+        },
+        {
+          "kind": "responsive-check",
+          "wallMs": 3784,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 17.9014444444445,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": {
+            "usedJSHeapSize": 31642371,
+            "totalJSHeapSize": 45775623,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15375849,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 192806,
+              "encodedBytes": 185006,
+              "decodedBytes": 606639
+            }
+          }
+        }
+      ],
+      "initialGameResources": [
+        {
+          "path": "/game/index.js",
+          "transferBytes": 69448,
+          "encodedBytes": 69148,
+          "decodedBytes": 279815,
+          "durationMs": 12.700000047683716
+        },
+        {
+          "path": "/game/preview-config.js",
+          "transferBytes": 584,
+          "encodedBytes": 284,
+          "decodedBytes": 284,
+          "durationMs": 3.5999999046325684
+        },
+        {
+          "path": "/game/preview-bridge.js",
+          "transferBytes": 96140,
+          "encodedBytes": 95840,
+          "decodedBytes": 461098,
+          "durationMs": 16.300000071525574
+        },
+        {
+          "path": "/game/index.wasm",
+          "transferBytes": 10185694,
+          "encodedBytes": 10185394,
+          "decodedBytes": 39514754,
+          "durationMs": 906.6000000238419
+        },
+        {
+          "path": "/game/index.pck",
+          "transferBytes": 21000,
+          "encodedBytes": 20700,
+          "decodedBytes": 20700,
+          "durationMs": 2.6999999284744263
+        },
+        {
+          "path": "/api/preview/catalog",
+          "transferBytes": 891,
+          "encodedBytes": 591,
+          "decodedBytes": 1839,
+          "durationMs": 11.899999976158142
+        },
+        {
+          "path": "/api/preview/artwork/ground-r1.png",
+          "transferBytes": 3323174,
+          "encodedBytes": 3322874,
+          "decodedBytes": 3322874,
+          "durationMs": 56.60000002384186
+        },
+        {
+          "path": "/api/preview/artwork/tree-r1.png",
+          "transferBytes": 1864890,
+          "encodedBytes": 1864590,
+          "decodedBytes": 1864590,
+          "durationMs": 32.800000071525574
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "measuredOn": "2026-11-29T20:58:30.743Z",
+      "mode": "headless browser, actual WebGL renderer recorded",
+      "renderer": {
+        "renderer": "ANGLE (AMD, Radeon R9 200 Series Direct3D11 vs_5_0 ps_5_0), or similar",
+        "vendor": "Google Inc. (AMD)"
+      },
+      "checksPassed": 15,
+      "healthyErrors": [],
+      "expectedFaultInjectionErrors": [],
+      "startups": [
+        {
+          "kind": "cold-new-context",
+          "wallMs": 13074,
+          "metrics": {
+            "fps": 52,
+            "frameP50Ms": 18.0555555555556,
+            "frameP95Ms": 27.2777777777778,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15565796,
+              "encodedBytes": 15562796,
+              "decodedBytes": 45476225
+            },
+            "website": {
+              "transferBytes": 183626,
+              "encodedBytes": 179426,
+              "decodedBytes": 601059
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-1",
+          "wallMs": 10769,
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 16.6666666666667,
+            "frameP95Ms": 28,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15565796,
+              "encodedBytes": 15562796,
+              "decodedBytes": 45476225
+            },
+            "website": {
+              "transferBytes": 185156,
+              "encodedBytes": 180356,
+              "decodedBytes": 601989
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-2",
+          "wallMs": 11780,
+          "metrics": {
+            "fps": 36,
+            "frameP50Ms": 27.7777777777778,
+            "frameP95Ms": 31.8888888888893,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15565796,
+              "encodedBytes": 15562796,
+              "decodedBytes": 45476225
+            },
+            "website": {
+              "transferBytes": 186686,
+              "encodedBytes": 181286,
+              "decodedBytes": 602919
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-3",
+          "wallMs": 11157,
+          "metrics": {
+            "fps": 36,
+            "frameP50Ms": 28.3333333333333,
+            "frameP95Ms": 32,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15565796,
+              "encodedBytes": 15562796,
+              "decodedBytes": 45476225
+            },
+            "website": {
+              "transferBytes": 188216,
+              "encodedBytes": 182216,
+              "decodedBytes": 603849
+            }
+          }
+        },
+        {
+          "kind": "responsive-check",
+          "wallMs": 11262,
+          "metrics": {
+            "fps": 34,
+            "frameP50Ms": 30,
+            "frameP95Ms": 33.3333333333333,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15565796,
+              "encodedBytes": 15562796,
+              "decodedBytes": 45476225
+            },
+            "website": {
+              "transferBytes": 192806,
+              "encodedBytes": 185006,
+              "decodedBytes": 606639
+            }
+          }
+        }
+      ],
+      "initialGameResources": [
+        {
+          "path": "/game/preview-config.js",
+          "transferBytes": 584,
+          "encodedBytes": 284,
+          "decodedBytes": 284,
+          "durationMs": 6
+        },
+        {
+          "path": "/game/index.js",
+          "transferBytes": 69448,
+          "encodedBytes": 69148,
+          "decodedBytes": 279815,
+          "durationMs": 13
+        },
+        {
+          "path": "/game/preview-bridge.js",
+          "transferBytes": 96140,
+          "encodedBytes": 95840,
+          "decodedBytes": 461098,
+          "durationMs": 16
+        },
+        {
+          "path": "/game/index.pck",
+          "transferBytes": 21000,
+          "encodedBytes": 20700,
+          "decodedBytes": 20700,
+          "durationMs": 135
+        },
+        {
+          "path": "/game/index.wasm",
+          "transferBytes": 10185694,
+          "encodedBytes": 10185394,
+          "decodedBytes": 39514754,
+          "durationMs": 1342
+        },
+        {
+          "path": "/game/index.audio.position.worklet.js",
+          "transferBytes": 1473,
+          "encodedBytes": 1173,
+          "decodedBytes": 2973,
+          "durationMs": 7
+        },
+        {
+          "path": "/game/index.audio.worklet.js",
+          "transferBytes": 2502,
+          "encodedBytes": 2202,
+          "decodedBytes": 7298,
+          "durationMs": 7
+        },
+        {
+          "path": "/api/preview/catalog",
+          "transferBytes": 891,
+          "encodedBytes": 591,
+          "decodedBytes": 1839,
+          "durationMs": 15
+        },
+        {
+          "path": "/api/preview/artwork/ground-r1.png",
+          "transferBytes": 3323174,
+          "encodedBytes": 3322874,
+          "decodedBytes": 3322874,
+          "durationMs": 38
+        },
+        {
+          "path": "/api/preview/artwork/tree-r1.png",
+          "transferBytes": 1864890,
+          "encodedBytes": 1864590,
+          "decodedBytes": 1864590,
+          "durationMs": 24
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "measuredOn": "2026-11-29T21:00:38.590Z",
+      "mode": "headless browser, actual WebGL renderer recorded",
+      "renderer": {
+        "renderer": "Apple GPU",
+        "vendor": "Apple Inc."
+      },
+      "checksPassed": 15,
+      "healthyErrors": [],
+      "expectedFaultInjectionErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "startups": [
+        {
+          "kind": "cold-new-context",
+          "wallMs": 11687,
+          "metrics": {
+            "fps": 60,
+            "frameP50Ms": 16.6666666666667,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15561821,
+              "encodedBytes": 15559421,
+              "decodedBytes": 45465954
+            },
+            "website": {
+              "transferBytes": 183135,
+              "encodedBytes": 179235,
+              "decodedBytes": 600815
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-1",
+          "wallMs": 11556,
+          "metrics": {
+            "fps": 60,
+            "frameP50Ms": 16.6666666666667,
+            "frameP95Ms": 19,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15396549,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 184665,
+              "encodedBytes": 180165,
+              "decodedBytes": 601745
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-2",
+          "wallMs": 11478,
+          "metrics": {
+            "fps": 60,
+            "frameP50Ms": 16.6666666666667,
+            "frameP95Ms": 19.3333333333333,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15396549,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 186195,
+              "encodedBytes": 181095,
+              "decodedBytes": 602675
+            }
+          }
+        },
+        {
+          "kind": "warm-reentry-3",
+          "wallMs": 11506,
+          "metrics": {
+            "fps": 60,
+            "frameP50Ms": 16.6666666666667,
+            "frameP95Ms": 18.0555555555556,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15396549,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 187725,
+              "encodedBytes": 182025,
+              "decodedBytes": 603605
+            }
+          }
+        },
+        {
+          "kind": "responsive-check",
+          "wallMs": 12369,
+          "metrics": {
+            "fps": 60,
+            "frameP50Ms": 16.6666666666667,
+            "frameP95Ms": 19.6666666666667,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 20451617,
+            "zoom": 12,
+            "treeRevision": 1,
+            "textureMaxDimension": 1254,
+            "groundWidthM": 14,
+            "treeWidthM": 3.59999990463257
+          },
+          "partialJsHeap": null,
+          "observedBytes": {
+            "game": {
+              "transferBytes": 15396549,
+              "encodedBytes": 15394149,
+              "decodedBytes": 44724757
+            },
+            "website": {
+              "transferBytes": 192315,
+              "encodedBytes": 184815,
+              "decodedBytes": 606395
+            }
+          }
+        }
+      ],
+      "initialGameResources": [
+        {
+          "path": "/game/preview-config.js",
+          "transferBytes": 584,
+          "encodedBytes": 284,
+          "decodedBytes": 284,
+          "durationMs": 2
+        },
+        {
+          "path": "/game/index.js",
+          "transferBytes": 69448,
+          "encodedBytes": 69148,
+          "decodedBytes": 279815,
+          "durationMs": 9
+        },
+        {
+          "path": "/game/preview-bridge.js",
+          "transferBytes": 96140,
+          "encodedBytes": 95840,
+          "decodedBytes": 461098,
+          "durationMs": 13
+        },
+        {
+          "path": "/game/index.pck",
+          "transferBytes": 21000,
+          "encodedBytes": 20700,
+          "decodedBytes": 20700,
+          "durationMs": 2
+        },
+        {
+          "path": "/game/index.wasm",
+          "transferBytes": 10185694,
+          "encodedBytes": 10185394,
+          "decodedBytes": 39514754,
+          "durationMs": 934
+        },
+        {
+          "path": "/api/preview/catalog",
+          "transferBytes": 891,
+          "encodedBytes": 591,
+          "decodedBytes": 1839,
+          "durationMs": 10
+        },
+        {
+          "path": "/api/preview/artwork/ground-r1.png",
+          "transferBytes": 3323174,
+          "encodedBytes": 3322874,
+          "decodedBytes": 3322874,
+          "durationMs": 36
+        },
+        {
+          "path": "/api/preview/artwork/tree-r1.png",
+          "transferBytes": 1864890,
+          "encodedBytes": 1864590,
+          "decodedBytes": 1864590,
+          "durationMs": 30
+        }
+      ]
+    }
+  ]
+}

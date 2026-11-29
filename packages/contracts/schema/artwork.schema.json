@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 2
+    },
+    "assetId": {
+      "type": "string",
+      "pattern": "^serrian\\.preview\\.[a-z0-9-]+$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "file": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\.png$"
+    },
+    "format": {
+      "type": "string",
+      "const": "png"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2048
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2048
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 33,
+          "maximum": 8388608
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "physical": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 32
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 32
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "u": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "u",
+        "v"
+      ],
+      "additionalProperties": false
+    },
+    "visualOffset": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -32,
+          "maximum": 32
+        },
+        "y": {
+          "type": "number",
+          "minimum": -32,
+          "maximum": 32
+        },
+        "z": {
+          "type": "number",
+          "minimum": -32,
+          "maximum": 32
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "renderingType": {
+      "type": "string",
+      "enum": [
+        "ground",
+        "cutout"
+      ]
+    },
+    "permittedOrientations": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "const": 0
+        }
+      ],
+      "items": false,
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "type": "string",
+          "const": "PREVIEW-001"
+        },
+        "status": {
+          "type": "string",
+          "const": "project-unlicensed-test-only"
+        },
+        "provenance": {
+          "type": "string",
+          "const": "ai-generated-original-test-art"
+        },
+        "promptRecord": {
+          "type": "string",
+          "const": "assets/source/preview-art-prompts.md"
+        }
+      },
+      "required": [
+        "recordId",
+        "status",
+        "provenance",
+        "promptRecord"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "assetId",
+    "revision",
+    "file",
+    "format",
+    "sha256",
+    "image",
+    "physical",
+    "anchor",
+    "visualOffset",
+    "renderingType",
+    "permittedOrientations",
+    "license"
+  ],
+  "additionalProperties": false
+}

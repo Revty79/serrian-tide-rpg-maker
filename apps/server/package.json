@@ -1,6 +1,6 @@
 {
   "name": "@serrian/server",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,5 +9,8 @@
     "start": "node --env-file-if-exists=.env.local dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "dependencies": { "@serrian/contracts": "0.0.0", "ws": "8.23.1" }
+  "dependencies": {
+    "@serrian/contracts": "0.0.1",
+    "ws": "8.23.1"
+  }
 }

@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "noEmit": true },
+  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "noEmit": true, "lib": ["ES2022", "DOM", "DOM.Iterable"] },
   "include": ["tests/**/*.ts", "scripts/**/*.ts", "apps/server/src/**/*.ts", "packages/*/src/**/*.ts"]
 }

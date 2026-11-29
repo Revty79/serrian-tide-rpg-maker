@@ -2,39 +2,41 @@
 
 As of V0.0.0, 2026-11-29. These are explicit next-review inputs, not capability
 claims or permission to expand scope.
-Updated for Architectural Supplement 001. Hybrid direction is approved; the
-camera, rendering technique, combined visual demonstration and next build are not.
+Updated through V0.0.1. Foundation/supplement and V0.0.1 implementation are
+authorized; final camera/visual acceptance and V0.0.2 are not. Prototype rendering
+choices and current browser evidence are separate from owner acceptance.
 
 | ID | Risk / dependency | Present evidence and next resolution |
 | --- | --- | --- |
-| R-01 | Browser WASM/WebGL2 startup, memory and context loss on low-end devices | Headless scene proof only; export/browser/profile gate in V0.0.1 |
+| R-01 | Browser WASM/WebGL2 startup, memory and context loss on low-end devices | Actual Web export/engine lifecycle tested; named browser measurements in V0.0.1 report. Low-end/context-loss/device coverage remains limited |
 | R-02 | ~4 GB RAM / integrated GPU target may be below practical browser needs | Aspirational; choose reference hardware and record runtime memory/frame time; dev-machine needs differ |
 | R-03 | Single-thread CPU limits vs multithread COOP/COEP integration costs | Single-thread baseline; measure before enabling threads |
-| R-04 | Safari/mobile rendering, audio, memory, focus and browser lifecycle | No implied pass; actual named OS/browser/device matrix required |
-| R-05 | Node ws and Godot protocol interoperability | TS probe tested; GDScript WebSocketPeer/JSON parity and embed bridge remain next-slice work |
+| R-04 | Safari/mobile rendering, audio, memory, focus and browser lifecycle | Windows Chrome/Edge/Firefox and supporting WebKit results recorded separately. Actual Safari/macOS/iOS/physical mobile remain unverified |
+| R-05 | Node ws and Godot protocol interoperability | Actual Web Godot/Node probe and bridge verified, including unsupported replies and bounded retries; native client/general game transport remain future work |
 | R-06 | Physics, server tick, prediction, reconciliation, latency and 13 participants | Undecided, unmeasured; no engine/client authority or claimed multiplayer capacity |
 | R-07 | Canon mechanics/content not supplied | Implementation blocked on separately reviewed specifications; do not infer rules |
 | R-08 | Modular clothing, race proportions and skeleton interoperability | No rig selected; orientation/scale/retarget proof and visual approval required |
 | R-09 | Expandable worlds, chunk sizes and template/campaign version compatibility | Separation designed; concrete schema and streaming budgets deferred |
 | R-10 | Identity, invitations, permissions and reconnect ticket security | No accounts/session state; current Origin restriction is not authentication; public exposure prohibited |
 | R-11 | DB SQL and container build execution unavailable on workstation | Docker/psql absent; run documented isolated checks before persistence work |
-| R-12 | Export-template availability and identical editor/export versions | Exact 4.7.2 pin and digests recorded; templates not installed, export not proven |
+| R-12 | Export-template availability and identical editor/export versions | Exact Standard 4.7.2 archive/template hashes verified, matching Web templates installed and exports exercised; bootstrap reproduces Windows tooling |
 | R-13 | Generated content, uploads and AI operations can cross trust/canon/privacy boundaries | Declarative reviewed content and same authorized intent pipeline proposed; policies require review |
 | R-14 | Backups, restore, storage/CDN, TLS, secrets and deployment topology | Deferred before real campaign data or external hosting; Dockerfiles are not deployment acceptance |
-| R-15 | Licensing of engine/export dependencies, source assets and future third-party content | Original primitive placeholder only; inventory/attribution and owner project license required before distribution |
+| R-15 | Licensing of engine/export dependencies, source assets and future third-party content | Original primitives plus three registered AI test PNGs with prompts/hashes/provenance; UNLICENSED project status retained; future distribution inventory/rights review outstanding |
 | R-16 | Toolchain security/support drift | Exact lockfile and dated verification; audit and review before upgrades; do not force incompatible peer dependencies |
-| R-17 | Configured remote is public and initially empty | Local checkpoint only; public origin verified as Revty79/serrian-tide-rpg-maker; no public push or remote CI performed |
-| R-18 | Owner acceptance remains pending | Technical checks do not grant visual/product or next-build approval |
+| R-17 | Public repository publication differs from app deployment | V0.0.1 explicitly authorizes checkpoint commit/push to established origin; record SHA/remote CI honestly. No public application deployment |
+| R-18 | Owner acceptance remains pending for this build | Foundation/supplement approved; V0.0.1 technical checks do not grant final visual/camera/product or V0.0.2 approval |
 | R-19 | Illustrated scenery and 3D characters may disagree in perspective under zoom/rotation | Fixed/restricted elevated view recommended, no free-rotation assumption; projection/angle/orientations/final camera require a visual demonstration and owner approval |
-| R-20 | Alpha edges, transparency sorting and depth/occlusion around buildings/vegetation | Investigate split art, masks or depth/geometry support in Compatibility Web; no technique chosen or proven |
+| R-20 | Alpha edges, transparency sorting and depth/occlusion around buildings/vegetation | Fixed-view alpha-scissor trees and a partial 3D overlap are prototype evidence only; soft edges, complex architecture and broader depth solution remain open |
 | R-21 | Baked illustration lighting, runtime character light, ground contact and shadows may disagree | Define/test a shared visual policy, including stairs/elevation, interiors and floor visibility; no natural-lighting claim from primitives |
 | R-22 | Detailed images can impose download/decoded/texture memory and overlapping-pixel costs | Measure art quality variants, chunk residency and simultaneous rigged characters on named browsers/integrated GPUs; hybrid does not establish 4 GB support |
 | R-23 | Logical footprints/anchors may drift with pixel resolution, transparent margins or art updates | Separate physical dimensions, placement anchors, visual offsets, orientation and quality metadata; test revisions/resolution changes and chunk seams |
-| R-24 | Present GLB-only asset manifest is insufficient for the unified catalog | Preserve its implemented subset; review schema evolution, format validation, package/dependency bounds and cross-language fixtures before PNG/WebP/glTF/animation loader claims |
+| R-24 | Preview catalog is smaller than the unified production design | GLB v1 + bounded PNG v2/provenance now work. WebP/glTF/animation/package/import/rig compatibility are still unimplemented; do not extrapolate from three images |
 | R-25 | Layered equipment and varied adult bodies can clip, expose hidden regions or break animations | Demonstrate rig/body/garment fit, coverage, mesh visibility, sockets and live swaps; exact profiles unresolved; appearance remains independent of progression/class |
 | R-26 | A new art revision could silently change collision/navigation or campaign history | Immutable visual/physical package dependencies and pinned references; runtime art-only update proof must preserve placement, physical behavior and state |
 | R-27 | Roadmap or partial visual proof could be mistaken for mass-production approval | All ten combined graphical criteria and final camera need recorded owner approval; full Creator Studio and mass assets remain gated |
 | R-28 | Late networking/persistence/security design could force visual prototypes to become client authority | Preserve early contracts/data ownership; review new commands, identity/permissions and state before dependent features, not only at V0.0.8/V0.1.0 |
+| R-29 | Browser differences can hide CSP/compression/close-timing defects or pause offscreen rendering | Corrected double gzip handling, queued reply/close race and Firefox Zod evaluation attempt; sticky viewport keeps WebKit visible during narrow-layout control use. Actual browser regression suite retains strict CSP and per-browser errors; background simulation remains unproven |
 
 No open choice is silently settled by a placeholder value. In particular, asset
 scale does not establish canonical body dimensions, the transport hello does not

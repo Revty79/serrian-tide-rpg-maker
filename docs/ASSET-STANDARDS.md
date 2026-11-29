@@ -1,9 +1,9 @@
 # Hybrid asset standards
 
-Architectural Supplement 001 governs this design. V0.0.0 records conventions;
-no new artwork, runtime loader, catalog service or character system is implemented.
-The existing original Godot primitives and small SVG favicon remain infrastructure
-placeholders, not approval of the illustrated environment or character pipeline.
+Architectural Supplement 001 governs this design. V0.0.0 established conventions;
+V0.0.1 adds a bounded runtime PNG preview and three original AI-generated test
+artifacts. The original primitive scene/favicon remain. No complete production
+catalog, character system or visual-pipeline approval is implied.
 
 ## Organization and supported catalog scope
 
@@ -19,11 +19,11 @@ types that belong in the same 3D environment:
 | Physical support | Lightweight terrain/elevation/walls/stairs/water/depth support and collision/navigation geometry or data, separate from visible artwork |
 
 GLB/glTF remains the portable 3D interchange direction; it is no longer the
-exclusive asset-catalog file family. The existing assetManifestSchema only accepts
-.glb and a limited kind enum. It remains an implemented foundation subset.
-Versioned schema extension, additional format validation, loader implementation
-and browser tests require a later authorized pass; this document does not make
-PNG/WebP/glTF/animation loading operational.
+exclusive asset-catalog file family. The legacy GLB schema v1 remains supported;
+assetManifestSchema now also accepts artwork schema v2 for the bounded PNG case.
+Catalog v1, strict provenance registration and runtime PNG validation are
+implemented for the preview. WebP/glTF/animation loading, general package support
+and the complete production catalog remain future work.
 
 Keep assets/source for editable illustration/model sources; assets/runtime for
 approved portable artifacts; assets/manifests for metadata/package references;
@@ -158,6 +158,23 @@ remain unresolved until measurement; hybrid art is not proof of 4 GB support.
    Initial hybrid direction approval is already recorded; final visual/camera
    approval is not. Use bounded test assets until that gate passes.
 
-No asset-production or Blender/Python automation is added by this supplement.
-The primitive foundation scene is preserved; V0.0.1 implementation remains gated
-on explicit V0.0.0 review and approval.
+## Implemented preview subset
+
+PREVIEW-001 registers ground-r1.png and green/autumn tree-r1/tree-r2.png with
+verbatim imagegen prompts and saved-byte hashes. The corresponding typed
+preview-provenance.json must match every catalog file/hash; missing or mismatched
+registration fails closed. These are project-UNLICENSED test outputs, not a
+third-party/public-domain pack or an approved production collection.
+
+scripts/artwork.mjs generates metadata from the actual files and changes only
+the active tree revision through its explicit revision command. The running
+server rereads the catalog; the preview's Reload active artwork applies it with
+no application rebuild. Both tree revisions must share physical/anchor/offset/
+orientation metadata. Current footprint: 3.6 m width, 4.4 m height, normalized
+trunk-base anchor (u=0.5, v=1242/1254), zero visual offset and yaw 0. The ground is
+14×12 m, center anchored. Original-detail and 512px quality textures share the
+same world dimensions. Browser tests compare actual reported mesh widths.
+
+No production asset authoring, Blender/Python export pipeline, character rigs,
+marketplace, importer or Creator Studio is added. The original foundation scene
+is preserved. V0.0.1 was authorized by its request; stop before V0.0.2.

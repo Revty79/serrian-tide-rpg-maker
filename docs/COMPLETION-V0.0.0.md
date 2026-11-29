@@ -1,5 +1,10 @@
 # V0.0.0 completion report
 
+Historical foundation receipt. The owner subsequently approved V0.0.0 and
+Supplement 001 in specifications/V0.0.1-REQUEST.md. Current implementation,
+browser evidence and checkpoint delivery are in COMPLETION-V0.0.1.md; this record
+retains its original timing and unverified-outcome meanings.
+
 Date: 2026-11-29. Status: **foundation implemented; ready for owner review**.
 V0.0.1 has not begun. This is a local independent project checkpoint, not a
 deployment, public release or owner acceptance receipt.
