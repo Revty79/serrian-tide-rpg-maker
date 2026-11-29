@@ -185,8 +185,9 @@ Executed evidence:
 | Check | Result |
 | --- | --- |
 | Reproduced foundation before extension | Original lint/types/10 tests/schema/build and headless Godot import/run passed |
-| Current source validation | ESLint, strict app/shared/tool/test types, 16/16 behavioral tests, schema drift, compiled server and production Next builds passed; clean publication-checkout receipt follows in final delivery |
+| Current source validation | Fresh isolated publication checkout: npm ci, full npm run validate (ESLint, strict app/shared/tool/test types, 16/16 behavioral tests, schema drift, compiled server and production Next builds) passed; tracked tree remained clean |
 | Engine/tooling | Official editor/template archive SHA-256 verified, selected Web release ZIP guarded, Windows bootstrap exercised, headless import/run and actual Web export passed |
+| Reproducible engine/security checks | Clean isolated checkout reused the verified editor/per-user templates through GODOT_BIN; Godot import/run and actual Web export passed; npm audit --omit=dev --audit-level=high found zero vulnerabilities |
 | Live production transport | Listener command lines verified actual Next standalone and compiled Node; smoke passed website/proxy/liveness/correlated WS with no gameplay capabilities |
 | Google Chrome 134.0.6998.166 | 15/15 checkpoint groups; zero healthy errors; cold 12.02s, four warm entries 3.76–3.95s, sampled 56 FPS |
 | Edge 158.0.4370.45 | 15/15; zero healthy errors; cold 12.31s, warm 3.76–3.95s, sampled 56 FPS |
@@ -227,6 +228,15 @@ Corrected failures and excluded receipts:
   retained only in ignored local storage. The final four-browser suite completed
   normally, restored the canonical three-asset catalog/provenance and removed its
   temporary copies. Bulk/failure evidence stays ignored.
+
+Final document integrity: all 26 local Markdown links resolve; ADR-001–046 and
+R-01–29 are unique/in order; the saved implementation request is byte-identical
+to the owner's attachment. All nine measured application/server artifact hashes
+still match the production browser evidence. Staging asserted the exact 80 task
+paths and excluded private/generated files; comparison against the local secret
+and credential-pattern checks passed without printing credentials. The final
+documentation receipt changes only the README and this ledger. Owned test
+services were stopped and reserved preview ports released.
 
 Delivery: [COMPLETION-V0.0.1.md](COMPLETION-V0.0.1.md),
 [WINDOWS-V0.0.1.md](WINDOWS-V0.0.1.md) and

@@ -99,11 +99,14 @@ texture resolution without changing physical dimensions. Escape returns focus to
 the website controls. See [exact Windows acceptance instructions](docs/WINDOWS-V0.0.1.md)
 and [the completion report](docs/COMPLETION-V0.0.1.md).
 
-For repeatable browser checks, install Playwright browsers if absent with
-`npx playwright install chromium firefox`, run both production services, then
-`npm run preview:test`. On Windows set `PREVIEW_BROWSER=msedge` in the process
-environment to test the installed Edge channel. Bulk reports/screenshots are
-ignored under `.local/evidence/v0.0.1`.
+For repeatable browser checks, install managed engines if absent with
+`npx playwright install chromium firefox webkit`, then run both production services.
+Set `$env:PREVIEW_BROWSER = 'chrome'` in PowerShell and run `npm run preview:test`
+for installed Google Chrome. Repeat with msedge, firefox and webkit; the default
+is managed Chromium. The final four-browser results are in
+[the performance report](docs/PERFORMANCE-V0.0.1.md). Windows WebKit does not prove
+actual Safari/macOS/iOS compatibility. Bulk reports/screenshots are ignored under
+`.local/evidence/v0.0.1`.
 
 ## Isolated development database
 
