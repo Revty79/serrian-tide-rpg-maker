@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@serrian/contracts": "0.0.4",
+    "@serrian/contracts": "0.0.5",
     "ws": "8.23.1"
   }
 }
