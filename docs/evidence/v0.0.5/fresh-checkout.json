@@ -1,0 +1,76 @@
+{
+  "milestone": "0.0.5",
+  "validatedSourceCommit": "4b131fd0675dc59f60ac7306d8d2000d18fa1d90",
+  "method": "Independent detached worktree from committed tracked files. No private environment/configuration, local build output or project caches copied. npm ci creates its own dependencies; pinned external Godot SDK and matching global templates are reused via GODOT_BIN.",
+  "initialFailedInstall": {
+    "sourceCommit": "142ff9cb92643ef09c488830f37093114678415c",
+    "error": "npm E404: stale @serrian/contracts@0.0.4 reference while workspace version was0.0.5",
+    "disposition": "Corrected both application references and lockfile. No external dependency/runtime logic change; failed install is not a pass."
+  },
+  "checks": {
+    "npmCi": "passed;390 packages installed",
+    "validate": {
+      "tests": 43,
+      "passed": 43,
+      "failed": 0,
+      "lint": true,
+      "strictTypes": true,
+      "schemaDriftCheck": true,
+      "productionBuild": true
+    },
+    "physicalRecipe": {
+      "chunks": 64,
+      "totalJsonArtifacts": 65,
+      "passed": true
+    },
+    "native": {
+      "physicalAssertions": 37,
+      "originalCharacterVariants": 2,
+      "modularFiles": 30,
+      "fitPlans": 16,
+      "anchorsPerBodyQuality": 7,
+      "passed": true
+    },
+    "webExport": true,
+    "productionAuditVulnerabilities": 0,
+    "trackedWorkingTreeClean": true
+  },
+  "toolchain": {
+    "node": "24.18.0",
+    "npm": "12.2.1",
+    "godot": "4.7.2.stable.official.ed1daf0bf"
+  },
+  "logs": [
+    {
+      "kind": "ci",
+      "path": ".local/v005-fresh-final-ci.log",
+      "sha256": "97c923514217ef07d198c4e969f23c205fb0c90210b1047ff44598a9fe92ef00"
+    },
+    {
+      "kind": "validation",
+      "path": ".local/v005-fresh-final-validation.log",
+      "sha256": "5f07c681642446ff4a63e5568975c4c04cdeedc5ce952875c9f18baa17a8a7f7"
+    },
+    {
+      "kind": "recipe",
+      "path": ".local/v005-fresh-final-recipe.log",
+      "sha256": "a125ec2be5c40fc8cc66742b8c17a96b4e2643fe50aca780320f53c9025e22d6"
+    },
+    {
+      "kind": "native",
+      "path": ".local/v005-fresh-final-native.log",
+      "sha256": "be60d82b7d6113205662013b64d24d73059beefe5d1927dce8d51e05236345c4"
+    },
+    {
+      "kind": "export",
+      "path": ".local/v005-fresh-final-export.log",
+      "sha256": "79eebaa3f6d6303bbc476f35fc88b62b14603d4767815c5ffd50e2a13192b577"
+    },
+    {
+      "kind": "audit",
+      "path": ".local/v005-fresh-final-audit.log",
+      "sha256": "6bf1428f41151b18d1fe822a2d1402d6477b743301d6e154ed2920c59819024a"
+    }
+  ],
+  "limits": "Clean build/import/export proof only. Actual browser/GPU/performance evidence is the separately fingerprinted measured B cohort. No database, original application, container, physical mobile, Safari, integrated-GPU or owner acceptance claim."
+}

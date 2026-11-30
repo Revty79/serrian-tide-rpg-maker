@@ -114,6 +114,7 @@ docs/evidence/v0.0.5/captures.json
 docs/evidence/v0.0.5/changed-files.txt
 docs/evidence/v0.0.5/clearing.png
 docs/evidence/v0.0.5/final-legacy-launch.json
+docs/evidence/v0.0.5/fresh-checkout.json
 docs/evidence/v0.0.5/input-reproduction.json
 docs/evidence/v0.0.5/interior.png
 docs/evidence/v0.0.5/measurements.json

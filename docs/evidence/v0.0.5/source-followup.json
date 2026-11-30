@@ -1,5 +1,10 @@
 {
-  "method": "Raw production-source fingerprints around the physical edge-case follow-up. Seven physical-specific production paths change, including physical validation/focus in the bridge; earlier scene logic and server logic remain unchanged. Separate artifact receipts identify both builds.",
+  "method": "Raw production-source fingerprints around the physical edge-case follow-up. Seven paths within this fingerprinted source set change, including physical validation/focus in the bridge; earlier scene logic and server logic remain unchanged. Separate artifact receipts identify both builds. Later package-reference metadata repair is recorded separately.",
+  "packagingCorrection": {
+    "paths": ["apps/server/package.json", "apps/web/package.json", "package-lock.json"],
+    "reason": "Fresh npm ci exposed internal contract references still pinned to0.0.4; align them to the actual tested0.0.5 workspace package without runtime logic or external dependency changes.",
+    "receipt": "fresh-checkout.json"
+  },
   "before": {
     "phase": "Initial complete browser cohort before reviewed edge-case follow-up",
     "recordedOn": "2026-11-30T08:15:14.399Z",

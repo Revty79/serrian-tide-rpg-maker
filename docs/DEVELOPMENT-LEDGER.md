@@ -44,6 +44,27 @@ build; native validation passed37 physical assertions, both original character
 variants,30 modular files,16 fit plans and seven anchors on both bodies/qualities.
 Web export used pinned Godot Standard4.7.2/Compatibility and matching templates.
 
+The first source checkpoint142ff9c failed independent `npm ci`: application
+manifests still pinned the internal contracts dependency to0.0.4 while the
+workspace package was0.0.5. Existing local symlinks had hidden the mismatch.
+Corrected both exact references and their lockfile records in4b131fd; no external
+dependency or runtime logic changed. Retained the failed install receipt and
+repeated the independent checkout checks rather than treating it as a pass.
+
+Corrected source4b131fd passed independent npmci(390 packages),43/43 plus lint/
+strict types/schema/production build,64-chunk exact recipe,37 native physical
+assertions and all prior native appearance checks, matching Web export and
+production audit0. The detached tracked tree remained clean; no private config/
+project caches were copied and no standing preview services or DB were started
+from that checkout; unit checks use their own isolated ephemeral test servers.
+Final browser evidence contains100 physical groups,344 full legacy groups in the
+separate preceding build and16 final legacy launches; healthy errors0. Six actual
+screenshots and a15.2s unedited canvas recording were inspected, including saved
+decode/play/seek and actual frames at3/6/10s. Startup traces/performance limits and
+asset preservation164/42PNG/32GLB are in the final reports. Owned preview services
+were stopped after capture; reserved ports released. Publication is a separate
+Git receipt, not deployment or owner acceptance.
+
 Actual browser results, artifact cohorts, startup investigation, captures and
 limits are recorded in COMPLETION-V0.0.5.md and PERFORMANCE-V0.0.5.md. Technical
 validation is distinct from the ten Pending owner graphical gates. Stop before

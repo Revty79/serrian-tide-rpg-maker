@@ -90,6 +90,16 @@ pre-fix minus/empty coercion defect. Earlier failed test expectations and the
 auto-recovery bug are described in the development ledger; failed receipts remain
 ignored and are not represented as passes.
 
+[Independent checkout receipt](evidence/v0.0.5/fresh-checkout.json) validates source
+commit `4b131fd0675dc59f60ac7306d8d2000d18fa1d90`: fresh `npm ci`,43/43 tests,
+lint/types/schema/build, exact physical recipe, native checks, Web export and
+zero-vulnerability production audit passed with a clean tracked working tree.
+The first install attempt exposed stale0.0.4 internal package references; both
+manifests and the lockfile were corrected to0.0.5 before this successful run.
+External dependencies and runtime logic were unchanged. No private configuration
+or project caches were copied. The pinned external SDK/matching templates were
+reused. Fresh build/export is separate from actual browser/GPU and owner proof.
+
 Final validation receipts and measured limitations are recorded in
 [PERFORMANCE-V0.0.5.md](PERFORMANCE-V0.0.5.md) and its linked machine-readable
 reports. Real screenshots and the short actual browser recording below are

@@ -21,8 +21,10 @@ console errors. Full earlier-route regressions on compiled A passed27 appearance
 Final build B additionally passed16 actual old-route launch/complete-validation/
 Escape-focus/teardown checks. These phases have separate artifact fingerprints:
 the physical follow-up intentionally changed the PCK, bridge, PCK-bound config,
-Next build identity and physical server module. Seven source-tree paths changed;
-existing legacy scene/server logic remained identical. Earlier physical A
+Next build identity and physical server module. Seven paths changed within the
+fingerprinted source set; a later clean-install correction aligned two internal
+package references and the lockfile to0.0.5 without changing runtime logic.
+Existing legacy scene/server logic remained identical. Earlier physical A
 measurements are superseded, not included in the final100. No claim that444
 feature groups used one unchanged build.
 
