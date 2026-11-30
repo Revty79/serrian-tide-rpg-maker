@@ -655,3 +655,18 @@ and Git reports neither modified. No model/hash-reference comparison was relaxed
 Both owner-request copies and all30 new staged model hashes match exactly. Secret
 patterns/ignored outputs/relative links/staged path assertions pass. Source and
 independent-checkout publication receipts follow next.
+
+### Independent source checkout receipt
+
+Source commit40f120b51cba906159ead3fcead3ed1654c3c899 passed a new detached worktree
+at.local/validation-v004: npmci, fullvalidate with38/38 tests/lint/types/schemas/
+production builds, pinned native scenes/old models/30modular files/16fit plans/
+seven animated anchors, Web export and production audit0 vulnerabilities. Source
+remained clean. No private configuration or authoring SDK was copied. Verified
+root Godot editor/global matching templates supplied only the build toolchain.
+Existing ESLint deprecation/support notice is recorded, with approved pins intact.
+
+Receipt-only prose is the final commit; runtime/data/evidence references remain
+unchanged. Source/tag publication and exact-head branch/tag CI are checked at
+handoff. PreserveV003tag735a841 and stop beforeV005 implementation, with all owner
+art/gameplay/camera/hardware and combined graphical gates still Pending.

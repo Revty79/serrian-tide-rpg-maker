@@ -163,3 +163,19 @@ All 30 new model hashes and both supplied request files match the staged bytes.
 Credential-pattern and ignored-artifact checks are clear; SDKs, private config,
 exports/caches and bulk diagnostics are excluded. Independent-checkout validation
 is recorded below after the source checkpoint.
+
+## Independent checkout receipt
+
+Validated source commit `40f120b51cba906159ead3fcead3ed1654c3c899` in the new detached
+worktree `.local/validation-v004`. `npm ci`, full `npm run validate` (38/38 tests,
+lint, strict types, schema drift and production builds), pinned Godot scene/model/
+fit/anchor checks and actual Web export passed. Production dependency audit found
+zero vulnerabilities. Tracked and untracked source remained clean. The verified
+editor/templates were reused as build tools; no private configuration or Blender/
+MPFB installation was needed by this checkout. The pre-existing ESLint support/
+deprecation notice remains; dependency pins were retained.
+
+The receipt commit changes completion/ledger prose only. Measured runtime/data
+source, visual files and artifact references are unchanged. `v0.0.4-review` marks
+the published technical checkpoint; remote identity and exact-head branch/tag CI
+are verified at delivery. V003 remains at735a841. No deployment or V005 work.
