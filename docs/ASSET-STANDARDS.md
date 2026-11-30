@@ -2,7 +2,8 @@
 
 Architectural Supplement 001 governs this design. V0.0.0 established conventions;
 V0.0.1 adds a bounded runtime PNG preview and three original AI-generated test
-artifacts. The original primitive scene/favicon remain. No complete production
+artifacts. V0.0.2 adds a reusable bounded environmental catalog and thirteen
+coordinated original test assets. The original primitive scene/favicon remain. No complete production
 catalog, character system or visual-pipeline approval is implied.
 
 ## Organization and supported catalog scope
@@ -20,10 +21,38 @@ types that belong in the same 3D environment:
 
 GLB/glTF remains the portable 3D interchange direction; it is no longer the
 exclusive asset-catalog file family. The legacy GLB schema v1 remains supported;
-assetManifestSchema now also accepts artwork schema v2 for the bounded PNG case.
+assetManifestSchema also accepts artwork v2 and environmental asset v3 for their
+bounded PNG cases.
 Catalog v1, strict provenance registration and runtime PNG validation are
 implemented for the preview. WebP/glTF/animation loading, general package support
 and the complete production catalog remain future work.
+
+V0.0.2 asset3 records category/display name, original source image metadata,
+prepared quality variants with independent filenames/hash/byte count/dimensions,
+physical visual extents/anchor/offset, rendering/transparency, yaw0 orientation,
+descriptive footprint, fixed Compatibility/elevated-camera profile and matching
+ENVIRONMENT-001 provenance. Catalog1 enforces unique identities/revisions/files
+and stable physical placement across art-only revisions. PNG remains the only
+implemented illustration format;8MiB/2048px bounds are enforced.
+
+Generated originals and technical1024px/384px PNG variants coexist under
+assets/runtime/environment; source/generation/preparation records are in
+assets/source/environment-art-prompts.md and assets/licenses/ENVIRONMENT-001.md.
+Sharp0.35.6/Lanczos3 preparation preserves originals and creates immutable
+versioned files. Source resolution and prepared dimensions are not world units.
+Hash-referenced chunk JSON retains LF bytes through the existing .gitattributes;
+checkout newline conversion must not invalidate its recorded SHA-256.
+The low-quality scene downloads smaller files directly, shares resident textures
+and preserves the same physical mesh/anchor transforms.
+
+Raw terrain edges are not pixel-perfect matches. The world-space mirrored/clamped
+and offset sampler handles edge discontinuities; repeating composition, blend
+softness and perceived seams remain browser/owner review concerns. Camera-facing
+cutout extents do not define full 3D building volumes or gameplay collisions.
+The registry is a bounded original-test-art package, not an unrestricted importer.
+New license/provenance families need review before third-party packages are used.
+See [the schema review](V0.0.2-SCHEMA-REVIEW.md) and
+[registration guide](WINDOWS-V0.0.2.md).
 
 Keep assets/source for editable illustration/model sources; assets/runtime for
 approved portable artifacts; assets/manifests for metadata/package references;
@@ -56,8 +85,9 @@ Future loaders must enforce approved origins/paths, resource type, dimensions,
 download/decoded-size limits, dependency bounds and hashes before use. GLB/glTF
 external dependencies must not escape approved package paths or fetch arbitrary
 hosts. No user-supplied scripts, executable Godot resources or unrestricted
-shaders. These are requirements for later implementation, not current protection
-claims for a nonexistent runtime loader.
+shaders. The bounded PNG loaders enforce their documented checks today; these
+broader requirements do not claim that GLB/glTF dependencies or arbitrary
+production packages can already be imported safely.
 
 ## Required metadata design
 
@@ -177,4 +207,5 @@ same world dimensions. Browser tests compare actual reported mesh widths.
 
 No production asset authoring, Blender/Python export pipeline, character rigs,
 marketplace, importer or Creator Studio is added. The original foundation scene
-is preserved. V0.0.1 was authorized by its request; stop before V0.0.2.
+is preserved. V0.0.2 adds only its separately authorized environmental subset
+described above; stop before V0.0.3 pending owner review and explicit approval.

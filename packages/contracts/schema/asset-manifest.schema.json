@@ -242,6 +242,350 @@
         "license"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 3
+        },
+        "assetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "ground",
+            "terrain-detail",
+            "tree",
+            "vegetation",
+            "natural",
+            "building",
+            "decoration"
+          ]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "format": {
+          "type": "string",
+          "const": "png"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "maxLength": 96,
+              "pattern": "^[a-z0-9-]+\\.png$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "image": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2048
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2048
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 33,
+                  "maximum": 8388608
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "bytes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "file",
+            "sha256",
+            "image"
+          ],
+          "additionalProperties": false
+        },
+        "variants": {
+          "minItems": 2,
+          "maxItems": 2,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "maxLength": 96,
+                "pattern": "^[a-z0-9-]+\\.png$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "image": {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2048
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2048
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 33,
+                    "maximum": 8388608
+                  }
+                },
+                "required": [
+                  "width",
+                  "height",
+                  "bytes"
+                ],
+                "additionalProperties": false
+              },
+              "quality": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "low"
+                ]
+              }
+            },
+            "required": [
+              "file",
+              "sha256",
+              "image",
+              "quality"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "physical": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 64
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "depth"
+          ],
+          "additionalProperties": false
+        },
+        "anchor": {
+          "type": "object",
+          "properties": {
+            "u": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "v": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "u",
+            "v"
+          ],
+          "additionalProperties": false
+        },
+        "visualOffset": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -16,
+              "maximum": 16
+            },
+            "y": {
+              "type": "number",
+              "minimum": -16,
+              "maximum": 16
+            },
+            "z": {
+              "type": "number",
+              "minimum": -16,
+              "maximum": 16
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "additionalProperties": false
+        },
+        "renderingType": {
+          "type": "string",
+          "enum": [
+            "terrain",
+            "cutout",
+            "overlay"
+          ]
+        },
+        "permittedOrientations": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "const": 0
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "footprint": {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "type": "string",
+              "enum": [
+                "rectangle",
+                "ellipse"
+              ]
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 64
+            },
+            "depth": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "shape",
+            "width",
+            "depth"
+          ],
+          "additionalProperties": false
+        },
+        "transparency": {
+          "type": "string",
+          "enum": [
+            "opaque",
+            "alpha-cutout",
+            "alpha-blend"
+          ]
+        },
+        "license": {
+          "type": "object",
+          "properties": {
+            "recordId": {
+              "type": "string",
+              "const": "ENVIRONMENT-001"
+            },
+            "status": {
+              "type": "string",
+              "const": "project-unlicensed-test-only"
+            },
+            "provenance": {
+              "type": "string",
+              "const": "ai-generated-original-test-art"
+            },
+            "promptRecord": {
+              "type": "string",
+              "const": "assets/source/environment-art-prompts.md"
+            }
+          },
+          "required": [
+            "recordId",
+            "status",
+            "provenance",
+            "promptRecord"
+          ],
+          "additionalProperties": false
+        },
+        "compatibility": {
+          "type": "object",
+          "properties": {
+            "renderer": {
+              "type": "string",
+              "const": "godot-compatibility"
+            },
+            "camera": {
+              "type": "string",
+              "const": "elevated-35-fixed"
+            },
+            "loaderVersion": {
+              "type": "string",
+              "const": "0.0.2"
+            }
+          },
+          "required": [
+            "renderer",
+            "camera",
+            "loaderVersion"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "assetId",
+        "revision",
+        "category",
+        "displayName",
+        "format",
+        "source",
+        "variants",
+        "physical",
+        "anchor",
+        "visualOffset",
+        "renderingType",
+        "permittedOrientations",
+        "footprint",
+        "transparency",
+        "license",
+        "compatibility"
+      ],
+      "additionalProperties": false
     }
   ]
 }

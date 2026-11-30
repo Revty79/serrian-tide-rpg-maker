@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.environment.clearing",
+  "chunkId": "serrian.environment.clearing:-1:-1",
+  "x": -1,
+  "z": -1,
+  "revision": 1,
+  "instances": [
+    {
+      "instanceId": "serrian.environment.clearing:-1:-1/cottage",
+      "asset": {
+        "assetId": "serrian.environment.cottage",
+        "revision": 1
+      },
+      "position": {
+        "x": -5,
+        "y": 0,
+        "z": -2
+      },
+      "scale": 1,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.environment.clearing:-1:-1/oak-west",
+      "asset": {
+        "assetId": "serrian.environment.oak",
+        "revision": 1
+      },
+      "position": {
+        "x": -10.5,
+        "y": 0,
+        "z": -6
+      },
+      "scale": 0.75,
+      "yaw": 0
+    }
+  ],
+  "geometry": []
+}

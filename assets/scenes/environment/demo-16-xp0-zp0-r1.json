@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.environment.clearing",
+  "chunkId": "serrian.environment.clearing:0:0",
+  "x": 0,
+  "z": 0,
+  "revision": 1,
+  "instances": [
+    {
+      "instanceId": "serrian.environment.clearing:0:0/fern-east",
+      "asset": {
+        "assetId": "serrian.environment.fern",
+        "revision": 1
+      },
+      "position": {
+        "x": 12,
+        "y": 0,
+        "z": 7
+      },
+      "scale": 0.8,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.environment.clearing:0:0/log-near",
+      "asset": {
+        "assetId": "serrian.environment.fallen-log",
+        "revision": 1
+      },
+      "position": {
+        "x": 10,
+        "y": 0,
+        "z": 10
+      },
+      "scale": 0.75,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+      "asset": {
+        "assetId": "serrian.environment.boulder",
+        "revision": 1
+      },
+      "position": {
+        "x": 15.8,
+        "y": 0,
+        "z": 3
+      },
+      "scale": 0.7,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.environment.clearing:0:0/flowers-east",
+      "asset": {
+        "assetId": "serrian.environment.flowers",
+        "revision": 1
+      },
+      "position": {
+        "x": 7,
+        "y": 0.015,
+        "z": 1
+      },
+      "scale": 0.8,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.environment.clearing:0:0/lantern",
+      "asset": {
+        "assetId": "serrian.environment.lantern",
+        "revision": 1
+      },
+      "position": {
+        "x": 4.5,
+        "y": 0,
+        "z": 0
+      },
+      "scale": 0.9,
+      "yaw": 0
+    }
+  ],
+  "geometry": [
+    {
+      "instanceId": "serrian.environment.clearing:0:0/plinth",
+      "position": {
+        "x": 0,
+        "y": 0.18,
+        "z": 1
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.36,
+        "z": 1.4
+      },
+      "color": "#8b9385"
+    },
+    {
+      "instanceId": "serrian.environment.clearing:0:0/marker",
+      "position": {
+        "x": 0,
+        "y": 0.8,
+        "z": 1
+      },
+      "size": {
+        "x": 0.35,
+        "y": 1.2,
+        "z": 0.35
+      },
+      "color": "#c1ac77"
+    }
+  ]
+}

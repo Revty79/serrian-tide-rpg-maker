@@ -1,10 +1,27 @@
 # Communication contracts
 
-Current application: **0.0.1**; game probe protocol: **0.0.0**; website bridge:
-**0.0.1**; PNG artwork schema: **2**; preview catalog schema: **1**. Source:
+Current application: **0.0.2**; game probe protocol: **0.0.0**; website bridge:
+**0.0.2**; retained preview PNG schema:**2**/catalog:**1**; environmental asset:
+**3**/catalog-world-chunk:**1**. Source:
 `packages/contracts/src/index.ts`; generated portable schemas: `schema/`; golden
 messages: `fixtures/handshake.json`. Both directions reject unknown properties.
 Neither TS nor JSON Schema is an authoritative rules implementation.
+
+V0.0.2 adds read-only /environment/catalog, /environment/world,
+/environment/chunks/<registered>.json and /environment/artwork/<registered>.png
+behind matching same-origin /api/environment proxies. Registered real paths stay
+inside this repo's assets. Source/variant PNGs and chunk JSON have verified hashes;
+chunk bytes survive the proxy unchanged. Metadata is no-store, immutable version
+images permit private1h caching. No server game capability or public write API.
+
+Bridge0.0.2 retains the original lifecycle/controls/probe and adds strict
+host.navigate (bounded X/Z), home and client.environment-metrics. Navigation is
+presentation only. Environment metrics distinguish logical image requests/decodes,
+cache estimates, chunk residency/transient additions/removals and a hash of actual
+rendered instance transforms/mesh extents. Resource Timing separately records
+observed transfer. A failed scene transaction retains the last validated view.
+The original /preview still uses its preserved art/catalog/scene behavior with
+the current shared bridge; old executable bridge versions are rejected explicitly.
 
 | Boundary | Current contract | Future boundary |
 | --- | --- | --- |
@@ -87,5 +104,6 @@ are independent of game wire schemas and accept no unrestricted world reader or
 arbitrary execution authority. See [the AI architecture](ARCHITECTURE.md).
 
 This is a future contract requirement, not an executable schema extension. The
-probe stays wire 0.0.0 with empty gameplay capabilities; bridge/catalog contracts,
-fixtures and current runtime behavior are unchanged.
+probe stays wire0.0.0 with empty gameplay capabilities. Supplement002 itself
+changes no executable contract; V0.0.2's separately authorized presentation/data
+extensions above add no AI or gameplay authority.

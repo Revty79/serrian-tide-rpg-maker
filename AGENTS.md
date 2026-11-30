@@ -2,14 +2,15 @@
 
 ## Authorized boundary
 
-- V0.0.0 and Supplement 001 are approved for V0.0.1. Implement the bounded browser
-  hybrid preview, runtime artwork and communication proof in the preserved request
-  docs/specifications/V0.0.1-REQUEST.md. Commit and push its reviewed checkpoint.
-  Stop before V0.0.2 until owner review and approval; no public deployment.
+- V0.0.2 environmental rendering/asset foundation is authorized in
+  docs/specifications/V0.0.2-REQUEST.md, from review baseline 9e14685 and newer
+  authorized work. Preserve V0.0.1 and Supplements 001/002; reproduce its checks
+  first. Commit/push the completed checkpoint; stop before V0.0.3. No deployment,
+  full editor, character systems, gameplay/persistence or AI implementation.
 - Architectural Supplement 002 authorizes AI roadmap/architecture planning only:
   V0.11.0 intelligent NPCs, V0.12.0 AI/hybrid GOD and V0.13.0 persistent living
   worlds. Introduce prerequisites in earlier reviewed milestones; detailed AI
-  subversions stay provisional. Do not implement AI during this documentation pass.
+  subversions stay provisional. Do not implement AI during graphical milestones.
 - Architectural Supplement 001 is the current owner-approved visual direction:
   fully animated customizable 3D characters in predominantly 2D illustrated
   environments with lightweight 3D support, within a 3D coordinate space. It
@@ -35,15 +36,15 @@
   Plan independent local/cloud providers, deterministic routine behavior,
   configurable limits/privacy/audit/failure and usable human-led play without AI.
 - Design one catalog for PNG/WebP artwork, GLB/glTF models, animations, materials,
-  textures and collision/navigation support. The current GLB-only manifest is an
-  implemented foundation subset, not the final hybrid catalog; do not claim
-  unsupported formats work. The V0.0.1 bounded image contract/loader must be
-  validated independently of the future complete production catalog.
+  textures and collision/navigation support. GLB1, preview PNG2 and environmental
+  asset3 are implemented bounded subsets, not the final unified production catalog;
+  do not claim unsupported formats/import/rig systems work. Hash-referenced JSON
+  must retain LF bytes across checkouts; preserve the existing .gitattributes.
 - Appearance is independent of mechanical progression. Support rigged base bodies
   and removable/layered equipment without invented character-class restrictions.
 - A fixed/restricted elevated camera with zoom is a recommendation, not a final
   specification. Do not assume free rotation or finalize projection/occlusion.
-- Only database operator scripts may use PostgreSQL in V0.0.0/V0.0.1. The server and
+- Only database operator scripts may use PostgreSQL through V0.0.2. The server and
   website have no database dependency or connection string.
 - Godot Standard 4.7.2 stable and exactly matching 4.7.2.stable export templates.
   Compatibility renderer, GDScript, single-thread Web preset. No .NET builds.
@@ -63,8 +64,8 @@
 - Run database commands only against the guarded dedicated local target. Never
   weaken the target guard just to make a check pass. Applied SQL is immutable.
 - Do not commit secrets, generated exports, downloads, DB volumes, bulk screenshots,
-  node_modules or .godot caches. The V0.0.1 delivery explicitly requests browser
-  screenshots: keep only its small reviewed report set in docs/evidence/v0.0.1;
+  node_modules or .godot caches. The V0.0.1/V0.0.2 deliveries request browser
+  screenshots: keep only their small reviewed report sets in docs/evidence/v0.0.x;
   bulk/failure/temporary evidence stays ignored in .local. Track Godot .gd.uid files.
 - Keep commits scoped, inspect staged files and diff, and record limitations.
 - No mass asset generation. Record provenance before adding external content.

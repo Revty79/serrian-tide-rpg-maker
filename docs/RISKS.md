@@ -2,8 +2,8 @@
 
 As of V0.0.0, 2026-11-29. These are explicit next-review inputs, not capability
 claims or permission to expand scope.
-Updated through V0.0.1. Foundation/supplement and V0.0.1 implementation are
-authorized; final camera/visual acceptance and V0.0.2 are not. Prototype rendering
+Updated through V0.0.2. Its implementation is authorized from9e14685 while
+final camera/visual/hardware/production-asset acceptance remains pending. Prototype rendering
 choices and current browser evidence are separate from owner acceptance.
 Supplement 002 adds future AI design requirements only; all AI runtime evidence
 and detailed implementation choices remain deferred to reviewed builds.
@@ -33,7 +33,7 @@ and detailed implementation choices remain deferred to reviewed builds.
 | R-21 | Baked illustration lighting, runtime character light, ground contact and shadows may disagree | Define/test a shared visual policy, including stairs/elevation, interiors and floor visibility; no natural-lighting claim from primitives |
 | R-22 | Detailed images can impose download/decoded/texture memory and overlapping-pixel costs | Measure art quality variants, chunk residency and simultaneous rigged characters on named browsers/integrated GPUs; hybrid does not establish 4 GB support |
 | R-23 | Logical footprints/anchors may drift with pixel resolution, transparent margins or art updates | Separate physical dimensions, placement anchors, visual offsets, orientation and quality metadata; test revisions/resolution changes and chunk seams |
-| R-24 | Preview catalog is smaller than the unified production design | GLB v1 + bounded PNG v2/provenance now work. WebP/glTF/animation/package/import/rig compatibility are still unimplemented; do not extrapolate from three images |
+| R-24 | Environmental catalog is smaller than the unified production design | GLB1/preview PNG2 preserved; environmental asset3, quality variants and bounded operator registration work. WebP/glTF/animation/production packages/import/rig compatibility remain future work |
 | R-25 | Layered equipment and varied adult bodies can clip, expose hidden regions or break animations | Demonstrate rig/body/garment fit, coverage, mesh visibility, sockets and live swaps; exact profiles unresolved; appearance remains independent of progression/class |
 | R-26 | A new art revision could silently change collision/navigation or campaign history | Immutable visual/physical package dependencies and pinned references; runtime art-only update proof must preserve placement, physical behavior and state |
 | R-27 | Roadmap or partial visual proof could be mistaken for mass-production approval | All ten combined graphical criteria and final camera need recorded owner approval; full Creator Studio and mass assets remain gated |
@@ -45,6 +45,12 @@ and detailed implementation choices remain deferred to reviewed builds.
 | R-33 | Unbounded inference cost/latency or outages can prevent human play | Configurable token/cost/rate/concurrency/time/compute limits, selective inference, bounded retries/cancellation and safe failure; demonstrate AI-disabled and unavailable-provider human-led play |
 | R-34 | Autonomous/hybrid GOD can exceed delegation or race human intervention | Explicit campaign-scoped revocable capabilities, human override/handoff and authoritative command arbitration/idempotency; exact V0.12.0 policies require review |
 | R-35 | Persistent simulation can duplicate events, overwhelm resources or cross campaign boundaries during catch-up | Deterministic routine behavior, bounded server jobs and campaign-isolated history; V0.13.0 must review pause/resume/offline/recovery/conflict policies and measure budgets; no simulation proof now |
+| R-36 | Generated terrain edges and mirrored patterns may remain perceptible | Raw opposite-edge mismatch is measured and disclosed; continuous world-space mirrored/clamped and offset sampling handles the jump, but actual seams/repetition/blend softness require browser and owner review |
+| R-37 | Quality/revision swaps and asynchronous chunk changes can amplify memory temporarily | Active/staging pin ownership,32 textures/96MiB estimate,64 JSON cache and49 active/98 transient chunk caps; preserve last valid scene on failure. Engine/browser counters remain partial |
+| R-38 | Missing chunks, inconsistent ownership or failed resources can cause holes/jumps | Canonical signed owner identities, chunk hashes/revisions, registered refs and transactional load/unload; missing neighbors are explicit, failed center/registered loads retain old view. Very large/elevated overhangs and huge-coordinate precision remain unverified |
+| R-39 | Tracking Next generated type references makes dev/build changes look like authored regressions |9e14685 changed only generated dev references; next-env is now ignored/untracked, typegen and strict route/app/build checks retained; exercise development/production transitions |
+| R-40 | Baked illustrated buildings are not full3D geometry or final lighting/occlusion | Camera-facing planes preserve image proportions, footprints are descriptive, basic supporting geometry remains separate; natural depth/interiors/complete physical behavior await V0.0.5 and owner approval |
+| R-41 | Detailed original/standard artwork and serial loads increase startup/download cost | Prepared384px variants avoid full-size downloads; shared resident resources and immutable image HTTP cache reduce repetition. Record actual cold/warm/quality/chunk tradeoffs versus V0.0.1 rather than infer low-end readiness |
 
 No open choice is silently settled by a placeholder value. In particular, asset
 scale does not establish canonical body dimensions, the transport hello does not

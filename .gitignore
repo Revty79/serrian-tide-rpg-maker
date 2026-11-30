@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .next/
+apps/web/next-env.d.ts
 out/
 coverage/
 *.tsbuildinfo
@@ -13,6 +14,10 @@ coverage/
 .playwright-mcp/
 apps/godot/.godot/
 assets/runtime/preview/preview-r3-*.png
+assets/runtime/environment/runtime-test-*.png
+assets/scenes/environment/demo-8-*.json
+assets/scenes/environment/demo-32-*.json
+assets/scenes/environment/chunk-*-r900*.json
 apps/web/public/game/*
 !apps/web/public/game/README.md
 *.log

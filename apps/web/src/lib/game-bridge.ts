@@ -1,4 +1,4 @@
-import { BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, previewCatalogSchema, serverHelloSchema } from "@serrian/contracts";
+import { BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, previewCatalogSchema, serverHelloSchema, environmentCatalogSchema, environmentWorldSchema, environmentChunkSchema, validateEnvironmentChunk, validateEnvironmentWorld } from "@serrian/contracts";
 
 type RuntimeEngine = { startGame(options: { canvas: HTMLCanvasElement; onProgress(current: number, total: number): void }): Promise<void> };
 type EngineType = { new(config: object): RuntimeEngine; getMissingFeatures(options: { threads: boolean }): string[] };
@@ -22,12 +22,23 @@ function fail(code: "ENGINE" | "GRAPHICS" | "BRIDGE", message: string) {
 runtime.SerrianPreview = {
   register(fn: (json: string) => void) { callback = fn; send({ type: "client.booted" }); },
   get_origin() { return location.origin; },
+  get_mode() { return new URLSearchParams(location.search).get("scene") === "environment" ? "environment" : "legacy"; },
+  get_initial_quality() { return new URLSearchParams(location.search).get("quality") === "low" ? "low" : "standard"; },
   new_request_id() { return crypto.randomUUID(); },
   validate_catalog(json: string) {
     try { return JSON.stringify(previewCatalogSchema.parse(JSON.parse(json))); } catch { return ""; }
   },
   validate_hello(json: string) {
     try { return serverHelloSchema.safeParse(JSON.parse(json)).success; } catch { return false; }
+  },
+  validate_environment_catalog(json: string) {
+    try { return JSON.stringify(environmentCatalogSchema.parse(JSON.parse(json))); } catch { return ""; }
+  },
+  validate_environment_world(json: string, catalog: string) {
+    try { return JSON.stringify(validateEnvironmentWorld(environmentCatalogSchema.parse(JSON.parse(catalog)), environmentWorldSchema.parse(JSON.parse(json)))); } catch { return ""; }
+  },
+  validate_environment_chunk(json: string, catalog: string, world: string) {
+    try { return JSON.stringify(validateEnvironmentChunk(environmentCatalogSchema.parse(JSON.parse(catalog)), environmentWorldSchema.parse(JSON.parse(world)), environmentChunkSchema.parse(JSON.parse(json)))); } catch { return ""; }
   },
   send(json: string) {
     try {

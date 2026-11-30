@@ -32,7 +32,7 @@ if (mode === "open") {
   child.unref();
 } else {
   const runs = mode === "check"
-    ? [["--headless", "--path", project, "--editor", "--import", "--quit"], ["--headless", "--path", project, "--quit-after", "2"]]
+    ? [["--headless", "--path", project, "--editor", "--import", "--quit"], ["--headless", "--path", project, "--quit-after", "2"], ["--headless", "--path", project, "res://scenes/environment.tscn", "--quit-after", "2"]]
     : mode === "export" ? [["--headless", "--path", project, "--export-release", "Web", resolve("apps/web/public/game/index.html")]] : [];
   if (runs.length === 0) throw new Error("Usage: godot.mjs check|open|export");
   mkdirSync(".local", { recursive: true });

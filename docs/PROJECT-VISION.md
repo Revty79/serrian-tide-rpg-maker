@@ -87,3 +87,9 @@ targets; actual cross-browser and hardware evidence remains a continuing gate.
 The AI supplement is preserved in
 [specifications/ARCHITECTURAL-SUPPLEMENT-002.md](specifications/ARCHITECTURAL-SUPPLEMENT-002.md);
 it does not supersede the current graphical review/authorization boundaries.
+The later [V0.0.2 request](specifications/V0.0.2-REQUEST.md) authorizes progression
+from9e14685 into the bounded environmental rendering/asset/chunk study and its
+checkpoint push. It preserves both supplements and excludes full editors,
+characters, gameplay/persistence, AI and public deployment. Stop after V0.0.2 for
+owner review; final graphical/camera/hardware/production-asset approval and V0.0.3
+authorization remain separate.

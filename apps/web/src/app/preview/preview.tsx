@@ -2,18 +2,22 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { APP_VERSION, BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, type HostMessage, type PreviewMetrics } from "@serrian/contracts";
+import { APP_VERSION, BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, type HostMessage, type PreviewMetrics, type EnvironmentMetrics } from "@serrian/contracts";
 
 type Phase = "idle" | "loading" | "ready" | "error";
 type Status = { state: "loading" | "ok" | "error"; message: string };
 type Action = Extract<HostMessage, { type: "host.command" }>["action"];
 
-export default function Preview() {
+export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "environment" }) {
+  const environmental = mode === "environment";
   const [phase, setPhase] = useState<Phase>("idle");
   const [instance, setInstance] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [metrics, setMetrics] = useState<PreviewMetrics | null>(null);
+  const [environmentMetrics, setEnvironmentMetrics] = useState<EnvironmentMetrics | null>(null);
+  const [qualityPreference, setQualityPreference] = useState<"standard" | "low">("standard");
+  const [launchQuality, setLaunchQuality] = useState<"standard" | "low">("standard");
   const [startupMs, setStartupMs] = useState<number | null>(null);
   const [artwork, setArtwork] = useState<Status | null>(null);
   const [server, setServer] = useState<Status | null>(null);
@@ -61,6 +65,7 @@ export default function Preview() {
           else setServer({ state: message.state, message: message.message });
           break;
         case "client.metrics": setMetrics(message.metrics); break;
+        case "client.environment-metrics": setEnvironmentMetrics(message.metrics); break;
         case "client.return-focus": exitButton.current?.focus(); break;
         case "client.error":
           setError(message.message);
@@ -89,7 +94,7 @@ export default function Preview() {
   async function launch() {
     if (currentId.current || launching.current) return;
     launching.current = true;
-    setError(""); setProgress(0); setMetrics(null); setStartupMs(null); setArtwork(null); setServer(null);
+    setError(""); setProgress(0); setMetrics(null); setEnvironmentMetrics(null); setStartupMs(null); setArtwork(null); setServer(null);
     setPhase("loading");
     startedAt.current = performance.now();
     try {
@@ -101,6 +106,7 @@ export default function Preview() {
       const response = await fetch("/game/index.html", { method: "HEAD", cache: "no-store", signal: AbortSignal.timeout(5000) });
       if (!response.ok) throw new Error("The environment export is missing. Build it with npm run godot:export, then retry.");
       const id = crypto.randomUUID();
+      setLaunchQuality(qualityPreference);
       currentId.current = id;
       setInstance(id);
     } catch (problem) {
@@ -111,28 +117,33 @@ export default function Preview() {
 
   const ready = phase === "ready";
   const artBusy = !ready || artwork?.state === "loading";
+  const readings = environmental ? environmentMetrics : metrics;
+  const navigate = (dx: number, dz: number) => {
+    if (currentId.current && environmentMetrics) post({ type: "host.navigate", bridgeVersion: BRIDGE_VERSION, instanceId: currentId.current, x: environmentMetrics.cameraX + dx, z: environmentMetrics.cameraZ + dz });
+  };
   return <main className="preview-page">
     <header className="masthead"><Link href="/" className="wordmark">SERRIAN TIDE <span>RPG MAKER</span></Link><Link className="back-link" href="/">Return to website</Link></header>
-    <div className="preview-heading"><div><p className="eyebrow">Hybrid environment study · V{APP_VERSION}</p><h1>Illustration, with depth.</h1><p>A small browser study of painted surroundings and three-dimensional objects.</p></div><span className={`preview-state state-${phase}`} data-testid="preview-state">{phase === "idle" ? "Ready to launch" : phase === "loading" ? "Loading environment" : phase === "ready" ? "Environment ready" : "Launch needs attention"}</span></div>
+    <div className="preview-heading"><div><p className="eyebrow">{environmental ? "Environmental rendering study" : "Original hybrid study"} · V{APP_VERSION}</p><h1>{environmental ? "A clearing, coming to life." : "Illustration, with depth."}</h1><p>{environmental ? "Follow the path through painted meadows, stone cottages and a changing landscape." : "A small browser study of painted surroundings and three-dimensional objects."}</p></div><span className={`preview-state state-${phase}`} data-testid="preview-state">{phase === "idle" ? "Ready to launch" : phase === "loading" ? "Loading environment" : phase === "ready" ? "Environment ready" : "Launch needs attention"}</span></div>
     <div className="preview-layout">
       <section className="preview-viewport" aria-label="Graphical environment">
-        {instance && <iframe ref={iframe} key={instance} src={`/game/index.html?instanceId=${instance}`} title="Serrian Tide hybrid environment" data-ready={ready ? "true" : undefined} tabIndex={0} allow="fullscreen" />}
+        {instance && <iframe ref={iframe} key={instance} src={`/game/index.html?instanceId=${instance}&scene=${mode}&quality=${launchQuality}`} title="Serrian Tide hybrid environment" data-ready={ready ? "true" : undefined} tabIndex={0} allow="fullscreen" />}
         {!ready && <div className="preview-overlay">
-          <p className="eyebrow">Illustrated garden · 3D space</p>
+          <p className="eyebrow">{environmental ? "Meadow clearing · environmental study" : "Illustrated garden · 3D space"}</p>
           <h2>{phase === "error" ? "Let’s get the environment ready." : phase === "loading" ? "Opening your environment…" : "Step into the study."}</h2>
-          {phase === "loading" ? <><progress aria-label="Environment download" max={1} value={progress} /><p>The browser is preparing the scene and checking its artwork.</p></> : phase === "error" ? <p role="alert">{error}</p> : <p>Painted terrain and trees surround a three-dimensional marker. Explore the proposed elevated view.</p>}
+          {phase === "loading" ? <><progress aria-label="Environment download" max={1} value={progress} /><p>The browser is preparing the scene and checking its artwork.</p></> : phase === "error" ? <p role="alert">{error}</p> : <p>{environmental ? "Explore illustrated buildings, vegetation and blended terrain from the proposed elevated view." : "Painted terrain and trees surround a three-dimensional marker. Explore the proposed elevated view."}</p>}
           <button ref={launchButton} className="primary-button" onClick={() => void launch()} disabled={phase === "loading"}>{phase === "error" ? "Retry environment" : "Launch environment"}</button>
         </div>}
       </section>
       <aside className="preview-controls" aria-label="Environment controls">
         <section><h2>View the scene</h2><p>Fixed elevated camera. Zoom changes the view; the world keeps its dimensions.</p>
           <div className="button-row"><button onClick={() => command("zoom-in")} disabled={!ready}>Zoom in</button><button onClick={() => command("zoom-out")} disabled={!ready}>Zoom out</button></div>
-          <p className="control-hint">Mouse wheel to zoom. Escape returns keyboard focus to these controls.</p>
+          {environmental && <><div className="button-row"><button disabled={artBusy} onClick={() => navigate(0,-4)}>Pan north</button><button disabled={artBusy} onClick={() => navigate(0,4)}>Pan south</button></div><div className="button-row"><button disabled={artBusy} onClick={() => navigate(-4,0)}>Pan west</button><button disabled={artBusy} onClick={() => navigate(4,0)}>Pan east</button></div><button disabled={artBusy} onClick={() => command("home")}>Return to clearing</button></>}
+          <p className="control-hint">{environmental ? "Pan with WASD/arrows or middle-mouse drag. Wheel to zoom. Escape returns keyboard focus." : "Mouse wheel to zoom. Escape returns keyboard focus to these controls."}</p>
         </section>
-        <section><h2>Artwork study</h2><p>Switch the tree illustration while keeping its physical placement.</p>
-          <div className="button-row"><button onClick={() => command("tree-r1")} disabled={artBusy}>Green tree</button><button onClick={() => command("tree-r2")} disabled={artBusy}>Autumn tree</button></div>
-          <button onClick={() => command("reload-artwork")} disabled={artBusy}>Reload active artwork</button>
-          <label className="quality-label">Texture quality<select disabled={artBusy} value={metrics?.textureMaxDimension && metrics.textureMaxDimension <= 512 ? "low" : "standard"} onChange={event => command(event.target.value === "low" ? "quality-low" : "quality-standard")}><option value="standard">Standard detail</option><option value="low">Lower memory</option></select></label>
+        <section><h2>Artwork study</h2><p>{environmental ? "Smaller prepared artwork keeps the same world-space size and placement." : "Switch the tree illustration while keeping its physical placement."}</p>
+          {!environmental && <div className="button-row"><button onClick={() => command("tree-r1")} disabled={artBusy}>Green tree</button><button onClick={() => command("tree-r2")} disabled={artBusy}>Autumn tree</button></div>}
+          <button onClick={() => command("reload-artwork")} disabled={artBusy}>{environmental ? "Reload environment" : "Reload active artwork"}</button>
+          <label className="quality-label">Texture quality<select disabled={environmental ? phase === "loading" || artwork?.state === "loading" : artBusy} value={environmental ? ready ? environmentMetrics?.quality ?? qualityPreference : qualityPreference : metrics?.textureMaxDimension && metrics.textureMaxDimension <= 512 ? "low" : "standard"} onChange={event => { const quality = event.target.value === "low" ? "low" : "standard"; setQualityPreference(quality); if (ready) command(quality === "low" ? "quality-low" : "quality-standard"); }}><option value="standard">Standard detail</option><option value="low">Lower memory</option></select></label>
           {artwork && <p className={`preview-feedback feedback-${artwork.state}`} role="status">{artwork.message}</p>}
         </section>
         <section><h2>Connection</h2><p className={`preview-feedback feedback-${server?.state ?? "loading"}`} role="status">{server?.message ?? "Connection is checked after launch."}</p><button disabled={!ready || server?.state === "loading"} onClick={() => command("probe")}>Retry connection</button></section>
@@ -141,12 +152,12 @@ export default function Preview() {
     </div>
     <details className="preview-diagnostics"><summary>Preview measurements</summary><div className="diagnostic-grid">
       <p>Startup <strong>{startupMs === null ? "—" : `${(startupMs / 1000).toFixed(2)} s`}</strong></p>
-      <p>Frame rate <strong>{metrics ? `${metrics.fps.toFixed(0)} FPS` : "—"}</strong></p>
-      <p>Frame time p50 / p95 <strong>{metrics ? `${metrics.frameP50Ms.toFixed(1)} / ${metrics.frameP95Ms.toFixed(1)} ms` : "—"}</strong></p>
-      <p>Engine static memory <strong>{metrics?.staticMemoryBytes ? `${(metrics.staticMemoryBytes / 1048576).toFixed(1)} MiB` : "Not reported"}</strong></p>
-      <p>Engine texture memory <strong>{metrics?.textureMemoryBytes ? `${(metrics.textureMemoryBytes / 1048576).toFixed(1)} MiB` : "Not reported"}</strong></p>
-      <p>Camera size / tree revision <strong>{metrics ? `${metrics.zoom.toFixed(1)} m / r${metrics.treeRevision}` : "—"}</strong></p>
+      <p>Frame rate <strong>{readings ? `${readings.fps.toFixed(0)} FPS` : "—"}</strong></p>
+      <p>Frame time p50 / p95 <strong>{readings ? `${readings.frameP50Ms.toFixed(1)} / ${readings.frameP95Ms.toFixed(1)} ms` : "—"}</strong></p>
+      <p>Engine static memory <strong>{readings?.staticMemoryBytes ? `${(readings.staticMemoryBytes / 1048576).toFixed(1)} MiB` : "Not reported"}</strong></p>
+      <p>Engine texture memory <strong>{readings?.textureMemoryBytes ? `${(readings.textureMemoryBytes / 1048576).toFixed(1)} MiB` : "Not reported"}</strong></p>
+      {environmental ? <><p>Camera / world <strong>{environmentMetrics ? `${environmentMetrics.cameraX.toFixed(1)}, ${environmentMetrics.cameraZ.toFixed(1)} m · r${environmentMetrics.worldRevision}` : "—"}</strong></p><p>Resident chunks / instances <strong>{environmentMetrics ? `${environmentMetrics.loadedChunks} / ${environmentMetrics.loadedInstances} · ${environmentMetrics.chunkSizeM} m chunks` : "—"}</strong></p><p>Asset cache / hits <strong>{environmentMetrics ? `${environmentMetrics.cacheEntries} · ${(environmentMetrics.cacheBytes/1048576).toFixed(1)} MiB estimate · ${environmentMetrics.cacheHits} hits` : "—"}</strong></p><p>Image requests / decodes <strong>{environmentMetrics ? `${environmentMetrics.downloads} / ${environmentMetrics.decodes}` : "—"}</strong></p><p>Chunk additions / removals <strong>{environmentMetrics ? `${environmentMetrics.addedChunks} / ${environmentMetrics.removedChunks}` : "—"}</strong></p><p>Last landscape load <strong>{environmentMetrics ? `${environmentMetrics.lastLoadMs.toFixed(0)} ms` : "—"}</strong></p></> : <p>Camera size / tree revision <strong>{metrics ? `${metrics.zoom.toFixed(1)} m / r${metrics.treeRevision}` : "—"}</strong></p>}
     </div><p>Engine counters are partial observations, not total browser or GPU memory. This scene does not establish low-end hardware support.</p></details>
-    <p className="preview-footnote">V0.0.1 technical preview. Original AI-generated test artwork; camera and visual execution await owner review. Character animation and gameplay arrive in later builds.</p>
+    <p className="preview-footnote">{environmental ? "V0.0.2 environmental study." : "Preserved V0.0.1 reference study."} Original AI-generated test artwork; camera and visual execution await owner review. Character animation and gameplay arrive in later builds. {environmental && <Link href="/preview">Open original study</Link>}</p>
   </main>;
 }

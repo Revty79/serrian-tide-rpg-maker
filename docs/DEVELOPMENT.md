@@ -40,6 +40,12 @@ optional website health-proxy endpoint returns 503 when the game server is absen
 | `npm run godot:bootstrap` | Windows editor/template download and matching SHA-256 verification; ignored tooling only |
 | `npm run artwork:revision -- 1` / `-- 2` | Explicit local catalog pointer update, visible through Reload active artwork without app rebuild |
 | `npm run preview:test` | Actual Playwright WebGL/Godot/lifecycle/bridge/resource/camera/runtime-art tests and scoped performance observations |
+| `npm run environment:check` | Actual environmental catalog/provenance/source/quality PNG/world/chunk integrity, read-only and no DB |
+| `npm run environment:prepare -- definition.json` | Prepare immutable standard/low PNG files and a bounded operator package from a registered-source definition |
+| `npm run environment:register -- package.json` | Trusted local catalog/provenance publication; no HTTP upload/write endpoint |
+| `npm run environment:scene -- chunk.json` | Validate/publish a new independent chunk revision and world index |
+| `npm run environment:demo -- 8` / `16` / `32` | Explicitly select the bounded chunk experiment data; restore canonical16m before source checkpoint |
+| `npm run environment:test` | Real browser scene/terrain/chunk/cache/quality/runtime registration/recovery/lifecycle measurements; temporarily mutates fixture data |
 | `npm run db:check` / `db:migrate` | Dedicated DB identity/read check / explicit guarded SQL writes |
 | `npm audit --omit=dev --audit-level=high` | Dated runtime advisory check, not a blanket security guarantee |
 
@@ -69,6 +75,8 @@ request also asks for screenshots: only a small reviewed report set belongs in
 docs/evidence/v0.0.1; bulk/failure evidence stays ignored. Never select another
 Serrian Tide app repository. Remote CI, push and deployment are independent
 outcomes; record actual receipts. Public application deployment is not authorized.
+The later V0.0.2 request also explicitly authorizes its completed checkpoint push;
+preserve the9e14685 review baseline and both supplements. V0.0.3 remains gated.
 
 ## Containers
 
@@ -102,3 +110,30 @@ Use actual Google Chrome as a separate target, as requested by the owner. Resour
 fault injection is expected to log failures; report healthy errors separately.
 The browser suite restores its initial catalog bytes, and records exactly which
 renderer/quality/device context produced each measurement.
+
+## V0.0.2 review workflow
+
+Use [WINDOWS-V0.0.2.md](WINDOWS-V0.0.2.md) for launch, type generation, preparation,
+registration, independent chunk revisions and recovery. next-env.d.ts is generated
+and ignored, not hand-maintained. Full typegen/strict type/build checks remain.
+The new scene is /environment; /preview remains the original regression reference.
+
+Environment browser jobs must be sequential and must not overlap source/export/
+build edits, unit tests or another fixture-mutating suite. A new asset/instance/
+revision proof writes local metadata, compares unchanged application/server hashes,
+and restores exact original metadata in finally. Persistent recovery copies are
+under each ignored evidence directory for an interrupted process. Source-data
+checks operate only on this independent repository; no campaign DB is involved.
+
+Measure standard/reduced quality and8/16/32m neighborhoods explicitly; their
+resident areas differ. Warm performance entries precede Playwright fault routing,
+which disables HTTP caching. The low-cold comparison uses a new context later in
+the same browser process; OS/driver/compiled-code caches are not reset, so do not
+attribute all startup differences solely to art resolution. Image-request counts
+include HTTP-cache responses; Resource Timing gives observed wire transfer.
+
+Before production measurements, verify actual listener commands rather than
+terminal labels. Retain dev/interrupted/failed receipts as such, not final passes.
+Only the small reviewed V0.0.2 screenshots/measurements are source deliverables;
+keep bulk, failure, recovery and temporary package data ignored. Stop owned
+services after verification and stop development at V0.0.2 owner review.

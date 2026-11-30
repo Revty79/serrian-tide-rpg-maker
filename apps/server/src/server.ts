@@ -1,8 +1,10 @@
 import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { WebSocketServer } from "ws";
 import { APP_VERSION, PROTOCOL_VERSION, MAX_MESSAGE_BYTES, clientHelloSchema, healthSchema, serverHelloSchema } from "@serrian/contracts";
 import type { ServerConfig } from "./config.js";
 import { readPreviewArtwork, readPreviewCatalog } from "./artwork.js";
+import { readEnvironmentArtwork, readEnvironmentCatalog, readEnvironmentChunk, readEnvironmentWorld } from "./environment.js";
 
 export function createFoundationServer(config: ServerConfig) {
   const server = createServer((request, response) => {
@@ -31,6 +33,27 @@ export function createFoundationServer(config: ServerConfig) {
         } catch {
           response.writeHead(422, { "Content-Type": "application/json" });
           response.end(JSON.stringify({ error: "Preview artwork is missing or invalid. Check the local asset catalog." }));
+        }
+      })();
+      return;
+    }
+    if (request.method === "GET" && /^(?:\/environment\/(?:catalog|world)|\/environment\/artwork\/[a-z0-9-]+\.png|\/environment\/chunks\/[a-z0-9-]+\.json)$/.test(request.url ?? "")) {
+      void (async () => {
+        try {
+          const path = request.url!;
+          if (path.startsWith("/environment/artwork/")) {
+            const bytes = await readEnvironmentArtwork(path.split("/").at(-1)!);
+            response.writeHead(200, { "Content-Type": "image/png", "Content-Length": bytes.length, "ETag": `"${createHash("sha256").update(bytes).digest("hex")}"`, "Cache-Control": "private, max-age=3600, immutable" });
+            response.end(bytes);
+          } else {
+            const result = path === "/environment/catalog" ? await readEnvironmentCatalog() : path === "/environment/world" ? await readEnvironmentWorld() : await readEnvironmentChunk(path.split("/").at(-1)!);
+            const bytes = "chunk" in result ? result.bytes : Buffer.from(JSON.stringify(result));
+            response.writeHead(200, { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(bytes) });
+            response.end(bytes);
+          }
+        } catch {
+          response.writeHead(422, { "Content-Type": "application/json" });
+          response.end(JSON.stringify({ error: "Environment resource is missing or invalid. Check the registered package and scene, then retry." }));
         }
       })();
       return;

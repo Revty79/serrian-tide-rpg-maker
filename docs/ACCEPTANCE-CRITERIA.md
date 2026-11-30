@@ -3,7 +3,8 @@
 V0.0.0 and Supplement 001 were approved for V0.0.1. The foundation receipts below
 are historical, dated 2026-11-29. V0.0.1 is implemented for owner review; see its
 matrix below, COMPLETION-V0.0.1.md and DEVELOPMENT-LEDGER.md. Technical checks do
-not replace owner visual/camera acceptance or authorize V0.0.2.
+not replace owner visual/camera acceptance. The later V0.0.2 request authorizes
+its bounded environmental implementation from9e14685; stop before V0.0.3.
 
 ## V0.0.0 historical receipts
 
@@ -56,6 +57,25 @@ plan. Existing unavailable database/hardware outcomes remain unverified.
 
 The requested Git checkpoint push is authorized; public application deployment
 is excluded. Completion of this matrix stops at V0.0.1 owner review.
+
+## V0.0.2 implementation acceptance
+
+| Requirement | Implementation/evidence | Review state |
+| --- | --- | --- |
+| Applicable V0.0.1 regression checks | Original study and data retained; reproduced lint/types/16 tests/export/smoke and15 browser checkpoint groups on all four available engines before extension | Baseline passed; current regression receipts in V0.0.2 report |
+| Website and hybrid categories | /environment reuses the existing lifecycle/export; generic ground/detail/tree/vegetation/natural/building/decorative assets and declarative3D support | Technical scene; owner visual review pending |
+| Terrain repetition/transition | Four world-space sampled textures, mirrored/clamped repeats, offset variation, smooth material weights, mipmaps/filtering | Browser screenshots/inspection; raw source edges are not inherently seamless; artistic judgment pending |
+| Physical dimensions/anchors/quality | Asset visual extents/footprints and normalized anchors separate from1024/384px files; actual mesh/transform signature remains stable across quality/art-only revision | Browser assertions; final anchor/camera judgment pending |
+| Buildings and vegetation/camera | Baked front/right illustrations on fixed camera-facing planes, orthographic~35°/yaw0,8–18m zoom, pan/home/keyboard/drag | Owner perspective/ground-contact/depth review pending |
+| Multiple chunks/load/unload | Signed coordinates, independent chunk refs/revisions/hashes, owner identity and bounded nearby neighborhoods; retain unchanged nodes and release obsolete ones | Measured8/16/32m experiment; default remains a provisional study choice |
+| Runtime art registration/revision | Trusted prepare/register/scene CLI and explicit reload; new identity/instance and different image revision without modifying application/server artifacts | Browser hash/placement assertions; no importer/marketplace claim |
+| Invalid data/resource recovery | Strict schemas/real paths/provenance/hash/decoder checks; previous complete view retained on failed reload, initial failure tears down/retries; missing center/neighbor behavior explicit | Unit and browser fault cases; detailed receipts in report |
+| Caching, performance and lifecycle | Shared32-entry/96MiB estimated texture cache,64 JSON records, active49/transient98 chunk caps, HTTP image cache; timings/bytes/frames/partial memory, repeated entry/exit | Actual evidence only; Safari/physical mobile/4GB hardware remain unverified |
+| Exact owner instructions and future boundary | WINDOWS-V0.0.2.md, registration/recovery workflow, completion/performance reports and provisional V0.0.3 plan | Ready for owner review; no V0.0.3 approval implied |
+
+Full combined graphical acceptance below remains pending. This bounded technical
+slice does not implement characters, full collision/navigation/light/occlusion,
+production persistence/multiplayer, AI, full editors or deployment.
 
 ## First graphical acceptance demonstration — all pending
 

@@ -1,18 +1,20 @@
 # Architecture
 
-Status: V0.0.1 technical preview, for owner review. V0.0.0 and Supplement 001 are
-approved; decisions are numbered in DECISION-REGISTER.md. Stop before V0.0.2.
+Status: V0.0.2 environmental foundation, for owner review. Its preserved request
+authorizes progression from9e14685 and compatible later work; decisions are
+numbered in DECISION-REGISTER.md. Stop before V0.0.3. Camera/visual/hardware and
+production-asset acceptance remain separate.
 Architectural Supplement 001 governs the visual direction and early milestone
 sequence. Compatible component, authority and isolation decisions remain in force.
 Supplement 002 adds required future AI capabilities and the planning boundaries
-below. No AI runtime, provider connection, command schema or database change is
-implemented by this documentation update.
+below. Those AI requirements remain planning only; no AI runtime, provider
+connection, gameplay command or database change is implemented in V0.0.2.
 
 ```mermaid
 flowchart LR
   User[Browser user] --> Website[Next.js website]
   Website -->|same-origin iframe and strict lifecycle bridge| Godot[Godot Web client]
-  Website -->|HTTP health and read-only artwork proxy| Server[Independent Node game server]
+  Website -->|HTTP health and read-only artwork/world/chunk proxy| Server[Independent Node game server]
   Godot -->|bounded local WS compatibility probe| Server
   Server -. future authorized persistence .-> DB[(Dedicated PostgreSQL)]
   Operator[Local migration operator] -->|guarded infrastructure SQL now| DB
@@ -21,17 +23,21 @@ flowchart LR
   Contracts -->|bundled browser schema adapter| Godot
 ```
 
-Solid runtime connections exist in V0.0.0; dashed connections are future work.
+Solid runtime connections cover the current nonpersistent preview; dashed
+connections are future work.
 The operator is tooling, not a public endpoint. No website or Godot process
 receives database credentials. The game server currently has no DB connection.
 
 ## Components and dependency direction
 
-- `apps/web`: main navigation plus /preview lifecycle, focus, controls and partial
-  diagnostics. Proxies server liveness and validated read-only preview assets.
+- `apps/web`: main navigation, shared /environment and original /preview lifecycle,
+  focus, controls and partial diagnostics. Proxies server liveness and validated
+  read-only catalog, world/chunk data and artwork.
 - `apps/godot`: actual exported hybrid scene: illustrated ground/tree cutouts,
   original 3D support objects, restricted camera/zoom, runtime PNG loading and
-  one-shot server probe. Original foundation scene remains available in source.
+  one-shot server probe. A launcher selects the original study or generic
+  environmental scene from a bounded mode; all share one export/runtime per frame.
+  Original foundation scene remains available in source.
   Animated/customizable characters, intents and game rules are future work.
 - `apps/server`: HTTP + WS service independent of the Next.js lifecycle. Future
   modules separate transport, identity, authorization, session orchestration,
@@ -340,7 +346,8 @@ Owner approval of that demonstration is required before mass asset production or
 full Creator Studio development. V0.0.1 supplies an initial environment slice;
 its primitive 3D marker is not an animated/customizable character. See
 ACCEPTANCE-CRITERIA.md and MASTER-ROADMAP.md. Foundation approval authorized
-V0.0.1; this pass stops before V0.0.2.
+V0.0.1. The subsequent V0.0.2 request authorizes its environmental slice only;
+the current stop is before V0.0.3.
 
 ## V0.0.1 concrete implementation choices
 
@@ -381,3 +388,78 @@ V0.0.1; this pass stops before V0.0.2.
 Chrome, Edge, Firefox and WebKit-engine evidence is recorded individually in the
 V0.0.1 report; a Chromium pass does not stand in for Google Chrome or Safari.
 Actual Safari/macOS/iOS and low-end reference devices require separate validation.
+
+## V0.0.2 environmental foundation
+
+The [schema review](V0.0.2-SCHEMA-REVIEW.md) preceded implementation. Legacy GLB1
+and preview PNG2/catalog1 remain, including the three original images and /preview
+study. Environmental asset3/catalog1, world-index1, chunk1 and provenance records
+add this bounded case. App/bridge are0.0.2; the empty-capability game probe remains
+wire0.0.0. No gameplay, persistent campaign, AI, creator or public deployment.
+
+Generic assets have category/name, original PNG metadata, independent standard/low
+variant hashes/bytes/dimensions, metre-based visual dimensions, normalized anchor,
+visual offset, descriptive footprint, rendering/transparency/orientation, test
+provenance and compatibility. Declarative instances reference immutable asset
+ID/revision and world-space anchor/scale; no per-image scripts or executable
+resources. Four terrain references configure a shared, bounded blend profile.
+Server paths are registered safe basenames whose real paths stay inside assets;
+JSON/image limits precede parsing, and actual hashes/PNG dimensions are checked.
+
+The original generated images are preserved. Sharp0.35.6 prepares separate PNGs
+at at most1024px and384px using Lanczos3. The smaller files are fetched directly;
+there is no full-resolution download-and-resize step in this scene. Rendering
+uses mipmaps/linear filtering. Physical placement/mesh geometry live outside the
+variants and survive quality or art-only revision changes.
+
+Terrain uses continuous world X/Z coordinates, manual mirrored/clamped UVs and
+subtle offset/rotated samples, then smooth noise-varied dirt/stone/sand weights
+over grass. The raw generated opposite edges do not match exactly; the sampler
+addresses that discontinuity without altering originals. Mirroring/repetition,
+blend softness and quality still require visual judgment. This is a reusable
+four-material demonstration profile, not authored terrain painting or a full editor.
+
+The candidate camera retains orthographic projection, ~35° elevation, fixed yaw0
+and8–18m zoom. Data chooses the home target and initial18m framing, adjusted after
+the first view clipped roofs. Mouse wheel, website controls, WASD/arrows/Home and
+middle-mouse drag inspect the study within explicit bounds. New cutout planes
+are fixed facing the camera (pitch−35°, yaw0) to preserve baked image proportions;
+they never rotate freely. Their physical width/height describe visual-plane
+extents, not building wall/collision volumes; world-space footprint metadata is
+descriptive. Baked front/right roofs, lighting and preliminary depth remain
+limited illustrations. Full collision/navigation/light/occlusion is still V0.0.5.
+
+The world index and independently revised/hashed chunks are separate records.
+Chunk identity is world ID plus signed X/Z; logical instance identity is owner
+chunk plus local ID. The anchor's floor(x/size), floor(z/size) determines ownership
+even when artwork extends over an edge. Node transforms remain absolute world
+metres when neighborhoods change. The initial index covers128×128m; camera
+inspection bounds are narrower. Coordinate/schema/index caps are prototype
+resource limits, not permanent world dimensions or a floating-origin solution.
+
+Candidate8/16/32m chunks use nearby radii3/2/1, at most49/25/9 active chunks. They
+cover different resident areas and must be compared with that limitation. Only
+nearby chunk data is fetched; an additional64-entry JSON cache is bounded.
+Unchanged nodes/resources remain, additions are staged, then obsolete nodes are
+removed and the camera commits. At most98 active-plus-staged chunks can coexist.
+Missing neighbors are explicitly unavailable space; a missing center or failed
+registered load reports an error and retains the complete last validated view.
+Visibility for unusually large/elevated assets beyond this study's preload margin
+and huge-coordinate precision remain unverified.
+
+One engine owns an immutable-hash texture cache capped at32 entries and96MiB
+estimated RGBA+mipmap storage. Active/staging resources remain pinned until
+replacement succeeds; unreferenced entries can be evicted. Repeated instances
+share textures/materials/meshes. Immutable revision image responses permit a
+private one-hour browser cache; catalog/world/chunk metadata remains no-store.
+The engine's image-request counter includes browser-cache responses; Resource
+Timing measures observed transfer separately. Exit destroys the iframe/runtime;
+partial counters do not prove total browser/GPU/driver reclamation.
+
+Trusted operator commands prepare/register assets and publish new chunk revisions
+to the local data files, with provenance first and index/catalog publication last.
+No HTTP write/upload endpoint is added. The website's Reload environment reads
+updated validated data without rebuilding Godot/Next/server. See
+[WINDOWS-V0.0.2.md](WINDOWS-V0.0.2.md) for preparation, registration, backup/recovery
+and exact owner tests. Supplements001/002 and the full graphical approval gate
+remain in force.

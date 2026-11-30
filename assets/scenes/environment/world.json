@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.environment.clearing",
+  "revision": 1,
+  "catalogId": "serrian.environment.study",
+  "chunkSizeM": 16,
+  "inspectionBounds": {
+    "minX": -32,
+    "maxX": 32,
+    "minZ": -32,
+    "maxZ": 32
+  },
+  "inspectionInstanceId": "serrian.environment.clearing:0:0/boundary-rock",
+  "camera": {
+    "home": {
+      "x": 0,
+      "z": -1
+    },
+    "initialZoom": 18
+  },
+  "terrain": {
+    "layers": [
+      {
+        "assetId": "serrian.environment.grass",
+        "revision": 1
+      },
+      {
+        "assetId": "serrian.environment.dirt",
+        "revision": 1
+      },
+      {
+        "assetId": "serrian.environment.stone",
+        "revision": 1
+      },
+      {
+        "assetId": "serrian.environment.sand",
+        "revision": 1
+      }
+    ],
+    "tileMetres": 4,
+    "pathWidthMetres": 3,
+    "plazaRadiusMetres": 9,
+    "sandEdgeZ": 17
+  },
+  "chunks": [
+    {
+      "chunkId": "serrian.environment.clearing:-4:-4",
+      "x": -4,
+      "z": -4,
+      "revision": 1,
+      "file": "demo-16-xm4-zm4-r1.json",
+      "sha256": "8058a150852b3ee5d46f33e8bc3299ba9ed31e5f788c8213aa580a81007b7e89"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-4:-3",
+      "x": -4,
+      "z": -3,
+      "revision": 1,
+      "file": "demo-16-xm4-zm3-r1.json",
+      "sha256": "0d3d45295d037a2b915eeccbf5f76059fef9d1e0e2d8adb6c8118d696f3634ec"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-4:-2",
+      "x": -4,
+      "z": -2,
+      "revision": 1,
+      "file": "demo-16-xm4-zm2-r1.json",
+      "sha256": "cbd3d4547de74b2e48722dee7346088e0a8e445a85d807f593f9b23285d6c145"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-4:-1",
+      "x": -4,
+      "z": -1,
+      "revision": 1,
+      "file": "demo-16-xm4-zm1-r1.json",
+      "sha256": "0e2d167ef59b0594a489fbc4e08110dc9ed33fbd58e10f92388d40f0c0a2d2e7"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-4:0",
+      "x": -4,
+      "z": 0,
+      "revision": 1,
+      "file": "demo-16-xm4-zp0-r1.json",
+      "sha256": "8ff6c523ed8649e7b6d810b120f20fc4cb3d72bc2ba70cc68a08039d98d2e701"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-4:1",
+      "x": -4,
+      "z": 1,
+      "revision": 1,
+      "file": "demo-16-xm4-zp1-r1.json",
+      "sha256": "4fa17162ae6408c87906cd4a2a962f7d7ec6e539ee9bf3f4ef115d7b0d4654bd"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-4:2",
+      "x": -4,
+      "z": 2,
+      "revision": 1,
+      "file": "demo-16-xm4-zp2-r1.json",
+      "sha256": "afd7af814469cff034c0d13f09723664cabd99b5e3687e9c1a26e0a6e3e9a7e1"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-4:3",
+      "x": -4,
+      "z": 3,
+      "revision": 1,
+      "file": "demo-16-xm4-zp3-r1.json",
+      "sha256": "035ecab0add60012e0a6caa27283684e71caaef165d72a2752c91686dbc90314"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-3:-4",
+      "x": -3,
+      "z": -4,
+      "revision": 1,
+      "file": "demo-16-xm3-zm4-r1.json",
+      "sha256": "bb791518cc55c422025944fc958a9988633cfda38151f52b98ce6782ad111c90"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-3:-3",
+      "x": -3,
+      "z": -3,
+      "revision": 1,
+      "file": "demo-16-xm3-zm3-r1.json",
+      "sha256": "3138707b603e87f91d82a8c9d31fca48f1e9f695b2657222d321d967adde673e"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-3:-2",
+      "x": -3,
+      "z": -2,
+      "revision": 1,
+      "file": "demo-16-xm3-zm2-r1.json",
+      "sha256": "3778a8b57cf64d6a007f27e1f594d9f629b4e2e88b1fa69cfb4f875618c7e98c"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-3:-1",
+      "x": -3,
+      "z": -1,
+      "revision": 1,
+      "file": "demo-16-xm3-zm1-r1.json",
+      "sha256": "c4442890de5f3f35906be1cc4063652f88d5610c66242f915146fb0daea4e97d"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-3:0",
+      "x": -3,
+      "z": 0,
+      "revision": 1,
+      "file": "demo-16-xm3-zp0-r1.json",
+      "sha256": "88122be0b76593891e2116377ca4f9db4f958ad599643a257fd1d67cd5afbb0c"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-3:1",
+      "x": -3,
+      "z": 1,
+      "revision": 1,
+      "file": "demo-16-xm3-zp1-r1.json",
+      "sha256": "36d31571b883c4a671653e9d378ae06dc41e94880a8353d80fc5c85788eecfea"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-3:2",
+      "x": -3,
+      "z": 2,
+      "revision": 1,
+      "file": "demo-16-xm3-zp2-r1.json",
+      "sha256": "a36e5218650bc3325c19e4ac41142d8472e60a276d40a746d5edc837dd010516"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-3:3",
+      "x": -3,
+      "z": 3,
+      "revision": 1,
+      "file": "demo-16-xm3-zp3-r1.json",
+      "sha256": "736a24d6e4d4610b0b1d2e9268b464c9738d3bc06a80937a9c6d3b4a9720875f"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-2:-4",
+      "x": -2,
+      "z": -4,
+      "revision": 1,
+      "file": "demo-16-xm2-zm4-r1.json",
+      "sha256": "c1a9c0b926624ce3a1f7ca18e683f1217a740a58b0e22087fd7e1c7877d109b8"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-2:-3",
+      "x": -2,
+      "z": -3,
+      "revision": 1,
+      "file": "demo-16-xm2-zm3-r1.json",
+      "sha256": "d0735f631b8fc25984b752943667ced255e833a16baf163be2d8dca72074a4e4"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-2:-2",
+      "x": -2,
+      "z": -2,
+      "revision": 1,
+      "file": "demo-16-xm2-zm2-r1.json",
+      "sha256": "fb278432c9c7c169aa737efe5bb520aabe8e960dd45aed60ba70be1206f704ee"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-2:-1",
+      "x": -2,
+      "z": -1,
+      "revision": 1,
+      "file": "demo-16-xm2-zm1-r1.json",
+      "sha256": "5be7c39381dceca2fe83408d44e7eab555a2d0cd49c77a38986bdb400611b050"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-2:0",
+      "x": -2,
+      "z": 0,
+      "revision": 1,
+      "file": "demo-16-xm2-zp0-r1.json",
+      "sha256": "36d1e47b8722fd3cea24976d7457bf6e34432ecab107f34836c9e9faff0f1ded"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-2:1",
+      "x": -2,
+      "z": 1,
+      "revision": 1,
+      "file": "demo-16-xm2-zp1-r1.json",
+      "sha256": "ee73c7f97ed63f9d578e78371df3cecc917fbe9eb9d24d57ff9b2a4422153450"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-2:2",
+      "x": -2,
+      "z": 2,
+      "revision": 1,
+      "file": "demo-16-xm2-zp2-r1.json",
+      "sha256": "e4f369c88fba80d9e5c3e01f71913e73881e65f3f5eb77dab56fff566a0e86a5"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-2:3",
+      "x": -2,
+      "z": 3,
+      "revision": 1,
+      "file": "demo-16-xm2-zp3-r1.json",
+      "sha256": "18c0287571b9b6bdac3d49ea88fd107c660f00764b994d2b946614d216ac8fd0"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-1:-4",
+      "x": -1,
+      "z": -4,
+      "revision": 1,
+      "file": "demo-16-xm1-zm4-r1.json",
+      "sha256": "12dbb19b3af71a75a7e0f1b2c6d57869075729be47f7eb4fc48b0a32b4c6c616"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-1:-3",
+      "x": -1,
+      "z": -3,
+      "revision": 1,
+      "file": "demo-16-xm1-zm3-r1.json",
+      "sha256": "21140672630d6521f489a861b0c144f620b4c5b95d85b242ab6bc3d266589d0c"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-1:-2",
+      "x": -1,
+      "z": -2,
+      "revision": 1,
+      "file": "demo-16-xm1-zm2-r1.json",
+      "sha256": "f453117df3103b5ce72536bf0a3d0ef06bd807626748856b3d03bc5d3521b660"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-1:-1",
+      "x": -1,
+      "z": -1,
+      "revision": 1,
+      "file": "demo-16-xm1-zm1-r1.json",
+      "sha256": "64cc1e6ba7fa6aeecfda0ae1a2ba373e48197f7874fc3a46b719623567a8addb"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-1:0",
+      "x": -1,
+      "z": 0,
+      "revision": 1,
+      "file": "demo-16-xm1-zp0-r1.json",
+      "sha256": "68663caba63b802d2bade296a97192414bcfa4dad12190d596204beaaba26768"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-1:1",
+      "x": -1,
+      "z": 1,
+      "revision": 1,
+      "file": "demo-16-xm1-zp1-r1.json",
+      "sha256": "d370bbbf7f3c21959fd7d5220a5341fdd8b06b2867b100a982bb09fbc1d4fa65"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-1:2",
+      "x": -1,
+      "z": 2,
+      "revision": 1,
+      "file": "demo-16-xm1-zp2-r1.json",
+      "sha256": "5e62fb00123b15c3e4854e839242e77ac858358398115ab6db517a082f1b35af"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:-1:3",
+      "x": -1,
+      "z": 3,
+      "revision": 1,
+      "file": "demo-16-xm1-zp3-r1.json",
+      "sha256": "5ab13b73606ba0d6beffcdf40669f6b966b301d69d44345bd217159961105b79"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:0:-4",
+      "x": 0,
+      "z": -4,
+      "revision": 1,
+      "file": "demo-16-xp0-zm4-r1.json",
+      "sha256": "e44a7b10ec037fbc0ba87169a2568f168c8a5e291495421d8c14601c41a998b7"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:0:-3",
+      "x": 0,
+      "z": -3,
+      "revision": 1,
+      "file": "demo-16-xp0-zm3-r1.json",
+      "sha256": "dea0f7a3055a99c2facf628ad6b05bce955819f4490cd058d8c950b7aed7d619"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:0:-2",
+      "x": 0,
+      "z": -2,
+      "revision": 1,
+      "file": "demo-16-xp0-zm2-r1.json",
+      "sha256": "6ce5b4883dcda980503c8413e8d2d418ce077f14bf831742dff401009103991a"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:0:-1",
+      "x": 0,
+      "z": -1,
+      "revision": 1,
+      "file": "demo-16-xp0-zm1-r1.json",
+      "sha256": "20bf2ef7ca4fb8d0292c9507e359faf764a1fdf10365a4a32db2ceb28a9eb8b7"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:0:0",
+      "x": 0,
+      "z": 0,
+      "revision": 1,
+      "file": "demo-16-xp0-zp0-r1.json",
+      "sha256": "10099649d6b375af005ec1721a5a404105144e7431bb0c9784eb55a2f5c2dff8"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:0:1",
+      "x": 0,
+      "z": 1,
+      "revision": 1,
+      "file": "demo-16-xp0-zp1-r1.json",
+      "sha256": "ec7e6d9f71148d6a7fd5f68a3f20d885386eaf213891b51faf092ea142e47459"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:0:2",
+      "x": 0,
+      "z": 2,
+      "revision": 1,
+      "file": "demo-16-xp0-zp2-r1.json",
+      "sha256": "d24adc176a787ec966df88bb5ef8dde306dd21e0bf1a0f8afeb9af7a45a33780"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:0:3",
+      "x": 0,
+      "z": 3,
+      "revision": 1,
+      "file": "demo-16-xp0-zp3-r1.json",
+      "sha256": "9c69029a75a22d4c8c181e8e8ab9cff14fbec008bc1440a20422d4469ccbd386"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:1:-4",
+      "x": 1,
+      "z": -4,
+      "revision": 1,
+      "file": "demo-16-xp1-zm4-r1.json",
+      "sha256": "e685e917774d5e13b4862ae83ceb775602b2d56e2415bbc5359e8883bb09654d"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:1:-3",
+      "x": 1,
+      "z": -3,
+      "revision": 1,
+      "file": "demo-16-xp1-zm3-r1.json",
+      "sha256": "a9ffaa0f2ce2293cc2a86fb83ce2d3e29086499a589539031b812cc04d8738ec"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:1:-2",
+      "x": 1,
+      "z": -2,
+      "revision": 1,
+      "file": "demo-16-xp1-zm2-r1.json",
+      "sha256": "9c9593dacc31b150fdf725c54319e2b13871a593784dc2182d57e577d3127d09"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:1:-1",
+      "x": 1,
+      "z": -1,
+      "revision": 1,
+      "file": "demo-16-xp1-zm1-r1.json",
+      "sha256": "0dd67ecb6d9bb173ec197d603a9d91faa15e5a4acdd06095ec7730489fd8ed09"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:1:0",
+      "x": 1,
+      "z": 0,
+      "revision": 1,
+      "file": "demo-16-xp1-zp0-r1.json",
+      "sha256": "73fd9c2bf92b7e1d523259c380af36bf2402754f678e28ab6f25ee97962cac2b"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:1:1",
+      "x": 1,
+      "z": 1,
+      "revision": 1,
+      "file": "demo-16-xp1-zp1-r1.json",
+      "sha256": "f3e58ccbe5f82b19f54540160fa718067fda5a133758c62f1beb7d06a65e62dc"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:1:2",
+      "x": 1,
+      "z": 2,
+      "revision": 1,
+      "file": "demo-16-xp1-zp2-r1.json",
+      "sha256": "15f7d38b94790c56697043d0b8f9f3121a4127ed2bac50a20e16f671cb1c86ac"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:1:3",
+      "x": 1,
+      "z": 3,
+      "revision": 1,
+      "file": "demo-16-xp1-zp3-r1.json",
+      "sha256": "112a3204db9bddd531334909980d59ed406dba92620925517e995f10552ad725"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:2:-4",
+      "x": 2,
+      "z": -4,
+      "revision": 1,
+      "file": "demo-16-xp2-zm4-r1.json",
+      "sha256": "fb3e84f1076b03949c98362eb3ba21a9b19fc406f11878f9ec2fe5decf0d4faf"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:2:-3",
+      "x": 2,
+      "z": -3,
+      "revision": 1,
+      "file": "demo-16-xp2-zm3-r1.json",
+      "sha256": "f7885fd36ed31fbfa41989b3701347b9c2be1c1dae092dd99ac3e2adcb8466d9"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:2:-2",
+      "x": 2,
+      "z": -2,
+      "revision": 1,
+      "file": "demo-16-xp2-zm2-r1.json",
+      "sha256": "2668ac34c2caca6460df5258eea88bae4eb39c36f196da1e8566dc6f5a653316"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:2:-1",
+      "x": 2,
+      "z": -1,
+      "revision": 1,
+      "file": "demo-16-xp2-zm1-r1.json",
+      "sha256": "9a2c77da3b102e6071145a62fa208aeb392b720817a7ad3671e3c4dc81a7563f"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:2:0",
+      "x": 2,
+      "z": 0,
+      "revision": 1,
+      "file": "demo-16-xp2-zp0-r1.json",
+      "sha256": "4f2d3e29a2b1088a8327500515e7c182fca36a174af5a82722efec36cd090d70"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:2:1",
+      "x": 2,
+      "z": 1,
+      "revision": 1,
+      "file": "demo-16-xp2-zp1-r1.json",
+      "sha256": "98c224a8cd37c675fab8b2a08e2d5484871243e027026433537d3fb1d8587e6e"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:2:2",
+      "x": 2,
+      "z": 2,
+      "revision": 1,
+      "file": "demo-16-xp2-zp2-r1.json",
+      "sha256": "cc25f263eb6ab21ee07aecdd0b26a7002194a31af2324d826aea9f02d77e23fd"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:2:3",
+      "x": 2,
+      "z": 3,
+      "revision": 1,
+      "file": "demo-16-xp2-zp3-r1.json",
+      "sha256": "b0ac2bdc6bc481bfe20e600f58b450828c457ea94d013a8222c5e5e7e707e0f4"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:3:-4",
+      "x": 3,
+      "z": -4,
+      "revision": 1,
+      "file": "demo-16-xp3-zm4-r1.json",
+      "sha256": "9468f682cdfe1db44170d3307bd9c9543feacdf3d0b8e046924220a30e6eeaa2"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:3:-3",
+      "x": 3,
+      "z": -3,
+      "revision": 1,
+      "file": "demo-16-xp3-zm3-r1.json",
+      "sha256": "0933e12347ba430a6379d1312adf09b00f3a6b5f101fd4d87982bfeb0c0899aa"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:3:-2",
+      "x": 3,
+      "z": -2,
+      "revision": 1,
+      "file": "demo-16-xp3-zm2-r1.json",
+      "sha256": "f13e2129ae6bf2d52f8320499406cdf54d1bcaaefbc8cfb82998727499bb2a50"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:3:-1",
+      "x": 3,
+      "z": -1,
+      "revision": 1,
+      "file": "demo-16-xp3-zm1-r1.json",
+      "sha256": "8c7b9ef5da362e95b6c9d2fd00fd75a510c7c08af25f50ab64fe644d1e3c192d"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:3:0",
+      "x": 3,
+      "z": 0,
+      "revision": 1,
+      "file": "demo-16-xp3-zp0-r1.json",
+      "sha256": "e6abf6371853a0efcbad56fc665ee9772c75231ba33fef5407c2afea0a73b5ba"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:3:1",
+      "x": 3,
+      "z": 1,
+      "revision": 1,
+      "file": "demo-16-xp3-zp1-r1.json",
+      "sha256": "0321ffc83a14a1cf52943683fb314df8907ebf0e98931b63930f1354609d3853"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:3:2",
+      "x": 3,
+      "z": 2,
+      "revision": 1,
+      "file": "demo-16-xp3-zp2-r1.json",
+      "sha256": "db389ea401286c9c0cfa11c6ff9bb4c603aed8c8824ffe4ed308f190dd35185d"
+    },
+    {
+      "chunkId": "serrian.environment.clearing:3:3",
+      "x": 3,
+      "z": 3,
+      "revision": 1,
+      "file": "demo-16-xp3-zp3-r1.json",
+      "sha256": "5aebdb7d22f11c2efd54eaf06b88c25810af24a6fdefc57abecb015fafa1d307"
+    }
+  ]
+}

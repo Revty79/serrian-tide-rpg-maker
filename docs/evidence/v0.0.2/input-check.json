@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "milestone": "0.0.2",
+  "measuredOn": "2026-11-30T00:01:13.058Z",
+  "browser": "Google Chrome 134.0.6998.166",
+  "quality": "low",
+  "checks": [
+    "actual mouse wheel zoom in/out",
+    "actual middle-button drag changes both camera axes",
+    "focused Home restores scene-defined home",
+    "negative/positive Z chunk crossings preserve anchors, reuse images and restore placement signature",
+    "no page/console errors"
+  ],
+  "observed": {
+    "before": {
+      "cameraX": 0,
+      "cameraZ": -1,
+      "zoom": 18,
+      "placementHash": "46a09aadb817ec8e29e93c2190e9078a7b990a02180c30f794741a9692ac2460",
+      "inspection": {
+        "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+        "x": 15.8000001907349,
+        "y": 0,
+        "z": 3,
+        "width": 2.51999989032745,
+        "height": 1.81999990224838
+      },
+      "downloads": 13,
+      "decodes": 13
+    },
+    "zoomed": {
+      "cameraX": 0,
+      "cameraZ": -1,
+      "zoom": 17.5,
+      "placementHash": "46a09aadb817ec8e29e93c2190e9078a7b990a02180c30f794741a9692ac2460",
+      "inspection": {
+        "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+        "x": 15.8000001907349,
+        "y": 0,
+        "z": 3,
+        "width": 2.51999989032745,
+        "height": 1.81999990224838
+      },
+      "downloads": 13,
+      "decodes": 13
+    },
+    "dragged": {
+      "cameraX": -1.7427384853363,
+      "cameraZ": -2.73621249198914,
+      "zoom": 18,
+      "placementHash": "280951bec72d21d84c389c31a54558c5421e89dd85c513e3adcc7dfc5860a90e",
+      "inspection": {
+        "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+        "x": 15.8000001907349,
+        "y": 0,
+        "z": 3,
+        "width": 2.51999989032745,
+        "height": 1.81999990224838
+      },
+      "downloads": 13,
+      "decodes": 13
+    },
+    "zCrossings": [
+      {
+        "cameraZ": -16,
+        "loadedChunks": 25,
+        "addedChunks": 35,
+        "removedChunks": 10,
+        "decodes": 13,
+        "inspection": {
+          "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+          "x": 15.8000001907349,
+          "y": 0,
+          "z": 3,
+          "width": 2.51999989032745,
+          "height": 1.81999990224838
+        }
+      },
+      {
+        "cameraZ": 16,
+        "loadedChunks": 25,
+        "addedChunks": 45,
+        "removedChunks": 20,
+        "decodes": 13,
+        "inspection": {
+          "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+          "x": 15.8000001907349,
+          "y": 0,
+          "z": 3,
+          "width": 2.51999989032745,
+          "height": 1.81999990224838
+        }
+      },
+      {
+        "cameraZ": -1,
+        "loadedChunks": 25,
+        "addedChunks": 55,
+        "removedChunks": 30,
+        "decodes": 13,
+        "inspection": {
+          "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+          "x": 15.8000001907349,
+          "y": 0,
+          "z": 3,
+          "width": 2.51999989032745,
+          "height": 1.81999990224838
+        }
+      }
+    ],
+    "restored": {
+      "cameraX": 0,
+      "cameraZ": -1,
+      "zoom": 18,
+      "placementHash": "46a09aadb817ec8e29e93c2190e9078a7b990a02180c30f794741a9692ac2460",
+      "inspection": {
+        "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+        "x": 15.8000001907349,
+        "y": 0,
+        "z": 3,
+        "width": 2.51999989032745,
+        "height": 1.81999990224838
+      },
+      "downloads": 13,
+      "decodes": 13
+    }
+  },
+  "errors": [],
+  "method": "Supplementary headless browser input check after the performance cohort. Mouse wheel and middle-button drag are Playwright browser input; Z crossings use the validated presentation bridge. No physical device, native touch, owner acceptance or additional startup benchmark is inferred."
+}

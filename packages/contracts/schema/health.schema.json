@@ -8,7 +8,7 @@
     },
     "version": {
       "type": "string",
-      "const": "0.0.1"
+      "const": "0.0.2"
     },
     "protocolVersion": {
       "type": "string",

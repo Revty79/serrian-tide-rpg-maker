@@ -299,3 +299,116 @@ Local documentation checkpoint: `docs: adopt AI integration roadmap supplement
 002`. Prior V0.0.1 source publication and CI receipts retain their original
 meaning; this local supplement makes no new remote-CI claim. Stop for owner
 review at V0.0.1. Future AI builds and V0.0.2 require their own reviewed scope.
+
+## 2026-11-29 — V0.0.2 environmental rendering and asset foundation
+
+Authorization: [V0.0.2-REQUEST.md](specifications/V0.0.2-REQUEST.md), from the
+specified clean review baseline `9e14685a6d006f0356ff6a43a9513675418094d5`.
+Preserve the existing implementation and Supplements 001/002. The request
+authorizes a completed source checkpoint commit/push; it excludes public
+deployment and requires stopping before V0.0.3 pending owner review/approval.
+
+Implemented:
+
+1. Extended the existing website/embedded Godot lifecycle with `/environment`,
+   generic environmental definitions/instances and a scene selector. The original
+   `/preview`, PNG2/GLB1 contracts and artwork remain. App/bridge version is 0.0.2;
+   the nonprivileged probe wire remains 0.0.0. No gameplay authority is added.
+2. Added strict environmental asset3/catalog1, world-index1, chunk1 and provenance
+   contracts after the recorded schema review. Registered real-path, size, type,
+   hash, dimensions, references, ownership and quality checks are shared by the
+   read-only server/proxy, trusted operator tools and browser loader.
+3. Generated 13 original environmental illustrations and retained exact prompts,
+   sources, alpha/edge measurements and rights status. Prepared 26 independent
+   1024/384px variants with Sharp 0.35.6/Lanczos3, without changing originals.
+   Standard bodies total 23,955,809 bytes; reduced bodies total 3,347,978 bytes.
+4. Implemented continuous world-space four-material terrain, mirrored/clamped
+   sampling, subtle variation, smooth transitions, mipmaps/filtering, cutout/detail
+   rendering and basic 3D support. Orthographic ~35°/yaw 0 remains a candidate;
+   bounded pan/zoom/home and scene-defined framing support inspection.
+5. Added signed metre-based chunk ownership/revisions, incremental load/unload,
+   unchanged-node reuse, explicit missing space and retention of the last complete
+   environment on failed reload. Compared bounded 8/16/32m data; 16m is the
+   provisional default with 64 index records and 25 initially active chunks.
+   Caps: 49 active/98 staged-plus-active chunks, 64 JSON cache records and
+   32 textures/96MiB estimated RGBA+mips. These are study bounds, not final limits.
+6. Added prepare/register/scene tools. Browser tests register a new identity and
+   instance, then different image content at a new revision, after compilation.
+   Actual new downloads/decodes occur while selected application/server hashes
+   remain identical. Quality/art-only changes preserve actual mesh/anchor data.
+7. Removed generated next-env.d.ts from Git and ignored it, as required by installed
+   Next 16.4.6 documentation. Retained route typegen, both dev/production type
+   includes and strict checking. Exercised dev→production→dev without changing
+   tracked web configuration or weakening validation.
+8. Updated architecture, roadmap, asset standards, ADR-056–065, R-36–41 and
+   acceptance criteria; supplied completion/performance/Windows instructions and
+   a provisional V0.0.3 recommendation. AI milestones/prerequisites remain planning
+   only, with no AI provider, inference or simulation implementation.
+
+### V0.0.2 verification receipts
+
+| Check | Executed result |
+| --- | --- |
+| V0.0.1 reproduction before extension | Lint/types, 16 tests, schema/build, matching Godot import/run/export, HTTP/proxy/WS smoke and all four original 15-group browser suites passed |
+| Implementation validation | Full npm validate passed during implementation: lint, strict shared/app/tool/test types, 22 tests, schema drift, compiled server and production Next build; fresh-checkout publication receipt follows |
+| Engine | Exact Standard 4.7.2 import, original/environment headless scenes and matching-template Web export passed; browser rendering was checked separately |
+| Google Chrome 134.0.6998.166 | 22 environmental + 15 original-preview groups passed; zero healthy errors |
+| Microsoft Edge 158.0.4370.45 | 22 + 15 passed; zero healthy errors |
+| Firefox 159.0 | 22 + 15 passed; zero healthy errors; lower original-study frame samples retained in the report |
+| Windows Playwright WebKit 27.2 | 22 + 15 passed; zero healthy errors; supporting engine coverage, not actual Safari |
+| Independent runtime changes | New identity, instance and different image revision caused new downloads/decodes while all 10 selected application/server artifact hashes remained identical on all four engines |
+| Supplementary Chrome input | Actual browser wheel/middle-button drag, Home and signed Z crossings passed; anchors/image reuse and restored placement signature checked; zero errors |
+| Restored source data and live transport | Final environment:check validated 13 assets/all 39 PNGs/provenance and 64 canonical chunks; production HTTP/proxy/liveness/correlated WS smoke passed |
+| Evidence | Exact four-browser samples/hashes/methods, supplementary input receipt and five visually reviewed Edge/Chrome screenshots; bulk/failed/interrupted receipts excluded |
+| Documentation preservation | Saved request matches attachment bytes; ADR-001–065/R-01–41 unique/in order; AI architecture, full visual approval gate, original artwork/specifications and protected tooling/config remain intact |
+| Service teardown | Only verified owned compiled-server/Next-standalone processes stopped; reserved ports 3100/4100 released |
+
+See [PERFORMANCE-V0.0.2.md](PERFORMANCE-V0.0.2.md) for actual startup, frames,
+bytes, partial memory and 8/16/32m tradeoffs. Standard cold startup was about
+21–24 seconds; reduced entries were about 8 seconds in Chrome/Edge and 15–16 in
+Firefox/WebKit. The reduced entry runs later in a new context of the same browser
+process; OS/driver/code caches are not reset. Neither all timing improvement nor
+hardware readiness is attributed solely to image resolution. Current original
+study frame samples were also lower than the initial reproduction, particularly
+Firefox; no isolated cause is established by these short workstation runs.
+
+The source candidate is followed by a clean-checkout publication rehearsal and
+its executed receipt before the requested final checkpoint/tag push.
+
+Corrected failures and excluded development receipts:
+
+- The first framing clipped roofs. Scene-defined home/zoom and nearby tree
+  placement were adjusted after actual browser inspection; final camera/anchor
+  approval remains the owner's decision.
+- An early harness sent pan input while a reload was still busy because it read
+  the previous ready status. A monotonic completion acknowledgement corrected the
+  test sequence; no runtime input queue or weaker assertion was introduced.
+- Development watchers survived terminal Ctrl+C during an early production attempt.
+  Those measurements were excluded. Final jobs verify actual compiled Node and
+  Next standalone listener command lines, with per-run ignored PID receipts.
+- Firefox exposed schema construction before Zod's jitless configuration in a new
+  dependency module. A shared configured-Zod import establishes policy before
+  schema construction. Strict CSP remains; caught eval errors are not dismissed.
+- Cached images now recheck dimensions, source byte count and alpha policy.
+  The telemetry instance maximum was corrected to include 16 possible supporting
+  geometry nodes alongside 64 art instances per active chunk (3,920 total).
+- Interrupted runs left immutable r9001/r9002 test chunks. Subsequent suites correctly
+  refused to overwrite them. Canonical metadata was restored and both unregistered
+  files moved to ignored storage before restarting the final cohort. A harness
+  preflight now reports such leftovers before browser allocation. Failed,
+  interrupted and pre-fix receipts are excluded; tests retain recovery copies and
+  normally restore metadata/remove their own temporary resources in `finally`.
+- Some earlier Chrome 134 headless full-page captures omitted static page layers. Those
+  invalid screenshots are excluded. Curated Edge captures provide the complete
+  page evidence; the final Chrome clearing was also visually inspected and shows
+  the complete page/scene. Chrome's functional results are separately tested.
+
+Reports: [COMPLETION-V0.0.2.md](COMPLETION-V0.0.2.md),
+[PERFORMANCE-V0.0.2.md](PERFORMANCE-V0.0.2.md) and
+[WINDOWS-V0.0.2.md](WINDOWS-V0.0.2.md). Technical completion means readiness for
+owner review, not final graphical/camera/production-asset or hardware acceptance.
+Actual Safari/macOS/iOS, physical mobile/touch and the approximately 4GB integrated
+GPU target remain unverified. Docker/PostgreSQL/container execution remains
+unavailable; the guarded dedicated DB check failed without writes. No foreign
+Serrian Tide app/database, Atlas, canonical rules, characters, full editor,
+collision/navigation/light/occlusion, production sessions, AI or deployment work.

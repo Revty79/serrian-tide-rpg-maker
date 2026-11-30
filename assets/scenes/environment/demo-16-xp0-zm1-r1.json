@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.environment.clearing",
+  "chunkId": "serrian.environment.clearing:0:-1",
+  "x": 0,
+  "z": -1,
+  "revision": 1,
+  "instances": [
+    {
+      "instanceId": "serrian.environment.clearing:0:-1/workshop",
+      "asset": {
+        "assetId": "serrian.environment.workshop",
+        "revision": 1
+      },
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": -4
+      },
+      "scale": 1,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.environment.clearing:0:-1/oak-east",
+      "asset": {
+        "assetId": "serrian.environment.oak",
+        "revision": 1
+      },
+      "position": {
+        "x": 11,
+        "y": 0,
+        "z": -6.5
+      },
+      "scale": 0.73,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.environment.clearing:0:-1/bush-east",
+      "asset": {
+        "assetId": "serrian.environment.bush",
+        "revision": 1
+      },
+      "position": {
+        "x": 10,
+        "y": 0,
+        "z": -0.5
+      },
+      "scale": 0.8,
+      "yaw": 0
+    }
+  ],
+  "geometry": []
+}

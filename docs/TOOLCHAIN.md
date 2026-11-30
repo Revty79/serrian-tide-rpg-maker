@@ -60,3 +60,15 @@ Every export checks the engine version and the actual selected release-template
 bytes. SDK downloads, installed templates, browser engines and generated exports
 remain outside Git. This preset uses Godot's normal per-user versioned templates
 directory; custom/self-contained template-directory overrides are not implemented.
+
+V0.0.2 retains the engine/framework/Node/npm pins. Sharp **0.35.6**, already used
+by the pinned Next build, is now an exact direct development dependency for
+reproducible technical PNG variants. npm registry metadata was checked: Node
+>=20.9.0; compatible with pinned Node24.18.0. Built-in imagegen created original
+artwork; no provider SDK or runtime AI integration was added.
+
+The installed Next16.4.6 config/typescript and CLI/typegen documentation identifies
+next-env.d.ts as generated and recommends removing it from Git. V0.0.2 does so;
+development and production generate their own references, and typecheck still
+generates route declarations before strict tsc. This resolves9e14685's generated
+reference churn without deleting includes or bypassing build validation.

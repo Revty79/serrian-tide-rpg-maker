@@ -145,7 +145,7 @@ func _art_failure() -> void:
 	if not _scene_ready:
 		_send({"type": "client.error", "code": "ARTWORK", "message": "Artwork could not be validated. Check the server and preview assets, then retry."})
 
-func _http_get(path: String, limit: int) -> Dictionary:
+func _http_get(path: String, limit: int, revalidate: bool = true) -> Dictionary:
 	var http := HTTPRequest.new()
 	# Browser fetch already decompresses HTTP; do not decompress its bytes again.
 	http.accept_gzip = false
@@ -153,7 +153,7 @@ func _http_get(path: String, limit: int) -> Dictionary:
 	http.body_size_limit = limit
 	http.timeout = 12.0
 	add_child(http)
-	var error := http.request(_origin + path, ["Cache-Control: no-cache"])
+	var error := http.request(_origin + path, ["Cache-Control: no-cache"] if revalidate else [])
 	if error != OK:
 		http.queue_free()
 		return {}

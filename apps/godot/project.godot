@@ -3,8 +3,8 @@ config_version=5
 
 [application]
 config/name="Serrian Tide RPG Maker"
-config/version="0.0.1"
-run/main_scene="res://scenes/preview.tscn"
+config/version="0.0.2"
+run/main_scene="res://scenes/launch.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

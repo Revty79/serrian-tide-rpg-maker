@@ -1,4 +1,4 @@
-# Browser export and proposed integration
+# Browser export and implemented integration
 
 V0.0.0 established the project/preset. V0.0.1 implements the embedded client,
 strict lifecycle/control bridge, runtime PNG loading and direct bounded Godot
@@ -7,6 +7,9 @@ Supplement 001 revises V0.0.1 to a browser-based hybrid rendering environment:
 2D environmental artwork and 3D placeholders sharing 3D coordinates. The existing
 engine/template boundaries remain compatible. The subsequent V0.0.1 request
 authorized implementing that scope; the supplement alone did not.
+V0.0.2 retains that export/lifecycle and adds the data-driven environmental scene,
+runtime chunk/asset contracts, panning and prepared quality files. See
+[COMPLETION-V0.0.2.md](COMPLETION-V0.0.2.md) for current receipts/limits.
 
 ## Verified upstream constraints
 
@@ -33,7 +36,8 @@ never be silently combined.
    script parsing and short scene execution. It does not exercise a GPU/browser.
 4. Run `npm run godot:export`. The Web preset uses Compatibility, no extensions,
    no threads, no PWA, and exports to `apps/web/public/game/index.html`.
-5. A later approved pass must test the export over HTTP(S), never `file://`.
+5. Test the export over HTTP(S), never `file://`; named-browser proof is separate
+   from successful headless import/export.
 
 Templates are installed in Godot's normal per-user export_templates location;
 the engine selects its matching version directory. Downloads, templates,
@@ -50,11 +54,16 @@ the engine/canvas on exit. Keep React responsible for surrounding navigation and
 accessibility; keep Godot responsible for its rendering loop and gameplay input.
 
 The current path is /game/index.html with per-launch instance UUIDs, launched
-through /preview. Custom HTML, generated external preview-config.js and the
+through /environment or the preserved /preview. A bounded scene mode and initial
+quality preference select the scene; no arbitrary executable/resource path is
+accepted from the URL. Custom HTML, generated external preview-config.js and the
 bundled shared-schema preview-bridge.js use a scoped CSP without generic JS eval.
 Only WebAssembly compilation is allowed by wasm-unsafe-eval; Zod runs jitless.
 The iframe is destroyed on exit/error/navigation, and timeout/retry never creates
 two active frames. The script bridge keeps its Godot callback alive explicitly.
+Initial quality is frozen per launch URL, so live quality changes do not reload
+the iframe or create a second engine. Reduced quality can be selected before
+launch and fetches only its independently prepared smaller PNGs.
 
 Use a narrow `postMessage` bridge; validate exact origin, source window, envelope
 type, protocol and payload in both directions. Avoid `eval`, arbitrary engine
@@ -90,8 +99,9 @@ camera and zoom range; do not assume free rotation. Test transparency/edge quali
 ground contact/shadows, characters behind scenery, terrain seams, stairs/elevation
 and interior/floor visibility as their milestones arrive. Image dimensions and
 texture-quality changes must not alter world measurements, anchors or footprints.
-Prove independently revised runtime artwork can load without an application/export
-rebuild; the current GLB-only manifest is not a working hybrid loader.
+Independently revised PNG artwork loads without an application/export rebuild in
+the bounded V0.0.1/V0.0.2 studies. Preserve that proof as future model/animation
+families are added; the retained GLB manifest alone does not implement their loader.
 
 Exercise Google Chrome, Edge, Firefox and Safari on actual supported systems; confirm
 WebGL2 context, rendering, resize, keyboard focus, pointer lock release, audio

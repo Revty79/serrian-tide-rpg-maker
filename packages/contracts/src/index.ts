@@ -1,9 +1,8 @@
-import { z } from "zod";
+import { z } from "./configured-zod.js";
+import { environmentAssetSchema, environmentMetricsSchema } from "./environment.js";
+export * from "./environment.js";
 
-// Browser schemas must respect the preview CSP: never attempt JS code generation.
-z.config({ jitless: true });
-
-export const APP_VERSION = "0.0.1" as const;
+export const APP_VERSION = "0.0.2" as const;
 export const PROTOCOL_VERSION = "0.0.0" as const;
 export const MAX_MESSAGE_BYTES = 4096;
 
@@ -41,7 +40,7 @@ export const modelAssetManifestSchema = z.strictObject({
   licenseRecord: z.string().min(1),
 });
 
-export const BRIDGE_VERSION = "0.0.1" as const;
+export const BRIDGE_VERSION = "0.0.2" as const;
 export const MAX_ARTWORK_BYTES = 8 * 1024 * 1024;
 const finiteOffset = z.number().min(-32).max(32);
 export const artworkManifestSchema = z.strictObject({
@@ -61,7 +60,7 @@ export const artworkManifestSchema = z.strictObject({
 }).superRefine((asset, context) => {
   if ((asset.renderingType === "ground" && (asset.physical.depth <= 0 || asset.physical.height !== 0)) || (asset.renderingType === "cutout" && asset.physical.height <= 0)) context.addIssue({ code: "custom", message: "Invalid physical dimensions for rendering type" });
 });
-export const assetManifestSchema = z.discriminatedUnion("schemaVersion", [modelAssetManifestSchema, artworkManifestSchema]);
+export const assetManifestSchema = z.discriminatedUnion("schemaVersion", [modelAssetManifestSchema, artworkManifestSchema, environmentAssetSchema]);
 export const previewCatalogSchema = z.strictObject({
   schemaVersion: z.literal(1),
   catalogId: z.literal("serrian.preview.garden"),
@@ -89,7 +88,8 @@ export const previewProvenanceSchema = z.strictObject({
 const bridgeBase = { bridgeVersion: z.literal(BRIDGE_VERSION), instanceId: z.uuid() };
 export const hostMessageSchema = z.discriminatedUnion("type", [
   z.strictObject({ ...bridgeBase, type: z.literal("host.initialize") }),
-  z.strictObject({ ...bridgeBase, type: z.literal("host.command"), action: z.enum(["zoom-in", "zoom-out", "tree-r1", "tree-r2", "reload-artwork", "quality-standard", "quality-low", "probe", "focus", "exit"]) }),
+  z.strictObject({ ...bridgeBase, type: z.literal("host.command"), action: z.enum(["zoom-in", "zoom-out", "tree-r1", "tree-r2", "reload-artwork", "quality-standard", "quality-low", "probe", "focus", "home", "exit"]) }),
+  z.strictObject({ ...bridgeBase, type: z.literal("host.navigate"), x: z.number().min(-1000000).max(1000000), z: z.number().min(-1000000).max(1000000) }),
 ]);
 export const previewMetricsSchema = z.strictObject({
   fps: z.number().min(0).max(1000), frameP50Ms: z.number().min(0).max(60000), frameP95Ms: z.number().min(0).max(60000),
@@ -105,6 +105,7 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.strictObject({ ...bridgeBase, type: z.literal("client.error"), code: z.enum(["ENGINE", "GRAPHICS", "ARTWORK", "BRIDGE"]), message: z.string().min(1).max(240) }),
   z.strictObject({ ...bridgeBase, type: z.literal("client.status"), scope: z.enum(["artwork", "server"]), state: z.enum(["loading", "ok", "error"]), message: z.string().max(240) }),
   z.strictObject({ ...bridgeBase, type: z.literal("client.metrics"), metrics: previewMetricsSchema }),
+  z.strictObject({ ...bridgeBase, type: z.literal("client.environment-metrics"), metrics: environmentMetricsSchema }),
 ]);
 export type PreviewMetrics = z.infer<typeof previewMetricsSchema>;
 export type HostMessage = z.infer<typeof hostMessageSchema>;

@@ -1,6 +1,6 @@
 # Isolated local database and migrations
 
-V0.0.1 retains this exact isolated configuration and no application runtime DB
+V0.0.1/V0.0.2 retain this exact isolated configuration and no application runtime DB
 connection. Its request permits the nonpersistent graphical preview to proceed
 while Docker/PostgreSQL validation is unavailable. No migration or foreign
 database is needed for rendering, runtime artwork or the compatibility probe.
