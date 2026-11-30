@@ -1,5 +1,12 @@
 # Verified toolchain
 
+V0.0.3 retains all runtime pins and adds optional character authoring tools in
+toolchain.json: Blender4.5.17 LTS official portable archive (SHA256 checked by
+scripts/install-character-tools.ps1), MPFB2.0.18 at fixed commit
+d0a32e57a7f915cb2f2b95410e2117648c7bbb7e. SDKs/cache stay ignored; neither is a
+player/runtime dependency. GPL program tooling is separate from core CC0 source
+data/output; see CHARACTER-PIPELINE.md and assets/licenses/CHARACTER-001.md.
+
 Verified **2026-11-29**, using official sources plus live npm registry metadata.
 Exact direct versions live in package.json files; transitives are frozen by
 package-lock.json. `npm ci` is the reproducible installation command.

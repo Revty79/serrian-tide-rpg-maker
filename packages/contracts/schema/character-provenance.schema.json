@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "recordId": {
+      "type": "string",
+      "const": "CHARACTER-001"
+    },
+    "source": {
+      "type": "string",
+      "const": "MakeHuman/MPFB core CC0 data"
+    },
+    "upstreamCommit": {
+      "type": "string",
+      "const": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e"
+    },
+    "blender": {
+      "type": "string",
+      "const": "4.5.17 LTS"
+    },
+    "mpfb": {
+      "type": "string",
+      "const": "2.0.18"
+    },
+    "preparation": {
+      "type": "string",
+      "const": "scripts/prepare-character.py"
+    },
+    "artifacts": {
+      "minItems": 2,
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "maxLength": 96,
+            "pattern": "^[a-z0-9-]+\\.glb$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "file",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "recordId",
+    "source",
+    "upstreamCommit",
+    "blender",
+    "mpfb",
+    "preparation",
+    "artifacts"
+  ],
+  "additionalProperties": false
+}

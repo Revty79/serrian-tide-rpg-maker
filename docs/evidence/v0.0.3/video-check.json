@@ -1,0 +1,12 @@
+{
+  "bytes": 1942851,
+  "browser": "134.0.6998.166",
+  "reportedDurationSeconds": null,
+  "seekedSeconds": 5,
+  "width": 964,
+  "height": 723,
+  "decodedFrames": 37,
+  "droppedFrames": 2,
+  "readyState": 4,
+  "method": "Actual Chrome WebM decode/play then seek to5s; capture made after timed cohort. MediaRecorder may omit finite header duration."
+}

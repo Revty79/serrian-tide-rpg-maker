@@ -15,8 +15,8 @@ export default function Home() {
       <p className="eyebrow">A place for worlds to become adventures</p>
       <h1 id="hero-title">Your world.<br /><em>A shared adventure.</em></h1>
       <p className="intro">The freedom of tabletop roleplaying, brought into an interactive 3D world. Build the places you imagine. Experience them together.</p>
-      <Link className="primary-button preview-launch-link" href="/environment">Open graphical preview</Link>
-      <p className="notice">Explore our illustrated environmental study. Play and creation tools will arrive in later builds.</p>
+      <Link className="primary-button preview-launch-link" href="/character">Open graphical preview</Link>
+      <p className="notice">Walk a rigged 3D traveler through our illustrated environment. Campaign play and creation tools arrive in later builds.</p>
     </section>
     <section className="environments" aria-labelledby="environments-title">
       <div className="section-heading"><h2 id="environments-title">One world. Many ways to shape it.</h2><p>The environments planned for Serrian Tide RPG Maker.</p></div>

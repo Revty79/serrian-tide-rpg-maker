@@ -1,4 +1,4 @@
-import { BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, previewCatalogSchema, serverHelloSchema, environmentCatalogSchema, environmentWorldSchema, environmentChunkSchema, validateEnvironmentChunk, validateEnvironmentWorld } from "@serrian/contracts";
+import { BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, previewCatalogSchema, serverHelloSchema, environmentCatalogSchema, environmentWorldSchema, environmentChunkSchema, validateEnvironmentChunk, validateEnvironmentWorld, characterAssetSchema, characterVariantSchema, inspectCharacterDocument, matchCharacterDocument } from "@serrian/contracts";
 
 type RuntimeEngine = { startGame(options: { canvas: HTMLCanvasElement; onProgress(current: number, total: number): void }): Promise<void> };
 type EngineType = { new(config: object): RuntimeEngine; getMissingFeatures(options: { threads: boolean }): string[] };
@@ -9,6 +9,12 @@ const notice = document.getElementById("engine-notice")!;
 const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 let callback: ((json: string) => void) | undefined;
 let initialized = false;
+// One immutable-by-content metadata pair per iframe. Chunk bytes/references still
+// validate on every use; identical catalog/world schemas need not be rebuilt twice
+// per chunk. No campaign/private knowledge or cross-launch cache lives here.
+let environmentPair: { catalogText: string; worldText: string; catalog: ReturnType<typeof environmentCatalogSchema.parse>; world: ReturnType<typeof environmentWorldSchema.parse> } | undefined;
+let metadataPairParses = 0;
+let metadataPairHits = 0;
 
 function send(payload: object) {
   const parsed = clientMessageSchema.safeParse({ ...payload, bridgeVersion: BRIDGE_VERSION, instanceId });
@@ -22,7 +28,10 @@ function fail(code: "ENGINE" | "GRAPHICS" | "BRIDGE", message: string) {
 runtime.SerrianPreview = {
   register(fn: (json: string) => void) { callback = fn; send({ type: "client.booted" }); },
   get_origin() { return location.origin; },
-  get_mode() { return new URLSearchParams(location.search).get("scene") === "environment" ? "environment" : "legacy"; },
+  get_mode() { const mode = new URLSearchParams(location.search).get("scene"); return mode === "character" || mode === "environment" ? mode : "legacy"; },
+  is_canvas_focused() { return document.activeElement === canvas && document.hasFocus(); },
+  get_chunk_parallelism() { return 4; },
+  environment_validation_counts() { return JSON.stringify({ parses: metadataPairParses, hits: metadataPairHits }); },
   get_initial_quality() { return new URLSearchParams(location.search).get("quality") === "low" ? "low" : "standard"; },
   new_request_id() { return crypto.randomUUID(); },
   validate_catalog(json: string) {
@@ -38,7 +47,20 @@ runtime.SerrianPreview = {
     try { return JSON.stringify(validateEnvironmentWorld(environmentCatalogSchema.parse(JSON.parse(catalog)), environmentWorldSchema.parse(JSON.parse(json)))); } catch { return ""; }
   },
   validate_environment_chunk(json: string, catalog: string, world: string) {
-    try { return JSON.stringify(validateEnvironmentChunk(environmentCatalogSchema.parse(JSON.parse(catalog)), environmentWorldSchema.parse(JSON.parse(world)), environmentChunkSchema.parse(JSON.parse(json)))); } catch { return ""; }
+    try {
+      if (!environmentPair || environmentPair.catalogText !== catalog || environmentPair.worldText !== world) {
+        const parsedCatalog = environmentCatalogSchema.parse(JSON.parse(catalog));
+        const parsedWorld = validateEnvironmentWorld(parsedCatalog, environmentWorldSchema.parse(JSON.parse(world)));
+        environmentPair = { catalogText: catalog, worldText: world, catalog: parsedCatalog, world: parsedWorld }; metadataPairParses++;
+      } else metadataPairHits++;
+      return JSON.stringify(validateEnvironmentChunk(environmentPair.catalog, environmentPair.world, environmentChunkSchema.parse(JSON.parse(json))));
+    } catch { return ""; }
+  },
+  validate_character_asset(json: string) {
+    try { return JSON.stringify(characterAssetSchema.parse(JSON.parse(json))); } catch { return ""; }
+  },
+  validate_character_document(json: string, binLength: number, asset: string, variant: string) {
+    try { matchCharacterDocument(inspectCharacterDocument(JSON.parse(json), binLength), characterAssetSchema.parse(JSON.parse(asset)), characterVariantSchema.parse(JSON.parse(variant))); return true; } catch { return false; }
   },
   send(json: string) {
     try {
@@ -57,6 +79,13 @@ window.addEventListener("message", (event) => {
     initialized = true;
   } else if (!initialized) return;
   callback(JSON.stringify(parsed.data));
+  if ((parsed.data.type === "host.command" && parsed.data.action === "focus") || (parsed.data.type === "host.character-command" && ["follow", "inspect", "walk", "run"].includes(parsed.data.action))) canvas.focus();
+});
+canvas.addEventListener("blur", () => {
+  if (initialized && callback) {
+    const message = hostMessageSchema.safeParse({ type: "host.character-command", bridgeVersion: BRIDGE_VERSION, instanceId, action: "release" });
+    if (message.success) callback(JSON.stringify(message.data));
+  }
 });
 canvas.addEventListener("keydown", (event) => {
   if (event.key === "Escape") { event.preventDefault(); canvas.blur(); send({ type: "client.return-focus" }); }

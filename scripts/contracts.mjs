@@ -1,8 +1,9 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { z } from "zod";
-import { clientHelloSchema, serverHelloSchema, healthSchema, assetManifestSchema, artworkManifestSchema, previewCatalogSchema, previewProvenanceSchema, hostMessageSchema, clientMessageSchema, environmentAssetSchema, environmentCatalogSchema, environmentProvenanceSchema, environmentWorldSchema, environmentChunkSchema } from "@serrian/contracts";
+import { clientHelloSchema, serverHelloSchema, healthSchema, assetManifestSchema, artworkManifestSchema, previewCatalogSchema, previewProvenanceSchema, hostMessageSchema, clientMessageSchema, environmentAssetSchema, environmentCatalogSchema, environmentProvenanceSchema, environmentWorldSchema, environmentChunkSchema, characterAssetSchema, characterProvenanceSchema, characterIntentSchema } from "@serrian/contracts";
 
 const schemas = { "client-hello": clientHelloSchema, "server-hello": serverHelloSchema, health: healthSchema, "asset-manifest": assetManifestSchema, artwork: artworkManifestSchema, "preview-catalog": previewCatalogSchema, provenance: previewProvenanceSchema, "host-message": hostMessageSchema, "client-message": clientMessageSchema, "environment-asset": environmentAssetSchema, "environment-catalog": environmentCatalogSchema, "environment-provenance": environmentProvenanceSchema, "environment-world": environmentWorldSchema, "environment-chunk": environmentChunkSchema };
+Object.assign(schemas, { "character-asset": characterAssetSchema, "character-provenance": characterProvenanceSchema, "character-intent": characterIntentSchema });
 let stale = false;
 await mkdir("packages/contracts/schema", { recursive: true });
 for (const [name, schema] of Object.entries(schemas)) {

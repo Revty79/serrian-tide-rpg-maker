@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "presentationVersion": {
+      "type": "string",
+      "const": "0.0.1"
+    },
+    "characterId": {
+      "type": "string",
+      "const": "preview-traveler"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "direction": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "gait": {
+      "type": "string",
+      "enum": [
+        "walk",
+        "run"
+      ]
+    }
+  },
+  "required": [
+    "presentationVersion",
+    "characterId",
+    "sequence",
+    "direction",
+    "gait"
+  ],
+  "additionalProperties": false
+}

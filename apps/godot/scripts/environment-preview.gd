@@ -26,6 +26,10 @@ var _peak_chunks := 0
 var _missing := 0
 var _last_load_ms := 0
 var _dragging := false
+var _commit_generation := 0
+var _image_wait_ms := 0
+var _image_decode_ms := 0
+var _load_phases := {"metadataMs": 0, "chunkMs": 0, "imageWaitMs": 0, "validationDecodeUploadMs": 0, "metadataPairParses": 0, "metadataPairHits": 0, "chunkParallelism": 4}
 var _terrain_shader: Shader = preload("res://shaders/environment-terrain.gdshader")
 
 func _ready() -> void:
@@ -129,9 +133,12 @@ func _texture(asset: Dictionary, quality: String) -> Texture2D:
 	var cost := ceili(float(variant["image"]["width"]) * float(variant["image"]["height"]) * 16.0 / 3.0)
 	if not _evict_for(cost):
 		return null
+	var request_started := Time.get_ticks_msec()
 	var response := await _http_get("/api/environment/artwork/" + str(variant["file"]), MAX_IMAGE_BYTES, false)
+	_image_wait_ms += Time.get_ticks_msec() - request_started
 	if response.is_empty():
 		return null
+	var decode_started := Time.get_ticks_msec()
 	var bytes: PackedByteArray = response["body"]
 	_downloads += 1
 	_download_bytes += bytes.size()
@@ -153,7 +160,11 @@ func _texture(asset: Dictionary, quality: String) -> Texture2D:
 	var texture := ImageTexture.create_from_image(image)
 	_textures[token] = {"texture": texture, "bytes": cost, "sourceBytes": bytes.size(), "alpha": image.detect_alpha() != Image.ALPHA_NONE, "used": Time.get_ticks_msec()}
 	_cache_bytes += cost
+	_image_decode_ms += Time.get_ticks_msec() - decode_started
 	return texture
+
+func _chunk_job(ref: Dictionary, catalog_json: String, world_json: String, result: Dictionary) -> void:
+	result[ref["chunkId"]] = await _chunk(ref, catalog_json, world_json)
 
 func _chunk(ref: Dictionary, catalog_json: String, world_json: String) -> Dictionary:
 	var token: String = ref["sha256"]
@@ -203,6 +214,9 @@ func _refresh(wanted: Vector2, quality: String, reload: bool) -> void:
 		return
 	_busy = true
 	var started := Time.get_ticks_msec()
+	var prior_wait := _image_wait_ms
+	var prior_decode := _image_decode_ms
+	var prior_validation: Dictionary = JSON.parse_string(str(_bridge.environment_validation_counts()))
 	_status("artwork", "loading", "Loading nearby landscape and validating its artwork…")
 	var catalog := _catalog
 	var world := _world
@@ -245,7 +259,10 @@ func _refresh(wanted: Vector2, quality: String, reload: bool) -> void:
 	var assets: Dictionary = {}
 	for asset: Dictionary in catalog["assets"]:
 		assets[_asset_key(asset)] = asset
+	var metadata_ms := Time.get_ticks_msec() - started
+	var chunks_started := Time.get_ticks_msec()
 	var data: Dictionary = {}
+	var pending: Array[Dictionary] = []
 	var missing := 0
 	var catalog_json := JSON.stringify(catalog)
 	var world_json := JSON.stringify(world)
@@ -255,11 +272,21 @@ func _refresh(wanted: Vector2, quality: String, reload: bool) -> void:
 			if not references.has(key):
 				missing += 1
 				continue
-			var chunk := await _chunk(references[key], catalog_json, world_json)
-			if chunk.is_empty():
-				_fail_environment({})
-				return
-			data[key] = chunk
+			pending.append(references[key])
+	# At most four nearby metadata requests coexist. Validation and transactional
+	# ownership stay unchanged; no entire-world request or parallel image decode.
+	var parallelism := clampi(int(_bridge.get_chunk_parallelism()), 1, 4)
+	for start in range(0, pending.size(), parallelism):
+		var end := mini(start + parallelism, pending.size())
+		for i in range(start, end):
+			_chunk_job(pending[i], catalog_json, world_json, data)
+		while data.size() < end:
+			await get_tree().process_frame
+	for chunk: Dictionary in data.values():
+		if chunk.is_empty():
+			_fail_environment({})
+			return
+	var chunk_ms := Time.get_ticks_msec() - chunks_started
 	_staging_pins.clear()
 	var required: Dictionary = {}
 	for reference: Dictionary in world["terrain"]["layers"]:
@@ -334,6 +361,9 @@ func _refresh(wanted: Vector2, quality: String, reload: bool) -> void:
 	_missing = missing
 	_place_camera()
 	_last_load_ms = Time.get_ticks_msec() - started
+	var validation: Dictionary = JSON.parse_string(str(_bridge.environment_validation_counts()))
+	_load_phases = {"metadataMs": metadata_ms, "chunkMs": chunk_ms, "imageWaitMs": _image_wait_ms - prior_wait, "validationDecodeUploadMs": _image_decode_ms - prior_decode, "metadataPairParses": int(validation["parses"]) - int(prior_validation["parses"]), "metadataPairHits": int(validation["hits"]) - int(prior_validation["hits"]), "chunkParallelism": parallelism}
+	_commit_generation += 1
 	_busy = false
 	_status("artwork", "ok", "Environment verified · %d nearby chunks · %s artwork%s" % [_loaded.size(), quality, " · %d unavailable neighbors" % missing if missing > 0 else ""])
 	if not _scene_ready:
@@ -449,7 +479,7 @@ func _emit_metrics() -> void:
 		"zoom": _camera.size, "cameraX": _target.x, "cameraZ": _target.y, "chunkSizeM": int(_world["chunkSizeM"]), "worldRevision": int(_world["revision"]),
 		"loadedChunks": _loaded.size(), "loadedInstances": instances, "missingChunks": _missing, "addedChunks": _added, "removedChunks": _removed, "peakSceneChunks": _peak_chunks, "chunkRequests": _chunk_requests, "chunkCacheHits": _chunk_hits,
 		"cacheEntries": _textures.size(), "cacheBytes": _cache_bytes, "cacheHits": _cache_hits, "downloads": _downloads, "downloadBytes": _download_bytes, "decodes": _decodes,
-		"lastLoadMs": _last_load_ms, "textureMaxDimension": _texture_dimension, "quality": _quality, "placementHash": _hash(JSON.stringify(records).to_utf8_buffer()), "loadedKeys": keys, "inspection": inspection
+		"lastLoadMs": _last_load_ms, "loadPhases": _load_phases, "textureMaxDimension": _texture_dimension, "quality": _quality, "placementHash": _hash(JSON.stringify(records).to_utf8_buffer()), "loadedKeys": keys, "inspection": inspection
 	}})
 
 func _exit_tree() -> void:

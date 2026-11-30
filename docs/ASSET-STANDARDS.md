@@ -1,5 +1,24 @@
 # Hybrid asset standards
 
+## V0.0.3 bounded character profile
+
+Character schema4 adds independently delivered GLB2 standard/reduced files,
+immutable ID/revision/hash/bytes, measured physical envelope, ground/orientation,
+exact skeleton/rest profile, semantic clips, materials/textures, attachments and
+license provenance. Earlier GLB1/PNG2/environment3 are preserved. Only
+`serrian.humanoid.mh-game.v1` with53 named bones and Idle/Walk/Run is currently
+supported. No unrestricted glTF URI, custom extension, arbitrary importer or
+retargeting is allowed. Limits and actual binary validation live in shared
+contracts/character.ts, not filename trust alone.
+
+Source is1.82m adult male, A-rest, +Y up/+Z forward at export, max4 normalized
+influences,17 separate skinned meshes,8 core PBR materials and no image textures.
+Body/clothing independence and hand/back/head descriptors establish future swap
+boundaries without implementing coverage, equipment or body libraries. Details
+and runtime ownership are in [CHARACTER-PIPELINE.md](CHARACTER-PIPELINE.md).
+Manifest/preparation/provenance carry actual counts/hashes. Released content is
+immutable; unsupported profiles fail closed.
+
 Architectural Supplement 001 governs this design. V0.0.0 established conventions;
 V0.0.1 adds a bounded runtime PNG preview and three original AI-generated test
 artifacts. V0.0.2 adds a reusable bounded environmental catalog and thirteen
@@ -21,11 +40,12 @@ types that belong in the same 3D environment:
 
 GLB/glTF remains the portable 3D interchange direction; it is no longer the
 exclusive asset-catalog file family. The legacy GLB schema v1 remains supported;
-assetManifestSchema also accepts artwork v2 and environmental asset v3 for their
-bounded PNG cases.
+assetManifestSchema also accepts artwork v2, environmental asset v3 for bounded
+PNG cases, and character v4 for the documented standalone rigged GLB profile.
 Catalog v1, strict provenance registration and runtime PNG validation are
-implemented for the preview. WebP/glTF/animation loading, general package support
-and the complete production catalog remain future work.
+implemented for the preview. Bounded GLB/native embedded animation loading now
+works for one character profile. WebP, general glTF packages/retargeting and the
+complete production catalog remain future work.
 
 V0.0.2 asset3 records category/display name, original source image metadata,
 prepared quality variants with independent filenames/hash/byte count/dimensions,

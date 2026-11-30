@@ -1,0 +1,14 @@
+import { spawnSync } from "node:child_process";
+import { mkdirSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+const root = process.cwd();
+const executable = process.env.BLENDER_BIN ?? resolve(".tools/blender/blender-4.5.17-windows-x64/blender.exe");
+if (!existsSync(executable) || !existsSync(".tools/mpfb2/src/mpfb")) throw new Error("Run npm run character:tools or install the exact documented tools first");
+const revision = spawnSync("git", ["-C", ".tools/mpfb2", "rev-parse", "HEAD"], { encoding: "utf8", windowsHide: true });
+if (revision.status !== 0 || revision.stdout.trim() !== "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e") throw new Error("MPFB source pin mismatch");
+const config = resolve(".local/blender-config"), extensions = resolve(".local/blender-extensions");
+mkdirSync(config, { recursive: true }); mkdirSync(extensions, { recursive: true });
+const output = resolve(".local/character/output");
+const result = spawnSync(executable, ["--background", "--factory-startup", "--offline-mode", "--python-exit-code", "1", "--python", resolve("scripts/prepare-character.py"), "--", "--output-dir", output, ...(process.argv.includes("--preview") ? ["--preview"] : [])], { cwd: root, stdio: "inherit", windowsHide: true, env: { ...process.env, PYTHONHASHSEED: "0", BLENDER_USER_CONFIG: config, BLENDER_USER_EXTENSIONS: extensions } });
+if (result.error || result.status !== 0) throw new Error("Character preparation failed; registered artifacts were not changed");
+console.log(`Review output: ${output}. Registered runtime files/manifest remain unchanged.`);

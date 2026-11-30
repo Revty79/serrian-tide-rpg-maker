@@ -1,8 +1,8 @@
 # Master roadmap
 
 Architectural Supplement 001 supplies the revised early sequence. Only
-**V0.0.2** is now authorized by docs/specifications/V0.0.2-REQUEST.md, from review
-baseline9e14685. Preserve the completed V0.0.1 work and both supplements. Each
+**V0.0.3** is authorized by docs/specifications/V0.0.3-REQUEST.md, from review
+baseline2925478. Preserve completed V0.0.1/V0.0.2 work and both supplements. Each
 later build needs its own approved scope; progression does not grant final visual,
 camera, hardware or production-asset acceptance.
 Version numbers describe outcomes, not permission, dates or capability claims.
@@ -15,8 +15,8 @@ current graphical review boundary and each later build's approval gate remain in
 | V0.0.0 | Application architecture, independent repository and development environment, revised for hybrid rendering | Approved for progression; unavailable database/hardware evidence remains explicit |
 | V0.0.1 | Browser-based hybrid rendering environment: illustrated assets and 3D geometry inside the website, runtime art revisions, zoom and bounded transport | Implemented for owner review; COMPLETION-V0.0.1.md; no animation/customization system implied |
 | V0.0.2 | Detailed environmental rendering and asset foundation | Generic PNG assets/instances, blended repeating terrain, prepared quality variants, bounded chunk loading/cache, panning and independent art/scene updates; technical evidence and owner review in COMPLETION-V0.0.2.md |
-| V0.0.3 | Animated 3D character movement | Reviewed rig/animation test asset, input/authority contracts and natural visual motion; no invented RPG movement rules |
-| V0.0.4 | Character customization and equipment swapping | Rigged base bodies, removable/layered equipment, fit/coverage/attachments; appearance separate from progression |
+| V0.0.3 | Animated 3D character movement | Implemented bounded 53-bone runtime GLBs, idle/walk/run, local movement, follow camera and signed chunk travel; COMPLETION-V0.0.3.md; artistic acceptance pending, no invented RPG movement rules |
+| V0.0.4 | Character customization and equipment swapping | Provisional V0.0.4-PLAN.md; explicit owner review/authorization required; rigged base bodies, removable/layered equipment, fit/coverage/attachments; appearance separate from progression |
 | V0.0.5 | Environmental collision, lighting, depth and occlusion | Browser-tested mixed-asset perspective, transparency, ground contact, stairs/elevation, interiors and navigation; reviewed authority boundaries |
 | V0.0.6 | Polished playable demonstration village | Assemble bounded approved test assets and previous systems; this is not mass production or full Creator Studio |
 | V0.0.7 | Browser performance and graphical quality validation | Named hardware/browser matrix, texture/quality settings, download/memory/frame-time measurements and simultaneous animated characters |

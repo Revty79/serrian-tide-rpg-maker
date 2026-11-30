@@ -1,14 +1,34 @@
 # Architecture
 
-Status: V0.0.2 environmental foundation, for owner review. Its preserved request
-authorizes progression from9e14685 and compatible later work; decisions are
-numbered in DECISION-REGISTER.md. Stop before V0.0.3. Camera/visual/hardware and
+V0.0.3 extends the existing environment with one actual rigged runtime GLB actor.
+See [CHARACTER-PIPELINE.md](CHARACTER-PIPELINE.md) for schema4/profile, preparation,
+export/import, bounded delivery and failure policies. Input intentions, local
+movement state, native skeletal animation and chunk-independent rendering are
+separate. The preview is explicitly local presentation only; the game server
+does not accept canonical movement, authenticate a player or persist a campaign.
+
+The new /character route shares the existing website/iframe lifecycle. /environment
+and /preview retain earlier studies. Models are independently served through
+registered read-only routes and validated in server/bridge before native Godot
+GLTFDocument import. One live model/two templates are bounded; quality/revision
+updates preserve coordinates. Follow/inspect remain candidate orthographic~35°.
+
+Future human, deterministic NPC, intelligent NPC and GOD controllers must request
+actions through the authoritative server. Accepted state then drives the common
+movement/animation presentation interface. Current0.0.1 intentions and0.0.3 bridge
+messages confer no such authority. Supplement002 campaign isolation, knowledge/
+epistemic filtering, optional inference/providers and human continuity requirements
+remain in force; no AI system is implemented during this milestone.
+
+Status: V0.0.3 character foundation, for owner review. Its preserved request
+authorizes progression from2925478; decisions are
+numbered in DECISION-REGISTER.md. Stop before V0.0.4. Camera/visual/hardware and
 production-asset acceptance remain separate.
 Architectural Supplement 001 governs the visual direction and early milestone
 sequence. Compatible component, authority and isolation decisions remain in force.
 Supplement 002 adds required future AI capabilities and the planning boundaries
 below. Those AI requirements remain planning only; no AI runtime, provider
-connection, gameplay command or database change is implemented in V0.0.2.
+connection, authoritative gameplay command or database change is implemented.
 
 ```mermaid
 flowchart LR
@@ -30,7 +50,7 @@ receives database credentials. The game server currently has no DB connection.
 
 ## Components and dependency direction
 
-- `apps/web`: main navigation, shared /environment and original /preview lifecycle,
+- `apps/web`: main navigation, shared /character, /environment and /preview lifecycle,
   focus, controls and partial diagnostics. Proxies server liveness and validated
   read-only catalog, world/chunk data and artwork.
 - `apps/godot`: actual exported hybrid scene: illustrated ground/tree cutouts,
@@ -38,7 +58,8 @@ receives database credentials. The game server currently has no DB connection.
   one-shot server probe. A launcher selects the original study or generic
   environmental scene from a bounded mode; all share one export/runtime per frame.
   Original foundation scene remains available in source.
-  Animated/customizable characters, intents and game rules are future work.
+  One rigged actor/local intentions now extend this scene. Full customization and
+  authoritative game rules remain future work.
 - `apps/server`: HTTP + WS service independent of the Next.js lifecycle. Future
   modules separate transport, identity, authorization, session orchestration,
   authoritative domain logic, persistence and AI adapters. Only the protocol
@@ -347,7 +368,8 @@ full Creator Studio development. V0.0.1 supplies an initial environment slice;
 its primitive 3D marker is not an animated/customizable character. See
 ACCEPTANCE-CRITERIA.md and MASTER-ROADMAP.md. Foundation approval authorized
 V0.0.1. The subsequent V0.0.2 request authorizes its environmental slice only;
-the current stop is before V0.0.3.
+the subsequent V0.0.3 request authorizes its bounded character slice; the current
+stop is before V0.0.4. Full graphical owner acceptance remains separate.
 
 ## V0.0.1 concrete implementation choices
 

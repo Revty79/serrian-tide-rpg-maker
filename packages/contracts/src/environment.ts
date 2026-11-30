@@ -101,6 +101,7 @@ export const environmentMetricsSchema = z.strictObject({
   addedChunks: z.number().int().min(0), removedChunks: z.number().int().min(0), peakSceneChunks: z.number().int().min(0).max(98), chunkRequests: z.number().int().min(0), chunkCacheHits: z.number().int().min(0), cacheEntries: z.number().int().min(0).max(32), cacheBytes: z.number().min(0).max(ENVIRONMENT_LIMITS.cacheBytes),
   cacheHits: z.number().int().min(0), downloads: z.number().int().min(0), downloadBytes: z.number().int().min(0), decodes: z.number().int().min(0),
   lastLoadMs: z.number().min(0), textureMaxDimension: z.number().int().min(1).max(2048), quality: z.enum(["standard", "low"]),
+  loadPhases: z.strictObject({ metadataMs: z.number().min(0), chunkMs: z.number().min(0), imageWaitMs: z.number().min(0), validationDecodeUploadMs: z.number().min(0), metadataPairParses: z.number().int().min(0), metadataPairHits: z.number().int().min(0), chunkParallelism: z.number().int().min(1).max(4) }),
   placementHash: png.shape.sha256, loadedKeys: z.array(z.string().max(160)).max(49),
   inspection: z.strictObject({ instanceId: z.string().max(180), x: metre, y: metre, z: metre, width: z.number().positive(), height: z.number().min(0) }).nullable(),
 });

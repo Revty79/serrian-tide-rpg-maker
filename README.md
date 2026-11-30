@@ -1,16 +1,17 @@
 # Serrian Tide RPG Maker
 
-**V0.0.2 — detailed environmental rendering and asset foundation, for owner review.**
+**V0.0.3 — animated 3D character movement and character assets, for owner review.**
 
 A browser-first interactive virtual tabletop and RPG creation platform with
 fully animated, customizable **3D characters in predominantly 2D illustrated
 environments**, supported by lightweight 3D geometry in a 3D coordinate space.
 The website is the main application; Godot presents the world controlled by an
 independent authoritative game server. This repository implements foundation
-infrastructure and a data-driven embedded environmental study. Play, character systems,
+infrastructure, a data-driven embedded environment and one rigged moving character. Play,
 authentication and campaign persistence are future work. V0.0.0 and Supplement
-001 are approved; V0.0.2 progression is explicitly authorized from review baseline
-9e14685. Stop after V0.0.2 until the owner approves V0.0.3.
+001 are approved; V0.0.3 is explicitly authorized from review baseline
+29254789726c77f14be964b1f0557e849b6ce069. Stop after V0.0.3 until owner review and
+explicit V0.0.4 approval. Artistic, camera and hardware acceptance remain pending.
 
 [Architectural Supplement 001](docs/specifications/ARCHITECTURAL-SUPPLEMENT-001.md)
 is the approved rendering direction. It supersedes fully modeled environmental
@@ -39,7 +40,11 @@ npm run dev
 ```
 
 Website: http://127.0.0.1:3100. Server: http://127.0.0.1:4100/healthz.
-Graphical preview: http://127.0.0.1:3100/environment. Launch it from the website.
+Graphical preview: http://127.0.0.1:3100/character. Launch it from the website.
+Click Control traveler, use WASD/arrows and Shift or Run mode; Escape releases
+keyboard control. Inspect environment pans separately; Follow traveler returns.
+The demo uses noncanonical 1.8/3.6 m/s values and flat ground only.
+The V0.0.2 environment remains at /environment.
 The original V0.0.1 reference study remains at /preview.
 The Windows bootstrap verifies and installs the pinned build editor and matching
 Web templates (initial template archive approximately 1.3 GB). Browser visitors
@@ -173,18 +178,21 @@ migration/container checks are recorded as unverified, not passed.
 
 ## Review and checkpoints
 
-Review [V0.0.2 completion evidence](docs/COMPLETION-V0.0.2.md),
+Review [V0.0.3 completion evidence](docs/COMPLETION-V0.0.3.md),
+[Windows launch and owner tests](docs/WINDOWS-V0.0.3.md),
+[character pipeline](docs/CHARACTER-PIPELINE.md),
+[browser performance](docs/PERFORMANCE-V0.0.3.md),
 [acceptance criteria](docs/ACCEPTANCE-CRITERIA.md), the
 [decision register](docs/DECISION-REGISTER.md), and the
-[provisional V0.0.3 plan](docs/V0.0.3-PLAN.md).
-V0.0.2 extends the preserved browser hybrid foundation. The complete
+[provisional V0.0.4 plan](docs/V0.0.4-PLAN.md).
+V0.0.3 extends the preserved browser hybrid foundation. The complete
 graphical demonstration spans later milestones and must be approved
 before mass asset production or full Creator Studio development.
 
 Before committing, run the relevant checks, update the ledger, inspect
 `git status --short`, `git diff --check` and the staged diff, then commit only
 the reviewed scope. Keep secrets/exports/downloads ignored. Configure a remote
-only when authorized. The V0.0.2 request explicitly authorizes its checkpoint push
+only when authorized. The V0.0.3 request explicitly authorizes its checkpoint push
 to the established repository; public deployment remains excluded. See
 [development procedures](docs/DEVELOPMENT.md).
 

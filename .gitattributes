@@ -2,5 +2,6 @@
 *.png binary
 *.glb binary
 *.blend binary
+*.webm binary
 *.wasm binary
 *.pck binary

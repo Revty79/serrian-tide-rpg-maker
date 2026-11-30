@@ -4,7 +4,8 @@
 
 Install the pinned Node/npm and Godot Standard versions from TOOLCHAIN.md. Use
 Docker/Compose v2 only for the dedicated local DB and optional container checks.
-Blender and a Python asset toolchain are not needed for the primitive foundation.
+Blender/MPFB are optional pinned character authoring tools; players and ordinary
+preview runs use the checked-in GLBs. See CHARACTER-PIPELINE.md.
 
 Run `npm ci`, `npm run setup`, `npm run doctor`. Setup is idempotent and preserves
 existing local files. It creates random local DB credentials; do not commit or

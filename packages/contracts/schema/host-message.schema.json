@@ -6,7 +6,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.2"
+          "const": "0.0.3"
         },
         "instanceId": {
           "type": "string",
@@ -30,7 +30,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.2"
+          "const": "0.0.3"
         },
         "instanceId": {
           "type": "string",
@@ -71,7 +71,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.2"
+          "const": "0.0.3"
         },
         "instanceId": {
           "type": "string",
@@ -99,6 +99,113 @@
         "type",
         "x",
         "z"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "presentationVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "characterId": {
+          "type": "string",
+          "const": "preview-traveler"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "direction": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "z": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "x",
+            "z"
+          ],
+          "additionalProperties": false
+        },
+        "gait": {
+          "type": "string",
+          "enum": [
+            "walk",
+            "run"
+          ]
+        },
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.3"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "host.character-intent"
+        }
+      },
+      "required": [
+        "presentationVersion",
+        "characterId",
+        "sequence",
+        "direction",
+        "gait",
+        "bridgeVersion",
+        "instanceId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.3"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "host.character-command"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "follow",
+            "inspect",
+            "release",
+            "reload",
+            "walk",
+            "run",
+            "animation-on",
+            "animation-off"
+          ]
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type",
+        "action"
       ],
       "additionalProperties": false
     }

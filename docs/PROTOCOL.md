@@ -1,11 +1,22 @@
 # Communication contracts
 
-Current application: **0.0.2**; game probe protocol: **0.0.0**; website bridge:
-**0.0.2**; retained preview PNG schema:**2**/catalog:**1**; environmental asset:
+Current application: **0.0.3**; game probe protocol: **0.0.0**; website bridge:
+**0.0.3**; character asset:**4**/local presentation:**0.0.1**;
+retained preview PNG schema:**2**/catalog:**1**; environmental asset:
 **3**/catalog-world-chunk:**1**. Source:
 `packages/contracts/src/index.ts`; generated portable schemas: `schema/`; golden
 messages: `fixtures/handshake.json`. Both directions reject unknown properties.
 Neither TS nor JSON Schema is an authoritative rules implementation.
+
+V0.0.3 adds read-only /character/manifest and /character/models/<registered>.glb
+through /api/character. Schemas/registration enforce bytes/hash, safe paths,
+provenance and the supported native rig profile. host.character-intent has bounded
+direction, gait, monotonic sequence and local lease; host.character-command controls
+follow/inspect/reload/test gait/animation measurement. client.character-metrics
+reports actual native pose, coordinates and bounded ownership. These are local
+presentation messages, not accepted game actions. Unknown authority/campaign/GOD
+fields are rejected. Future authoritative commands require separate reviewed
+identity/permission/mechanics/state/idempotency contracts, including NPC/AI callers.
 
 V0.0.2 adds read-only /environment/catalog, /environment/world,
 /environment/chunks/<registered>.json and /environment/artwork/<registered>.png

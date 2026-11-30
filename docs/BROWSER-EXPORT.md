@@ -1,5 +1,14 @@
 # Browser export and implemented integration
 
+V0.0.3 adds /character while preserving /environment and /preview. Character GLBs
+are external registered resources, not included in PCK. Godot Web's native
+GLTFDocument imports only validated bounded data, checks the53-bone rig/three
+clips, and instantiates a cached native PackedScene. Both qualities remain
+Compatibility/single-thread; browser visitors need no authoring tools.
+Use `npm.cmd run character:test` for actual movement, chunk/focus/camera, revision,
+quality, native recreation and failure cases. See PERFORMANCE-V0.0.3.md and
+WINDOWS-V0.0.3.md for receipts, browser limits and exact launch instructions.
+
 V0.0.0 established the project/preset. V0.0.1 implements the embedded client,
 strict lifecycle/control bridge, runtime PNG loading and direct bounded Godot
 WebSocket probe. See COMPLETION-V0.0.1.md for actual evidence and limitations.

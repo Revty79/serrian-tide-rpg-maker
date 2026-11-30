@@ -586,6 +586,534 @@
         "compatibility"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 4
+        },
+        "assetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "format": {
+          "type": "string",
+          "const": "glb"
+        },
+        "physical": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            },
+            "height": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "depth": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "depth"
+          ],
+          "additionalProperties": false
+        },
+        "orientation": {
+          "type": "object",
+          "properties": {
+            "up": {
+              "type": "string",
+              "const": "+y"
+            },
+            "forward": {
+              "type": "string",
+              "const": "+z"
+            },
+            "units": {
+              "type": "string",
+              "const": "metre"
+            }
+          },
+          "required": [
+            "up",
+            "forward",
+            "units"
+          ],
+          "additionalProperties": false
+        },
+        "groundContact": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "offsetMetres": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1
+            }
+          },
+          "required": [
+            "root",
+            "offsetMetres"
+          ],
+          "additionalProperties": false
+        },
+        "rig": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "const": "serrian.humanoid.mh-game.v1"
+            },
+            "restPose": {
+              "type": "string",
+              "const": "makehuman-a-v1"
+            },
+            "bones": {
+              "minItems": 53,
+              "maxItems": 53,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "parent": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "translation": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "rotation": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": -1.001,
+                        "maximum": 1.001
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1.001,
+                        "maximum": 1.001
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1.001,
+                        "maximum": 1.001
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1.001,
+                        "maximum": 1.001
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "scale": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "name",
+                  "parent",
+                  "translation",
+                  "rotation",
+                  "scale"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "profile",
+            "restPose",
+            "bones"
+          ],
+          "additionalProperties": false
+        },
+        "animations": {
+          "minItems": 3,
+          "maxItems": 3,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "idle",
+                  "walk",
+                  "run"
+                ]
+              },
+              "clip": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "durationSeconds": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10
+              },
+              "loop": {
+                "type": "boolean",
+                "const": true
+              },
+              "rootMotion": {
+                "type": "string",
+                "const": "in-place"
+              }
+            },
+            "required": [
+              "state",
+              "clip",
+              "durationSeconds",
+              "loop",
+              "rootMotion"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "materials": {
+          "minItems": 1,
+          "maxItems": 24,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "textures": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "mimeType": {
+                "type": "string",
+                "const": "image/png"
+              },
+              "width": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1024
+              },
+              "height": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1024
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1048576
+              }
+            },
+            "required": [
+              "name",
+              "mimeType",
+              "width",
+              "height",
+              "bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "attachments": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "bone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "position": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "name",
+              "bone",
+              "position"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "variants": {
+          "minItems": 2,
+          "maxItems": 2,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quality": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "low"
+                ]
+              },
+              "file": {
+                "type": "string",
+                "maxLength": 96,
+                "pattern": "^[a-z0-9-]+\\.glb$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 32,
+                "maximum": 8388608
+              },
+              "stats": {
+                "type": "object",
+                "properties": {
+                  "vertices": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100000
+                  },
+                  "triangles": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100000
+                  },
+                  "meshes": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 24
+                  },
+                  "bones": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 96
+                  },
+                  "materials": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 24
+                  },
+                  "animationChannels": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1024
+                  },
+                  "animationKeys": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100000
+                  },
+                  "embeddedImageBytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4194304
+                  }
+                },
+                "required": [
+                  "vertices",
+                  "triangles",
+                  "meshes",
+                  "bones",
+                  "materials",
+                  "animationChannels",
+                  "animationKeys",
+                  "embeddedImageBytes"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "quality",
+              "file",
+              "sha256",
+              "bytes",
+              "stats"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "license": {
+          "type": "object",
+          "properties": {
+            "recordId": {
+              "type": "string",
+              "const": "CHARACTER-001"
+            },
+            "sourceLicense": {
+              "type": "string",
+              "const": "CC0-1.0"
+            },
+            "derivedStatus": {
+              "type": "string",
+              "const": "project-unlicensed-test-only"
+            },
+            "provenance": {
+              "type": "string",
+              "const": "assets/licenses/character-provenance.json"
+            }
+          },
+          "required": [
+            "recordId",
+            "sourceLicense",
+            "derivedStatus",
+            "provenance"
+          ],
+          "additionalProperties": false
+        },
+        "compatibility": {
+          "type": "object",
+          "properties": {
+            "renderer": {
+              "type": "string",
+              "const": "godot-compatibility"
+            },
+            "loaderVersion": {
+              "type": "string",
+              "const": "0.0.3"
+            }
+          },
+          "required": [
+            "renderer",
+            "loaderVersion"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "assetId",
+        "revision",
+        "displayName",
+        "format",
+        "physical",
+        "orientation",
+        "groundContact",
+        "rig",
+        "animations",
+        "materials",
+        "textures",
+        "attachments",
+        "variants",
+        "license",
+        "compatibility"
+      ],
+      "additionalProperties": false
     }
   ]
 }

@@ -4,7 +4,8 @@ V0.0.0 and Supplement 001 were approved for V0.0.1. The foundation receipts belo
 are historical, dated 2026-11-29. V0.0.1 is implemented for owner review; see its
 matrix below, COMPLETION-V0.0.1.md and DEVELOPMENT-LEDGER.md. Technical checks do
 not replace owner visual/camera acceptance. The later V0.0.2 request authorizes
-its bounded environmental implementation from9e14685; stop before V0.0.3.
+its bounded environmental implementation from9e14685. V0.0.3 is now authorized
+from2925478 for the bounded character slice; stop before V0.0.4.
 
 ## V0.0.0 historical receipts
 
@@ -77,7 +78,28 @@ Full combined graphical acceptance below remains pending. This bounded technical
 slice does not implement characters, full collision/navigation/light/occlusion,
 production persistence/multiplayer, AI, full editors or deployment.
 
-## First graphical acceptance demonstration — all pending
+## V0.0.3 implementation acceptance
+
+| Requirement | Evidence | State |
+| --- | --- | --- |
+| Applicable foundation retained | Fresh V0.0.2 baseline checks; original/environment browser suites and exact existing asset preservation | See completion/measurement receipts |
+| Actual animated 3D traveler | Runtime GLB/native53-bone skin, idle/walk/run, separate17 meshes; native bone and real Web pose checks | Technical evidence; art/gait judgment pending |
+| Reusable pipeline/profile | Pinned scripted CC0-source preparation, semantic repeat-build comparison, rest/clip/attachment metadata and provenance | One supported profile; no full creator/retargeting |
+| Input/action separation | Real WASD/arrows/Shift/focus/normalized diagonals, local intent0.0.1; separate movement/animation | Noncanonical local presentation only |
+| Camera and ground | Follow/inspect/return/zoom, fixed~35° ortho, physical scale/y0/contact shadow | Candidate; collision/navigation/elevation/light/occlusion incomplete |
+| Chunk travel and quality | SignedX/Z travel, bounded ownership, stable coordinates, measured native poses through controlled valid-chunk latency; two GLB qualities | Missing terrain safely stops travel; explicit retry |
+| Runtime updates and recovery | New GLB revision with unchanged app hashes; invalid/cache/missing/initial failure; actual recreation/disposal | No upload or unrestricted loader |
+| Browser performance and lifecycle | Cold/warm/model init/bytes/frames/partial memory/animation on-off and reentries | Named available engines only; see PERFORMANCE-V0.0.3.md |
+| Handoff and boundary | WINDOWS-V0.0.3.md, provisional V0.0.4-PLAN.md, completion/ledger/decision/risk updates | Owner review required; AI remains planning only |
+
+## Combined graphical owner gate — all pending
+
+V0.0.3 now provides bounded technical evidence for a real rigged character,
+idle/walk/run, normalized focused input, candidate following camera, signed chunk
+travel, stable quality/revision coordinates and independent runtime content.
+See COMPLETION-V0.0.3.md and the browser receipts for pass/failure/unavailable
+details. This does not change any owner's Pending status in the ten-item gate.
+Owner checks are in WINDOWS-V0.0.3.md; stop beforeV0.0.4 without explicit approval.
 
 The owner approved the hybrid direction through Supplement 001 and subsequently
 authorized V0.0.1 through its implementation request. Final camera/full graphical

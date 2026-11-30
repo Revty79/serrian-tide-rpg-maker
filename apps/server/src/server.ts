@@ -5,6 +5,7 @@ import { APP_VERSION, PROTOCOL_VERSION, MAX_MESSAGE_BYTES, clientHelloSchema, he
 import type { ServerConfig } from "./config.js";
 import { readPreviewArtwork, readPreviewCatalog } from "./artwork.js";
 import { readEnvironmentArtwork, readEnvironmentCatalog, readEnvironmentChunk, readEnvironmentWorld } from "./environment.js";
+import { readCharacterAsset, readCharacterModel } from "./character.js";
 
 export function createFoundationServer(config: ServerConfig) {
   const server = createServer((request, response) => {
@@ -54,6 +55,22 @@ export function createFoundationServer(config: ServerConfig) {
         } catch {
           response.writeHead(422, { "Content-Type": "application/json" });
           response.end(JSON.stringify({ error: "Environment resource is missing or invalid. Check the registered package and scene, then retry." }));
+        }
+      })();
+      return;
+    }
+    if (request.method === "GET" && (request.url === "/character/manifest" || /^\/character\/models\/[a-z0-9-]+\.glb$/.test(request.url ?? ""))) {
+      void (async () => {
+        try {
+          if (request.url === "/character/manifest") {
+            const bytes = Buffer.from(JSON.stringify(await readCharacterAsset()));
+            response.writeHead(200, { "Content-Type": "application/json", "Content-Length": bytes.length }); response.end(bytes);
+          } else {
+            const { bytes, variant } = await readCharacterModel(request.url!.split("/").at(-1)!);
+            response.writeHead(200, { "Content-Type": "model/gltf-binary", "Content-Length": bytes.length, "ETag": `"${variant.sha256}"`, "Cache-Control": "private, max-age=3600, immutable" }); response.end(bytes);
+          }
+        } catch {
+          response.writeHead(422, { "Content-Type": "application/json" }); response.end(JSON.stringify({ error: "Character resource is missing or invalid. Check the registered package and retry." }));
         }
       })();
       return;

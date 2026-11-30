@@ -1,0 +1,18 @@
+{
+  "recordId": "CHARACTER-001",
+  "source": "MakeHuman/MPFB core CC0 data",
+  "upstreamCommit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+  "blender": "4.5.17 LTS",
+  "mpfb": "2.0.18",
+  "preparation": "scripts/prepare-character.py",
+  "artifacts": [
+    {
+      "file": "traveler-r1-standard.glb",
+      "sha256": "d9bb5cf0d59c39ccd69050d35dfa4a664056fa50ff3a9f7918339d3117e81eb0"
+    },
+    {
+      "file": "traveler-r1-low.glb",
+      "sha256": "35d1919f2f4a2d98358fd0ea835c735cf85e8019eab8d3b7c5832d5c74847480"
+    }
+  ]
+}

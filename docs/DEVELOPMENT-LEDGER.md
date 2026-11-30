@@ -428,3 +428,80 @@ GPU target remain unverified. Docker/PostgreSQL/container execution remains
 unavailable; the guarded dedicated DB check failed without writes. No foreign
 Serrian Tide app/database, Atlas, canonical rules, characters, full editor,
 collision/navigation/light/occlusion, production sessions, AI or deployment work.
+
+## 2026-11-29 — V0.0.3 character milestone
+
+Authorization: specifications/V0.0.3-REQUEST.md, byte-preserved from the owner
+attachment, baseline 29254789726c77f14be964b1f0557e849b6ce069. Initial working tree
+was clean. Reviewed current source, earlier plan/performance and both supplements.
+Reproduced applicable foundation checks before extension: npm validation: 22 tests,
+Godot original/environment scenes and Web export, Chrome environment 22/original 15
+browser groups and live HTTP/proxy/WS smoke. Earlier four-engine V0.0.2 evidence
+remains historical and unchanged; the new baseline reproduction used Chrome.
+
+Implemented one actual runtime GLB traveler: 53-bone MPFB core CC0 rig/body,
+original separate clothing/hair/facial parts and procedural Idle/Walk/Run. Pinned
+portable Blender 4.5.17/MPFB 2.0.18 recipe and exact source/tool/license records are
+delivered; authoring SDK/blend/caches stay ignored. Two fresh runs matched expanded
+geometry/material/skin/rest/animation data; container ordering varies. Never claim
+byte-identical regeneration. Registered GLBs use actual immutable file hashes.
+
+Character 4 contracts preserve previous assets and review strict size/JSON/binary/
+skin/clip/provenance/safe-path validation. Server read-only delivery, website proxy,
+bridge and native Web GLTFDocument create a real Skeleton3D/AnimationPlayer scene.
+One live body/two cached templates, safe candidate replacement and previous-model
+retention are explicit. Runtime material/model revision changes graphical content
+without rebuilding selected application artifacts.
+
+Separate presentation input/movement/animation, noncanonical 1.8/3.6 m/s, normalized
+keys/focus/turning, follow/inspection/zoom and chunk-independent actor ownership.
+Signed chunk travel/preload, bounded caches, unavailable-owner stop/retry and
+quality coordinate preservation extend the environment. No canonical mechanics,
+server game command, campaign persistence, AI provider/inference or DB dependency.
+
+Startup investigation retains every chunk/ref/hash check while memoizing one
+exact catalog/world pair per iframe. Six same-build Chrome samples compare 1/4
+metadata workers; warm chunk phase about 2.9–3.0 s vs 0.87 s supports bounded 4 default.
+Image wait still dominates standard quality. Controlled 1800 ms valid-chunk latency
+makes 1 Hz pose continuity observable; startup/quality measurements are unthrottled.
+Short frame/memory samples do not establish low-end support or total reclamation.
+
+New reports update architecture, asset standards, protocol, roadmap, acceptance,
+ADR 066–076 and risks 42–50. Full ten-item graphical owner gate and Supplement 002
+remain in force. V0.0.4 plan is provisional and unimplemented. Exact browser/phase/
+model/ownership/negative/recovery results are in evidence/v0.0.3/measurements.json;
+completion, performance, pipeline and Windows owner instructions accompany it.
+
+Development corrections excluded from final cohort: armature-space vector error
+in an early generated pose; Blender container ordering assumption; 1 Hz samples
+missing sub-second loads; fixed-duration Z travel assertion replaced by measured
+coordinate targets. Recovery copies/reserved-file preflight/finally restoration
+prevent test resources becoming registered project content.
+
+Publication validation and exact source checkpoint receipts follow below. No final
+art/camera/hardware acceptance, Safari/macOS/iOS, physical phone/tablet/touch,
+approximately 4 GB/inexpensive integrated-GPU, Docker/PostgreSQL/container or public
+deployment proof is inferred. Stop at V0.0.3, before owner-authorized V0.0.4.
+
+Final local receipt: all four available engines completed22 character +22
+environment +15 original-preview groups each (236 total), zero healthy errors.
+The same11 selected app/server/export hashes match throughout the final cohort;
+art/model revision tests preserve them. Firefox's slower character-scene frames
+and startup are explicit in the performance report. Actual Edge/WebKit/Chrome
+captures and an approximately11-second real Godot-canvas recording were inspected;
+Chrome decoded/played the saved WebM and sought to5s successfully. MediaRecorder
+omits a finite header duration; playback verification is recorded separately.
+
+Final root `npm run validate` passed lint, strict types,29 behavioral tests,
+schema drift and production builds. Pinned Godot import, all three native scenes,
+both registered53-bone/three-clip GLBs with actual bone movement, and Web export
+passed. Production dependency audit found0 vulnerabilities. Compiled-service smoke
+passed earlier; no application runtime source changed during the final cohort.
+Later fresh builds regenerate ignored build identities; they are separate from
+the measured artifact cohort, not a claim of byte-identical build outputs.
+
+Reviewed publication scope:89 paths, staged model hashes and exact owner-request
+bytes checked, credential-pattern scan clear. All122 earlier asset files retained
+their exact Git blob bytes, including42 PNGs and64 default signed chunks. Private
+configuration, SDKs, generated exports/caches and bulk/failure receipts are excluded.
+Only verified owned preview services were stopped; ports3100/4100 were released.
