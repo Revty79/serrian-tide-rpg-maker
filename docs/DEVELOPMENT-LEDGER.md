@@ -63,7 +63,12 @@ isolated server-authoritative AI V011/12/13; detailed AI subversions provisional
 No original app/DB/home-server access, canonical rules, production multiplayer,
 full Creator/mass assets, AI systems, Atlas or deployment. Stop after V007.
 
-Independent checkout and exact-head publication receipts follow at delivery.
+Independent clean detached checkout of source commit d6547dade525a9e344a9cda9332aa8394a9407d1
+passed npm ci, full 53-test/lint/type/schema/production validation, native checks,
+Web export, six recipes, animation provenance and the zero-vulnerability production
+audit. See evidence/v0.0.7/fresh-checkout.json for actual counts, log hashes and
+fresh artifact identities. Final documentation is committed separately; branch,
+annotated review tag and exact-head CI are verified during publication.
 
 ## V0.0.6 village and animation quality
 

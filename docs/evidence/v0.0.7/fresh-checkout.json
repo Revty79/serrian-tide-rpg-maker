@@ -1,0 +1,154 @@
+{
+  "milestone": "0.0.7",
+  "validatedSourceCommit": "d6547dade525a9e344a9cda9332aa8394a9407d1",
+  "method": "Independent new detached worktree from committed tracked files. npm ci installs locked dependencies. No private configuration,dependency copy,build output,project cache or SDK directory copied. Only the verified root Godot executable and matching global templates reused through GODOT_BIN. Sequential checked helper completed; tracked/unignored tree remains clean.",
+  "checks": {
+    "npmCi": {
+      "passed": true,
+      "installedPackages": 390
+    },
+    "validate": {
+      "tests": 53,
+      "passed": 53,
+      "failed": 0,
+      "lint": true,
+      "strictTypes": true,
+      "schemaDriftCheck": true,
+      "productionBuilds": true
+    },
+    "assetSceneRecipes": 6,
+    "animationSourceHashLicenseRigCheck": true,
+    "native": {
+      "physicalAssertions": 37,
+      "villageAssertions": 65,
+      "expandedAssertions": 52,
+      "skinSharingAssertions": 494,
+      "actualModularFiles": 30,
+      "actualMeshBindings": 94,
+      "fitPlans": 16,
+      "lifecycleAssertions": 6,
+      "originalAndRefinedAnimationAssertions": 23533,
+      "separateAccumulatedDeltaAssertions": 33720,
+      "steppedPoses": 6480,
+      "matchedCarryPoses": 480,
+      "matchedRefinementPoses": 2080,
+      "additionalCoarsePoses": 6720,
+      "additionalTransitions": 720,
+      "passed": true,
+      "villageCounterScope": "Unchanged original checker; returned route segments affect assertion count. F65 versus V00668 retains every original scenario and assertion."
+    },
+    "webExport": true,
+    "productionAuditVulnerabilities": 0,
+    "trackedWorkingTreeClean": true
+  },
+  "sourceStaging": {
+    "paths": 616,
+    "explicitAllowlist": true,
+    "baselineAssetsPreserved": 379,
+    "expandedJson": 514,
+    "secretPatternCheck": true,
+    "whitespaceCheck": true
+  },
+  "toolchain": {
+    "node": "v24.18.0",
+    "npm": "12.2.1",
+    "godot": "4.7.2.stable.official.ed1daf0bf"
+  },
+  "logs": [
+    {
+      "task": "ci",
+      "path": ".local/v007-fresh-ci.log",
+      "bytes": 282,
+      "sha256": "af3f867bea232bec356786c3ce0c1be333f4bc37a73c1979bd61fe30e50f6b58"
+    },
+    {
+      "task": "validate",
+      "path": ".local/v007-fresh-validate.log",
+      "bytes": 8912,
+      "sha256": "5cf5c8619ce9ff200538cdfb1900de2e43ba4830b91a564b96bb82a6d55c5d4b"
+    },
+    {
+      "task": "godot-check",
+      "path": ".local/v007-fresh-godot-check.log",
+      "bytes": 11535,
+      "sha256": "0f36083a9cec6f3a80126c5859134a35c9e1758c9a19e07db745d9168ee040bb"
+    },
+    {
+      "task": "godot-export",
+      "path": ".local/v007-fresh-godot-export.log",
+      "bytes": 9236,
+      "sha256": "71d3aa936d6afd5b9a0a30c2df345966bc016f0d84ff9dfba99bcf841946ea03"
+    },
+    {
+      "task": "environment-check",
+      "path": ".local/v007-fresh-environment-check.log",
+      "bytes": 205,
+      "sha256": "f00933a3a82f7cb5a1b8272f3023ad4f78029a90e79772be91aaa8bc3f2e480a"
+    },
+    {
+      "task": "character-check",
+      "path": ".local/v007-fresh-character-check.log",
+      "bytes": 242,
+      "sha256": "f501acc384772984235c7500cf0a707778a2c8bbb5c59f238ff4427919ec2ea3"
+    },
+    {
+      "task": "appearance-check",
+      "path": ".local/v007-fresh-appearance-check.log",
+      "bytes": 244,
+      "sha256": "b41909bfff720b21cbe50a70763fd72d5cf19fbf3039ce7e3b1ddb9439a199f9"
+    },
+    {
+      "task": "physical-check",
+      "path": ".local/v007-fresh-physical-check.log",
+      "bytes": 170,
+      "sha256": "59ac628ce02dcf18ccccfc64b75191a4265485dd1668fe0929ea04b61cef2a22"
+    },
+    {
+      "task": "village-check",
+      "path": ".local/v007-fresh-village-check.log",
+      "bytes": 223,
+      "sha256": "f8e2307b29e9179d2d035cdeca3af83f2a5adccd28537a36ad3bdda3a0ba438a"
+    },
+    {
+      "task": "consolidation-check",
+      "path": ".local/v007-fresh-consolidation-check.log",
+      "bytes": 273,
+      "sha256": "bda28828d06e4bf2567c2ea45098e6aacbe0ac5189ef4a93c41c92840270e84b"
+    },
+    {
+      "task": "animation",
+      "path": ".local/v007-fresh-animation.log",
+      "bytes": 113,
+      "sha256": "9f35695b1cf1132086fa619f1d74b1af086d81deab5ce3d4d3db80048fb39b5f"
+    },
+    {
+      "task": "production-audit",
+      "path": ".local/v007-fresh-audit.json",
+      "bytes": 364,
+      "sha256": "930bc666e398576782957975faf42afceab3c1052ce22c0e63c7df632a8ee07c"
+    }
+  ],
+  "freshGeneratedArtifacts": {
+    "index.pck": {
+      "bytes": 216540,
+      "sha256": "4db10152a80c9b7a2428fb717d70c1e681e768e62911790ebd3ad1f2cd06a39e"
+    },
+    "index.wasm": {
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    },
+    "index.js": {
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    "preview-bridge.js": {
+      "bytes": 519113,
+      "sha256": "ea6f4de7598b7c540e23d84225d6103bf032f71df6708bc903ccfefd0ea03404"
+    },
+    "preview-config.js": {
+      "bytes": 285,
+      "sha256": "f8b372579bd1f940b3fe93e4c562b734e78c2d2f6bdb197e87f67c1e2037b72b"
+    }
+  },
+  "limits": "Independent installation/source/lint/types/tests/schema/build/import/export/recipe proof only. Actual browsers and media use separately fingerprinted frozen F application artifacts with the documented validation-only driver follow-up. Fresh generated identities need not match timed outputs. No DB,original app,home server,deployment,4GB/Apple/mobile/touch or owner artistic/gameplay acceptance."
+}

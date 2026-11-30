@@ -87,7 +87,14 @@ synchronization. No generic substitute rules are introduced. Approved numbering
 and optional campaign-isolated server-authoritative AI V0.11/12/13 remain intact;
 detailed AI subversions stay provisional.
 
-Independent fresh-checkout and publication receipts are added at final delivery.
+The [independent checkout receipt](evidence/v0.0.7/fresh-checkout.json) validates
+source commit d6547dade525a9e344a9cda9332aa8394a9407d1. A new detached checkout installed locked dependencies
+with npm ci and passed all 53 tests, lint, strict types, schema drift, production
+builds, native checks, actual Web export, six resource/scene checks, animation
+provenance and the zero-vulnerability production audit. Its tracked/unignored
+tree remained clean. No private configuration, dependency/build/cache directory
+or SDK was copied. The following final commit contains review documentation only;
+remote branch/tag identities and exact-head CI are checked during publication.
 Stop after this checkpoint. V008, actual canon, production multiplayer/accounts/
 campaign persistence, full Creator, mass assets, AI systems, Atlas and deployment
 require separate authorization. No original application, private DB or home

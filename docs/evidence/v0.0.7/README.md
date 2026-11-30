@@ -1,7 +1,8 @@
 # V007 actual evidence
 
 [Measurements](measurements.json), [source/artifact freeze](source-freeze.json),
-[preservation](preservation.json), [capture index](captures.json) and
+[preservation](preservation.json), [validation summary](validation.json),
+[independent checkout](fresh-checkout.json), [capture index](captures.json) and
 [recording/playback receipt](recordings.json) identify methods,bytes and hashes.
 
 Review the actual [V006 carry](carry-before.webm), [refined carry](carry-refined.webm)

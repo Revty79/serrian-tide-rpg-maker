@@ -580,6 +580,7 @@ docs/evidence/v0.0.7/exploration-and-stress.webm
 docs/evidence/v0.0.7/female-before-side.png
 docs/evidence/v0.0.7/female-refined-side.png
 docs/evidence/v0.0.7/female-sword-shield.png
+docs/evidence/v0.0.7/fresh-checkout.json
 docs/evidence/v0.0.7/measurements.json
 docs/evidence/v0.0.7/preservation.json
 docs/evidence/v0.0.7/recordings.json
