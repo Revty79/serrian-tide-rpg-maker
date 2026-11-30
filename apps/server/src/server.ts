@@ -95,7 +95,7 @@ export function createFoundationServer(config: ServerConfig) {
       })();
       return;
     }
-    if (request.method === "GET" && (request.url === "/physical/world" || /^\/physical\/chunks\/physical-x[mp]\d-z[mp]\d-r\d+\.json$/.test(request.url ?? ""))) {
+    if (request.method === "GET" && (request.url === "/physical/world" || /^\/physical\/chunks\/physical-x[mp]\d+-z[mp]\d+-r\d+\.json$/.test(request.url ?? ""))) {
       void (async () => {
         try {
           const bytes = request.url === "/physical/world" ? Buffer.from(JSON.stringify(await readPhysicalWorld())) : (await readPhysicalChunk(request.url!.split("/").at(-1)!)).bytes;
@@ -106,10 +106,10 @@ export function createFoundationServer(config: ServerConfig) {
       })();
       return;
     }
-    if(request.method==="GET"&&/^\/village\/(?:environment\/(?:catalog|world|chunks\/[a-z0-9-]+\.json|artwork\/[a-z0-9-]+\.png)|physical\/(?:world|chunks\/village-physical-x[mp]\d-z[mp]\d-r\d+\.json))$/.test(request.url??"")){
+    if(request.method==="GET"&&/^\/(?:village|consolidation)\/(?:environment\/(?:catalog|world|chunks\/[a-z0-9-]+\.json|artwork\/[a-z0-9-]+\.png)|physical\/(?:world|chunks\/village-physical-x[mp]\d+-z[mp]\d+-r\d+\.json))$/.test(request.url??"")){
       void(async()=>{try{
-        const path=request.url!,image=path.includes('/artwork/');
-        const result=image?await readVillageArtwork(path.split('/').at(-1)!):path==='/village/environment/catalog'?await readVillageCatalog():path==='/village/environment/world'?await readVillageWorld():path==='/village/physical/world'?await readVillagePhysicalWorld():path.includes('/physical/')?await readVillagePhysicalChunk(path.split('/').at(-1)!):await readVillageChunk(path.split('/').at(-1)!);
+        const profile=request.url!.startsWith('/consolidation/')?'consolidation':'village',path=request.url!.replace('/consolidation/','/village/'),image=path.includes('/artwork/');
+        const result=image?await readVillageArtwork(path.split('/').at(-1)!):path==='/village/environment/catalog'?await readVillageCatalog():path==='/village/environment/world'?await readVillageWorld(undefined,profile):path==='/village/physical/world'?await readVillagePhysicalWorld(undefined,profile):path.includes('/physical/')?await readVillagePhysicalChunk(path.split('/').at(-1)!,undefined,profile):await readVillageChunk(path.split('/').at(-1)!,undefined,profile);
         const bytes=Buffer.isBuffer(result)?result:'bytes' in result?result.bytes:Buffer.from(JSON.stringify(result));
         response.writeHead(200,{'Content-Type':image?'image/png':'application/json','Content-Length':bytes.length,'Cache-Control':image?'private, max-age=3600, immutable':'no-store'});response.end(bytes);
       }catch{response.writeHead(422,{'Content-Type':'application/json'});response.end(JSON.stringify({error:'Village resource is missing or invalid. Restore its registered definition and reload.'}));}})();return;

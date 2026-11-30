@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.village.demo",
+  "chunkId": "serrian.village.demo:0:-1",
+  "x": 0,
+  "z": -1,
+  "revision": 1,
+  "instances": [
+    {
+      "instanceId": "serrian.village.demo:0:-1/workshop",
+      "asset": {
+        "assetId": "serrian.environment.workshop",
+        "revision": 1
+      },
+      "position": {
+        "x": 9,
+        "y": 0,
+        "z": -5
+      },
+      "scale": 1.15,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:0:-1/lantern-1",
+      "asset": {
+        "assetId": "serrian.environment.lantern",
+        "revision": 1
+      },
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": -2
+      },
+      "scale": 1,
+      "yaw": 0
+    }
+  ],
+  "geometry": []
+}

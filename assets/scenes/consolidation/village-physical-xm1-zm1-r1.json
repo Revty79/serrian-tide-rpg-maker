@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "x": -1,
+  "z": -1,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "village-ground",
+      "bounds": {
+        "minX": -16,
+        "maxX": 0,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    },
+    {
+      "id": "tavern-support",
+      "floorId": "tavern-floor",
+      "bounds": {
+        "minX": -16.34,
+        "maxX": -7.66,
+        "minZ": -13.84,
+        "maxZ": -5.05
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0.04,
+      "endY": 0.04
+    }
+  ],
+  "barriers": [
+    {
+      "id": "tavern-east",
+      "bounds": {
+        "minX": -7.7,
+        "maxX": -7.5,
+        "minZ": -14,
+        "maxZ": -5
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "tavern-north",
+      "bounds": {
+        "minX": -16.5,
+        "maxX": -7.5,
+        "minZ": -14,
+        "maxZ": -13.8
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "tavern-front-west",
+      "bounds": {
+        "minX": -16.5,
+        "maxX": -12.85,
+        "minZ": -5.15,
+        "maxZ": -4.85
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "tavern-front-east",
+      "bounds": {
+        "minX": -11.15,
+        "maxX": -7.5,
+        "minZ": -5.15,
+        "maxZ": -4.85
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "tavern-table-a-solid",
+      "bounds": {
+        "minX": -15.1,
+        "maxX": -12.9,
+        "minZ": -10.625,
+        "maxZ": -9.375
+      },
+      "minY": 0.04,
+      "maxY": 0.8200000000000001
+    },
+    {
+      "id": "tavern-chair-a-solid",
+      "bounds": {
+        "minX": -14.29,
+        "maxX": -13.71,
+        "minZ": -11.389999999999999,
+        "maxZ": -10.81
+      },
+      "minY": 0.04,
+      "maxY": 0.99
+    },
+    {
+      "id": "tavern-chair-b-solid",
+      "bounds": {
+        "minX": -14.29,
+        "maxX": -13.71,
+        "minZ": -9.19,
+        "maxZ": -8.610000000000001
+      },
+      "minY": 0.04,
+      "maxY": 0.99
+    },
+    {
+      "id": "tavern-counter-solid",
+      "bounds": {
+        "minX": -9.25,
+        "maxX": -8.149999999999999,
+        "minZ": -12.1,
+        "maxZ": -7.9
+      },
+      "minY": 0.04,
+      "maxY": 1.09
+    },
+    {
+      "id": "tavern-bed-solid",
+      "bounds": {
+        "minX": -15.950000000000001,
+        "maxX": -13.85,
+        "minZ": -13.425,
+        "maxZ": -12.175
+      },
+      "minY": 0.04,
+      "maxY": 0.5900000000000001
+    },
+    {
+      "id": "tavern-barrel-solid",
+      "bounds": {
+        "minX": -10.475,
+        "maxX": -9.725,
+        "minZ": -13.275,
+        "maxZ": -12.525
+      },
+      "minY": 0.04,
+      "maxY": 1.04
+    },
+    {
+      "id": "well-ring",
+      "bounds": {
+        "minX": -1.25,
+        "maxX": 1.25,
+        "minZ": -1.1,
+        "maxZ": 1.1
+      },
+      "minY": 0,
+      "maxY": 1.25
+    },
+    {
+      "id": "lantern-0",
+      "bounds": {
+        "minX": -10.22,
+        "maxX": -9.78,
+        "minZ": -2.22,
+        "maxZ": -1.78
+      },
+      "minY": 0,
+      "maxY": 1.8
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [
+    {
+      "id": "tavern-door",
+      "structureId": "tavern",
+      "barrier": {
+        "id": "tavern-closed-leaf",
+        "bounds": {
+          "minX": -12.85,
+          "maxX": -11.15,
+          "minZ": -5.12,
+          "maxZ": -4.88
+        },
+        "minY": 0,
+        "maxY": 2.15
+      },
+      "openBarrier": {
+        "id": "tavern-open-leaf",
+        "bounds": {
+          "minX": -12.98,
+          "maxX": -12.78,
+          "minZ": -6.72,
+          "maxZ": -5.05
+        },
+        "minY": 0,
+        "maxY": 2.15
+      },
+      "interaction": {
+        "x": -12,
+        "z": -2.7
+      },
+      "radiusM": 2.8,
+      "initiallyOpen": false
+    }
+  ],
+  "floors": [
+    {
+      "id": "village-ground",
+      "space": "outdoor",
+      "bounds": {
+        "minX": -16,
+        "maxX": 0,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "y": 0
+    },
+    {
+      "id": "tavern-floor",
+      "space": "interior",
+      "bounds": {
+        "minX": -16.34,
+        "maxX": -7.66,
+        "minZ": -13.84,
+        "maxZ": -5.05
+      },
+      "y": 0.04
+    }
+  ],
+  "furniture": [
+    {
+      "id": "tavern-table-a",
+      "kind": "table",
+      "position": {
+        "x": -14,
+        "z": -10,
+        "y": 0.04
+      },
+      "size": {
+        "x": 2.2,
+        "y": 0.78,
+        "z": 1.25
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "tavern-floor"
+    },
+    {
+      "id": "tavern-chair-a",
+      "kind": "chair",
+      "position": {
+        "x": -14,
+        "z": -11.1,
+        "y": 0.04
+      },
+      "size": {
+        "x": 0.58,
+        "y": 0.95,
+        "z": 0.58
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "tavern-floor"
+    },
+    {
+      "id": "tavern-chair-b",
+      "kind": "chair",
+      "position": {
+        "x": -14,
+        "z": -8.9,
+        "y": 0.04
+      },
+      "size": {
+        "x": 0.58,
+        "y": 0.95,
+        "z": 0.58
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "tavern-floor"
+    },
+    {
+      "id": "tavern-counter",
+      "kind": "counter",
+      "position": {
+        "x": -8.7,
+        "z": -10,
+        "y": 0.04
+      },
+      "size": {
+        "x": 1.1,
+        "y": 1.05,
+        "z": 4.2
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "tavern-floor"
+    },
+    {
+      "id": "tavern-bed",
+      "kind": "bed",
+      "position": {
+        "x": -14.9,
+        "z": -12.8,
+        "y": 0.04
+      },
+      "size": {
+        "x": 2.1,
+        "y": 0.55,
+        "z": 1.25
+      },
+      "yaw": 0,
+      "color": "#927453",
+      "floorId": "tavern-floor"
+    },
+    {
+      "id": "tavern-barrel",
+      "kind": "barrel",
+      "position": {
+        "x": -10.1,
+        "z": -12.9,
+        "y": 0.04
+      },
+      "size": {
+        "x": 0.75,
+        "y": 1,
+        "z": 0.75
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "tavern-floor"
+    }
+  ]
+}

@@ -1,5 +1,70 @@
 # Development ledger
 
+## V0.0.7 graphical polish and consolidation
+
+The explicit V007 request authorizes this milestone from completed/pushed V006
+e6aa8c3 / v0.0.6-review. Exact V006 final-B artifacts supplied the reproduced
+four-engine Village baseline. An initial contended Edge timing is discounted
+in favor of an uncontended repeat; its functional receipt remains retained.
+
+Implemented bounded larger HTTP reads/four texture jobs with in-flight budget
+reservations and same-hash coordination, original integrity/provenance/requested-
+owner/transactional recovery intact. Provisional Standard/Low profiles, Low
+inactive-image trimming, exact imported background Skin sharing and removal of
+empty inspection anchors retain real sockets and modular appearances. Background
+pose work consumes accumulated physics time once per render within 60/30Hz budgets;
+fixed movement/collision/foreground behavior remains unchanged. Visual replacement
+preserves background motion/route/phase/carry blend; direct routes retain the
+same swept support/collision test before original bounded A*.
+
+Separate /consolidation uses 256 paired registered owners and 1/2/4/8/12/13/24
+graphical actors. All 64 original owner pairs and every prior image/model/clip/
+license remain unchanged; 379 baseline assets independently verified. The new 514
+JSON files reuse existing art and explicitly authored outer supports/road
+placements. Nearby residency stays bounded; example bounds are not world limits.
+There are no connected participants, NPC inference/persistence or actor collisions.
+
+Reversible occupied-left-wrist shield refinement derives from actual registered
+mesh/socket/rest; published assets/rests unchanged. Actual final F screenshots,
+two 14.7-second comparison clips and 156.6-second exploration recording were saved,
+played/sought/decoded and technically inspected. Real asynchronous phases differ;
+the V006 carry toggle is not a whole old-binary comparison. Natural grips/wrist/
+head clearance, residual sliding/terrain contact and all ten owner gates Pending.
+
+Validation passes 53 unit tests/lint/strict types/schema drift/production builds,
+six resource/scene recipes, animation provenance, native/import/export, transport
+smoke and production audit 0. Native coverage passes 37 physical / 65 Village,
+adds 52 expanded / 494 Skin checks, and passes 23,533 original/refinement plus 33,720
+separate accumulated-delta animation assertions. The first F lifecycle process
+printed six disposal passes then exited 0xC0000005; isolated and complete repeats
+passed. The exact pinned-Windows-engine shutdown cause remains unresolved.
+
+Final frozen-F application evidence records 550 browser feature groups
+across Chrome/Edge/Firefox/Windows WebKit and 16 long-route quality/body/prop state
+transfers, healthy errors 0. Chrome exploration runs 613.1s/6loops;
+Firefox 316.9s/3 loops. Memory is partial; larger local actor
+counts remain constrained. No 4 GB/actual Safari/Apple/mobile/touch acceptance.
+
+The first final Chrome soak failed after two loops (204s): a fixed keyboard return
+ended outside loaded support for a plaza destination. The corrected driver uses
+actual resident-owner/physical-status checks and bounded real UI road stages,
+with all arrival assertions retained. It alone changed after the initial full
+source validation; application/assets/compiled hashes remain F. Original/new
+validator hashes are recorded, targeted lint/types pass afterward and independent
+committed-source validation follows. The failed attempt remains diagnostic. The
+outer shell had misreported it; explicit failure exit and fresh passing-report
+requirements prevent that from being counted as a pass.
+
+See COMPLETION-V0.0.7.md, PERFORMANCE-V0.0.7.md, STRESS-V0.0.7.md,
+STABILITY-V0.0.7.md, ANIMATION-V0.0.7.md, GRAPHICAL-REVIEW-V0.0.7.md and
+WINDOWS-V0.0.7.md. Canonical dependency, multiplayer, V008 and home-server reviews
+are planning only. Preserve approved milestone numbering and optional campaign-
+isolated server-authoritative AI V011/12/13; detailed AI subversions provisional.
+No original app/DB/home-server access, canonical rules, production multiplayer,
+full Creator/mass assets, AI systems, Atlas or deployment. Stop after V007.
+
+Independent checkout and exact-head publication receipts follow at delivery.
+
 ## V0.0.6 village and animation quality
 
 The later explicit request authorizes this milestone from the completed/pushed

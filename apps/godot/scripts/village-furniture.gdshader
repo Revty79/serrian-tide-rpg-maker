@@ -19,7 +19,7 @@ void fragment() {
 		along = item_position.z;
 		across = item_position.x + item_position.y * 0.25;
 	}
-	float grain = 0.94 + 0.06 * sin(across * 68.0 + sin(along * 4.0) * 2.0 + sin(along * 13.0) * 0.3);
+	float grain = 0.975 + 0.025 * sin(across * 68.0 + sin(along * 4.0) * 2.0 + sin(along * 13.0) * 0.3);
 	ALBEDO = COLOR.rgb * mix(1.0, grain, clamp(UV2.x, 0.0, 1.0));
 	ROUGHNESS = 0.91;
 }

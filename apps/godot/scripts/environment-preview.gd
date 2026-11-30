@@ -29,6 +29,16 @@ var _dragging := false
 var _commit_generation := 0
 var _image_wait_ms := 0
 var _image_decode_ms := 0
+var _texture_reservations := 0
+var _texture_reservation_count := 0
+var _texture_jobs_peak := 0
+var _texture_inflight: Dictionary = {}
+var _profile_cache: Dictionary = {}
+
+func _profile_for(quality: String) -> Dictionary:
+	if not _profile_cache.has(quality):
+		_profile_cache[quality] = JSON.parse_string(str(_bridge.get_quality_profile(quality))) if _bridge!=null else {"imageParallelism":4,"textureCacheBytes":33554432 if quality=="low" else CACHE_LIMIT,"textureCacheEntries":24 if quality=="low" else CACHE_COUNT,"animationHz":30 if quality=="low" else 60}
+	return _profile_cache[quality]
 var _load_phases := {"metadataMs": 0, "chunkMs": 0, "imageWaitMs": 0, "validationDecodeUploadMs": 0, "metadataPairParses": 0, "metadataPairHits": 0, "chunkParallelism": 4}
 var _terrain_shader: Shader = preload("res://shaders/environment-terrain.gdshader")
 
@@ -106,7 +116,7 @@ func _variant(asset: Dictionary, quality: String) -> Dictionary:
 	return {}
 
 func _evict_for(bytes: int) -> bool:
-	while _textures.size() >= CACHE_COUNT or _cache_bytes + bytes > CACHE_LIMIT:
+	while _textures.size()+_texture_reservation_count >= CACHE_COUNT or _cache_bytes+_texture_reservations + bytes > CACHE_LIMIT:
 		var oldest := ""
 		var time := 9223372036854775807
 		for token: String in _textures:
@@ -118,6 +128,31 @@ func _evict_for(bytes: int) -> bool:
 		_cache_bytes -= int(_textures[oldest]["bytes"])
 		_textures.erase(oldest)
 	return true
+
+func _release_texture_reservation(cost: int) -> void:
+	_texture_reservations -= cost
+	_texture_reservation_count -= 1
+
+func _uses_provisional_retention() -> bool:
+	# Historical reference previews retain their documented hot-swap cache.
+	return false
+
+func _trim_quality_cache() -> void:
+	if not _uses_provisional_retention(): return
+	# A quality swap retains the old validated view until commit. Its transition
+	# uses the existing96MiB cap; afterwards Low evicts inactive textures to32MiB.
+	var limit := int(_profile_for(_quality)["textureCacheBytes"])
+	var count := int(_profile_for(_quality)["textureCacheEntries"])
+	while _cache_bytes>limit or _textures.size()>count:
+		var oldest := ""
+		var used := 9223372036854775807
+		for key: String in _textures:
+			if not _active_pins.has(key) and int(_textures[key]["used"])<used:
+				oldest = key
+				used = int(_textures[key]["used"])
+		if oldest.is_empty(): break
+		_cache_bytes -= int(_textures[oldest]["bytes"])
+		_textures.erase(oldest)
 
 func _environment_api() -> String:
 	return "/api/environment"
@@ -134,6 +169,9 @@ func _validate_environment_chunk(json: String, catalog: String, world: String, _
 func _texture(asset: Dictionary, quality: String) -> Texture2D:
 	var variant := _variant(asset, quality)
 	var token: String = variant["sha256"]
+	if _texture_inflight.has(token):
+		while _texture_inflight.has(token): await get_tree().process_frame
+		return await _texture(asset,quality)
 	if _textures.has(token):
 		var cached: Dictionary = _textures[token]
 		var cached_texture: Texture2D = cached["texture"]
@@ -145,8 +183,14 @@ func _texture(asset: Dictionary, quality: String) -> Texture2D:
 	var cost := ceili(float(variant["image"]["width"]) * float(variant["image"]["height"]) * 16.0 / 3.0)
 	if not _evict_for(cost):
 		return null
+	_texture_reservations += cost
+	_texture_reservation_count += 1
+	_texture_inflight[token] = true
+	_texture_jobs_peak = maxi(_texture_jobs_peak,_texture_reservation_count)
 	var request_started := Time.get_ticks_msec()
 	var response := await _http_get(_environment_api()+"/artwork/" + str(variant["file"]), MAX_IMAGE_BYTES, false)
+	_release_texture_reservation(cost)
+	_texture_inflight.erase(token)
 	_image_wait_ms += Time.get_ticks_msec() - request_started
 	if response.is_empty():
 		return null
@@ -174,6 +218,9 @@ func _texture(asset: Dictionary, quality: String) -> Texture2D:
 	_cache_bytes += cost
 	_image_decode_ms += Time.get_ticks_msec() - decode_started
 	return texture
+
+func _texture_job(key: String, asset: Dictionary, quality: String, result: Dictionary) -> void:
+	result[key] = await _texture(asset,quality)
 
 func _chunk_job(ref: Dictionary, catalog_json: String, world_json: String, result: Dictionary) -> void:
 	result[ref["chunkId"]] = await _chunk(ref, catalog_json, world_json)
@@ -310,13 +357,22 @@ func _refresh(wanted: Vector2, quality: String, reload: bool) -> void:
 		_staging_pins[_variant(asset, quality)["sha256"]] = true
 	var textures: Dictionary = {}
 	var max_dimension := 1
-	for key: String in required:
-		var texture := await _texture(required[key], quality)
-		if texture == null:
+	var texture_keys := required.keys()
+	var image_parallelism := clampi(int(_profile_for(quality)["imageParallelism"]),1,4)
+	# All jobs in a batch finish before failure/commit. Reservations include every
+	# in-flight texture, so parallel downloads cannot evade the cache budget.
+	for start in range(0,texture_keys.size(),image_parallelism):
+		var end := mini(start+image_parallelism,texture_keys.size())
+		_status("artwork","loading","Validating nearby textures · %d / %d"%[start,texture_keys.size()])
+		for i in range(start,end):
+			var key: String = texture_keys[i]
+			_texture_job(key,required[key],quality,textures)
+		while textures.size()<end: await get_tree().process_frame
+	for texture: Texture2D in textures.values():
+		if texture==null:
 			_fail_environment({})
 			return
-		textures[key] = texture
-		max_dimension = maxi(max_dimension, maxi(texture.get_width(), texture.get_height()))
+		max_dimension = maxi(max_dimension,maxi(texture.get_width(),texture.get_height()))
 	var terrain := ShaderMaterial.new()
 	terrain.shader = _terrain_shader
 	for index in range(4):
@@ -368,6 +424,7 @@ func _refresh(wanted: Vector2, quality: String, reload: bool) -> void:
 	_catalog = catalog
 	_world = world
 	_quality = quality
+	_trim_quality_cache()
 	_target = wanted
 	_texture_dimension = max_dimension
 	_missing = missing

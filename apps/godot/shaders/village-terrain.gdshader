@@ -44,6 +44,10 @@ void fragment() {
  vec3 color=mix(varied(layer0,p),varied(layer1,p),dirt);
  color=mix(color,varied(layer2,p),max(stone,paving));
  color=mix(color,varied(layer3,p),sand);
+ // A restrained grade brings the saturated test ground closer to painted facades.
+ // Source PNGs, placements and physical definitions remain unchanged.
+ float luminance=dot(color,vec3(.2126,.7152,.0722));
+ color=mix(color,vec3(luminance),.12)*vec3(.96,.98,1.02);
  ALBEDO=color*(.96+.07*noise(p*.17));
  ROUGHNESS=1.0;
 }

@@ -5,6 +5,7 @@ const VillageAnimator = preload("res://scripts/village-animation.gd")
 const VillageNavigation = preload("res://scripts/village-navigation.gd")
 const Furniture = preload("res://scripts/village-furniture.gd")
 const Carry = preload("res://scripts/village-carry.gd")
+const SkinSharing = preload("res://scripts/village-skin-sharing.gd")
 var _animation_package: Dictionary = {}
 var _animation_valid := false
 var _animation_loading := false
@@ -23,6 +24,27 @@ var _physical_cache_used: Dictionary = {}
 var _prior_yaw := 0.0
 var _furniture_builder = Furniture.new()
 var _tree_mesh: ArrayMesh
+var _actor_initialization_ms := 0
+var _actor_disposal_ms := 0
+var _actor_animation_accumulator := 0.0
+var _variation_materials: Dictionary = {}
+var _background_wardrobe_signature := ""
+var _support_material: ShaderMaterial
+var _support_material_key := ""
+var _background_physics_ticks := 0
+var _background_pose_batches := 0
+var _background_pose_steps := 0
+var _background_animation_delta := 0.0
+var _background_state_transfers := 0
+
+func _expanded() -> bool:
+	return _bridge!=null and str(_bridge.get_mode())=="consolidation"
+
+func _village_api() -> String:
+	return "/api/consolidation" if _expanded() else "/api/village"
+
+func _uses_provisional_retention() -> bool:
+	return true
 
 func _create_scene() -> void:
 	super._create_scene()
@@ -36,7 +58,7 @@ func _create_scene() -> void:
 	_local_light.position = Vector3(7,1.5,-2)
 
 func _environment_api() -> String:
-	return "/api/village/environment"
+	return _village_api()+"/environment"
 
 func _place_camera() -> void:
 	super._place_camera()
@@ -101,7 +123,7 @@ func _physical_chunk_job(ref: Dictionary, result: Dictionary) -> void:
 	var chunk: Dictionary = {}
 	if _physical_cache.has(token): chunk = _physical_cache[token]
 	else:
-		var response := await _http_get("/api/village/physical/chunks/"+str(ref["file"]),65536)
+		var response := await _http_get(_village_api()+"/physical/chunks/"+str(ref["file"]),65536)
 		if not response.is_empty() and _hash(response["body"])==token:
 			var valid := str(_bridge.validate_village_physical_chunk((response["body"] as PackedByteArray).get_string_from_utf8(),_physical_text,str(ref["file"])))
 			if not valid.is_empty():
@@ -132,7 +154,7 @@ func _sync_physical(reload_world: bool) -> void:
 		_physical_valid = false
 		_motion.valid = false
 		_status("physical","loading","Validating village floors, furniture and doorways...")
-		var response := await _http_get("/api/village/physical/world",131072)
+		var response := await _http_get(_village_api()+"/physical/world",131072)
 		var valid := "" if response.is_empty() else str(_bridge.validate_village_physical_world((response["body"] as PackedByteArray).get_string_from_utf8()))
 		if valid.is_empty():
 			_physical_busy = false
@@ -234,13 +256,18 @@ func _build_chunk(chunk: Dictionary, assets: Dictionary, resources: Dictionary, 
 	return node
 
 func _village_stone_material() -> ShaderMaterial:
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://shaders/village-support.gdshader")
 	for asset: Dictionary in _catalog["assets"]:
 		if asset["assetId"]=="serrian.environment.stone":
 			var token := str(_variant(asset,_quality)["sha256"])
-			if _textures.has(token): mat.set_shader_parameter("stone_texture",_textures[token]["texture"])
-	return mat
+			if _support_material!=null and _support_material_key==token: return _support_material
+			_support_material = ShaderMaterial.new()
+			_support_material.shader = preload("res://shaders/village-support.gdshader")
+			_support_material_key = token
+			if _textures.has(token): _support_material.set_shader_parameter("stone_texture",_textures[token]["texture"])
+			return _support_material
+	var fallback := ShaderMaterial.new()
+	fallback.shader = preload("res://shaders/village-support.gdshader")
+	return fallback
 
 func _build_physical_adapter(chunk: Dictionary) -> Node3D:
 	var node := Node3D.new()
@@ -275,6 +302,7 @@ func _build_physical_adapter(chunk: Dictionary) -> Node3D:
 					if _textures.has(token):
 						var mat := StandardMaterial3D.new()
 						mat.albedo_texture = _textures[token]["texture"]
+						mat.albedo_color = Color(.78,.74,.63)
 						mat.uv1_scale = Vector3(3,3,3)
 						floor_mesh.material_override = mat
 		for b: Dictionary in chunk["barriers"]:
@@ -372,33 +400,75 @@ func _carry() -> String:
 	return Carry.mode(_selection)
 
 func _rebuild_backgrounds() -> void:
-	for npc: Dictionary in _backgrounds:
+	var began := Time.get_ticks_msec()
+	var wardrobe := str(_accepted_sequence)+":"+_quality
+	var replace_wardrobe := wardrobe!=_background_wardrobe_signature
+	var desired := mini(_background_target,_physical_world.get("backgrounds",[]).size())
+	var saved: Dictionary = {}
+	if replace_wardrobe:
+		for npc: Dictionary in _backgrounds:
+			var pose: Dictionary = npc["animator"].summary()
+			saved[str(npc["definition"]["id"])] = {"motion":npc["motion"],"next":npc["next"],"pause":npc["pause"],"phase":npc["animator"].phase(),"state":npc["animator"].state,"carry":pose["carry"],"carryBlend":pose["carryBlend"]}
+	while _backgrounds.size()>(0 if replace_wardrobe else desired):
+		var npc: Dictionary = _backgrounds.pop_back()
 		remove_child(npc["node"])
 		npc["node"].queue_free()
 		_background_disposed += 1
-	_backgrounds.clear()
+	_actor_disposal_ms = Time.get_ticks_msec()-began
+	began = Time.get_ticks_msec()
+	if replace_wardrobe: _variation_materials.clear()
+	_background_wardrobe_signature = wardrobe
 	if not _character_ready or not _animation_valid or _physical_world.is_empty(): return
-	for i in range(mini(_background_target,_physical_world["backgrounds"].size())):
+	for i in range(_backgrounds.size(),desired):
 		var definition: Dictionary = _physical_world["backgrounds"][i]
+		var prior: Dictionary = saved.get(str(definition["id"]),{})
 		var node := _actor.duplicate() as Node3D
 		node.name = str(definition["id"])
 		add_child(node)
 		var skeleton: Skeleton3D = node.find_children("*","Skeleton3D",true,false)[0]
+		# The seven empty inspection anchors belong to foreground diagnostics.
+		# Actual held/worn equipment sockets are separate and remain untouched.
+		SkinSharing.prune_diagnostic_anchors(skeleton)
+		SkinSharing.share(node,skeleton)
 		var player: AnimationPlayer = node.find_children("*","AnimationPlayer",true,false)[0]
 		var animator = VillageAnimator.new()
-		animator.bind(player,_appearance_catalog["animations"],float(i)/3,"idle")
+		var initial_phase := float(prior["phase"]) if not prior.is_empty() else (fmod(float(i)*.381966,1.0) if _expanded() else float(i)/3)
+		animator.bind(player,_appearance_catalog["animations"],initial_phase,str(prior.get("state","idle")))
 		if not animator.configure(_animation_package,skeleton):
 			remove_child(node)
 			node.queue_free()
 			continue
 		animator.set_reference_legacy(_legacy_animation)
+		animator.set_refinement_enabled(_animator.refinement_enabled)
 		animator.set_equipment(_carry())
-		var motion = VillageMotion.new()
+		if not prior.is_empty(): animator.preserve_carry_blend(str(prior["carry"]),float(prior["carryBlend"]))
+		var motion = prior["motion"] if not prior.is_empty() else VillageMotion.new()
 		motion.configure(_motion.chunks,_physical_world["demonstrationBounds"])
-		motion.position = Vector3(float(definition["points"][0]["x"]),0,float(definition["points"][0]["z"]))
+		if prior.is_empty(): motion.position = Vector3(float(definition["points"][0]["x"]),0,float(definition["points"][0]["z"]))
+		else: _background_state_transfers += 1
 		node.position = motion.position
-		_backgrounds.append({"definition":definition,"node":node,"skeleton":skeleton,"player":player,"animator":animator,"motion":motion,"next":1,"pause":float(i),"visual":node.find_child("CharacterModel",true,false)})
+		if _expanded(): _vary_actor(node,i)
+		var visual := node.find_child("CharacterModel",true,false) as Node3D
+		if visual!=null: visual.rotation.y = motion.yaw
+		_backgrounds.append({"definition":definition,"node":node,"skeleton":skeleton,"player":player,"animator":animator,"motion":motion,"next":int(prior.get("next",1)),"pause":float(prior.get("pause",float(i%3)*.35 if _expanded() else float(i))),"visual":visual})
 		_background_created += 1
+	_actor_initialization_ms = Time.get_ticks_msec()-began
+
+func _vary_actor(node: Node3D, index: int) -> void:
+	# Bounded four-color material sharing; modular geometry/skin/socket resources
+	# remain independent and reusable. This is appearance only, never equipment.
+	var colors := [Color("395e49"),Color("7b4140"),Color("5c597e"),Color("94754c")]
+	for mesh: MeshInstance3D in node.find_children("*","MeshInstance3D",true,false):
+		if not (str(mesh.name).contains("Linen") or str(mesh.name).contains("Trousers")): continue
+		for surface in range(mesh.mesh.get_surface_count()):
+			var original := mesh.get_active_material(surface)
+			if not original is BaseMaterial3D: continue
+			var key := str(original.get_instance_id())+":"+str(index%4)
+			if not _variation_materials.has(key) and _variation_materials.size()<64:
+				var mat := original.duplicate() as BaseMaterial3D
+				mat.albedo_color = colors[index%4]
+				_variation_materials[key] = mat
+			if _variation_materials.has(key): mesh.set_surface_override_material(surface,_variation_materials[key])
 
 func _physics_process(delta: float) -> void:
 	if _animation_valid:
@@ -412,6 +482,8 @@ func _physics_process(delta: float) -> void:
 		_background_signature = signature
 		_rebuild_backgrounds()
 	_animation_cpu_us = int(_animator.last_step_us)
+	_actor_animation_accumulator += delta
+	if not _backgrounds.is_empty(): _background_physics_ticks += 1
 	for npc: Dictionary in _backgrounds:
 		var motion = npc["motion"]
 		var node: Node3D = npc["node"]
@@ -430,10 +502,28 @@ func _physics_process(delta: float) -> void:
 		motion.step(delta,direction,false,{},_can_enter)
 		node.position = motion.position
 		if npc["visual"]!=null: npc["visual"].rotation.y = motion.yaw
-		npc["animator"].set_equipment(_carry())
-		npc["animator"].enabled = _animator.enabled
-		npc["animator"].step(delta,motion.gait,motion.velocity.length())
-		_animation_cpu_us += int(npc["animator"].last_step_us)
+
+func _process(delta: float) -> void:
+	# Coalesce invisible intermediate poses from physics catch-up. Locomotion,
+	# collision and foreground animation still run at their original fixed rate.
+	# Consume simulated time so browser stalls cannot create extra animation time.
+	if _animation_valid and _physical_valid and _actor_animation_accumulator+0.00001>=1.0/float(_profile_for(_quality)["animationHz"]):
+		var animation_delta := _actor_animation_accumulator
+		_actor_animation_accumulator = 0
+		_animation_cpu_us = int(_animator.last_step_us)
+		var stepped := 0
+		for npc: Dictionary in _backgrounds:
+			if not npc["node"].visible: continue
+			npc["animator"].set_equipment(_carry())
+			npc["animator"].enabled = _animator.enabled
+			npc["animator"].step(animation_delta,npc["motion"].gait,npc["motion"].velocity.length())
+			_animation_cpu_us += int(npc["animator"].last_step_us)
+			if _animator.enabled: stepped += 1
+		if stepped>0:
+			_background_pose_batches += 1
+			_background_pose_steps += stepped
+			_background_animation_delta = animation_delta
+	super._process(delta)
 
 func _on_host_message(args: Array) -> void:
 	if args.size()==1 and args[0] is String:
@@ -450,7 +540,11 @@ func _on_host_message(args: Array) -> void:
 				"reload":
 					await _load_animation()
 					await _sync_physical(true)
+				"frame-sample": _frames.clear()
 				"backgrounds": _background_target = int(m["backgrounds"])
+				"animation-refinement":
+					_animator.set_refinement_enabled(bool(m["refinement"]))
+					for npc: Dictionary in _backgrounds: npc["animator"].set_refinement_enabled(bool(m["refinement"]))
 				"animation-reference":
 					_legacy_animation = bool(m["legacy"])
 					_animator.set_reference_legacy(_legacy_animation)
@@ -458,6 +552,53 @@ func _on_host_message(args: Array) -> void:
 			_emit_metrics()
 			return
 	super._on_host_message(args)
+
+func _actor_resource_metrics() -> Dictionary:
+	var roots: Array[Node3D] = [_actor]
+	for npc: Dictionary in _backgrounds: roots.append(npc["node"])
+	var meshes: Dictionary = {}
+	var materials: Dictionary = {}
+	var libraries: Dictionary = {}
+	var skin_bindings := 0
+	var identities: Array = []
+	var visible := 0
+	var visible_triangles := 0
+	var allocated_triangles := 0
+	for root: Node3D in roots:
+		var actor_skins: Dictionary = {}
+		var rig: Skeleton3D = root.find_children("*","Skeleton3D",true,false)[0]
+		var playback: AnimationPlayer = root.find_children("*","AnimationPlayer",true,false)[0]
+		identities.append({"actor":str(root.name),"skeleton":str(rig.get_instance_id()),"player":str(playback.get_instance_id()),"phase":fmod(playback.current_animation_position/maxf(.001,playback.current_animation_length),1.0)})
+		# Frustum inclusion of a character-center sample, plus actual scene visibility.
+		# Not a GPU occlusion query or a count of independently visible pixels.
+		var in_view := root.is_visible_in_tree() and _camera.is_position_in_frustum(root.global_position+Vector3(0,.9,0))
+		if in_view: visible += 1
+		for mesh: MeshInstance3D in root.find_children("*","MeshInstance3D",true,false):
+			if mesh.mesh==null: continue
+			var enabled := true
+			var parent: Node3D = mesh
+			while parent!=root:
+				if not parent.visible: enabled = false
+				parent = parent.get_parent() as Node3D
+			if not enabled: continue
+			if mesh.skin!=null: actor_skins[mesh.skin.get_instance_id()] = true
+			meshes[mesh.mesh.get_instance_id()] = true
+			for surface in range(mesh.mesh.get_surface_count()):
+				var triangles: int = 0
+				if mesh.mesh is ArrayMesh:
+					var geometry := mesh.mesh as ArrayMesh
+					triangles = geometry.surface_get_array_index_len(surface)/3
+					if triangles==0: triangles = geometry.surface_get_array_len(surface)/3
+				elif mesh.mesh is PrimitiveMesh:
+					triangles = (mesh.mesh as PrimitiveMesh).get_mesh_arrays()[Mesh.ARRAY_INDEX].size()/3
+				allocated_triangles += triangles
+				if in_view: visible_triangles += triangles
+				var mat := mesh.get_active_material(surface)
+				if mat!=null: materials[mat.get_instance_id()] = true
+		for player: AnimationPlayer in root.find_children("*","AnimationPlayer",true,false):
+			for library: StringName in player.get_animation_library_list(): libraries[player.get_animation_library(library).get_instance_id()] = true
+		skin_bindings += actor_skins.size()
+	return {"visibleActors":visible,"visibleActorTriangles":visible_triangles,"allocatedActorTriangles":allocated_triangles,"uniqueActorMeshes":meshes.size(),"uniqueActorMaterials":materials.size(),"actorLibraries":libraries.size(),"actorSkinBindings":skin_bindings,"actorInstances":identities}
 
 func _emit_physical_metrics() -> void:
 	if _physical_world.is_empty() or not _character_ready: return
@@ -471,4 +612,5 @@ func _emit_physical_metrics() -> void:
 		players += npc["node"].find_children("*","AnimationPlayer",true,false).size()
 		var p: Vector3 = npc["motion"].position
 		positions.append({"id":npc["definition"]["id"],"position":[p.x,p.y,p.z],"gait":npc["motion"].gait})
-	_send({"type":"client.village-metrics","metrics":{"presentationVersion":"0.0.1","authority":"local-presentation-only","valid":_physical_valid,"worldHash":_physical_hash,"worldRevision":int(_physical_world["revision"]),"physicalChunks":_motion.chunks.size(),"physicalCache":_physical_cache.size(),"adapterCreations":_adapter_created,"adapterDisposals":_adapter_disposed,"floorId":_motion.floor_id,"interiorId":_interior_id,"interiorTransitions":_interior_transitions,"doors":doors,"navigationState":_nav_state,"destination":null if _destination==null else [_destination.x,_destination.y],"remainingWaypoints":_path.size(),"navigationExpanded":_nav.expanded,"navigationLastUs":_nav.last_us,"collisionLastUs":_motion.last_us,"collisionPeakUs":_motion.peak_us,"supportTriangles":_support_triangles,"sceneNodes":int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),"nativePhysicsBodies":0,"shadowPolicy":"directional-and-contact" if _quality=="standard" else "contact-only","actors":1+_backgrounds.size(),"actorSkeletons":skeletons,"actorPlayers":players,"actorCreations":_background_created,"actorDisposals":_background_disposed,"backgroundPositions":positions,"animationReference":"legacy" if _legacy_animation else "natural","animationReady":_animation_valid,"animationState":_animator.state,"carry":_carry(),"animationCpuUs":_animation_cpu_us,"physicalLoadMs":_physical_load_ms,"sequence":_village_sequence}})
+	var resource_metrics := _actor_resource_metrics()
+	_send({"type":"client.village-metrics","metrics":{"presentationVersion":"0.0.1","authority":"local-presentation-only","valid":_physical_valid,"worldHash":_physical_hash,"worldRevision":int(_physical_world["revision"]),"physicalChunks":_motion.chunks.size(),"physicalCache":_physical_cache.size(),"adapterCreations":_adapter_created,"adapterDisposals":_adapter_disposed,"floorId":_motion.floor_id,"interiorId":_interior_id,"interiorTransitions":_interior_transitions,"doors":doors,"navigationState":_nav_state,"destination":null if _destination==null else [_destination.x,_destination.y],"remainingWaypoints":_path.size(),"navigationExpanded":_nav.expanded,"navigationLastUs":_nav.last_us,"collisionLastUs":_motion.last_us,"collisionPeakUs":_motion.peak_us,"supportTriangles":_support_triangles,"sceneNodes":int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),"nativePhysicsBodies":0,"shadowPolicy":"directional-and-contact" if _quality=="standard" else "contact-only","actors":1+_backgrounds.size(),"actorSkeletons":skeletons,"actorPlayers":players,"actorCreations":_background_created,"actorDisposals":_background_disposed,"backgroundPositions":positions,"animationReference":"legacy" if _legacy_animation else "natural","animationReady":_animation_valid,"animationState":_animator.state,"carry":_carry(),"actorInstances":resource_metrics["actorInstances"],"frameSampleCount":_frames.size(),"visibleActors":resource_metrics["visibleActors"],"visibleActorTriangles":resource_metrics["visibleActorTriangles"],"allocatedActorTriangles":resource_metrics["allocatedActorTriangles"],"uniqueActorMeshes":resource_metrics["uniqueActorMeshes"],"uniqueActorMaterials":resource_metrics["uniqueActorMaterials"],"actorLibraries":resource_metrics["actorLibraries"],"actorSkinBindings":resource_metrics["actorSkinBindings"],"actorInitializationMs":_actor_initialization_ms,"actorDisposalMs":_actor_disposal_ms,"backgroundStateTransfers":_background_state_transfers,"backgroundPhysicsTicks":_background_physics_ticks,"backgroundPoseBatches":_background_pose_batches,"backgroundPoseSteps":_background_pose_steps,"backgroundAnimationDelta":_background_animation_delta,"animationStepHz":int(_profile_for(_quality)["animationHz"]),"animationRefinement":_animator.refinement_enabled,"animationCpuUs":_animation_cpu_us,"physicalLoadMs":_physical_load_ms,"sequence":_village_sequence}})

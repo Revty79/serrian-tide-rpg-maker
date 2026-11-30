@@ -1,5 +1,22 @@
 # Hybrid asset standards
 
+## V0.0.7 consolidation
+
+Preserve every published V006 illustration/model/animation/source/license byte.
+The expanded example has a separate reproducible directory and registries;
+original64 graphical/physical owner pairs are reused byte-for-byte. New outer
+owners repeat existing compatible art with independently authored trunk support.
+The initial recipe refuses tracked destinations even with an explicit initial
+unpublished-revision flag. No mass content or inferred image collision is added.
+
+Parallel texture staging reserves in-flight count/estimated bytes and coordinates
+same-hash work before committing a complete validated batch. Cache hits retain
+registration/dimension/alpha checks. Quality profiles change presentation
+resources/budgets, never physical placement, dimensions or future gameplay state.
+The shield refinement is a bounded reversible runtime overlay, not a rewritten
+animation asset or a new attachment/socket registration. Source and rig rights
+remain those of the existing inventory. Review limits remain explicit.
+
 ## V0.0.6 village and animation subsets
 
 Village catalog/profile remains separate from preserved environment catalog3.

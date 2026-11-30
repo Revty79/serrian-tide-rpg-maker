@@ -139,6 +139,11 @@ and detailed implementation choices remain deferred to reviewed builds.
 | R-59 | JSON reconstruction can silently resolve newer resources or imply a saved authoritative character | Bounded strict definition pins catalog/profile, body/slots, revisions/quality hashes and palettes; mismatches fail closed, native equivalence checked; no account/campaign persistence |
 | R-60 | Repeated body/quality changes can reset controllers or retain duplicate meshes/anchors | Retain actual native skeleton/player IDs and actor/controller, stage mesh groups, measure body create/dispose and visible-group counts, test12 body replacements and seven animated anchors |
 
+| R-61 | Local graphical stress may be mistaken for connected-player capacity | Separate 1/2/4/8/12/13/24 real-rig matrices and measured limits; no network sessions, canonical actions or multiplayer capacity claim. |
+| R-62 | Visual reconstruction can reset background position or cadence | Transfer the existing motion, route target/pause, gait/phase and matching carry blend; long-route actual browser displacement and continued-phase checks, with no persistent removed-actor cache. |
+| R-63 | Coalesced pose evaluation can create large-step grounding defects | Consume only accumulated physics time, preserve all foot correction queries, and retain separate coarse/alternating-delta native checks. Rejected ground-query shortcut produced 4.315mm penetration and was removed. Deferred skinning/rendering remains a bottleneck. |
+| R-64 | Nominal cache or process counters can imply a total memory guarantee | Retained Low image estimate is 32MiB after commit, with validated old-view staging within 96MiB. Partial engine/JS/private-commit/working-set counters and bounded soaks do not prove total GPU residency, zero leakage or 4GB support. |
+
 No open choice is silently settled by a placeholder value. In particular, asset
 scale does not establish canonical body dimensions, the transport hello does not
 establish authentication, and liveness does not establish database readiness.

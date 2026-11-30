@@ -1,8 +1,11 @@
 # Proposed dependency roadmap for owner review
 
-V0.0.5 planning deliverable. **Proposal only.** Approved milestone
-numbers/titles and the hybrid direction are preserved. This document does not
-authorize V0.0.6, canonical mechanics, production multiplayer or deployment.
+Dependency proposal, updated during V0.0.7. **Proposal only.** Approved milestone
+numbers/titles and the hybrid direction are preserved. V007 is separately
+authorized by its request; this dependency overlay authorizes no V008, canonical
+mechanics, production multiplayer or deployment. The more detailed
+[V007 sequence](CANONICAL-DEPENDENCIES-V0.0.7.md) and
+[V008 recommendation](V0.0.8-PLAN.md) retain the applicable CAN approval gates.
 
 The [audit](CANONICAL-MECHANICS-AUDIT.md) finds substantial original domain code
 and transactional integration, with no ready independent graphical gameplay API.

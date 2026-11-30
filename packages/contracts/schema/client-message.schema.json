@@ -6,7 +6,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -36,7 +36,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -60,7 +60,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -84,7 +84,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -108,7 +108,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -149,7 +149,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -200,7 +200,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -291,7 +291,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -606,7 +606,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -861,7 +861,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -1281,7 +1281,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -1544,7 +1544,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -1705,17 +1705,17 @@
             "actors": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 4
+              "maximum": 24
             },
             "actorSkeletons": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 4
+              "maximum": 24
             },
             "actorPlayers": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 4
+              "maximum": 24
             },
             "actorCreations": {
               "type": "integer",
@@ -1728,7 +1728,7 @@
               "maximum": 9007199254740991
             },
             "backgroundPositions": {
-              "maxItems": 3,
+              "maxItems": 23,
               "type": "array",
               "items": {
                 "type": "object",
@@ -1785,6 +1785,128 @@
                 "staff-shield"
               ]
             },
+            "actorInstances": {
+              "maxItems": 24,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "skeleton": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "pattern": "^\\d+$"
+                  },
+                  "player": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "pattern": "^\\d+$"
+                  },
+                  "phase": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "actor",
+                  "skeleton",
+                  "player",
+                  "phase"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "frameSampleCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600
+            },
+            "visibleActors": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "visibleActorTriangles": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "allocatedActorTriangles": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "uniqueActorMeshes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "uniqueActorMaterials": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "actorLibraries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "actorSkinBindings": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "actorInitializationMs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "actorDisposalMs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "backgroundStateTransfers": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "backgroundPhysicsTicks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "backgroundPoseBatches": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "backgroundPoseSteps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "backgroundAnimationDelta": {
+              "type": "number",
+              "minimum": 0
+            },
+            "animationStepHz": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "const": 30
+                },
+                {
+                  "type": "number",
+                  "const": 60
+                }
+              ]
+            },
+            "animationRefinement": {
+              "type": "boolean"
+            },
             "animationCpuUs": {
               "type": "number",
               "minimum": 0
@@ -1834,6 +1956,24 @@
             "animationReady",
             "animationState",
             "carry",
+            "actorInstances",
+            "frameSampleCount",
+            "visibleActors",
+            "visibleActorTriangles",
+            "allocatedActorTriangles",
+            "uniqueActorMeshes",
+            "uniqueActorMaterials",
+            "actorLibraries",
+            "actorSkinBindings",
+            "actorInitializationMs",
+            "actorDisposalMs",
+            "backgroundStateTransfers",
+            "backgroundPhysicsTicks",
+            "backgroundPoseBatches",
+            "backgroundPoseSteps",
+            "backgroundAnimationDelta",
+            "animationStepHz",
+            "animationRefinement",
             "animationCpuUs",
             "physicalLoadMs",
             "sequence"

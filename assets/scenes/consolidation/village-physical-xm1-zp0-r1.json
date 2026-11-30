@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "x": -1,
+  "z": 0,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "village-ground",
+      "bounds": {
+        "minX": -16,
+        "maxX": 0,
+        "minZ": 0,
+        "maxZ": 16
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    },
+    {
+      "id": "terrace-platform",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -8,
+        "maxX": -2,
+        "minZ": 14,
+        "maxZ": 18
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0.96,
+      "endY": 0.96
+    },
+    {
+      "id": "terrace-ramp",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -12,
+        "maxX": -8,
+        "minZ": 15,
+        "maxZ": 17
+      },
+      "kind": "ramp",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0.96
+    }
+  ],
+  "barriers": [
+    {
+      "id": "well-ring",
+      "bounds": {
+        "minX": -1.25,
+        "maxX": 1.25,
+        "minZ": -1.1,
+        "maxZ": 1.1
+      },
+      "minY": 0,
+      "maxY": 1.25
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [],
+  "floors": [
+    {
+      "id": "village-ground",
+      "space": "outdoor",
+      "bounds": {
+        "minX": -16,
+        "maxX": 0,
+        "minZ": 0,
+        "maxZ": 16
+      },
+      "y": 0
+    },
+    {
+      "id": "terrace",
+      "space": "raised",
+      "bounds": {
+        "minX": -8,
+        "maxX": -2,
+        "minZ": 14,
+        "maxZ": 20
+      },
+      "y": 0.96
+    }
+  ],
+  "furniture": []
+}

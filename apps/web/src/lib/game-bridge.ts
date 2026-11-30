@@ -1,6 +1,6 @@
 import { BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, previewCatalogSchema, serverHelloSchema, environmentCatalogSchema, environmentWorldSchema, environmentChunkSchema, validateEnvironmentChunk, validateEnvironmentWorld, characterAssetSchema, characterVariantSchema, inspectCharacterDocument, matchCharacterDocument } from "@serrian/contracts";
 import { appearanceCatalogSchema, appearanceModelDescriptor, matchAppearanceDocument, resolveAppearance, appearanceVariantSchema, type AppearanceCatalog } from "@serrian/contracts";
-import { physicalWorldSchema, physicalChunkSchema, validatePhysicalChunk } from "@serrian/contracts";
+import { physicalWorldSchema, physicalChunkSchema, validatePhysicalChunk, QUALITY_PROFILES } from "@serrian/contracts";
 import {villageCatalogSchema,villageEnvironmentWorldSchema,villageEnvironmentChunkSchema,villagePhysicalWorldSchema,villagePhysicalChunkSchema,validateVillageEnvironmentWorld,validateVillageEnvironmentChunk,validateVillagePhysicalChunk,animationManifestSchema,animationPackageSchema} from "@serrian/contracts";
 
 type RuntimeEngine = { startGame(options: { canvas: HTMLCanvasElement; onProgress(current: number, total: number): void }): Promise<void> };
@@ -37,9 +37,10 @@ function fail(code: "ENGINE" | "GRAPHICS" | "BRIDGE", message: string) {
 runtime.SerrianPreview = {
   register(fn: (json: string) => void) { callback = fn; send({ type: "client.booted" }); },
   get_origin() { return location.origin; },
-  get_mode() { const mode = new URLSearchParams(location.search).get("scene"); return mode === "village" || mode === "physical" || mode === "character" || mode === "appearance" || mode === "environment" ? mode : "legacy"; },
+  get_mode() { const mode = new URLSearchParams(location.search).get("scene"); return mode === "consolidation" || mode === "village" || mode === "physical" || mode === "character" || mode === "appearance" || mode === "environment" ? mode : "legacy"; },
   is_canvas_focused() { return document.activeElement === canvas && document.hasFocus(); },
   get_chunk_parallelism() { return 4; },
+  get_quality_profile(quality:string) { return JSON.stringify(QUALITY_PROFILES[quality==="low"?"low":"standard"]); },
   environment_validation_counts() { return JSON.stringify({ parses: metadataPairParses, hits: metadataPairHits }); },
   get_initial_quality() { return new URLSearchParams(location.search).get("quality") === "low" ? "low" : "standard"; },
   new_request_id() { return crypto.randomUUID(); },

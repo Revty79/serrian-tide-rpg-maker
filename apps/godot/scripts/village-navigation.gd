@@ -55,6 +55,11 @@ func find_path(motion: RefCounted, destination: Vector2, can_enter: Callable) ->
 	if support.is_empty(): return empty
 	target.y = float(support["y"])
 	if not motion.traversable(target,target.y,can_enter): return empty
+	# The same swept support/collision query validates direct travel first. No
+	# straight-line shortcut through walls, missing owners or closed doors.
+	if motion.segment_clear(origin,target,can_enter):
+		last_us = Time.get_ticks_usec()-began
+		return [target] as Array[Vector3]
 	var cost := {start:0.0}
 	var came: Dictionary = {}
 	var closed: Dictionary = {}

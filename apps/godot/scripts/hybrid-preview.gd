@@ -151,6 +151,9 @@ func _http_get(path: String, limit: int, revalidate: bool = true) -> Dictionary:
 	http.accept_gzip = false
 	http.max_redirects = 0
 	http.body_size_limit = limit
+	# Bound each read, while avoiding a frame/poll for every default64KiB slice.
+	# The response body cap, redirect refusal and every downstream hash stay intact.
+	http.download_chunk_size = clampi(limit,65536,1048576)
 	http.timeout = 12.0
 	add_child(http)
 	var error := http.request(_origin + path, ["Cache-Control: no-cache"] if revalidate else [])

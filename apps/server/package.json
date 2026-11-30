@@ -1,6 +1,6 @@
 {
   "name": "@serrian/server",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@serrian/contracts": "0.0.6",
+    "@serrian/contracts": "0.0.7",
     "ws": "8.23.1"
   }
 }

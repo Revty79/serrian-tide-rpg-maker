@@ -6,7 +6,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -30,7 +30,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -71,7 +71,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -147,7 +147,7 @@
         },
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -176,7 +176,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -376,7 +376,7 @@
         },
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -441,7 +441,7 @@
         },
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",
@@ -483,7 +483,9 @@
             "door",
             "reload",
             "backgrounds",
-            "animation-reference"
+            "animation-reference",
+            "animation-refinement",
+            "frame-sample"
           ]
         },
         "destination": {
@@ -519,15 +521,34 @@
             {
               "type": "number",
               "const": 3
+            },
+            {
+              "type": "number",
+              "const": 7
+            },
+            {
+              "type": "number",
+              "const": 11
+            },
+            {
+              "type": "number",
+              "const": 12
+            },
+            {
+              "type": "number",
+              "const": 23
             }
           ]
         },
         "legacy": {
           "type": "boolean"
         },
+        "refinement": {
+          "type": "boolean"
+        },
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.6"
+          "const": "0.0.7"
         },
         "instanceId": {
           "type": "string",

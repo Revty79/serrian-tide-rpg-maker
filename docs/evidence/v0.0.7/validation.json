@@ -1,0 +1,157 @@
+{
+  "milestone": "0.0.7",
+  "measuredOn": "2026-11-30T18:15:54.454Z",
+  "rootValidation": {
+    "lint": true,
+    "strictTypes": true,
+    "tests": 53,
+    "failedTests": 0,
+    "schemaDriftCheck": true,
+    "productionBuilds": true,
+    "assetSceneRecipes": 6,
+    "animationSourceHashLicenseAndRigCheck": true,
+    "actualWebExport": true,
+    "httpAndWebSocketSmoke": true,
+    "productionAuditVulnerabilities": 0
+  },
+  "native": {
+    "physical": 37,
+    "village": 65,
+    "expanded": 52,
+    "skinSharing": 494,
+    "actualModularGlbs": 30,
+    "actualMeshBindings": 94,
+    "lifecycle": 6,
+    "originalAndRefinedAnimationAssertions": 23533,
+    "separateAccumulatedDeltaAssertions": 33720,
+    "steppedPoses": 6480,
+    "matchedCarryPoses": 480,
+    "matchedRefinementPoses": 2080,
+    "additionalCoarsePoses": 6720,
+    "additionalTransitions": 720,
+    "villageBaselineAssertions": 68,
+    "villageCounterScope": "The unchanged checker counts each returned route segment. Validated direct routes return fewer waypoints:65 assertions on F versus68 on V006; all original scenarios/assertions remain. See STABILITY-V0.0.7.md."
+  },
+  "browser": {
+    "featureGroups": 550,
+    "additionalLongRouteTransfers": 16,
+    "engines": [
+      "chrome",
+      "msedge",
+      "firefox",
+      "webkit"
+    ],
+    "healthyErrors": 0
+  },
+  "validationOnlyFollowup": {
+    "path": "scripts/consolidation-browser.ts",
+    "targetedLintAndStrictTypesPassed": true,
+    "applicationArtifactsUnchanged": true,
+    "fullValidation": "The root53-test/full build precedes the documented driver-only change. Targeted checks cover that change; the independent committed-source checkout and exact-head CI run full validation afterward."
+  },
+  "failedDiagnosticReceipts": [
+    {
+      "path": ".local/v007-candidate-F-native.log",
+      "bytes": 4216,
+      "sha256": "a1b4dd95a3aaf36d9b6df9e8f316002d755d7c1e2c8583df2ee41d512f02f224",
+      "meaning": "Six explicit disposal assertions printed pass, then pinned Windows engine exited0xC0000005. Isolated and complete native repeats passed; root cause not established."
+    },
+    {
+      "path": ".local/evidence/v0.0.7/background-state/chrome/failure-publication-wait.json",
+      "bytes": 8190,
+      "sha256": "274bf9e1b71ae387647dc33146a9fa2856bc4e95dcc68c5f80f48319c324e0b5",
+      "meaning": "350ms fixed driver wait reread the same published animation phase; actual-phase polling corrected it without changing displacement limits."
+    },
+    {
+      "path": ".local/evidence/v0.0.7/failed-final-F-soak/consolidation/chrome/failure.json",
+      "bytes": 292921,
+      "sha256": "042463d35047ebc774309734a0d2a802dac32b0351685b644f3ec3ab90ced6f2",
+      "meaning": "Initial final Chrome exploration failed after two complete loops204s: third fixed-time return ended outside the local plaza navigation support. Correct driver now uses bounded real UI road stages; no runtime change. Outer status was misleading,so passing fresh receipts are required."
+    },
+    {
+      "path": ".local/evidence/v0.0.7/probe/consolidation/chrome/failure.json",
+      "bytes": 228275,
+      "sha256": "6dd51327c2bc4b9abebef0a05080687bf3d0aa6373f9a7878ab4fc434b856ec9",
+      "meaning": "Candidate A command acknowledgement timed out with iframe scrolled out of view; scroll-to-canvas and actual sequence wait corrected driver."
+    },
+    {
+      "path": ".local/evidence/v0.0.7/probe-B/consolidation/chrome/failure.json",
+      "bytes": 417957,
+      "sha256": "2f8f9c56198eac66bd77ea8b5d31712b9b15d53db9026a2a180dfe33b75b4cff",
+      "meaning": "Candidate B unsupported-environment driver used ambiguous alert selector that included the Next announcer; app-specific alert selector corrected."
+    }
+  ],
+  "logs": [
+    {
+      "path": ".local/v007-final-validate.log",
+      "bytes": 8938,
+      "sha256": "becdc1f943d045524b8662cfc4422215b19db83542cefe020dfd41d389f4133b"
+    },
+    {
+      "path": ".local/v007-candidate-F-native-repeat.log",
+      "bytes": 9836,
+      "sha256": "4eef0af8b907daa375f7d7c032c1c5074b700497c539846c2cb3acdd864f4cbe"
+    },
+    {
+      "path": ".local/v007-candidate-F-export.log",
+      "bytes": 9236,
+      "sha256": "71d3aa936d6afd5b9a0a30c2df345966bc016f0d84ff9dfba99bcf841946ea03"
+    },
+    {
+      "path": ".local/v007-final-environment-check.log",
+      "bytes": 205,
+      "sha256": "f00933a3a82f7cb5a1b8272f3023ad4f78029a90e79772be91aaa8bc3f2e480a"
+    },
+    {
+      "path": ".local/v007-final-character-check.log",
+      "bytes": 242,
+      "sha256": "f501acc384772984235c7500cf0a707778a2c8bbb5c59f238ff4427919ec2ea3"
+    },
+    {
+      "path": ".local/v007-final-appearance-check.log",
+      "bytes": 244,
+      "sha256": "b41909bfff720b21cbe50a70763fd72d5cf19fbf3039ce7e3b1ddb9439a199f9"
+    },
+    {
+      "path": ".local/v007-final-physical-check.log",
+      "bytes": 170,
+      "sha256": "59ac628ce02dcf18ccccfc64b75191a4265485dd1668fe0929ea04b61cef2a22"
+    },
+    {
+      "path": ".local/v007-final-village-check.log",
+      "bytes": 223,
+      "sha256": "f8e2307b29e9179d2d035cdeca3af83f2a5adccd28537a36ad3bdda3a0ba438a"
+    },
+    {
+      "path": ".local/v007-final-consolidation-check.log",
+      "bytes": 273,
+      "sha256": "bda28828d06e4bf2567c2ea45098e6aacbe0ac5189ef4a93c41c92840270e84b"
+    },
+    {
+      "path": ".local/v007-final-animation-recipe.log",
+      "bytes": 113,
+      "sha256": "9f35695b1cf1132086fa619f1d74b1af086d81deab5ce3d4d3db80048fb39b5f"
+    },
+    {
+      "path": ".local/v007-final-smoke.log",
+      "bytes": 286,
+      "sha256": "bd778a122feca9de61914bd1fe24147e4533fd7fc8889c9dd56ccd4d9905683f"
+    },
+    {
+      "path": ".local/v007-final-validator-followup-lint.log",
+      "bytes": 103,
+      "sha256": "03bc562a38953da92062fc26f967b5e067d6e9d4ad5f13db5e0f426e8b1f68c6"
+    },
+    {
+      "path": ".local/v007-final-validator-followup-types.log",
+      "bytes": 93,
+      "sha256": "3386bbd992a10c180f586c41fb654a8c3ce3272c0abfe152dc646f616c2d2ecc"
+    },
+    {
+      "path": ".local/v007-final-audit.json",
+      "bytes": 364,
+      "sha256": "930bc666e398576782957975faf42afceab3c1052ce22c0e63c7df632a8ee07c"
+    }
+  ],
+  "limits": "Technical validation and actual named Windows browsers only; failed probes are not counted as passing. Native shutdown cause unresolved. No owner acceptance,4GB/Apple/mobile/touch/DB/production multiplayer/deployment proof."
+}

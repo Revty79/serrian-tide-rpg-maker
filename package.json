@@ -1,6 +1,6 @@
 {
   "name": "serrian-tide-rpg-maker",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -63,7 +63,10 @@
     "physical:test": "tsx scripts/physical-browser.ts",
     "village:assets": "node scripts/village-assets.mjs",
     "village:check": "tsx scripts/village.ts",
-    "village:test": "tsx scripts/village-browser.ts"
+    "village:test": "tsx scripts/village-browser.ts",
+    "village:state-test": "tsx scripts/background-state-browser.ts",
+    "consolidation:check": "tsx scripts/consolidation.ts",
+    "consolidation:test": "tsx scripts/consolidation-browser.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

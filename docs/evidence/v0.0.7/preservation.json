@@ -1,0 +1,14 @@
+{
+  "baseline": "e6aa8c32f765b89a4d13e638aa91cec8a6eaa5de",
+  "trackedAssetsChecked": 379,
+  "workingBytes": 91578259,
+  "byteExact": 376,
+  "lineEndingOnly": [
+    "assets/licenses/CHARACTER-SOURCE-CC0.txt",
+    "assets/source/appearance/preparation-report.json",
+    "assets/source/character/preparation-report.json"
+  ],
+  "failures": [],
+  "requestSha256": "23746e30422d996d1f731a444b400089098c9ae9653d9ffd8c80d52c4a552d27",
+  "method": "All baseline asset raw Git blob identities compared with actual working bytes. Three allowed pre-existing CRLF text copies independently match canonical Git filters. Every earlier binary is exact; no tracked asset removed or rewritten. Request copy is byte-exact."
+}

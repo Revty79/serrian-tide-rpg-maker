@@ -1,11 +1,12 @@
 # Development and Git checkpoint procedures
 
-Current authorization is the explicit V006 request from895e963: village and
-animation quality, validation, evidence, documentation and Git delivery.
-Prepare V0.0.7-PLAN.md and stop before V007 or canonical implementation. Earlier
-dated stops below are historical and superseded only for this authorized scope.
+Current authorization is the explicit V007 request from e6aa8c3: graphical
+consolidation, measured optimization, polish, evidence, planning and Git delivery.
+See WINDOWS-V0.0.7.md for exact commands. Prepare the V008, canonical dependency,
+multiplayer and home-server plans, then stop before their implementation or any
+deployment. Earlier dated stops below are historical for this authorized scope.
 Owner art/gameplay acceptance and the mass-assets/full-creator gate remain pending.
-WINDOWS-V0.0.6.md contains current launch and sequential four-browser commands.
+WINDOWS-V0.0.7.md contains current launch, sequential browser and bounded soak commands.
 APPEARANCE-PIPELINE.md defines the optional authoring/registration workflow.
 `village:check`, `appearance:check` and `physical:check` are read-only; `village:test` injects response faults without fixture writes. `physical:test`, `appearance:test`, `character:test`,
 `environment:test` and `preview:test` temporarily mutate local fixture data and

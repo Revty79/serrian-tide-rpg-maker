@@ -2,7 +2,12 @@ extends "res://scripts/character-animation.gd"
 
 # Presentation only. Authored CC0 motion, shared immutable animation resources,
 # bounded carry-pose blends and lean; never movement permission or RPG timing.
+# Profile-specific +45 degree shield model-X calibration, conjugated through
+# the unchanged hand socket/rest frame. Existing .95 hand blend bounds the
+# additive wrist rotation to 42.75 degrees. See ANIMATION-V0.0.7.md.
+const SHIELD_CARRY_FRAME := Quaternion(-.1370503478,-.0520833405,-.3534842814,.9238795325)
 static var _libraries: Dictionary = {}
+var refinement_enabled := true
 var _package: Dictionary = {}
 var _skeleton: Skeleton3D
 var _legacy_clips: Dictionary = {}
@@ -145,8 +150,14 @@ func set_reference_legacy(value: bool) -> void:
 func set_equipment(mode: String) -> void:
 	_equipment = mode if mode in ["unarmed","sword","shield","sword-shield","staff","staff-shield"] else "unarmed"
 
+func preserve_carry_blend(previous_mode: String, blend: float) -> void:
+	if previous_mode==_equipment and is_finite(blend): _carry_amount = clampf(blend,0,1)
+
 func set_turn_rate(radians_per_second: float) -> void:
 	_turn_rate = clampf(radians_per_second,-4,4)
+
+func set_refinement_enabled(value: bool) -> void:
+	refinement_enabled = value
 
 func _apply_carry(delta: float) -> void:
 	_carry_amount = lerpf(_carry_amount,0.0 if _equipment=="unarmed" else 1.0,1-exp(-9*delta))
@@ -167,9 +178,14 @@ func _apply_carry(delta: float) -> void:
 		elif name_id.begins_with("upperarm_"): weight = .8 if has_staff and not is_left else .45
 		elif name_id.begins_with("lowerarm_"): weight = .8
 		elif name_id.begins_with("hand_"): weight = .95
-		_skeleton.set_bone_pose_rotation(index,_skeleton.get_bone_pose_rotation(index).slerp(pose[name_id],weight*_carry_amount))
+		var rotation := _skeleton.get_bone_pose_rotation(index).slerp(pose[name_id],weight*_carry_amount)
+		if refinement_enabled and name_id == "hand_l":
+			rotation = (rotation*Quaternion.IDENTITY.slerp(SHIELD_CARRY_FRAME,weight*_carry_amount)).normalized()
+		_skeleton.set_bone_pose_rotation(index,rotation)
 
 func _roll_bone(name_id: String, axis: Vector3, angle: float) -> void:
+	# Avoid forcing global-pose dependency work for imperceptible zero lean.
+	if absf(angle)<.000001: return
 	var index := _skeleton.find_bone(name_id)
 	var parent := _skeleton.get_bone_parent(index)
 	var local_axis := (_skeleton.get_bone_global_pose(parent).basis.inverse()*axis).normalized()
@@ -232,7 +248,7 @@ func summary() -> Dictionary:
 		for side: String in ["left","right"]:
 			for interval: Array in definition["contacts"][side]:
 				if phase()>=float(interval[0]) and phase()<=float(interval[1]): contacts.append(side);break
-	return {"ready":_ready,"source":"legacy-procedural" if _reference_legacy else "quaternius-cc0-retargeted","state":state,"sourceClip":str(definition.get("sourceClip","")) if not _reference_legacy else str(_legacy_clips.get(state,"")),"phase":phase(),"carry":_equipment,"carryBlend":_carry_amount,"transition":_transition,"blendRemainingSeconds":_blend_remaining,"turnRateRps":_turn_rate,"rollDegrees":rad_to_deg(_lean_roll),"pitchDegrees":rad_to_deg(_lean_pitch),"nominalSpeedMps":float(definition.get("nominalSpeedMps",0)),"strideMetres":float(definition.get("strideMetres",0)),"estimatedContactFeet":contacts,"stepUs":last_step_us,"peakStepUs":_peak_step_us,"sharedLibraryCacheEntries":_libraries.size(),"blendGroundCorrectionM":_ground_correction,"peakBlendGroundCorrectionM":_peak_ground_correction}
+	return {"ready":_ready,"carryFrameRefinement":refinement_enabled,"shieldWristCorrectionDegrees":42.75*_carry_amount if refinement_enabled and not _reference_legacy and _equipment in ["shield","sword-shield","staff-shield"] else 0.0,"source":"legacy-procedural" if _reference_legacy else "quaternius-cc0-retargeted","state":state,"sourceClip":str(definition.get("sourceClip","")) if not _reference_legacy else str(_legacy_clips.get(state,"")),"phase":phase(),"carry":_equipment,"carryBlend":_carry_amount,"transition":_transition,"blendRemainingSeconds":_blend_remaining,"turnRateRps":_turn_rate,"rollDegrees":rad_to_deg(_lean_roll),"pitchDegrees":rad_to_deg(_lean_pitch),"nominalSpeedMps":float(definition.get("nominalSpeedMps",0)),"strideMetres":float(definition.get("strideMetres",0)),"estimatedContactFeet":contacts,"stepUs":last_step_us,"peakStepUs":_peak_step_us,"sharedLibraryCacheEntries":_libraries.size(),"blendGroundCorrectionM":_ground_correction,"peakBlendGroundCorrectionM":_peak_ground_correction}
 
 func metrics() -> Dictionary:
 	return summary()

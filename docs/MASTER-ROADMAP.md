@@ -1,9 +1,10 @@
 # Master roadmap
 
-Current authorization: [V0.0.6](specifications/V0.0.6-REQUEST.md) extends the
-completed/pushed V005 checkpoint895e963 to a bounded explorable village,
-meaningfully improved animation, browser evidence and canonical dependency review.
-Stop after V006 and its recommended V007 plan; no canonical implementation.
+Current authorization: [V0.0.7](specifications/V0.0.7-REQUEST.md) extends completed
+V005/V006 checkpoints to graphical polish, measured optimization and technical
+consolidation. The exact V006 baseline is e6aa8c3 / v0.0.6-review. Preserve all
+earlier work and approved numbering. Stop after V007 and planning deliverables;
+no V008, canonical mechanics, production multiplayer or deployment is authorized.
 The [proposed dependency changes](PROPOSED-DEPENDENCY-ROADMAP.md) introduce an early
 rules foundation for owner review; they do not renumber or authorize later builds.
 
@@ -29,7 +30,7 @@ current graphical review boundary and each later build's approval gate remain in
 | V0.0.4 | Modular character customization and equipment foundation | Implemented under Supplement 003 and the formal request from735a841: adult male/female fit profiles, independent layers/props, shared live rig, strict JSON reconstruction, seven anchors and runtime resource validation; COMPLETION-V0.0.4.md separates technical evidence and pending owner art/gameplay acceptance |
 | V0.0.5 | Physical interaction, collision, lighting, depth and canonical integration preparation | Explicitly authorized from55d224c: independent physical definitions, grounded elevation/door/interior/navigation presentation, browser evidence and read-only canonical audit/proposals. No canonical implementation; stop after this checkpoint and V006 recommendation |
 | V0.0.6 | Playable demonstration village and animation quality | Bounded three-interior village, licensed retargeted animation/carry, deterministic background actors and browser evidence; owner graphical acceptance pending. See COMPLETION-V0.0.6.md; no mass production/full Creator |
-| V0.0.7 | Browser performance and graphical quality validation | Named hardware/browser matrix, texture/quality settings, download/memory/frame-time measurements and simultaneous animated characters |
+| V0.0.7 | Browser performance and graphical quality validation | Implemented technical checkpoint for owner review; see COMPLETION-V0.0.7.md. Baseline comparisons, bounded texture reads/parallel loading, reusable character/animation refinements, provisional quality profiles, controlled1/2/4/8/12/13/24 local graphical actors, expanded streaming, extended-session and owner-review evidence; no connected-player capacity claim |
 | V0.0.8 | Multiplayer demonstration | Reviewed identity/session/permission and synchronization contracts, limited persistence as needed, reconnection and measured load; demo is not production-session acceptance |
 | V0.1.0 | Production accounts, campaigns and session foundation | Hardened identity, invitations/readiness, authorization, durable state/reconnect, audit, backup/restore and operational acceptance |
 

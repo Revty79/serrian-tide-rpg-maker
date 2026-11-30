@@ -1,0 +1,504 @@
+{
+  "browser": "134.0.6998.166",
+  "method": "Unretouched actual final F Godot-canvas PNGs. Root visually inspected the selected set. No generated/composited replacement. Visibility is root/center inclusion,not GPU pixel proof; ten owner gates Pending.",
+  "applicationArtifactSha256": {
+    "index.pck": "240df706dc4520c166841e31cea5240ecc4babc2ba7e5fba7ef1db40358fac89",
+    "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "preview-bridge.js": "ea6f4de7598b7c540e23d84225d6103bf032f71df6708bc903ccfefd0ea03404",
+    "preview-config.js": "f8b372579bd1f940b3fe93e4c562b734e78c2d2f6bdb197e87f67c1e2037b72b"
+  },
+  "captures": [
+    {
+      "file": "carry-before-idle.png",
+      "bytes": 1049424,
+      "sha256": "e7e3c1ce13bdfdf57de8b7cf96aa6d097c2d15e477d7cc46042c313f51b226d5",
+      "width": 964,
+      "height": 724,
+      "caption": "Final F with original V006 authored shield carry; male armor/staff/shield,8m camera. This is a reversible carry toggle,not the whole old binary.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 8,
+        "position": [
+          -18.761646270752,
+          0,
+          10.986367225647
+        ],
+        "yaw": -1.57079637050629,
+        "actors": 1,
+        "visibleActorCenters": 1,
+        "foregroundPhase": 0.62,
+        "carry": "staff-shield",
+        "refinement": false,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.staff",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "carry-refined-idle.png",
+      "bytes": 1050656,
+      "sha256": "290cb6b85d2c81c4a245cdbc8e29d99ee2de79b86ef729a5d9628b959af6e522",
+      "width": 964,
+      "height": 724,
+      "caption": "Final F refined left occupied-wrist frame; same male wardrobe/camera/authored Idle. Actual asynchronous phase/position differ slightly.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 8,
+        "position": [
+          -18.7181415557861,
+          0,
+          10.996265411377
+        ],
+        "yaw": -1.57079637050629,
+        "actors": 1,
+        "visibleActorCenters": 1,
+        "foregroundPhase": 0.486666666666667,
+        "carry": "staff-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.staff",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "female-before-side.png",
+      "bytes": 1050911,
+      "sha256": "5c7abafa75a0d3173fe7d0066333cd3c3a32958f7b888a7af7f6a1e633400f81",
+      "width": 964,
+      "height": 724,
+      "caption": "Female staff/shield with V006 carry; same location/yaw as refined side,actual asynchronous Idle phase.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 8,
+        "position": [
+          -18.1825942993164,
+          0,
+          10.996265411377
+        ],
+        "yaw": 1.55562889575958,
+        "actors": 1,
+        "visibleActorCenters": 1,
+        "foregroundPhase": 0.36,
+        "carry": "staff-shield",
+        "refinement": false,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.staff",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "female-refined-side.png",
+      "bytes": 1051190,
+      "sha256": "67d37ec6e22857117cec2e93f5dd47ef426f59fdbd754bbb8595e4b0f9295c44",
+      "width": 964,
+      "height": 724,
+      "caption": "Female staff/shield refined side. Shield rim remains near face; no anatomical/head-clearance acceptance.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 8,
+        "position": [
+          -18.1825942993164,
+          0,
+          10.996265411377
+        ],
+        "yaw": 1.55562889575958,
+        "actors": 1,
+        "visibleActorCenters": 1,
+        "foregroundPhase": 0.0466666666666667,
+        "carry": "staff-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.staff",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "female-sword-shield.png",
+      "bytes": 1051039,
+      "sha256": "393a2158d2fbf02b15ed2f051418528d3548733802f0275359e281c7104c6644",
+      "width": 964,
+      "height": 724,
+      "caption": "Female armor/sword/shield at8m. Actual left/right equipment remains attached; fingers/grip require moving owner review.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 8,
+        "position": [
+          -18.1825942993164,
+          0,
+          10.996265411377
+        ],
+        "yaw": 1.55562889575958,
+        "actors": 1,
+        "visibleActorCenters": 1,
+        "foregroundPhase": 0.846666666666666,
+        "carry": "sword-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.sword",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "thirteen-equipped.png",
+      "bytes": 1137082,
+      "sha256": "8dc1cbf2f98c2078b720e5f32e6054b4614abe3efd60e2accd7ce6585b25c3b9",
+      "width": 964,
+      "height": 724,
+      "caption": "Thirteen independent equipped graphical actors in the plaza at Standard,all actual centers reported in-frustum. Local actors,not connected players.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 16,
+        "position": [
+          -0.0609555542469025,
+          0,
+          6.01674938201904
+        ],
+        "yaw": 1.8389595746994,
+        "actors": 13,
+        "visibleActorCenters": 13,
+        "foregroundPhase": 0.346666666666662,
+        "carry": "sword-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.sword",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "twenty-four-low-equipped.png",
+      "bytes": 982392,
+      "sha256": "c394fdea0dd8c0bbdc67497e5b39fa80e919de7f41c26ec78068b6b4ddc8199e",
+      "width": 964,
+      "height": 724,
+      "caption": "Exploratory twenty-four equipped graphical actors at Low,all actual centers reported in-frustum. This capture is not a smooth-performance promise.",
+      "observation": {
+        "quality": "low",
+        "zoom": 16,
+        "position": [
+          -0.0609555542469025,
+          0,
+          6.01674938201904
+        ],
+        "yaw": 1.8389595746994,
+        "actors": 24,
+        "visibleActorCenters": 24,
+        "foregroundPhase": 0.739999999999987,
+        "carry": "sword-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.sword",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "tavern-interior.png",
+      "bytes": 1026307,
+      "sha256": "b499abd1330d2cf978d2b0c65a94f882429e08c8ce1051b22c430a0bcb7556b2",
+      "width": 964,
+      "height": 724,
+      "caption": "Actual per-building tavern cutaway,furniture and independently operated doorway; foreground remains in the physical interior.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 16,
+        "position": [
+          -11.0104522705078,
+          0.0399999991059303,
+          -7.94236660003662
+        ],
+        "yaw": 2.96219515800476,
+        "actors": 2,
+        "visibleActorCenters": 2,
+        "foregroundPhase": 0.133333333333332,
+        "carry": "sword-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.sword",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "workshop-interior.png",
+      "bytes": 1076421,
+      "sha256": "296d1e82345046187edaccf438ed7f54613318e8e78804cb63430c3a8954edb8",
+      "width": 964,
+      "height": 724,
+      "caption": "Actual separate workshop cutaway and lightweight furniture; procedural interior art remains provisional.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 16,
+        "position": [
+          8.99970149993896,
+          0.0399999991059303,
+          -8.47404479980469
+        ],
+        "yaw": 9.41325187683105,
+        "actors": 2,
+        "visibleActorCenters": 1,
+        "foregroundPhase": 0.199999999999998,
+        "carry": "sword-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.sword",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "store-interior.png",
+      "bytes": 1027270,
+      "sha256": "0d2b3219bdfa527fd16236e165f7aa64d93de32b977d7db287b213169d047db3",
+      "width": 964,
+      "height": 724,
+      "caption": "Actual separate store cutaway,counter,shelving,crate and barrel.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 16,
+        "position": [
+          17.9995803833008,
+          0.0399999991059303,
+          7.04129505157471
+        ],
+        "yaw": 9.41460132598877,
+        "actors": 2,
+        "visibleActorCenters": 1,
+        "foregroundPhase": 0.566666666666667,
+        "carry": "sword-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.sword",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "terrace.png",
+      "bytes": 1083912,
+      "sha256": "fce2895f5e8d380d1e51a3c22d711fea122b7c57b928a107212dccde381bfcd8",
+      "width": 964,
+      "height": 724,
+      "caption": "Actual0.96m demonstration terrace with ramp/stair support,shared visual/physical definitions.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 16,
+        "position": [
+          -5.0329966545105,
+          0.959999978542328,
+          16.0000667572021
+        ],
+        "yaw": 1.57281637191772,
+        "actors": 2,
+        "visibleActorCenters": 2,
+        "foregroundPhase": 0.813333333333332,
+        "carry": "sword-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.sword",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    },
+    {
+      "file": "expanded-countryside.png",
+      "bytes": 1030690,
+      "sha256": "d4cbefa61e97df01fce54472826dfdf125dbd4cbcc3d73025cd64f612c2cf173",
+      "width": 964,
+      "height": 724,
+      "caption": "Actual travel west beyond the original Village boundary through repeated existing art with bounded nearby owners.",
+      "observation": {
+        "quality": "standard",
+        "zoom": 16,
+        "position": [
+          -89.5338821411133,
+          0,
+          4.98556089401245
+        ],
+        "yaw": -7.85398149490356,
+        "actors": 2,
+        "visibleActorCenters": 1,
+        "foregroundPhase": 0.04,
+        "carry": "sword-shield",
+        "refinement": true,
+        "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+        "selection": {
+          "body": "serrian.appearance.body-female",
+          "skin": "serrian.palette.skin.copper",
+          "cloth": "serrian.palette.cloth.forest",
+          "hairColor": "serrian.palette.hair.chestnut",
+          "slots": {
+            "hair": "serrian.appearance.short-hair",
+            "inner": "serrian.appearance.linen",
+            "outer": "serrian.appearance.cuirass",
+            "legs": "serrian.appearance.trousers",
+            "feet": "serrian.appearance.boots",
+            "head": "serrian.appearance.cap",
+            "right": "serrian.appearance.sword",
+            "left": "serrian.appearance.shield"
+          },
+          "carry": "hand"
+        }
+      }
+    }
+  ]
+}

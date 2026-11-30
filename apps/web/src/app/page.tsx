@@ -24,6 +24,6 @@ export default function Home() {
         <p className="environment-name">{name}</p><h3>{title}</h3><p>{description}</p><span className="planned">Planned</span>
       </article>)}</div>
     </section>
-    <footer><Link href="/physical">Physical study</Link><Link href="/appearance">Appearance study</Link><Link href="/character">Character study</Link><Link href="/environment">Environment study</Link><Link href="/preview">Original preview</Link><span>Serrian Tide RPG Maker</span><span>Independent worlds. Shared stories.</span></footer>
+    <footer><Link href="/consolidation">Graphical lab</Link><Link href="/physical">Physical study</Link><Link href="/appearance">Appearance study</Link><Link href="/character">Character study</Link><Link href="/environment">Environment study</Link><Link href="/preview">Original preview</Link><span>Serrian Tide RPG Maker</span><span>Independent worlds. Shared stories.</span></footer>
   </main>;
 }

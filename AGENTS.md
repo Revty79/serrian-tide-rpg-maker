@@ -2,6 +2,17 @@
 
 ## Authorized boundary
 
+- The later docs/specifications/V0.0.7-REQUEST.md authorizes unattended V007
+  from completed/pushed V006 e6aa8c3 / v0.0.6-review. Reproduce its baseline,
+  optimize startup/rendering/streaming and refine existing graphics/animation,
+  controlled 1/2/4/8/12/13/24 graphical actors, quality profiles, browser and
+  bounded extended-session evidence. Preserve old assets and preview coverage.
+  Deliver canonical dependency, V008, multiplayer and home-server plans only.
+  Stop after validated/documented/committed/pushed V007. No V008, actual canon,
+  production multiplayer, persistence, AI inference, mass assets/full Creator,
+  Atlas, original-app changes, home-server access or deployment. All ten owner
+  gates remain Pending unless the owner explicitly accepts them.
+
 - The later docs/specifications/V0.0.6-REQUEST.md authorizes unattended V006
   after the completed/pushed V005 checkpoint895e963. It supersedes the earlier
   stop only for a bounded explorable village, substantially improved natural
@@ -73,7 +84,7 @@
   and removable/layered equipment without invented character-class restrictions.
 - A fixed/restricted elevated camera with zoom is a recommendation, not a final
   specification. Do not assume free rotation or finalize projection/occlusion.
-- Only database operator scripts may use PostgreSQL through V0.0.6. The server and
+- Only database operator scripts may use PostgreSQL through V0.0.7. The server and
   website have no database dependency or connection string.
 - Godot Standard 4.7.2 stable and exactly matching 4.7.2.stable export templates.
   Compatibility renderer, GDScript, single-thread Web preset. No .NET builds.

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.village.demo",
+  "chunkId": "serrian.village.demo:-5:3",
+  "x": -5,
+  "z": 3,
+  "revision": 1,
+  "instances": [
+    {
+      "instanceId": "serrian.village.demo:-5:3/reused-0",
+      "asset": {
+        "assetId": "serrian.environment.oak",
+        "revision": 1
+      },
+      "position": {
+        "x": -78,
+        "y": 0,
+        "z": 50
+      },
+      "scale": 1,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:-5:3/reused-1",
+      "asset": {
+        "assetId": "serrian.environment.bush",
+        "revision": 1
+      },
+      "position": {
+        "x": -71,
+        "y": 0,
+        "z": 55
+      },
+      "scale": 1,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:-5:3/reused-2",
+      "asset": {
+        "assetId": "serrian.environment.flowers",
+        "revision": 1
+      },
+      "position": {
+        "x": -76,
+        "y": 0,
+        "z": 60
+      },
+      "scale": 1,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:-5:3/reused-3",
+      "asset": {
+        "assetId": "serrian.environment.bush",
+        "revision": 1
+      },
+      "position": {
+        "x": -69,
+        "y": 0,
+        "z": 53
+      },
+      "scale": 1,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:-5:3/reused-4",
+      "asset": {
+        "assetId": "serrian.environment.flowers",
+        "revision": 1
+      },
+      "position": {
+        "x": -74,
+        "y": 0,
+        "z": 58
+      },
+      "scale": 1,
+      "yaw": 0
+    }
+  ],
+  "geometry": []
+}

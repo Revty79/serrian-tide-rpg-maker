@@ -1,20 +1,26 @@
 # Serrian Tide RPG Maker
 
-**V0.0.6 — explorable village and improved character animation.**
+**V0.0.7 — graphical polish, performance and technical consolidation.**
 
 Open [the village](http://127.0.0.1:3100/village) after following the
-[Windows build and launch guide](docs/WINDOWS-V0.0.6.md). Explore three furnished
+[Windows build and launch guide](docs/WINDOWS-V0.0.7.md). Explore three furnished
 buildings, surrounding paths and a raised terrace; change bodies, clothing and
 equipment, and compare the original gait with the licensed retargeted animation.
-The earlier five previews remain available. See the
-[completion report](docs/COMPLETION-V0.0.6.md),
-[browser measurements](docs/PERFORMANCE-V0.0.6.md) and
-[graphical review matrix](docs/GRAPHICAL-REVIEW-V0.0.6.md).
+The earlier five previews remain available. The separate
+[graphical lab](http://127.0.0.1:3100/consolidation) evaluates expanded streaming
+and1/2/4/8/12/13/24 local graphical actors. These are not connected players.
+See [the completion report](docs/COMPLETION-V0.0.7.md),
+[measured performance](docs/PERFORMANCE-V0.0.7.md),
+[the consolidation design](docs/V0.0.7-DESIGN.md),
+[provisional quality profiles](docs/QUALITY-PROFILES-V0.0.7.md) and
+[graphical review matrix](docs/GRAPHICAL-REVIEW-V0.0.7.md).
 
-The [V006 request](docs/specifications/V0.0.6-REQUEST.md) supersedes the earlier
-V005 stop only for this milestone. Stop after this checkpoint and its
-[V007 recommendation](docs/V0.0.7-PLAN.md). Owner artistic acceptance remains
-pending; canonical mechanics, deployment and V007 implementation are excluded.
+The [V007 request](docs/specifications/V0.0.7-REQUEST.md) supersedes the earlier
+V006 stop for this milestone only. Stop after this checkpoint and its
+[V008 recommendation](docs/V0.0.8-PLAN.md). Owner artistic acceptance remains
+pending; V008, canonical mechanics, production multiplayer and deployment are
+excluded. [Canonical dependencies](docs/CANONICAL-DEPENDENCIES-V0.0.7.md) and
+[home-server preparation](docs/HOME-SERVER-PREPARATION-V0.0.7.md) are plans only.
 
 A browser-first interactive virtual tabletop and RPG creation platform with
 fully animated, customizable **3D characters in predominantly 2D illustrated

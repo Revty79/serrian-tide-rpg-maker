@@ -1,8 +1,12 @@
 # Architecture
 
-Current extension: V006 adds an independent village scene profile and an
-animation-only package. The V005 discussion below describes preserved history;
-the later V006 request authorizes this extension and a stop before V007/canon.
+Current extension: V007 consolidates the existing hybrid foundation under its
+explicit request. It adds bounded loading/profile/resource refinements and a
+separate expanded local graphical lab. See [the design](V0.0.7-DESIGN.md),
+[quality profiles](QUALITY-PROFILES-V0.0.7.md) and
+[canonical dependency proposal](CANONICAL-DEPENDENCIES-V0.0.7.md). Stop after
+V007 and its plans, before V008/canon/production multiplayer/deployment. The V006
+and V005 discussions below describe preserved foundations, not later authority.
 
 The website launches `/village`, sends strict versioned local presentation
 intents and retains the previous five routes. The independent server validates

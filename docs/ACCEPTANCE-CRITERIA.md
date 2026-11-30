@@ -1,5 +1,18 @@
 # Acceptance criteria
 
+## V0.0.7 review boundary
+
+The explicit V007 request permits consolidation after pushed V005/V006. Preserve
+the ten combined owner gates below as Pending. Technical readiness requires a
+recorded exact baseline; applicable source/native/export/transport and earlier
+browser regressions; named-engine before/after measurements; controlled local
+actor counts; bounded extended streaming/interior/appearance/quality/recovery
+evidence; reviewed actual media; licenses/preservation; exact launch instructions
+and the requested canonical/multiplayer/deployment plans. Distinguish partial,
+failed, contended and unavailable results. Local graphical capacity establishes
+no connected-player count,4GB target, Apple/mobile or owner artistic acceptance.
+Stop after V007 Git delivery, before V008/canonical/production multiplayer/deploy.
+
 ## V0.0.6 review boundary
 
 The explicit V006 request supersedes the previous V005 stop only for the bounded

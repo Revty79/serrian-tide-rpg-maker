@@ -1,9 +1,21 @@
 # Numbered decision register
 
-V006 additions below follow the later explicit unattended village/animation
-request. Earlier dated authorization stops are historical; the current stop is
-after V006, before V007 or canonical mechanics. Owner graphical acceptance is
-reserved independently of technical validation.
+The explicit V007 request supersedes the V006 stop for graphical consolidation
+only. Stop after V007, before V008, canonical mechanics, production multiplayer
+or deployment. Earlier dated stops are historical; owner graphical acceptance
+remains independent of technical validation.
+
+| ID | Decision | Rationale and limit |
+| --- | --- | --- |
+| ADR-112 | Frozen V006 baseline and equivalent comparisons | Record e6aa8c3/tag, compiled artifacts and named engines before changes. Contended/failed windows stay diagnostic; do not infer controlled gains from different historical scenes. |
+| ADR-113 | Bounded reads and parallel image staging | Up to1MiB HTTP read buffers, four image jobs, in-flight count/byte reservations and same-hash coordination; retain body caps, redirect refusal, PNG/schema/hash/provenance and transactional owner validation. Texture progress reports real completed batches. |
+| ADR-114 | Provisional presentation quality profiles | Shared strict profiles retain world/physics/position and chunk radius. Low selects existing reduced art/models, contact shadows,32MiB retained texture estimate and30Hz background pose stepping; foreground/physics remain full rate. Transitions may retain old validated view within96MiB. Neither estimate covers total residency. |
+| ADR-115 | Separate local graphical lab | Immutable expanded fixture reuses original owners/assets and adds example countryside. Controlled1/2/4/8/12/13/24 actor counts, separate rigs/playback, shared meshes/materials/animation and actual ownership/frustum/geometry metrics; no real connected participants or permanent world-size limit. |
+| ADR-116 | Incremental actor ownership and safe navigation fast path | Count changes retain surviving actor phase; wardrobe changes rebuild necessary instances. Direct routes use the same swept support/collision query before bounded A*; no obstacle, missing-data or permission bypass. |
+| ADR-117 | Narrow reversible shield refinement and visual grade | Derive an occupied-left-wrist carry frame from actual registered mesh/socket/rest; preserve source clips/rests and explicit V006 comparison. Modest village-only terrain/furniture/interior grading changes no published artwork or physical geometry; all visual acceptance Pending. |
+| ADR-118 | Canonical-first dependency and deployment plans | Recommend audited movement/initiative/action-result slice subject to CAN/rights/authority gates before gameplay synchronization; preserve V008 purpose and AI V011/12/13. Home-server/container review is static planning, with no service access or guard loosening. |
+| ADR-119 | Exact imported Skin sharing and bounded pose scheduling | Background-only sharing requires exact ordered names, indices and inverse binds; native negatives preserve incompatible resources. Remove only empty inspection anchors, keeping actual sockets. Coalesce background pose work once per render using accumulated physics time and an up-to-60/30Hz budget; fixed-step motion/foreground remain unchanged. Deferred skinning/rendering still costs time. |
+| ADR-120 | State-preserving visual reconstruction | Quality/body/equipment rebuilds transfer the existing background motion, route target/pause, gait/phase and matching carry blend. Actual long-route browser displacement checks expose a reset to spawn. Transfer snapshots are local to replacement, with no persistent removed-actor cache or campaign state. |
 
 | ID | Decision | Rationale and limit |
 | --- | --- | --- |

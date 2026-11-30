@@ -1,0 +1,2307 @@
+{
+  "browser": "134.0.6998.166",
+  "method": "Actual final candidate Godot Web canvas MediaRecorder requested24fps/800kbps; no generated/composited/speed-edited frames. Matched male armor/staff/shield authored gait, world, inputs, quality and8m camera; V006 carry toggle versus refined carry. Real asynchronous pose phases differ. Exploration uses female armor/sword/shield,13/24 allocated actors,three interiors,elevation,quality and expanded travel. Saved bytes reloaded,played,sought and decoded. Capture/encoding excluded from benchmark windows.",
+  "applicationArtifactSha256": {
+    "index.pck": "240df706dc4520c166841e31cea5240ecc4babc2ba7e5fba7ef1db40358fac89",
+    "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "preview-bridge.js": "ea6f4de7598b7c540e23d84225d6103bf032f71df6708bc903ccfefd0ea03404",
+    "preview-config.js": "f8b372579bd1f940b3fe93e4c562b734e78c2d2f6bdb197e87f67c1e2037b72b"
+  },
+  "recordings": [
+    {
+      "name": "carry-before",
+      "bytes": 1461172,
+      "sha256": "865277214200ee0c7d2aa04b1b99d1a69003ea80cabea71b6f96846fe1289770",
+      "wallMs": 14730.400000095367,
+      "before": {
+        "client.character-metrics": {
+          "presentationVersion": "0.0.1",
+          "characterId": "preview-traveler",
+          "authority": "local-presentation-only",
+          "assetId": "serrian.appearance.body",
+          "revision": 1,
+          "modelHash": "57c610be9e4ed24254a47ed283a32b91056102636a08c57f8a6313c3f8cfdbb6",
+          "quality": "standard",
+          "position": [
+            -18.9482002258301,
+            0,
+            10.986367225647
+          ],
+          "yaw": -1.313472032547,
+          "speedMps": 0,
+          "desiredDirection": {
+            "x": 0,
+            "z": 0
+          },
+          "gait": "idle",
+          "animation": "v006_r1/Idle",
+          "animationTime": 1.5,
+          "poseHash": "93cf9246b2129e1b9c6d6768e166a58e8008cdc6608c9433749023bd0f869240",
+          "bones": 53,
+          "skinnedMeshes": 15,
+          "triangles": 30264,
+          "modelBytes": 1060436,
+          "initializationMs": 943,
+          "modelDownloads": 1,
+          "modelImports": 1,
+          "creations": 1,
+          "disposals": 0,
+          "liveCharacters": 1,
+          "templateCacheEntries": 1,
+          "cameraMode": "follow",
+          "followingErrorM": 0.00000852992252475815,
+          "blocked": false,
+          "animationEnabled": true,
+          "leftAnkleY": 0.0992357581853867,
+          "rightAnkleY": 0.0992079526185989
+        },
+        "client.appearance-metrics": {
+          "presentationVersion": "0.0.2",
+          "authority": "local-presentation-only",
+          "catalogRevision": 1,
+          "selection": {
+            "body": "serrian.appearance.body",
+            "skin": "serrian.palette.skin.copper",
+            "cloth": "serrian.palette.cloth.forest",
+            "hairColor": "serrian.palette.hair.chestnut",
+            "slots": {
+              "hair": "serrian.appearance.short-hair",
+              "inner": "serrian.appearance.linen",
+              "outer": "serrian.appearance.cuirass",
+              "legs": "serrian.appearance.trousers",
+              "feet": "serrian.appearance.boots",
+              "head": "serrian.appearance.cap",
+              "right": "serrian.appearance.staff",
+              "left": "serrian.appearance.shield"
+            },
+            "carry": "hand"
+          },
+          "sequence": 3,
+          "activeResources": 8,
+          "liveSkeletons": 1,
+          "livePlayers": 1,
+          "componentGroups": 1,
+          "renderedMeshes": 18,
+          "triangles": 28732,
+          "drawCalls": 70,
+          "componentCreations": 2,
+          "componentDisposals": 1,
+          "templateEntries": 9,
+          "templateSourceBytes": 1776544,
+          "downloads": 9,
+          "imports": 9,
+          "lastSwapMs": 137,
+          "visibleBase": [
+            "BodyExposed",
+            "BaseEyeL",
+            "BaseEyeR",
+            "BaseIrisL",
+            "BaseIrisR",
+            "BasePupilL",
+            "BasePupilR",
+            "BaseEyebrowL",
+            "BaseEyebrowR"
+          ],
+          "visibleComponents": [
+            "LinenSleeves",
+            "ChestPlate",
+            "WovenTrousers",
+            "BootL",
+            "BootR",
+            "BootShafts",
+            "LeatherCap",
+            "StudyStaff",
+            "StudyShield"
+          ],
+          "sockets": [
+            {
+              "resource": "serrian.appearance.cap",
+              "bone": "head",
+              "position": [
+                -19.0097541809082,
+                1.64365065097809,
+                10.9489507675171
+              ]
+            },
+            {
+              "resource": "serrian.appearance.staff",
+              "bone": "hand_r",
+              "position": [
+                -19.0169582366943,
+                0.957252264022827,
+                10.6893901824951
+              ]
+            },
+            {
+              "resource": "serrian.appearance.shield",
+              "bone": "hand_l",
+              "position": [
+                -19.1206855773926,
+                1.11129653453827,
+                11.4499645233154
+              ]
+            }
+          ],
+          "materialHash": "cbcf9553e1bfa090ad8ceaf2d07e554a5a3b3d2f7ff8f0aa71a85d966af7d367",
+          "skeletonInstance": "110293420184",
+          "playerInstance": "110545078684",
+          "bodyCreations": 1,
+          "bodyDisposals": 0,
+          "bodyGroups": 1,
+          "anchors": [
+            {
+              "id": "main-hand",
+              "bone": "hand_r",
+              "position": [
+                -19.0169582366943,
+                0.957252264022827,
+                10.6893901824951
+              ]
+            },
+            {
+              "id": "off-hand",
+              "bone": "hand_l",
+              "position": [
+                -19.1206855773926,
+                1.11129653453827,
+                11.4499645233154
+              ]
+            },
+            {
+              "id": "head",
+              "bone": "head",
+              "position": [
+                -19.0097541809082,
+                1.64365065097809,
+                10.9489507675171
+              ]
+            },
+            {
+              "id": "back",
+              "bone": "spine_03",
+              "position": [
+                -18.9058017730713,
+                1.18657279014587,
+                10.9685201644897
+              ]
+            },
+            {
+              "id": "waist",
+              "bone": "pelvis",
+              "position": [
+                -18.9145927429199,
+                0.954520106315613,
+                10.9755668640137
+              ]
+            },
+            {
+              "id": "left-shoulder",
+              "bone": "clavicle_l",
+              "position": [
+                -19.002779006958,
+                1.45734977722168,
+                10.9820833206177
+              ]
+            },
+            {
+              "id": "right-shoulder",
+              "bone": "clavicle_r",
+              "position": [
+                -19.0042629241943,
+                1.45495116710663,
+                10.9340620040894
+              ]
+            }
+          ]
+        },
+        "client.environment-metrics": {
+          "fps": 56,
+          "frameP50Ms": 17.857,
+          "frameP95Ms": 18.1818181818182,
+          "staticMemoryBytes": 0,
+          "textureMemoryBytes": 82957599,
+          "zoom": 8,
+          "cameraX": -18.9481925964355,
+          "cameraZ": 10.1863632202148,
+          "chunkSizeM": 16,
+          "worldRevision": 2,
+          "loadedChunks": 25,
+          "loadedInstances": 39,
+          "missingChunks": 0,
+          "addedChunks": 35,
+          "removedChunks": 10,
+          "peakSceneChunks": 30,
+          "chunkRequests": 35,
+          "chunkCacheHits": 40,
+          "cacheEntries": 16,
+          "cacheBytes": 82750133,
+          "cacheHits": 30,
+          "downloads": 16,
+          "downloadBytes": 28490142,
+          "decodes": 16,
+          "lastLoadMs": 243,
+          "textureMaxDimension": 1024,
+          "quality": "standard",
+          "loadPhases": {
+            "metadataMs": 0,
+            "chunkMs": 239,
+            "imageWaitMs": 0,
+            "validationDecodeUploadMs": 0,
+            "metadataPairParses": 0,
+            "metadataPairHits": 30,
+            "chunkParallelism": 4
+          },
+          "placementHash": "f4aea24857d2a05cf10f8da4d238915076977fa857aee7005d9d7a46a549066e",
+          "loadedKeys": [
+            "serrian.village.demo:-1:-1",
+            "serrian.village.demo:-1:-2",
+            "serrian.village.demo:-1:0",
+            "serrian.village.demo:-1:1",
+            "serrian.village.demo:-1:2",
+            "serrian.village.demo:-2:-1",
+            "serrian.village.demo:-2:-2",
+            "serrian.village.demo:-2:0",
+            "serrian.village.demo:-2:1",
+            "serrian.village.demo:-2:2",
+            "serrian.village.demo:-3:-1",
+            "serrian.village.demo:-3:-2",
+            "serrian.village.demo:-3:0",
+            "serrian.village.demo:-3:1",
+            "serrian.village.demo:-3:2",
+            "serrian.village.demo:-4:-1",
+            "serrian.village.demo:-4:-2",
+            "serrian.village.demo:-4:0",
+            "serrian.village.demo:-4:1",
+            "serrian.village.demo:-4:2",
+            "serrian.village.demo:0:-1",
+            "serrian.village.demo:0:-2",
+            "serrian.village.demo:0:0",
+            "serrian.village.demo:0:1",
+            "serrian.village.demo:0:2"
+          ],
+          "inspection": {
+            "instanceId": "serrian.village.demo:-1:-1/tavern",
+            "x": -12,
+            "y": 0,
+            "z": -5,
+            "width": 9.80000019073486,
+            "height": 9.80000019073486
+          }
+        },
+        "client.village-metrics": {
+          "presentationVersion": "0.0.1",
+          "authority": "local-presentation-only",
+          "valid": true,
+          "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+          "worldRevision": 2,
+          "physicalChunks": 25,
+          "physicalCache": 35,
+          "adapterCreations": 35,
+          "adapterDisposals": 10,
+          "floorId": "village-ground",
+          "interiorId": "",
+          "interiorTransitions": 0,
+          "doors": [
+            {
+              "id": "tavern-door",
+              "open": false
+            },
+            {
+              "id": "workshop-door",
+              "open": false
+            },
+            {
+              "id": "store-door",
+              "open": false
+            }
+          ],
+          "navigationState": "cancelled",
+          "destination": [
+            -19,
+            11
+          ],
+          "remainingWaypoints": 0,
+          "navigationExpanded": 0,
+          "navigationLastUs": 100,
+          "collisionLastUs": 300,
+          "collisionPeakUs": 400,
+          "supportTriangles": 2258,
+          "sceneNodes": 213,
+          "nativePhysicsBodies": 0,
+          "shadowPolicy": "directional-and-contact",
+          "actors": 1,
+          "actorSkeletons": 1,
+          "actorPlayers": 1,
+          "actorCreations": 1,
+          "actorDisposals": 1,
+          "backgroundPositions": [],
+          "animationReference": "natural",
+          "animationReady": true,
+          "animationState": "idle",
+          "carry": "staff-shield",
+          "actorInstances": [
+            {
+              "actor": "LocalPresentationActor",
+              "skeleton": "110293420184",
+              "player": "110545078684",
+              "phase": 0.599999999999998
+            }
+          ],
+          "frameSampleCount": 600,
+          "visibleActors": 1,
+          "visibleActorTriangles": 28734,
+          "allocatedActorTriangles": 28734,
+          "uniqueActorMeshes": 19,
+          "uniqueActorMaterials": 15,
+          "actorLibraries": 2,
+          "actorSkinBindings": 5,
+          "actorInitializationMs": 0,
+          "actorDisposalMs": 0,
+          "backgroundStateTransfers": 0,
+          "backgroundPhysicsTicks": 40,
+          "backgroundPoseBatches": 28,
+          "backgroundPoseSteps": 28,
+          "backgroundAnimationDelta": 0.0166666666666667,
+          "animationStepHz": 60,
+          "animationRefinement": false,
+          "animationCpuUs": 100,
+          "physicalLoadMs": 238,
+          "sequence": 4
+        }
+      },
+      "after": {
+        "client.character-metrics": {
+          "presentationVersion": "0.0.1",
+          "characterId": "preview-traveler",
+          "authority": "local-presentation-only",
+          "assetId": "serrian.appearance.body",
+          "revision": 1,
+          "modelHash": "57c610be9e4ed24254a47ed283a32b91056102636a08c57f8a6313c3f8cfdbb6",
+          "quality": "standard",
+          "position": [
+            -18.761646270752,
+            0,
+            10.986367225647
+          ],
+          "yaw": -1.57079637050629,
+          "speedMps": 0,
+          "desiredDirection": {
+            "x": 0,
+            "z": 0
+          },
+          "gait": "idle",
+          "animation": "v006_r1/Idle",
+          "animationTime": 1.55,
+          "poseHash": "5c337748aa235949f9678790605f4d21253e519d3359cc543cf123787b95cf26",
+          "bones": 53,
+          "skinnedMeshes": 15,
+          "triangles": 30264,
+          "modelBytes": 1060436,
+          "initializationMs": 943,
+          "modelDownloads": 1,
+          "modelImports": 1,
+          "creations": 1,
+          "disposals": 0,
+          "liveCharacters": 1,
+          "templateCacheEntries": 1,
+          "cameraMode": "follow",
+          "followingErrorM": 0.00000852992252475815,
+          "blocked": false,
+          "animationEnabled": true,
+          "leftAnkleY": 0.0992641001939774,
+          "rightAnkleY": 0.0992077142000198
+        },
+        "client.appearance-metrics": {
+          "presentationVersion": "0.0.2",
+          "authority": "local-presentation-only",
+          "catalogRevision": 1,
+          "selection": {
+            "body": "serrian.appearance.body",
+            "skin": "serrian.palette.skin.copper",
+            "cloth": "serrian.palette.cloth.forest",
+            "hairColor": "serrian.palette.hair.chestnut",
+            "slots": {
+              "hair": "serrian.appearance.short-hair",
+              "inner": "serrian.appearance.linen",
+              "outer": "serrian.appearance.cuirass",
+              "legs": "serrian.appearance.trousers",
+              "feet": "serrian.appearance.boots",
+              "head": "serrian.appearance.cap",
+              "right": "serrian.appearance.staff",
+              "left": "serrian.appearance.shield"
+            },
+            "carry": "hand"
+          },
+          "sequence": 3,
+          "activeResources": 8,
+          "liveSkeletons": 1,
+          "livePlayers": 1,
+          "componentGroups": 1,
+          "renderedMeshes": 18,
+          "triangles": 28732,
+          "drawCalls": 70,
+          "componentCreations": 2,
+          "componentDisposals": 1,
+          "templateEntries": 9,
+          "templateSourceBytes": 1776544,
+          "downloads": 9,
+          "imports": 9,
+          "lastSwapMs": 137,
+          "visibleBase": [
+            "BodyExposed",
+            "BaseEyeL",
+            "BaseEyeR",
+            "BaseIrisL",
+            "BaseIrisR",
+            "BasePupilL",
+            "BasePupilR",
+            "BaseEyebrowL",
+            "BaseEyebrowR"
+          ],
+          "visibleComponents": [
+            "LinenSleeves",
+            "ChestPlate",
+            "WovenTrousers",
+            "BootL",
+            "BootR",
+            "BootShafts",
+            "LeatherCap",
+            "StudyStaff",
+            "StudyShield"
+          ],
+          "sockets": [
+            {
+              "resource": "serrian.appearance.cap",
+              "bone": "head",
+              "position": [
+                -18.8129749298096,
+                1.64224433898926,
+                10.9345569610596
+              ]
+            },
+            {
+              "resource": "serrian.appearance.staff",
+              "bone": "hand_r",
+              "position": [
+                -18.7545013427734,
+                0.95516562461853,
+                10.6833467483521
+              ]
+            },
+            {
+              "resource": "serrian.appearance.shield",
+              "bone": "hand_l",
+              "position": [
+                -19.0491008758545,
+                1.1089231967926,
+                11.3888731002808
+              ]
+            }
+          ],
+          "materialHash": "cbcf9553e1bfa090ad8ceaf2d07e554a5a3b3d2f7ff8f0aa71a85d966af7d367",
+          "skeletonInstance": "110293420184",
+          "playerInstance": "110545078684",
+          "bodyCreations": 1,
+          "bodyDisposals": 0,
+          "bodyGroups": 1,
+          "anchors": [
+            {
+              "id": "main-hand",
+              "bone": "hand_r",
+              "position": [
+                -18.7545013427734,
+                0.95516562461853,
+                10.6833467483521
+              ]
+            },
+            {
+              "id": "off-hand",
+              "bone": "hand_l",
+              "position": [
+                -19.0491008758545,
+                1.1089231967926,
+                11.3888731002808
+              ]
+            },
+            {
+              "id": "head",
+              "bone": "head",
+              "position": [
+                -18.8129749298096,
+                1.64224433898926,
+                10.9345569610596
+              ]
+            },
+            {
+              "id": "back",
+              "bone": "spine_03",
+              "position": [
+                -18.7164688110352,
+                1.18538498878479,
+                10.9801464080811
+              ]
+            },
+            {
+              "id": "waist",
+              "bone": "pelvis",
+              "position": [
+                -18.726224899292,
+                0.953312873840332,
+                10.9848537445068
+              ]
+            },
+            {
+              "id": "left-shoulder",
+              "bone": "clavicle_l",
+              "position": [
+                -18.8142604827881,
+                1.45595753192902,
+                10.9684638977051
+              ]
+            },
+            {
+              "id": "right-shoulder",
+              "bone": "clavicle_r",
+              "position": [
+                -18.8034725189209,
+                1.45355880260468,
+                10.9216480255127
+              ]
+            }
+          ]
+        },
+        "client.environment-metrics": {
+          "fps": 55,
+          "frameP50Ms": 17.857,
+          "frameP95Ms": 18.0555555555556,
+          "staticMemoryBytes": 0,
+          "textureMemoryBytes": 82957599,
+          "zoom": 8,
+          "cameraX": -18.7616386413574,
+          "cameraZ": 10.1863632202148,
+          "chunkSizeM": 16,
+          "worldRevision": 2,
+          "loadedChunks": 25,
+          "loadedInstances": 39,
+          "missingChunks": 0,
+          "addedChunks": 65,
+          "removedChunks": 40,
+          "peakSceneChunks": 30,
+          "chunkRequests": 35,
+          "chunkCacheHits": 190,
+          "cacheEntries": 16,
+          "cacheBytes": 82750133,
+          "cacheHits": 122,
+          "downloads": 16,
+          "downloadBytes": 28490142,
+          "decodes": 16,
+          "lastLoadMs": 15,
+          "textureMaxDimension": 1024,
+          "quality": "standard",
+          "loadPhases": {
+            "metadataMs": 1,
+            "chunkMs": 10,
+            "imageWaitMs": 0,
+            "validationDecodeUploadMs": 0,
+            "metadataPairParses": 0,
+            "metadataPairHits": 25,
+            "chunkParallelism": 4
+          },
+          "placementHash": "f4aea24857d2a05cf10f8da4d238915076977fa857aee7005d9d7a46a549066e",
+          "loadedKeys": [
+            "serrian.village.demo:-1:-1",
+            "serrian.village.demo:-1:-2",
+            "serrian.village.demo:-1:0",
+            "serrian.village.demo:-1:1",
+            "serrian.village.demo:-1:2",
+            "serrian.village.demo:-2:-1",
+            "serrian.village.demo:-2:-2",
+            "serrian.village.demo:-2:0",
+            "serrian.village.demo:-2:1",
+            "serrian.village.demo:-2:2",
+            "serrian.village.demo:-3:-1",
+            "serrian.village.demo:-3:-2",
+            "serrian.village.demo:-3:0",
+            "serrian.village.demo:-3:1",
+            "serrian.village.demo:-3:2",
+            "serrian.village.demo:-4:-1",
+            "serrian.village.demo:-4:-2",
+            "serrian.village.demo:-4:0",
+            "serrian.village.demo:-4:1",
+            "serrian.village.demo:-4:2",
+            "serrian.village.demo:0:-1",
+            "serrian.village.demo:0:-2",
+            "serrian.village.demo:0:0",
+            "serrian.village.demo:0:1",
+            "serrian.village.demo:0:2"
+          ],
+          "inspection": {
+            "instanceId": "serrian.village.demo:-1:-1/tavern",
+            "x": -12,
+            "y": 0,
+            "z": -5,
+            "width": 9.80000019073486,
+            "height": 9.80000019073486
+          }
+        },
+        "client.village-metrics": {
+          "presentationVersion": "0.0.1",
+          "authority": "local-presentation-only",
+          "valid": true,
+          "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+          "worldRevision": 2,
+          "physicalChunks": 25,
+          "physicalCache": 35,
+          "adapterCreations": 65,
+          "adapterDisposals": 40,
+          "floorId": "village-ground",
+          "interiorId": "",
+          "interiorTransitions": 0,
+          "doors": [
+            {
+              "id": "tavern-door",
+              "open": false
+            },
+            {
+              "id": "workshop-door",
+              "open": false
+            },
+            {
+              "id": "store-door",
+              "open": false
+            }
+          ],
+          "navigationState": "cancelled",
+          "destination": [
+            -19,
+            11
+          ],
+          "remainingWaypoints": 0,
+          "navigationExpanded": 0,
+          "navigationLastUs": 100,
+          "collisionLastUs": 100,
+          "collisionPeakUs": 700,
+          "supportTriangles": 2258,
+          "sceneNodes": 213,
+          "nativePhysicsBodies": 0,
+          "shadowPolicy": "directional-and-contact",
+          "actors": 1,
+          "actorSkeletons": 1,
+          "actorPlayers": 1,
+          "actorCreations": 1,
+          "actorDisposals": 1,
+          "backgroundPositions": [],
+          "animationReference": "natural",
+          "animationReady": true,
+          "animationState": "idle",
+          "carry": "staff-shield",
+          "actorInstances": [
+            {
+              "actor": "LocalPresentationActor",
+              "skeleton": "110293420184",
+              "player": "110545078684",
+              "phase": 0.62
+            }
+          ],
+          "frameSampleCount": 600,
+          "visibleActors": 1,
+          "visibleActorTriangles": 28734,
+          "allocatedActorTriangles": 28734,
+          "uniqueActorMeshes": 19,
+          "uniqueActorMaterials": 15,
+          "actorLibraries": 2,
+          "actorSkinBindings": 5,
+          "actorInitializationMs": 0,
+          "actorDisposalMs": 0,
+          "backgroundStateTransfers": 0,
+          "backgroundPhysicsTicks": 40,
+          "backgroundPoseBatches": 28,
+          "backgroundPoseSteps": 28,
+          "backgroundAnimationDelta": 0.0166666666666667,
+          "animationStepHz": 60,
+          "animationRefinement": false,
+          "animationCpuUs": 100,
+          "physicalLoadMs": 1,
+          "sequence": 4
+        }
+      }
+    },
+    {
+      "name": "carry-refined",
+      "bytes": 1590115,
+      "sha256": "764b5bd57c99be419380a72b8230e9636e52a5839bb5f8b8cbde33631b6e4add",
+      "wallMs": 14717.199999928474,
+      "before": {
+        "client.character-metrics": {
+          "presentationVersion": "0.0.1",
+          "characterId": "preview-traveler",
+          "authority": "local-presentation-only",
+          "assetId": "serrian.appearance.body",
+          "revision": 1,
+          "modelHash": "57c610be9e4ed24254a47ed283a32b91056102636a08c57f8a6313c3f8cfdbb6",
+          "quality": "standard",
+          "position": [
+            -18.9346961975098,
+            0,
+            10.996265411377
+          ],
+          "yaw": -1.52139234542847,
+          "speedMps": 0,
+          "desiredDirection": {
+            "x": 0,
+            "z": 0
+          },
+          "gait": "idle",
+          "animation": "v006_r1/Idle",
+          "animationTime": 1.3,
+          "poseHash": "258c3c65dc9a63eae5577608a68559cc50cf98d2933749a27d4455fc325b267e",
+          "bones": 53,
+          "skinnedMeshes": 15,
+          "triangles": 30264,
+          "modelBytes": 1060436,
+          "initializationMs": 943,
+          "modelDownloads": 1,
+          "modelImports": 1,
+          "creations": 1,
+          "disposals": 0,
+          "liveCharacters": 1,
+          "templateCacheEntries": 1,
+          "cameraMode": "follow",
+          "followingErrorM": 0.00000852992252475815,
+          "blocked": false,
+          "animationEnabled": true,
+          "leftAnkleY": 0.0992077440023422,
+          "rightAnkleY": 0.0992468446493149
+        },
+        "client.appearance-metrics": {
+          "presentationVersion": "0.0.2",
+          "authority": "local-presentation-only",
+          "catalogRevision": 1,
+          "selection": {
+            "body": "serrian.appearance.body",
+            "skin": "serrian.palette.skin.copper",
+            "cloth": "serrian.palette.cloth.forest",
+            "hairColor": "serrian.palette.hair.chestnut",
+            "slots": {
+              "hair": "serrian.appearance.short-hair",
+              "inner": "serrian.appearance.linen",
+              "outer": "serrian.appearance.cuirass",
+              "legs": "serrian.appearance.trousers",
+              "feet": "serrian.appearance.boots",
+              "head": "serrian.appearance.cap",
+              "right": "serrian.appearance.staff",
+              "left": "serrian.appearance.shield"
+            },
+            "carry": "hand"
+          },
+          "sequence": 3,
+          "activeResources": 8,
+          "liveSkeletons": 1,
+          "livePlayers": 1,
+          "componentGroups": 1,
+          "renderedMeshes": 18,
+          "triangles": 28732,
+          "drawCalls": 70,
+          "componentCreations": 2,
+          "componentDisposals": 1,
+          "templateEntries": 9,
+          "templateSourceBytes": 1776544,
+          "downloads": 9,
+          "imports": 9,
+          "lastSwapMs": 137,
+          "visibleBase": [
+            "BodyExposed",
+            "BaseEyeL",
+            "BaseEyeR",
+            "BaseIrisL",
+            "BaseIrisR",
+            "BasePupilL",
+            "BasePupilR",
+            "BaseEyebrowL",
+            "BaseEyebrowR"
+          ],
+          "visibleComponents": [
+            "LinenSleeves",
+            "ChestPlate",
+            "WovenTrousers",
+            "BootL",
+            "BootR",
+            "BootShafts",
+            "LeatherCap",
+            "StudyStaff",
+            "StudyShield"
+          ],
+          "sockets": [
+            {
+              "resource": "serrian.appearance.cap",
+              "bone": "head",
+              "position": [
+                -18.997917175293,
+                1.64401662349701,
+                10.9443979263306
+              ]
+            },
+            {
+              "resource": "serrian.appearance.staff",
+              "bone": "hand_r",
+              "position": [
+                -18.9323921203613,
+                0.95981639623642,
+                10.687949180603
+              ]
+            },
+            {
+              "resource": "serrian.appearance.shield",
+              "bone": "hand_l",
+              "position": [
+                -19.1914348602295,
+                1.11130142211914,
+                11.4192895889282
+              ]
+            }
+          ],
+          "materialHash": "cbcf9553e1bfa090ad8ceaf2d07e554a5a3b3d2f7ff8f0aa71a85d966af7d367",
+          "skeletonInstance": "110293420184",
+          "playerInstance": "110545078684",
+          "bodyCreations": 1,
+          "bodyDisposals": 0,
+          "bodyGroups": 1,
+          "anchors": [
+            {
+              "id": "main-hand",
+              "bone": "hand_r",
+              "position": [
+                -18.9323921203613,
+                0.95981639623642,
+                10.687949180603
+              ]
+            },
+            {
+              "id": "off-hand",
+              "bone": "hand_l",
+              "position": [
+                -19.1914348602295,
+                1.11130142211914,
+                11.4192895889282
+              ]
+            },
+            {
+              "id": "head",
+              "bone": "head",
+              "position": [
+                -18.997917175293,
+                1.64401662349701,
+                10.9443979263306
+              ]
+            },
+            {
+              "id": "back",
+              "bone": "spine_03",
+              "position": [
+                -18.8904914855957,
+                1.18950080871582,
+                10.9866199493408
+              ]
+            },
+            {
+              "id": "waist",
+              "bone": "pelvis",
+              "position": [
+                -18.8995265960693,
+                0.957317590713501,
+                10.9918918609619
+              ]
+            },
+            {
+              "id": "left-shoulder",
+              "bone": "clavicle_l",
+              "position": [
+                -18.9946556091309,
+                1.45782577991486,
+                10.9788370132446
+              ]
+            },
+            {
+              "id": "right-shoulder",
+              "bone": "clavicle_r",
+              "position": [
+                -18.9861965179443,
+                1.45542705059052,
+                10.931544303894
+              ]
+            }
+          ]
+        },
+        "client.environment-metrics": {
+          "fps": 55,
+          "frameP50Ms": 17.857,
+          "frameP95Ms": 19.047619047619,
+          "staticMemoryBytes": 0,
+          "textureMemoryBytes": 82957599,
+          "zoom": 8,
+          "cameraX": -18.9346885681152,
+          "cameraZ": 10.1962614059448,
+          "chunkSizeM": 16,
+          "worldRevision": 2,
+          "loadedChunks": 25,
+          "loadedInstances": 39,
+          "missingChunks": 0,
+          "addedChunks": 65,
+          "removedChunks": 40,
+          "peakSceneChunks": 30,
+          "chunkRequests": 35,
+          "chunkCacheHits": 190,
+          "cacheEntries": 16,
+          "cacheBytes": 82750133,
+          "cacheHits": 122,
+          "downloads": 16,
+          "downloadBytes": 28490142,
+          "decodes": 16,
+          "lastLoadMs": 15,
+          "textureMaxDimension": 1024,
+          "quality": "standard",
+          "loadPhases": {
+            "metadataMs": 1,
+            "chunkMs": 10,
+            "imageWaitMs": 0,
+            "validationDecodeUploadMs": 0,
+            "metadataPairParses": 0,
+            "metadataPairHits": 25,
+            "chunkParallelism": 4
+          },
+          "placementHash": "f4aea24857d2a05cf10f8da4d238915076977fa857aee7005d9d7a46a549066e",
+          "loadedKeys": [
+            "serrian.village.demo:-1:-1",
+            "serrian.village.demo:-1:-2",
+            "serrian.village.demo:-1:0",
+            "serrian.village.demo:-1:1",
+            "serrian.village.demo:-1:2",
+            "serrian.village.demo:-2:-1",
+            "serrian.village.demo:-2:-2",
+            "serrian.village.demo:-2:0",
+            "serrian.village.demo:-2:1",
+            "serrian.village.demo:-2:2",
+            "serrian.village.demo:-3:-1",
+            "serrian.village.demo:-3:-2",
+            "serrian.village.demo:-3:0",
+            "serrian.village.demo:-3:1",
+            "serrian.village.demo:-3:2",
+            "serrian.village.demo:-4:-1",
+            "serrian.village.demo:-4:-2",
+            "serrian.village.demo:-4:0",
+            "serrian.village.demo:-4:1",
+            "serrian.village.demo:-4:2",
+            "serrian.village.demo:0:-1",
+            "serrian.village.demo:0:-2",
+            "serrian.village.demo:0:0",
+            "serrian.village.demo:0:1",
+            "serrian.village.demo:0:2"
+          ],
+          "inspection": {
+            "instanceId": "serrian.village.demo:-1:-1/tavern",
+            "x": -12,
+            "y": 0,
+            "z": -5,
+            "width": 9.80000019073486,
+            "height": 9.80000019073486
+          }
+        },
+        "client.village-metrics": {
+          "presentationVersion": "0.0.1",
+          "authority": "local-presentation-only",
+          "valid": true,
+          "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+          "worldRevision": 2,
+          "physicalChunks": 25,
+          "physicalCache": 35,
+          "adapterCreations": 65,
+          "adapterDisposals": 40,
+          "floorId": "village-ground",
+          "interiorId": "",
+          "interiorTransitions": 0,
+          "doors": [
+            {
+              "id": "tavern-door",
+              "open": false
+            },
+            {
+              "id": "workshop-door",
+              "open": false
+            },
+            {
+              "id": "store-door",
+              "open": false
+            }
+          ],
+          "navigationState": "cancelled",
+          "destination": [
+            -19,
+            11
+          ],
+          "remainingWaypoints": 0,
+          "navigationExpanded": 0,
+          "navigationLastUs": 100,
+          "collisionLastUs": 200,
+          "collisionPeakUs": 700,
+          "supportTriangles": 2258,
+          "sceneNodes": 213,
+          "nativePhysicsBodies": 0,
+          "shadowPolicy": "directional-and-contact",
+          "actors": 1,
+          "actorSkeletons": 1,
+          "actorPlayers": 1,
+          "actorCreations": 1,
+          "actorDisposals": 1,
+          "backgroundPositions": [],
+          "animationReference": "natural",
+          "animationReady": true,
+          "animationState": "idle",
+          "carry": "staff-shield",
+          "actorInstances": [
+            {
+              "actor": "LocalPresentationActor",
+              "skeleton": "110293420184",
+              "player": "110545078684",
+              "phase": 0.52
+            }
+          ],
+          "frameSampleCount": 600,
+          "visibleActors": 1,
+          "visibleActorTriangles": 28734,
+          "allocatedActorTriangles": 28734,
+          "uniqueActorMeshes": 19,
+          "uniqueActorMaterials": 15,
+          "actorLibraries": 2,
+          "actorSkinBindings": 5,
+          "actorInitializationMs": 0,
+          "actorDisposalMs": 0,
+          "backgroundStateTransfers": 0,
+          "backgroundPhysicsTicks": 40,
+          "backgroundPoseBatches": 28,
+          "backgroundPoseSteps": 28,
+          "backgroundAnimationDelta": 0.0166666666666667,
+          "animationStepHz": 60,
+          "animationRefinement": true,
+          "animationCpuUs": 100,
+          "physicalLoadMs": 1,
+          "sequence": 6
+        }
+      },
+      "after": {
+        "client.character-metrics": {
+          "presentationVersion": "0.0.1",
+          "characterId": "preview-traveler",
+          "authority": "local-presentation-only",
+          "assetId": "serrian.appearance.body",
+          "revision": 1,
+          "modelHash": "57c610be9e4ed24254a47ed283a32b91056102636a08c57f8a6313c3f8cfdbb6",
+          "quality": "standard",
+          "position": [
+            -18.7181415557861,
+            0,
+            10.996265411377
+          ],
+          "yaw": -1.57079637050629,
+          "speedMps": 0,
+          "desiredDirection": {
+            "x": 0,
+            "z": 0
+          },
+          "gait": "idle",
+          "animation": "v006_r1/Idle",
+          "animationTime": 1.21666666666667,
+          "poseHash": "5d655d1f3d70dc1a80db0fbdb1cd9873a0d28fc881e5280ab40e6abf28be81f2",
+          "bones": 53,
+          "skinnedMeshes": 15,
+          "triangles": 30264,
+          "modelBytes": 1060436,
+          "initializationMs": 943,
+          "modelDownloads": 1,
+          "modelImports": 1,
+          "creations": 1,
+          "disposals": 0,
+          "liveCharacters": 1,
+          "templateCacheEntries": 1,
+          "cameraMode": "follow",
+          "followingErrorM": 0.0000102713865999249,
+          "blocked": false,
+          "animationEnabled": true,
+          "leftAnkleY": 0.0992076843976974,
+          "rightAnkleY": 0.0992401391267776
+        },
+        "client.appearance-metrics": {
+          "presentationVersion": "0.0.2",
+          "authority": "local-presentation-only",
+          "catalogRevision": 1,
+          "selection": {
+            "body": "serrian.appearance.body",
+            "skin": "serrian.palette.skin.copper",
+            "cloth": "serrian.palette.cloth.forest",
+            "hairColor": "serrian.palette.hair.chestnut",
+            "slots": {
+              "hair": "serrian.appearance.short-hair",
+              "inner": "serrian.appearance.linen",
+              "outer": "serrian.appearance.cuirass",
+              "legs": "serrian.appearance.trousers",
+              "feet": "serrian.appearance.boots",
+              "head": "serrian.appearance.cap",
+              "right": "serrian.appearance.staff",
+              "left": "serrian.appearance.shield"
+            },
+            "carry": "hand"
+          },
+          "sequence": 3,
+          "activeResources": 8,
+          "liveSkeletons": 1,
+          "livePlayers": 1,
+          "componentGroups": 1,
+          "renderedMeshes": 18,
+          "triangles": 28732,
+          "drawCalls": 70,
+          "componentCreations": 2,
+          "componentDisposals": 1,
+          "templateEntries": 9,
+          "templateSourceBytes": 1776544,
+          "downloads": 9,
+          "imports": 9,
+          "lastSwapMs": 137,
+          "visibleBase": [
+            "BodyExposed",
+            "BaseEyeL",
+            "BaseEyeR",
+            "BaseIrisL",
+            "BaseIrisR",
+            "BasePupilL",
+            "BasePupilR",
+            "BaseEyebrowL",
+            "BaseEyebrowR"
+          ],
+          "visibleComponents": [
+            "LinenSleeves",
+            "ChestPlate",
+            "WovenTrousers",
+            "BootL",
+            "BootR",
+            "BootShafts",
+            "LeatherCap",
+            "StudyStaff",
+            "StudyShield"
+          ],
+          "sockets": [
+            {
+              "resource": "serrian.appearance.cap",
+              "bone": "head",
+              "position": [
+                -18.7870635986328,
+                1.64172959327698,
+                10.9395380020142
+              ]
+            },
+            {
+              "resource": "serrian.appearance.staff",
+              "bone": "hand_r",
+              "position": [
+                -18.6987323760986,
+                0.957932889461517,
+                10.6893215179443
+              ]
+            },
+            {
+              "resource": "serrian.appearance.shield",
+              "bone": "hand_l",
+              "position": [
+                -18.9953155517578,
+                1.10734987258911,
+                11.405933380127
+              ]
+            }
+          ],
+          "materialHash": "cbcf9553e1bfa090ad8ceaf2d07e554a5a3b3d2f7ff8f0aa71a85d966af7d367",
+          "skeletonInstance": "110293420184",
+          "playerInstance": "110545078684",
+          "bodyCreations": 1,
+          "bodyDisposals": 0,
+          "bodyGroups": 1,
+          "anchors": [
+            {
+              "id": "main-hand",
+              "bone": "hand_r",
+              "position": [
+                -18.6987323760986,
+                0.957932889461517,
+                10.6893215179443
+              ]
+            },
+            {
+              "id": "off-hand",
+              "bone": "hand_l",
+              "position": [
+                -18.9953155517578,
+                1.10734987258911,
+                11.405933380127
+              ]
+            },
+            {
+              "id": "head",
+              "bone": "head",
+              "position": [
+                -18.7870635986328,
+                1.64172959327698,
+                10.9395380020142
+              ]
+            },
+            {
+              "id": "back",
+              "bone": "spine_03",
+              "position": [
+                -18.67453956604,
+                1.18928337097168,
+                10.9885940551758
+              ]
+            },
+            {
+              "id": "waist",
+              "bone": "pelvis",
+              "position": [
+                -18.6825351715088,
+                0.957003712654114,
+                10.9937210083008
+              ]
+            },
+            {
+              "id": "left-shoulder",
+              "bone": "clavicle_l",
+              "position": [
+                -18.7829418182373,
+                1.45567488670349,
+                10.9746799468994
+              ]
+            },
+            {
+              "id": "right-shoulder",
+              "bone": "clavicle_r",
+              "position": [
+                -18.7721557617188,
+                1.45327603816986,
+                10.9278631210327
+              ]
+            }
+          ]
+        },
+        "client.environment-metrics": {
+          "fps": 55,
+          "frameP50Ms": 17.857,
+          "frameP95Ms": 18.618619047624,
+          "staticMemoryBytes": 0,
+          "textureMemoryBytes": 82957599,
+          "zoom": 8,
+          "cameraX": -18.718132019043,
+          "cameraZ": 10.1962614059448,
+          "chunkSizeM": 16,
+          "worldRevision": 2,
+          "loadedChunks": 25,
+          "loadedInstances": 39,
+          "missingChunks": 0,
+          "addedChunks": 95,
+          "removedChunks": 70,
+          "peakSceneChunks": 30,
+          "chunkRequests": 35,
+          "chunkCacheHits": 340,
+          "cacheEntries": 16,
+          "cacheBytes": 82750133,
+          "cacheHits": 214,
+          "downloads": 16,
+          "downloadBytes": 28490142,
+          "decodes": 16,
+          "lastLoadMs": 15,
+          "textureMaxDimension": 1024,
+          "quality": "standard",
+          "loadPhases": {
+            "metadataMs": 1,
+            "chunkMs": 10,
+            "imageWaitMs": 0,
+            "validationDecodeUploadMs": 0,
+            "metadataPairParses": 0,
+            "metadataPairHits": 25,
+            "chunkParallelism": 4
+          },
+          "placementHash": "f4aea24857d2a05cf10f8da4d238915076977fa857aee7005d9d7a46a549066e",
+          "loadedKeys": [
+            "serrian.village.demo:-1:-1",
+            "serrian.village.demo:-1:-2",
+            "serrian.village.demo:-1:0",
+            "serrian.village.demo:-1:1",
+            "serrian.village.demo:-1:2",
+            "serrian.village.demo:-2:-1",
+            "serrian.village.demo:-2:-2",
+            "serrian.village.demo:-2:0",
+            "serrian.village.demo:-2:1",
+            "serrian.village.demo:-2:2",
+            "serrian.village.demo:-3:-1",
+            "serrian.village.demo:-3:-2",
+            "serrian.village.demo:-3:0",
+            "serrian.village.demo:-3:1",
+            "serrian.village.demo:-3:2",
+            "serrian.village.demo:-4:-1",
+            "serrian.village.demo:-4:-2",
+            "serrian.village.demo:-4:0",
+            "serrian.village.demo:-4:1",
+            "serrian.village.demo:-4:2",
+            "serrian.village.demo:0:-1",
+            "serrian.village.demo:0:-2",
+            "serrian.village.demo:0:0",
+            "serrian.village.demo:0:1",
+            "serrian.village.demo:0:2"
+          ],
+          "inspection": {
+            "instanceId": "serrian.village.demo:-1:-1/tavern",
+            "x": -12,
+            "y": 0,
+            "z": -5,
+            "width": 9.80000019073486,
+            "height": 9.80000019073486
+          }
+        },
+        "client.village-metrics": {
+          "presentationVersion": "0.0.1",
+          "authority": "local-presentation-only",
+          "valid": true,
+          "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+          "worldRevision": 2,
+          "physicalChunks": 25,
+          "physicalCache": 35,
+          "adapterCreations": 95,
+          "adapterDisposals": 70,
+          "floorId": "village-ground",
+          "interiorId": "",
+          "interiorTransitions": 0,
+          "doors": [
+            {
+              "id": "tavern-door",
+              "open": false
+            },
+            {
+              "id": "workshop-door",
+              "open": false
+            },
+            {
+              "id": "store-door",
+              "open": false
+            }
+          ],
+          "navigationState": "cancelled",
+          "destination": [
+            -19,
+            11
+          ],
+          "remainingWaypoints": 0,
+          "navigationExpanded": 0,
+          "navigationLastUs": 100,
+          "collisionLastUs": 100,
+          "collisionPeakUs": 700,
+          "supportTriangles": 2258,
+          "sceneNodes": 213,
+          "nativePhysicsBodies": 0,
+          "shadowPolicy": "directional-and-contact",
+          "actors": 1,
+          "actorSkeletons": 1,
+          "actorPlayers": 1,
+          "actorCreations": 1,
+          "actorDisposals": 1,
+          "backgroundPositions": [],
+          "animationReference": "natural",
+          "animationReady": true,
+          "animationState": "idle",
+          "carry": "staff-shield",
+          "actorInstances": [
+            {
+              "actor": "LocalPresentationActor",
+              "skeleton": "110293420184",
+              "player": "110545078684",
+              "phase": 0.486666666666667
+            }
+          ],
+          "frameSampleCount": 600,
+          "visibleActors": 1,
+          "visibleActorTriangles": 28734,
+          "allocatedActorTriangles": 28734,
+          "uniqueActorMeshes": 19,
+          "uniqueActorMaterials": 15,
+          "actorLibraries": 2,
+          "actorSkinBindings": 5,
+          "actorInitializationMs": 0,
+          "actorDisposalMs": 0,
+          "backgroundStateTransfers": 0,
+          "backgroundPhysicsTicks": 40,
+          "backgroundPoseBatches": 28,
+          "backgroundPoseSteps": 28,
+          "backgroundAnimationDelta": 0.0166666666666667,
+          "animationStepHz": 60,
+          "animationRefinement": true,
+          "animationCpuUs": 200,
+          "physicalLoadMs": 1,
+          "sequence": 6
+        }
+      }
+    },
+    {
+      "name": "exploration-and-stress",
+      "bytes": 14983859,
+      "sha256": "d66168fe0d308f6acfac0b6027f6bf49fdaaead23ad67ae56f0316a2f490cb5a",
+      "wallMs": 156567.40000009537,
+      "before": {
+        "client.character-metrics": {
+          "presentationVersion": "0.0.1",
+          "characterId": "preview-traveler",
+          "authority": "local-presentation-only",
+          "assetId": "serrian.appearance.body-female",
+          "revision": 1,
+          "modelHash": "97b046c212239f3e4225ea6f371116052b13c06ab78971a9100ff299cadcef01",
+          "quality": "standard",
+          "position": [
+            -0.0609555542469025,
+            0,
+            6.01674938201904
+          ],
+          "yaw": 1.8389595746994,
+          "speedMps": 0,
+          "desiredDirection": {
+            "x": 0,
+            "z": 0
+          },
+          "gait": "idle",
+          "animation": "v006_r1/Idle",
+          "animationTime": 0.133333333333333,
+          "poseHash": "71b13ce43edd95ca44b6991f1ecf7c0c31d699c8b665b6b7d6789d38aad8aeac",
+          "bones": 53,
+          "skinnedMeshes": 15,
+          "triangles": 31504,
+          "modelBytes": 1099328,
+          "initializationMs": 943,
+          "modelDownloads": 2,
+          "modelImports": 2,
+          "creations": 1,
+          "disposals": 0,
+          "liveCharacters": 1,
+          "templateCacheEntries": 2,
+          "cameraMode": "follow",
+          "followingErrorM": 0.126763552427292,
+          "blocked": false,
+          "animationEnabled": true,
+          "leftAnkleY": 0.158996894955635,
+          "rightAnkleY": 0.192152544856071
+        },
+        "client.appearance-metrics": {
+          "presentationVersion": "0.0.2",
+          "authority": "local-presentation-only",
+          "catalogRevision": 1,
+          "selection": {
+            "body": "serrian.appearance.body-female",
+            "skin": "serrian.palette.skin.copper",
+            "cloth": "serrian.palette.cloth.forest",
+            "hairColor": "serrian.palette.hair.chestnut",
+            "slots": {
+              "hair": "serrian.appearance.short-hair",
+              "inner": "serrian.appearance.linen",
+              "outer": "serrian.appearance.cuirass",
+              "legs": "serrian.appearance.trousers",
+              "feet": "serrian.appearance.boots",
+              "head": "serrian.appearance.cap",
+              "right": "serrian.appearance.sword",
+              "left": "serrian.appearance.shield"
+            },
+            "carry": "hand"
+          },
+          "sequence": 5,
+          "activeResources": 8,
+          "liveSkeletons": 1,
+          "livePlayers": 1,
+          "componentGroups": 1,
+          "renderedMeshes": 18,
+          "triangles": 28948,
+          "drawCalls": 87,
+          "componentCreations": 4,
+          "componentDisposals": 3,
+          "templateEntries": 12,
+          "templateSourceBytes": 2497408,
+          "downloads": 12,
+          "imports": 12,
+          "lastSwapMs": 18,
+          "visibleBase": [
+            "BodyExposed",
+            "BaseEyeL",
+            "BaseEyeR",
+            "BaseIrisL",
+            "BaseIrisR",
+            "BasePupilL",
+            "BasePupilR",
+            "BaseEyebrowL",
+            "BaseEyebrowR"
+          ],
+          "visibleComponents": [
+            "LinenSleeves",
+            "ChestPlate",
+            "WovenTrousers",
+            "BootL",
+            "BootR",
+            "BootShafts",
+            "LeatherCap",
+            "StudySword",
+            "StudyShield"
+          ],
+          "sockets": [
+            {
+              "resource": "serrian.appearance.cap",
+              "bone": "head",
+              "position": [
+                0.157149523496628,
+                1.65416860580444,
+                6.07356882095337
+              ]
+            },
+            {
+              "resource": "serrian.appearance.sword",
+              "bone": "hand_r",
+              "position": [
+                -0.0690404996275902,
+                1.05121994018555,
+                6.465256690979
+              ]
+            },
+            {
+              "resource": "serrian.appearance.shield",
+              "bone": "hand_l",
+              "position": [
+                0.227632254362106,
+                1.1578221321106,
+                5.56194305419922
+              ]
+            }
+          ],
+          "materialHash": "010e48becbcc5a7af993afe0eebd66b8d727b8eeb301ddeb49a12f0e8a3dc879",
+          "skeletonInstance": "110293420184",
+          "playerInstance": "110545078684",
+          "bodyCreations": 2,
+          "bodyDisposals": 1,
+          "bodyGroups": 1,
+          "anchors": [
+            {
+              "id": "main-hand",
+              "bone": "hand_r",
+              "position": [
+                -0.0690404996275902,
+                1.05121994018555,
+                6.465256690979
+              ]
+            },
+            {
+              "id": "off-hand",
+              "bone": "hand_l",
+              "position": [
+                0.227632254362106,
+                1.1578221321106,
+                5.56194305419922
+              ]
+            },
+            {
+              "id": "head",
+              "bone": "head",
+              "position": [
+                0.157149523496628,
+                1.65416860580444,
+                6.07356882095337
+              ]
+            },
+            {
+              "id": "back",
+              "bone": "spine_03",
+              "position": [
+                -0.064074769616127,
+                1.2459020614624,
+                6.02807903289795
+              ]
+            },
+            {
+              "id": "waist",
+              "bone": "pelvis",
+              "position": [
+                -0.0811033546924591,
+                1.01376140117645,
+                6.02522659301758
+              ]
+            },
+            {
+              "id": "left-shoulder",
+              "bone": "clavicle_l",
+              "position": [
+                0.110539823770523,
+                1.47462141513824,
+                6.03838586807251
+              ]
+            },
+            {
+              "id": "right-shoulder",
+              "bone": "clavicle_r",
+              "position": [
+                0.104092717170715,
+                1.47233939170837,
+                6.08599948883057
+              ]
+            }
+          ]
+        },
+        "client.environment-metrics": {
+          "fps": 55,
+          "frameP50Ms": 17.857,
+          "frameP95Ms": 19.7726666666721,
+          "staticMemoryBytes": 0,
+          "textureMemoryBytes": 82957599,
+          "zoom": 16,
+          "cameraX": -0.183188453316689,
+          "cameraZ": 5.25033664703369,
+          "chunkSizeM": 16,
+          "worldRevision": 2,
+          "loadedChunks": 25,
+          "loadedInstances": 51,
+          "missingChunks": 0,
+          "addedChunks": 120,
+          "removedChunks": 95,
+          "peakSceneChunks": 30,
+          "chunkRequests": 35,
+          "chunkCacheHits": 465,
+          "cacheEntries": 16,
+          "cacheBytes": 82750133,
+          "cacheHits": 292,
+          "downloads": 16,
+          "downloadBytes": 28490142,
+          "decodes": 16,
+          "lastLoadMs": 18,
+          "textureMaxDimension": 1024,
+          "quality": "standard",
+          "loadPhases": {
+            "metadataMs": 1,
+            "chunkMs": 11,
+            "imageWaitMs": 0,
+            "validationDecodeUploadMs": 0,
+            "metadataPairParses": 0,
+            "metadataPairHits": 25,
+            "chunkParallelism": 4
+          },
+          "placementHash": "0c7bb1f5387ebd3fbdfd1880ee32d3d0e1e6fa6cdfe7a90fa601f3951da02572",
+          "loadedKeys": [
+            "serrian.village.demo:-1:-1",
+            "serrian.village.demo:-1:-2",
+            "serrian.village.demo:-1:0",
+            "serrian.village.demo:-1:1",
+            "serrian.village.demo:-1:2",
+            "serrian.village.demo:-2:-1",
+            "serrian.village.demo:-2:-2",
+            "serrian.village.demo:-2:0",
+            "serrian.village.demo:-2:1",
+            "serrian.village.demo:-2:2",
+            "serrian.village.demo:-3:-1",
+            "serrian.village.demo:-3:-2",
+            "serrian.village.demo:-3:0",
+            "serrian.village.demo:-3:1",
+            "serrian.village.demo:-3:2",
+            "serrian.village.demo:0:-1",
+            "serrian.village.demo:0:-2",
+            "serrian.village.demo:0:0",
+            "serrian.village.demo:0:1",
+            "serrian.village.demo:0:2",
+            "serrian.village.demo:1:-1",
+            "serrian.village.demo:1:-2",
+            "serrian.village.demo:1:0",
+            "serrian.village.demo:1:1",
+            "serrian.village.demo:1:2"
+          ],
+          "inspection": {
+            "instanceId": "serrian.village.demo:-1:-1/tavern",
+            "x": -12,
+            "y": 0,
+            "z": -5,
+            "width": 9.80000019073486,
+            "height": 9.80000019073486
+          }
+        },
+        "client.village-metrics": {
+          "presentationVersion": "0.0.1",
+          "authority": "local-presentation-only",
+          "valid": true,
+          "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+          "worldRevision": 2,
+          "physicalChunks": 25,
+          "physicalCache": 35,
+          "adapterCreations": 120,
+          "adapterDisposals": 95,
+          "floorId": "village-ground",
+          "interiorId": "",
+          "interiorTransitions": 0,
+          "doors": [
+            {
+              "id": "tavern-door",
+              "open": false
+            },
+            {
+              "id": "workshop-door",
+              "open": false
+            },
+            {
+              "id": "store-door",
+              "open": false
+            }
+          ],
+          "navigationState": "arrived",
+          "destination": [
+            0,
+            6
+          ],
+          "remainingWaypoints": 0,
+          "navigationExpanded": 0,
+          "navigationLastUs": 3200,
+          "collisionLastUs": 200,
+          "collisionPeakUs": 700,
+          "supportTriangles": 2986,
+          "sceneNodes": 236,
+          "nativePhysicsBodies": 0,
+          "shadowPolicy": "directional-and-contact",
+          "actors": 1,
+          "actorSkeletons": 1,
+          "actorPlayers": 1,
+          "actorCreations": 1,
+          "actorDisposals": 1,
+          "backgroundPositions": [],
+          "animationReference": "natural",
+          "animationReady": true,
+          "animationState": "idle",
+          "carry": "sword-shield",
+          "actorInstances": [
+            {
+              "actor": "LocalPresentationActor",
+              "skeleton": "110293420184",
+              "player": "110545078684",
+              "phase": 0.0533333333333333
+            }
+          ],
+          "frameSampleCount": 600,
+          "visibleActors": 1,
+          "visibleActorTriangles": 28950,
+          "allocatedActorTriangles": 28950,
+          "uniqueActorMeshes": 19,
+          "uniqueActorMaterials": 16,
+          "actorLibraries": 2,
+          "actorSkinBindings": 5,
+          "actorInitializationMs": 0,
+          "actorDisposalMs": 0,
+          "backgroundStateTransfers": 0,
+          "backgroundPhysicsTicks": 40,
+          "backgroundPoseBatches": 28,
+          "backgroundPoseSteps": 28,
+          "backgroundAnimationDelta": 0.0166666666666667,
+          "animationStepHz": 60,
+          "animationRefinement": true,
+          "animationCpuUs": 200,
+          "physicalLoadMs": 1,
+          "sequence": 9
+        }
+      },
+      "after": {
+        "client.character-metrics": {
+          "presentationVersion": "0.0.1",
+          "characterId": "preview-traveler",
+          "authority": "local-presentation-only",
+          "assetId": "serrian.appearance.body-female",
+          "revision": 1,
+          "modelHash": "97b046c212239f3e4225ea6f371116052b13c06ab78971a9100ff299cadcef01",
+          "quality": "standard",
+          "position": [
+            -32.0065956115723,
+            0,
+            4.98556089401245
+          ],
+          "yaw": -4.71238899230957,
+          "speedMps": 0,
+          "desiredDirection": {
+            "x": 0,
+            "z": 0
+          },
+          "gait": "idle",
+          "animation": "v006_r1/Idle",
+          "animationTime": 0.1,
+          "poseHash": "f8b91b7c14a0d5ec834461e7b9d6ff74db770a06f4eeb73cb92838870fd641db",
+          "bones": 53,
+          "skinnedMeshes": 15,
+          "triangles": 31504,
+          "modelBytes": 1099328,
+          "initializationMs": 1140,
+          "modelDownloads": 3,
+          "modelImports": 3,
+          "creations": 1,
+          "disposals": 0,
+          "liveCharacters": 1,
+          "templateCacheEntries": 2,
+          "cameraMode": "follow",
+          "followingErrorM": 0.0665359497070312,
+          "blocked": false,
+          "animationEnabled": true,
+          "leftAnkleY": 0.132180139422417,
+          "rightAnkleY": 0.308080106973648
+        },
+        "client.appearance-metrics": {
+          "presentationVersion": "0.0.2",
+          "authority": "local-presentation-only",
+          "catalogRevision": 1,
+          "selection": {
+            "body": "serrian.appearance.body-female",
+            "skin": "serrian.palette.skin.copper",
+            "cloth": "serrian.palette.cloth.forest",
+            "hairColor": "serrian.palette.hair.chestnut",
+            "slots": {
+              "hair": "serrian.appearance.short-hair",
+              "inner": "serrian.appearance.linen",
+              "outer": "serrian.appearance.cuirass",
+              "legs": "serrian.appearance.trousers",
+              "feet": "serrian.appearance.boots",
+              "head": "serrian.appearance.cap",
+              "right": "serrian.appearance.sword",
+              "left": "serrian.appearance.shield"
+            },
+            "carry": "hand"
+          },
+          "sequence": 5,
+          "activeResources": 8,
+          "liveSkeletons": 1,
+          "livePlayers": 1,
+          "componentGroups": 1,
+          "renderedMeshes": 18,
+          "triangles": 28948,
+          "drawCalls": 76,
+          "componentCreations": 6,
+          "componentDisposals": 5,
+          "templateEntries": 15,
+          "templateSourceBytes": 3118984,
+          "downloads": 15,
+          "imports": 15,
+          "lastSwapMs": 1140,
+          "visibleBase": [
+            "BodyExposed",
+            "BaseEyeL",
+            "BaseEyeR",
+            "BaseIrisL",
+            "BaseIrisR",
+            "BasePupilL",
+            "BasePupilR",
+            "BaseEyebrowL",
+            "BaseEyebrowR"
+          ],
+          "visibleComponents": [
+            "LinenSleeves",
+            "ChestPlate",
+            "WovenTrousers",
+            "BootL",
+            "BootR",
+            "BootShafts",
+            "LeatherCap",
+            "StudySword",
+            "StudyShield"
+          ],
+          "sockets": [
+            {
+              "resource": "serrian.appearance.cap",
+              "bone": "head",
+              "position": [
+                -31.7586040496826,
+                1.56711411476135,
+                4.94173812866211
+              ]
+            },
+            {
+              "resource": "serrian.appearance.sword",
+              "bone": "hand_r",
+              "position": [
+                -31.6728916168213,
+                0.960261225700378,
+                5.33909606933594
+              ]
+            },
+            {
+              "resource": "serrian.appearance.shield",
+              "bone": "hand_l",
+              "position": [
+                -32.047119140625,
+                1.14567804336548,
+                4.43114423751831
+              ]
+            }
+          ],
+          "materialHash": "010e48becbcc5a7af993afe0eebd66b8d727b8eeb301ddeb49a12f0e8a3dc879",
+          "skeletonInstance": "110293420184",
+          "playerInstance": "110545078684",
+          "bodyCreations": 4,
+          "bodyDisposals": 3,
+          "bodyGroups": 1,
+          "anchors": [
+            {
+              "id": "main-hand",
+              "bone": "hand_r",
+              "position": [
+                -31.6728916168213,
+                0.960261225700378,
+                5.33909606933594
+              ]
+            },
+            {
+              "id": "off-hand",
+              "bone": "hand_l",
+              "position": [
+                -32.047119140625,
+                1.14567804336548,
+                4.43114423751831
+              ]
+            },
+            {
+              "id": "head",
+              "bone": "head",
+              "position": [
+                -31.7586040496826,
+                1.56711411476135,
+                4.94173812866211
+              ]
+            },
+            {
+              "id": "back",
+              "bone": "spine_03",
+              "position": [
+                -31.9938545227051,
+                1.1671861410141,
+                4.98640441894531
+              ]
+            },
+            {
+              "id": "waist",
+              "bone": "pelvis",
+              "position": [
+                -32.0204772949219,
+                0.936480820178986,
+                4.97036695480347
+              ]
+            },
+            {
+              "id": "left-shoulder",
+              "bone": "clavicle_l",
+              "position": [
+                -31.8266639709473,
+                1.39181566238403,
+                4.91933679580688
+              ]
+            },
+            {
+              "id": "right-shoulder",
+              "bone": "clavicle_r",
+              "position": [
+                -31.8077507019043,
+                1.38566398620605,
+                4.963134765625
+              ]
+            }
+          ]
+        },
+        "client.environment-metrics": {
+          "fps": 55,
+          "frameP50Ms": 17.857,
+          "frameP95Ms": 18.7991111110953,
+          "staticMemoryBytes": 0,
+          "textureMemoryBytes": 94364839,
+          "zoom": 16,
+          "cameraX": -32.0731315612793,
+          "cameraZ": 4.18555879592896,
+          "chunkSizeM": 16,
+          "worldRevision": 2,
+          "loadedChunks": 25,
+          "loadedInstances": 55,
+          "missingChunks": 0,
+          "addedChunks": 544,
+          "removedChunks": 519,
+          "peakSceneChunks": 48,
+          "chunkRequests": 83,
+          "chunkCacheHits": 2237,
+          "cacheEntries": 32,
+          "cacheBytes": 94939829,
+          "cacheHits": 1316,
+          "downloads": 44,
+          "downloadBytes": 55494901,
+          "decodes": 44,
+          "lastLoadMs": 19,
+          "textureMaxDimension": 1024,
+          "quality": "standard",
+          "loadPhases": {
+            "metadataMs": 1,
+            "chunkMs": 11,
+            "imageWaitMs": 0,
+            "validationDecodeUploadMs": 0,
+            "metadataPairParses": 0,
+            "metadataPairHits": 25,
+            "chunkParallelism": 4
+          },
+          "placementHash": "d1059fbd03db673df9a0afcb6ae7fccceb29f4d4a1ead52b4e4aeb405339a895",
+          "loadedKeys": [
+            "serrian.village.demo:-1:-1",
+            "serrian.village.demo:-1:-2",
+            "serrian.village.demo:-1:0",
+            "serrian.village.demo:-1:1",
+            "serrian.village.demo:-1:2",
+            "serrian.village.demo:-2:-1",
+            "serrian.village.demo:-2:-2",
+            "serrian.village.demo:-2:0",
+            "serrian.village.demo:-2:1",
+            "serrian.village.demo:-2:2",
+            "serrian.village.demo:-3:-1",
+            "serrian.village.demo:-3:-2",
+            "serrian.village.demo:-3:0",
+            "serrian.village.demo:-3:1",
+            "serrian.village.demo:-3:2",
+            "serrian.village.demo:-4:-1",
+            "serrian.village.demo:-4:-2",
+            "serrian.village.demo:-4:0",
+            "serrian.village.demo:-4:1",
+            "serrian.village.demo:-4:2",
+            "serrian.village.demo:-5:-1",
+            "serrian.village.demo:-5:-2",
+            "serrian.village.demo:-5:0",
+            "serrian.village.demo:-5:1",
+            "serrian.village.demo:-5:2"
+          ],
+          "inspection": {
+            "instanceId": "serrian.village.demo:-1:-1/tavern",
+            "x": -12,
+            "y": 0,
+            "z": -5,
+            "width": 9.80000019073486,
+            "height": 9.80000019073486
+          }
+        },
+        "client.village-metrics": {
+          "presentationVersion": "0.0.1",
+          "authority": "local-presentation-only",
+          "valid": true,
+          "worldHash": "f52672aad32a763b46c04845283f7dea366789c1e9785d2a0f73b6ac72cfc115",
+          "worldRevision": 2,
+          "physicalChunks": 25,
+          "physicalCache": 64,
+          "adapterCreations": 526,
+          "adapterDisposals": 501,
+          "floorId": "village-ground",
+          "interiorId": "",
+          "interiorTransitions": 6,
+          "doors": [
+            {
+              "id": "tavern-door",
+              "open": true
+            },
+            {
+              "id": "workshop-door",
+              "open": true
+            },
+            {
+              "id": "store-door",
+              "open": true
+            }
+          ],
+          "navigationState": "arrived",
+          "destination": [
+            -32,
+            5
+          ],
+          "remainingWaypoints": 0,
+          "navigationExpanded": 827,
+          "navigationLastUs": 229800,
+          "collisionLastUs": 200,
+          "collisionPeakUs": 2500,
+          "supportTriangles": 1250,
+          "sceneNodes": 253,
+          "nativePhysicsBodies": 0,
+          "shadowPolicy": "directional-and-contact",
+          "actors": 2,
+          "actorSkeletons": 2,
+          "actorPlayers": 2,
+          "actorCreations": 37,
+          "actorDisposals": 36,
+          "backgroundPositions": [
+            {
+              "id": "graphical-actor-1",
+              "position": [
+                -5.63301229476929,
+                0,
+                3.3918673992157
+              ],
+              "gait": "walk"
+            }
+          ],
+          "animationReference": "natural",
+          "animationReady": true,
+          "animationState": "idle",
+          "carry": "sword-shield",
+          "actorInstances": [
+            {
+              "actor": "LocalPresentationActor",
+              "skeleton": "110293420184",
+              "player": "110545078684",
+              "phase": 0.04
+            },
+            {
+              "actor": "graphical-actor-1",
+              "skeleton": "434999658177",
+              "player": "435804966334",
+              "phase": 0.0604403964757276
+            }
+          ],
+          "frameSampleCount": 600,
+          "visibleActors": 1,
+          "visibleActorTriangles": 28950,
+          "allocatedActorTriangles": 57900,
+          "uniqueActorMeshes": 19,
+          "uniqueActorMaterials": 18,
+          "actorLibraries": 2,
+          "actorSkinBindings": 6,
+          "actorInitializationMs": 14,
+          "actorDisposalMs": 0,
+          "backgroundStateTransfers": 13,
+          "backgroundPhysicsTicks": 9095,
+          "backgroundPoseBatches": 5901,
+          "backgroundPoseSteps": 10521,
+          "backgroundAnimationDelta": 0.0166666666666667,
+          "animationStepHz": 60,
+          "animationRefinement": true,
+          "animationCpuUs": 300,
+          "physicalLoadMs": 1,
+          "sequence": 29
+        }
+      }
+    }
+  ],
+  "playback": [
+    {
+      "name": "carry-before",
+      "width": 964,
+      "height": 723,
+      "playedSeconds": 1.20543,
+      "headerDuration": null,
+      "seekSeconds": 3
+    },
+    {
+      "name": "carry-refined",
+      "width": 964,
+      "height": 723,
+      "playedSeconds": 1.203191,
+      "headerDuration": null,
+      "seekSeconds": 3
+    },
+    {
+      "name": "exploration-and-stress",
+      "width": 964,
+      "height": 723,
+      "playedSeconds": 1.208111,
+      "headerDuration": null,
+      "seekSeconds": 3
+    }
+  ],
+  "errors": [],
+  "additionalSavedPlayback": {
+    "browser": "134.0.6998.166",
+    "method": "Actual saved bytes served by disposable Playwright routes; seek/decode at walk/run and near-end timestamps. PNGs directly draw the decoded video frame at native964x723 dimensions,without media-player controls/loading overlays or resampling/compositing. No game/competing browser benchmarks active. Frames are technical samples,not full-motion owner acceptance.",
+    "results": [
+      {
+        "name": "carry-before",
+        "samples": [
+          {
+            "requested": 4.5,
+            "currentTime": 4.5,
+            "width": 964,
+            "height": 723,
+            "readyState": 4,
+            "error": null,
+            "image": "carry-before-seek-4.5.png"
+          },
+          {
+            "requested": 10.5,
+            "currentTime": 10.5,
+            "width": 964,
+            "height": 723,
+            "readyState": 4,
+            "error": null,
+            "image": "carry-before-seek-10.5.png"
+          },
+          {
+            "requested": 13.730400000095367,
+            "currentTime": 13.7304,
+            "width": 964,
+            "height": 723,
+            "readyState": 4,
+            "error": null,
+            "image": "carry-before-seek-13.7.png"
+          }
+        ]
+      },
+      {
+        "name": "carry-refined",
+        "samples": [
+          {
+            "requested": 4.5,
+            "currentTime": 4.5,
+            "width": 964,
+            "height": 723,
+            "readyState": 4,
+            "error": null,
+            "image": "carry-refined-seek-4.5.png"
+          },
+          {
+            "requested": 10.5,
+            "currentTime": 10.5,
+            "width": 964,
+            "height": 723,
+            "readyState": 4,
+            "error": null,
+            "image": "carry-refined-seek-10.5.png"
+          },
+          {
+            "requested": 13.717199999928475,
+            "currentTime": 13.717199,
+            "width": 964,
+            "height": 723,
+            "readyState": 4,
+            "error": null,
+            "image": "carry-refined-seek-13.7.png"
+          }
+        ]
+      },
+      {
+        "name": "exploration-and-stress",
+        "samples": [
+          {
+            "requested": 60,
+            "currentTime": 60,
+            "width": 964,
+            "height": 723,
+            "readyState": 4,
+            "error": null,
+            "image": "exploration-and-stress-seek-60.0.png"
+          },
+          {
+            "requested": 154.56740000009538,
+            "currentTime": 154.5674,
+            "width": 964,
+            "height": 723,
+            "readyState": 4,
+            "error": null,
+            "image": "exploration-and-stress-seek-154.6.png"
+          }
+        ]
+      }
+    ]
+  },
+  "review": {
+    "technical": "Actual saved bytes played, sought to 3 seconds and decoded. Additional walk/run/near-end seeks are recorded separately. Root inspected final paired stills, female props, 13/24 actor scenes, all three interiors, terrace, countryside and decoded 3-second motion frames. Root additionally inspected both comparisons at 4.5/10.5 seconds and exploration at 60/154.6 seconds from actual native-resolution decoded video pixels, excluding the player controls/loading overlay. Intact skinning/attached props and a more vertical shield candidate are visible. Full-motion anatomical/grip/head-clearance/artistic acceptance remains owner Pending.",
+    "source": "All final F. Earlier D media retained locally as diagnostic; no whole-V006-binary comparison claim.",
+    "rights": "Actual captured existing project/CC0-derived runtime. No new external asset, music, generated substitute frame or compositing."
+  }
+}

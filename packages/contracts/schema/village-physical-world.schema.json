@@ -152,7 +152,7 @@
       }
     },
     "backgrounds": {
-      "maxItems": 3,
+      "maxItems": 23,
       "type": "array",
       "items": {
         "type": "object",
@@ -238,7 +238,7 @@
           "file": {
             "type": "string",
             "maxLength": 96,
-            "pattern": "^village-physical-x[mp]\\d-z[mp]\\d-r\\d+\\.json$"
+            "pattern": "^village-physical-x[mp]\\d+-z[mp]\\d+-r\\d+\\.json$"
           },
           "sha256": {
             "type": "string",

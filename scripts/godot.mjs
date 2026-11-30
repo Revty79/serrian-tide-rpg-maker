@@ -47,6 +47,8 @@ if (mode === "open") {
     runs.push(["--headless", "--path", project, "--script", "res://scripts/physical-check.gd", "--", resolve("assets/scenes/physical")]);
     runs.push(["--headless", "--path", project, "--script", "res://scripts/village-lifecycle-check.gd"]);
     runs.push(["--headless", "--path", project, "--script", "res://scripts/village-check.gd", "--", resolve("assets/scenes/village")]);
+    runs.push(["--headless", "--path", project, "--script", "res://scripts/consolidation-check.gd", "--", resolve("assets/scenes/consolidation")]);
+    runs.push(["--headless", "--path", project, "--script", "res://scripts/consolidation-skin-check.gd", "--", resolve("assets")]);
     runs.push(["--headless", "--path", project, "--script", "res://scripts/village-animation-check.gd", "--", resolve("assets")]);
   }
   mkdirSync(".local", { recursive: true });

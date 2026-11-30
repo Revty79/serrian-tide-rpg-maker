@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "x": -1,
+  "z": 1,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "village-ground",
+      "bounds": {
+        "minX": -16,
+        "maxX": 0,
+        "minZ": 16,
+        "maxZ": 32
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    },
+    {
+      "id": "terrace-platform",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -8,
+        "maxX": -2,
+        "minZ": 14,
+        "maxZ": 18
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0.96,
+      "endY": 0.96
+    },
+    {
+      "id": "terrace-ramp",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -12,
+        "maxX": -8,
+        "minZ": 15,
+        "maxZ": 17
+      },
+      "kind": "ramp",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0.96
+    },
+    {
+      "id": "terrace-stair-0",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -5.5,
+        "maxX": -3.5,
+        "minZ": 18,
+        "maxZ": 18.5
+      },
+      "kind": "stair",
+      "axis": "x",
+      "startY": 0.96,
+      "endY": 0.96
+    },
+    {
+      "id": "terrace-stair-1",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -5.5,
+        "maxX": -3.5,
+        "minZ": 18.5,
+        "maxZ": 19
+      },
+      "kind": "stair",
+      "axis": "x",
+      "startY": 0.7999999999999999,
+      "endY": 0.7999999999999999
+    },
+    {
+      "id": "terrace-stair-2",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -5.5,
+        "maxX": -3.5,
+        "minZ": 19,
+        "maxZ": 19.5
+      },
+      "kind": "stair",
+      "axis": "x",
+      "startY": 0.6399999999999999,
+      "endY": 0.6399999999999999
+    },
+    {
+      "id": "terrace-stair-3",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -5.5,
+        "maxX": -3.5,
+        "minZ": 19.5,
+        "maxZ": 20
+      },
+      "kind": "stair",
+      "axis": "x",
+      "startY": 0.48,
+      "endY": 0.48
+    },
+    {
+      "id": "terrace-stair-4",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -5.5,
+        "maxX": -3.5,
+        "minZ": 20,
+        "maxZ": 20.5
+      },
+      "kind": "stair",
+      "axis": "x",
+      "startY": 0.31999999999999995,
+      "endY": 0.31999999999999995
+    },
+    {
+      "id": "terrace-stair-5",
+      "floorId": "terrace",
+      "bounds": {
+        "minX": -5.5,
+        "maxX": -3.5,
+        "minZ": 20.5,
+        "maxZ": 21
+      },
+      "kind": "stair",
+      "axis": "x",
+      "startY": 0.15999999999999992,
+      "endY": 0.15999999999999992
+    }
+  ],
+  "barriers": [
+    {
+      "id": "cottage-south",
+      "bounds": {
+        "minX": -14.3,
+        "maxX": -7.7,
+        "minZ": 19.5,
+        "maxZ": 25.3
+      },
+      "minY": 0,
+      "maxY": 2.5
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [],
+  "floors": [
+    {
+      "id": "village-ground",
+      "space": "outdoor",
+      "bounds": {
+        "minX": -16,
+        "maxX": 0,
+        "minZ": 16,
+        "maxZ": 32
+      },
+      "y": 0
+    },
+    {
+      "id": "terrace",
+      "space": "raised",
+      "bounds": {
+        "minX": -8,
+        "maxX": -2,
+        "minZ": 14,
+        "maxZ": 20
+      },
+      "y": 0.96
+    }
+  ],
+  "furniture": []
+}

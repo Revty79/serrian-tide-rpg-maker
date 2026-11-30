@@ -1,7 +1,14 @@
 # Communication contracts
 
-Current application: **0.0.6**; game probe protocol: **0.0.0**; website bridge:
-**0.0.6**; appearance catalog:**5**/selection-intent-definition:**0.0.2**;
+V007 extends only presentation intents/metrics: bounded graphical counts to24,
+reversible shield comparison, actual actor resource/identity/frustum observations
+and strict provisional quality profiles. The expanded lab serves separate
+registered world/chunk resources through the same read-only validators. No
+gameplay command, campaign state, identity/session or multiplayer authority is
+implemented. Strict source/origin/instance/version/sequence boundaries remain.
+
+Current application: **0.0.7**; game probe protocol: **0.0.0**; website bridge:
+**0.0.7**; appearance catalog:**5**/selection-intent-definition:**0.0.2**;
 character asset:**4**/local presentation:**0.0.1**;
 retained preview PNG schema:**2**/catalog:**1**; environmental asset:
 **3**/catalog-world-chunk:**1**. Source:

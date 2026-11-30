@@ -9,7 +9,7 @@ export * from "./environment.js";
 export * from "./character.js";
 export * from "./appearance.js";
 
-export const APP_VERSION = "0.0.6" as const;
+export const APP_VERSION = "0.0.7" as const;
 export const PROTOCOL_VERSION = "0.0.0" as const;
 export const MAX_MESSAGE_BYTES = 4096;
 
@@ -47,7 +47,7 @@ export const modelAssetManifestSchema = z.strictObject({
   licenseRecord: z.string().min(1),
 });
 
-export const BRIDGE_VERSION = "0.0.6" as const;
+export const BRIDGE_VERSION = "0.0.7" as const;
 export const MAX_ARTWORK_BYTES = 8 * 1024 * 1024;
 const finiteOffset = z.number().min(-32).max(32);
 export const artworkManifestSchema = z.strictObject({
@@ -128,3 +128,5 @@ export type HostMessage = z.infer<typeof hostMessageSchema>;
 
 export * from "./village.js";
 export * from "./animation.js";
+
+export * from './quality.js';

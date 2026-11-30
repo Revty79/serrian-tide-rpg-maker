@@ -1,5 +1,14 @@
 # Verified toolchain
 
+V0.0.7 retains the exact V006 SDK/framework/export-template/tool pins and source
+asset bytes; no new dependency or authoring tool is introduced. Runtime reads
+are bounded and up to1MiB; parallel image jobs retain all existing verification.
+The native lifecycle workaround below remains necessary until an independently
+verified engine fix; no unsupported native desktop or total-memory claim follows
+from headless success. Named browser/actual renderer/OS/hardware evidence belongs
+to the separately fingerprinted V007 cohorts. Process-local Chromium adapter
+selection must be verified by WebGL output, not by a flag or DXGI enumeration.
+
 V0.0.6 retains the runtime SDK/framework/tool pins. The authored-animation
 retarget uses the already pinned optional Blender4.5.17 toolchain; players use
 the registered JSON animation package and unchanged runtime GLBs. No new AI

@@ -14,11 +14,11 @@ export async function readVillageCatalog(root=defaultAssetRoot){
  }
  return c;
 }
-export async function readVillageWorld(root=defaultAssetRoot){return validateVillageEnvironmentWorld(await readVillageCatalog(root),villageEnvironmentWorldSchema.parse(await parse(root,"scenes/village/world.json",VILLAGE_LIMITS.worldBytes)));}
-export async function readVillageChunk(file:string,root=defaultAssetRoot){
- const c=await readVillageCatalog(root),w=villageEnvironmentWorldSchema.parse(await parse(root,"scenes/village/world.json",VILLAGE_LIMITS.worldBytes));validateVillageEnvironmentWorld(c,w);
+export async function readVillageWorld(root=defaultAssetRoot,profile:"village"|"consolidation"="village"){return validateVillageEnvironmentWorld(await readVillageCatalog(root),villageEnvironmentWorldSchema.parse(await parse(root,"scenes/"+profile+"/world.json",VILLAGE_LIMITS.worldBytes)));}
+export async function readVillageChunk(file:string,root=defaultAssetRoot,profile:"village"|"consolidation"="village"){
+ const c=await readVillageCatalog(root),w=villageEnvironmentWorldSchema.parse(await parse(root,"scenes/"+profile+"/world.json",VILLAGE_LIMITS.worldBytes));validateVillageEnvironmentWorld(c,w);
  const ref=w.chunks.find(r=>r.file===file);if(!ref)throw Error("Unregistered village chunk");
- const bytes=await boundedAssetFile(root,"scenes/village/"+file,VILLAGE_LIMITS.chunkBytes);if(createHash("sha256").update(bytes).digest("hex")!==ref.sha256)throw Error("Village chunk hash mismatch");
+ const bytes=await boundedAssetFile(root,"scenes/"+profile+"/"+file,VILLAGE_LIMITS.chunkBytes);if(createHash("sha256").update(bytes).digest("hex")!==ref.sha256)throw Error("Village chunk hash mismatch");
  return {chunk:validateVillageEnvironmentChunk(c,w,villageEnvironmentChunkSchema.parse(JSON.parse(bytes.toString("utf8"))),file),bytes};
 }
 export async function readVillageArtwork(file:string,root=defaultAssetRoot){
@@ -26,9 +26,9 @@ export async function readVillageArtwork(file:string,root=defaultAssetRoot){
  if(a.license.recordId==="ENVIRONMENT-001")return readEnvironmentArtwork(file,root);
  const ref=[a.source,...a.variants].find(r=>r.file===file)!;const bytes=await boundedAssetFile(root,"runtime/village/"+file,8388608);validateEnvironmentPng(bytes,ref);return bytes;
 }
-export async function readVillagePhysicalWorld(root=defaultAssetRoot){return villagePhysicalWorldSchema.parse(await parse(root,"scenes/village/physical-world.json",VILLAGE_LIMITS.worldBytes));}
-export async function readVillagePhysicalChunk(file:string,root=defaultAssetRoot){
- const w=await readVillagePhysicalWorld(root),ref=w.chunks.find(r=>r.file===file);if(!ref)throw Error("Unregistered village physical chunk");
- const bytes=await boundedAssetFile(root,"scenes/village/"+file,VILLAGE_LIMITS.chunkBytes);if(createHash("sha256").update(bytes).digest("hex")!==ref.sha256)throw Error("Physical village hash mismatch");
+export async function readVillagePhysicalWorld(root=defaultAssetRoot,profile:"village"|"consolidation"="village"){return villagePhysicalWorldSchema.parse(await parse(root,"scenes/"+profile+"/physical-world.json",VILLAGE_LIMITS.worldBytes));}
+export async function readVillagePhysicalChunk(file:string,root=defaultAssetRoot,profile:"village"|"consolidation"="village"){
+ const w=await readVillagePhysicalWorld(root,profile),ref=w.chunks.find(r=>r.file===file);if(!ref)throw Error("Unregistered village physical chunk");
+ const bytes=await boundedAssetFile(root,"scenes/"+profile+"/"+file,VILLAGE_LIMITS.chunkBytes);if(createHash("sha256").update(bytes).digest("hex")!==ref.sha256)throw Error("Physical village hash mismatch");
  return{chunk:validateVillagePhysicalChunk(w,villagePhysicalChunkSchema.parse(JSON.parse(bytes.toString("utf8"))),file),bytes};
 }
