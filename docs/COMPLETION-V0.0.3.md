@@ -86,9 +86,12 @@ earlier published four-browser V0.0.2 evidence is preserved separately.
 
 Final runtime and regression counts, hashes, named browser versions, expected
 fault errors, samples and methods are in [measurements.json](evidence/v0.0.3/measurements.json).
-All final healthy error lists must be empty. Lint/types/schema drift, 29 behavioral
-tests, production build, Godot scene/rig checks and matching-template Web export
-are recorded with fresh-checkout publication receipts in DEVELOPMENT-LEDGER.md.
+All 236 final checkpoint groups passed with zero healthy errors (22 character,
+22 environment and 15 original-preview groups on each of four engines).
+Lint/types/schema drift, 29 behavioral tests, production build, Godot scene/rig
+checks and matching-template Web export passed again in a fresh detached checkout
+of source commit `9f632ced19aeaabde4528a08ac426402cda234e9`; source stayed clean and
+the production audit found 0 vulnerabilities. See DEVELOPMENT-LEDGER.md for receipts.
 Smoke verifies website, proxy, server liveness and direct correlated WS probe;
 it does not prove playable multiplayer or database readiness.
 

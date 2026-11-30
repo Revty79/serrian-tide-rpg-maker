@@ -505,3 +505,19 @@ bytes checked, credential-pattern scan clear. All122 earlier asset files retaine
 their exact Git blob bytes, including42 PNGs and64 default signed chunks. Private
 configuration, SDKs, generated exports/caches and bulk/failure receipts are excluded.
 Only verified owned preview services were stopped; ports3100/4100 were released.
+
+### Fresh checkout publication receipt
+
+Validated source commit `9f632ced19aeaabde4528a08ac426402cda234e9` in a new detached
+worktree under ignored `.local/validation-v003`. `npm ci`, `npm run validate`
+(lint, strict types, 29/29 tests, schema drift and production builds), pinned Godot
+scene/53-bone/clip checks and actual Web export passed. Production dependency
+audit found 0 vulnerabilities. Tracked and untracked source remained clean.
+The existing ESLint 9.39.5 support/deprecation notice remains; approved dependency
+pins were retained. Build tools/templates were the verified pinned versions;
+no character-authoring SDK or private configuration was needed by the fresh build.
+
+The final receipt commit changes completion/ledger prose only. It alters no
+measured runtime/data source or artifact reference. `v0.0.3-review` identifies the
+published checkpoint; exact remote SHA and both branch/tag CI results are checked
+at delivery. Source publication authorizes no deployment or next milestone.
