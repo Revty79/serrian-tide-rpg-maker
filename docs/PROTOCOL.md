@@ -1,13 +1,25 @@
 # Communication contracts
 
-Current application: **0.0.4**; game probe protocol: **0.0.0**; website bridge:
-**0.0.4**; appearance catalog:**5**/selection-intent-definition:**0.0.2**;
+Current application: **0.0.5**; game probe protocol: **0.0.0**; website bridge:
+**0.0.5**; appearance catalog:**5**/selection-intent-definition:**0.0.2**;
 character asset:**4**/local presentation:**0.0.1**;
 retained preview PNG schema:**2**/catalog:**1**; environmental asset:
 **3**/catalog-world-chunk:**1**. Source:
 `packages/contracts/src/index.ts`; generated portable schemas: `schema/`; golden
 messages: `fixtures/handshake.json`. Both directions reject unknown properties.
 Neither TS nor JSON Schema is an authoritative rules implementation.
+
+V005 adds physical world/chunk schema1 and local physical intentions0.0.1:
+GET /physical/world and /physical/chunks/<registered>.json through bounded
+same-origin /api/physical proxies. Exact hashes/ownership, no-store metadata and
+strict schemas protect the independent definitions. host.physical requests a
+destination, door interaction, cancellation or explicit reload with monotonic
+sequence. client.physical-metrics reports actual support y/floor, door/interior,
+computed path/execution state, query timings, retained adapter instance/counts,
+zero native collision bodies and lighting policy. These are local presentation
+messages, not authoritative gameplay actions. Invalid reload latches travel
+paused across background graphical refreshes until explicit valid physical reload.
+See PHYSICAL-WORLD.md; capabilities remain empty and no DB/state mutation exists.
 
 V0.0.4 adds GET /appearance/catalog and /appearance/models/<registered>.glb
 through bounded same-origin /api/appearance proxies. Catalog metadata is no-store;

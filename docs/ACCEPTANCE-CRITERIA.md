@@ -1,10 +1,21 @@
 # Acceptance criteria
 
-Supplement 003 now authorizes unattended V0.0.3→V0.0.4 progression, superseding
+Supplement 003 authorized unattended V0.0.3→V0.0.4 progression, superseding
 historical intermediate stop statements below. It does not grant artistic,
-gameplay, camera, hardware or mass-production acceptance. AfterV0.0.4, prepare a
-V0.0.5 recommendation and stop before implementation. All ten combined graphical
+gameplay, camera, hardware or mass-production acceptance. Its earlier V004 stop
+is superseded by the explicit V005 request. Stop after V005 and its V006 plan;
+no V006 or canonical mechanics implementation is authorized. All ten graphical
 owner criteria remain Pending until the owner records their decision.
+
+V005 requires applicable V004 regressions, independent hash-validated physical
+definitions, actual collision/sliding/chunk/limit/missing-data behavior, ramp/stair
+grounding and camera y, closed/open/occupied-door behavior, interior cutaway/floor,
+spatial foliage depth at zoom, practical lighting/qualities, deterministic routes,
+bounded ownership/disposal and browser performance evidence. Deliver the pinned
+source audit, integration proposal, proposed roadmap, exact Windows reproduction
+and scoped Git checkpoint. Results/limits are in
+[COMPLETION-V0.0.5.md](COMPLETION-V0.0.5.md). Technical completion grants no owner
+artistic/gameplay/camera/hardware acceptance or mass assets/full Creator scope.
 
 V0.0.0 and Supplement 001 were approved for V0.0.1. The foundation receipts below
 are historical, dated 2026-11-29. V0.0.1 is implemented for owner review; see its
@@ -12,7 +23,8 @@ matrix below, COMPLETION-V0.0.1.md and DEVELOPMENT-LEDGER.md. Technical checks d
 not replace owner visual/camera acceptance. The later V0.0.2 request authorizes
 its bounded environmental implementation from9e14685. V0.0.3 is now authorized
 from2925478 for the bounded character slice. Supplement 003 authorizes the queued
-V0.0.4 slice; stop before V0.0.5 implementation.
+V0.0.4 slice. The later V005 request extends only the authorized boundary described
+at the top of this document.
 
 ## V0.0.0 historical receipts
 

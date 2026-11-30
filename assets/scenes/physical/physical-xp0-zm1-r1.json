@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.physical.clearing",
+  "revision": 1,
+  "x": 0,
+  "z": -1,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "clearing",
+      "bounds": {
+        "minX": 0,
+        "maxX": 16,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    },
+    {
+      "id": "workshop-support",
+      "floorId": "workshop-floor",
+      "bounds": {
+        "minX": 3,
+        "maxX": 9,
+        "minZ": -9,
+        "maxZ": -3.8
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0.04,
+      "endY": 0.04
+    }
+  ],
+  "barriers": [
+    {
+      "id": "workshop-west",
+      "bounds": {
+        "minX": 2.85,
+        "maxX": 3.15,
+        "minZ": -9,
+        "maxZ": -4
+      },
+      "minY": 0,
+      "maxY": 2.4
+    },
+    {
+      "id": "workshop-east",
+      "bounds": {
+        "minX": 8.85,
+        "maxX": 9.15,
+        "minZ": -9,
+        "maxZ": -4
+      },
+      "minY": 0,
+      "maxY": 2.4
+    },
+    {
+      "id": "workshop-north",
+      "bounds": {
+        "minX": 2.85,
+        "maxX": 9.15,
+        "minZ": -9.15,
+        "maxZ": -8.85
+      },
+      "minY": 0,
+      "maxY": 2.4
+    },
+    {
+      "id": "workshop-front-left",
+      "bounds": {
+        "minX": 3,
+        "maxX": 5.2,
+        "minZ": -4.15,
+        "maxZ": -3.85
+      },
+      "minY": 0,
+      "maxY": 2.4
+    },
+    {
+      "id": "workshop-front-right",
+      "bounds": {
+        "minX": 6.8,
+        "maxX": 9,
+        "minZ": -4.15,
+        "maxZ": -3.85
+      },
+      "minY": 0,
+      "maxY": 2.4
+    },
+    {
+      "id": "east-oak-trunk",
+      "bounds": {
+        "minX": 10.7,
+        "maxX": 11.3,
+        "minZ": -6.8,
+        "maxZ": -6.2
+      },
+      "minY": 0,
+      "maxY": 3
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [
+    {
+      "id": "workshop-door",
+      "barrier": {
+        "id": "workshop-door-leaf",
+        "bounds": {
+          "minX": 5.2,
+          "maxX": 6.8,
+          "minZ": -4.15,
+          "maxZ": -3.85
+        },
+        "minY": 0,
+        "maxY": 2.1
+      },
+      "openBarrier": {
+        "id": "workshop-open-leaf",
+        "bounds": {
+          "minX": 5.1,
+          "maxX": 5.4,
+          "minZ": -5.55,
+          "maxZ": -3.95
+        },
+        "minY": 0,
+        "maxY": 2.1
+      },
+      "interaction": {
+        "x": 6,
+        "z": -4
+      },
+      "radiusM": 2.6,
+      "initiallyOpen": false
+    }
+  ],
+  "floors": [
+    {
+      "id": "clearing",
+      "space": "outdoor",
+      "bounds": {
+        "minX": 0,
+        "maxX": 16,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "y": 0
+    },
+    {
+      "id": "workshop-floor",
+      "space": "interior",
+      "bounds": {
+        "minX": 3,
+        "maxX": 9,
+        "minZ": -9,
+        "maxZ": -4
+      },
+      "y": 0.04
+    }
+  ]
+}

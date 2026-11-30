@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.physical.clearing",
+  "revision": 1,
+  "x": 2,
+  "z": 2,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "clearing",
+      "bounds": {
+        "minX": 32,
+        "maxX": 48,
+        "minZ": 32,
+        "maxZ": 48
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    }
+  ],
+  "barriers": [],
+  "nonwalkable": [],
+  "doors": [],
+  "floors": [
+    {
+      "id": "clearing",
+      "space": "outdoor",
+      "bounds": {
+        "minX": 32,
+        "maxX": 48,
+        "minZ": 32,
+        "maxZ": 48
+      },
+      "y": 0
+    }
+  ]
+}

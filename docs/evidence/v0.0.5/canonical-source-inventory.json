@@ -1,0 +1,5817 @@
+{
+  "revision": "d6b0721df0bfa29cd3e91cced1a621f29fc2ef76",
+  "method": "Read-only sparse reference checkout; static source review only. No original application/tests/DB/config/credentials executed or accessed. Classifications are triage, not canonical acceptance.",
+  "records": [
+    {
+      "area": "races",
+      "path": "src/features/races/race-anatomy.ts",
+      "gitBlob": "c3c519408f1bd3e6dfa168714bbf4e63f107c744",
+      "sha256": "27f28033645ebfd88df28b0042b28f3989b973dbd75d2323af196c8964389e49",
+      "lines": 47,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/races/race-anatomy.ts",
+      "imports": [
+        "@/features/characters/character-rules"
+      ],
+      "symbols": [
+        {
+          "name": "RaceAnatomy",
+          "line": 4
+        },
+        {
+          "name": "createHumanoidRaceAnatomy",
+          "line": 10
+        },
+        {
+          "name": "normalizeRaceAnatomy",
+          "line": 18
+        },
+        {
+          "name": "raceHitLocations",
+          "line": 44
+        }
+      ],
+      "adjacentTests": [
+        "src/features/races/race-anatomy.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "races",
+      "path": "src/features/races/race-form-mechanics.ts",
+      "gitBlob": "9b402b695fc9c85544c72443c35e074c4802537d",
+      "sha256": "279dbad0552cbe675d5332de6d04ba65d8475da7a943b2917615304b28c860ef",
+      "lines": 134,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/races/race-form-mechanics.ts",
+      "imports": [
+        "@/features/forms/form-capabilities",
+        "@/db/race-schema",
+        "@/features/characters/models",
+        "@/features/interaction-rules/interaction-rules",
+        "./race-anatomy",
+        "./race-natural-attacks",
+        "./race-natural-protection"
+      ],
+      "symbols": [
+        {
+          "name": "FormOverrideMode",
+          "line": 9
+        },
+        {
+          "name": "FormMovement",
+          "line": 10
+        },
+        {
+          "name": "FormSkillLink",
+          "line": 11
+        },
+        {
+          "name": "FORM_MANIPULATION",
+          "line": 12
+        },
+        {
+          "name": "FORM_SPEECH",
+          "line": 13
+        },
+        {
+          "name": "FORM_EQUIPMENT",
+          "line": 14
+        },
+        {
+          "name": "RaceFormMechanics",
+          "line": 16
+        },
+        {
+          "name": "RaceFormMechanicsProfile",
+          "line": 38
+        },
+        {
+          "name": "FormRaceDefinition",
+          "line": 39
+        },
+        {
+          "name": "emptyRaceFormMechanics",
+          "line": 41
+        },
+        {
+          "name": "normalizeRaceFormMechanics",
+          "line": 69
+        },
+        {
+          "name": "raceFormMechanicsProfile",
+          "line": 127
+        }
+      ],
+      "adjacentTests": [
+        "src/features/races/race-form-mechanics.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "races",
+      "path": "src/features/races/race-natural-attack-service.ts",
+      "gitBlob": "dcefb193245d41c1d5f64f31dfa7564bfb40c245",
+      "sha256": "7e42ba2b183c25d64e277073ec50d65d0d7e7960793b721ebae8a663f5e44bc4",
+      "lines": 42,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/races/race-natural-attack-service.ts",
+      "imports": [
+        "server-only",
+        "drizzle-orm",
+        "@/db",
+        "@/db/race-schema",
+        "@/db/skill-schema",
+        "./race-anatomy",
+        "./race-natural-attacks"
+      ],
+      "symbols": [
+        {
+          "name": "readRaceNaturalAttacksInTransaction",
+          "line": 11
+        },
+        {
+          "name": "saveRaceNaturalAttacksInTransaction",
+          "line": 21
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "races",
+      "path": "src/db/race-schema.ts",
+      "gitBlob": "aef74bfdb64a2821fc7fc684bd388a774f2a7c35",
+      "sha256": "f8b7bb2fd75f036ef67447e202d5cacf2457f9f0fa09a45f6b022e35e35c0678",
+      "lines": 307,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/race-schema.ts",
+      "imports": [
+        "@/features/forms/form-access",
+        "@/features/races/race-form-transformation",
+        "@/features/interaction-rules/interaction-rules",
+        "@/features/races/race-anatomy",
+        "@/features/attacks/attack-authoring",
+        "@/features/races/race-natural-attacks",
+        "@/features/races/race-form-mechanics",
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./auth-schema",
+        "./system-canon-columns",
+        "./skill-schema"
+      ],
+      "symbols": [
+        {
+          "name": "RACE_SIZE_OPTIONS",
+          "line": 29
+        },
+        {
+          "name": "RaceSize",
+          "line": 40
+        },
+        {
+          "name": "race",
+          "line": 42
+        },
+        {
+          "name": "raceForm",
+          "line": 110
+        },
+        {
+          "name": "raceFormMovement",
+          "line": 130
+        },
+        {
+          "name": "raceFormNaturalProtection",
+          "line": 143
+        },
+        {
+          "name": "raceFormNaturalProtectionLocation",
+          "line": 156
+        },
+        {
+          "name": "raceFormNaturalAttack",
+          "line": 164
+        },
+        {
+          "name": "raceFormSkillLink",
+          "line": 185
+        },
+        {
+          "name": "raceNaturalAttack",
+          "line": 198
+        },
+        {
+          "name": "raceNaturalProtection",
+          "line": 220
+        },
+        {
+          "name": "raceNaturalProtectionLocation",
+          "line": 236
+        },
+        {
+          "name": "raceAttributeCap",
+          "line": 244
+        },
+        {
+          "name": "raceMovementMode",
+          "line": 264
+        },
+        {
+          "name": "raceSkillLink",
+          "line": 284
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "races",
+      "path": "docs/architecture/race-anatomy.md",
+      "gitBlob": "8d171c365d046039d7ff8139b7f7e457a65ae353",
+      "sha256": "6b17c0e9696b5e21ce2c0228ac683dff885939936933755a1d1b4f7ce6230ac9",
+      "lines": 29,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/docs/architecture/race-anatomy.md",
+      "imports": [],
+      "symbols": [],
+      "adjacentTests": [
+        "docs/architecture/race-anatomy.md"
+      ],
+      "classification": "documentation"
+    },
+    {
+      "area": "attributes-creation-derived",
+      "path": "src/features/characters/models.ts",
+      "gitBlob": "0445a63d262135d3154ce3b638d79e228294d594",
+      "sha256": "aecfa2795cdfd087c963e044625958f5699269cfbc21d140d341284386957064",
+      "lines": 349,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/models.ts",
+      "imports": [
+        "@/features/races/race-forms",
+        "@/features/races/race-natural-attacks",
+        "@/features/races/race-natural-protection",
+        "@/features/interaction-rules/interaction-rules",
+        "@/db/campaign-schema",
+        "@/features/races/race-anatomy",
+        "@/features/derived-abilities/models",
+        "@/features/items/item-ownership",
+        "@/features/items/item-runtime"
+      ],
+      "symbols": [
+        {
+          "name": "CHARACTER_ATTRIBUTE_KEYS",
+          "line": 15
+        },
+        {
+          "name": "CharacterAttributeKey",
+          "line": 16
+        },
+        {
+          "name": "CHARACTER_ATTRIBUTE_LABELS",
+          "line": 18
+        },
+        {
+          "name": "CharacterCore",
+          "line": 27
+        },
+        {
+          "name": "CharacterProfile",
+          "line": 44
+        },
+        {
+          "name": "CharacterAttributeAllocation",
+          "line": 79
+        },
+        {
+          "name": "CharacterAttributeReferenceKey",
+          "line": 85
+        },
+        {
+          "name": "CharacterAttributeReference",
+          "line": 90
+        },
+        {
+          "name": "CharacterSkillAllocation",
+          "line": 101
+        },
+        {
+          "name": "CharacterOwnedItem",
+          "line": 116
+        },
+        {
+          "name": "CharacterOwnedItemInstance",
+          "line": 132
+        },
+        {
+          "name": "CharacterCurrencyHolding",
+          "line": 152
+        },
+        {
+          "name": "CharacterCampaignRules",
+          "line": 158
+        },
+        {
+          "name": "CharacterRaceSummary",
+          "line": 182
+        },
+        {
+          "name": "CharacterRaceAggregate",
+          "line": 184
+        },
+        {
+          "name": "CharacterSkillReference",
+          "line": 212
+        },
+        {
+          "name": "CharacterSkillRelationship",
+          "line": 226
+        },
+        {
+          "name": "CharacterPersonalSpell",
+          "line": 233
+        },
+        {
+          "name": "CharacterAuthorizedItem",
+          "line": 241
+        },
+        {
+          "name": "CharacterAggregate",
+          "line": 292
+        },
+        {
+          "name": "CharacterSkillAllocationDraft",
+          "line": 316
+        },
+        {
+          "name": "CharacterDraft",
+          "line": 324
+        },
+        {
+          "name": "CharacterReadiness",
+          "line": 336
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "attributes-creation-derived",
+      "path": "src/features/characters/character-rules.ts",
+      "gitBlob": "ac7981914f514f61b967016ae6d7e7d186bd0491",
+      "sha256": "31b10017c41ac8bec5b331e5b38805d075eaf6002d418f6a02e0de9d6df3460f",
+      "lines": 1145,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/character-rules.ts",
+      "imports": [
+        "./character-campaign-skill-access",
+        "@/features/special-abilities/score",
+        "@/features/campaigns/campaign-skill-access",
+        "@/db/campaign-schema",
+        "@/features/items/item-ownership",
+        "./currency-rules",
+        "./quintessence-rules",
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "SPECIAL_ABILITY_EFFECTIVE_MAXIMUM",
+          "line": 31
+        },
+        {
+          "name": "CHARACTER_SPELL_ACCESS_LEVELS",
+          "line": 33
+        },
+        {
+          "name": "CharacterSpellAccessLevel",
+          "line": 41
+        },
+        {
+          "name": "CharacterMagicSystem",
+          "line": 44
+        },
+        {
+          "name": "CharacterManaProfile",
+          "line": 51
+        },
+        {
+          "name": "getAttributeModifier",
+          "line": 70
+        },
+        {
+          "name": "getAttributeRollTarget",
+          "line": 80
+        },
+        {
+          "name": "CHARACTER_BASE_HP_MULTIPLIER",
+          "line": 84
+        },
+        {
+          "name": "getCharacterHpMultiplier",
+          "line": 86
+        },
+        {
+          "name": "getCharacterHp",
+          "line": 96
+        },
+        {
+          "name": "CHARACTER_HUMANOID_HP_POOLS",
+          "line": 106
+        },
+        {
+          "name": "CHARACTER_HUMANOID_HIT_LOCATIONS",
+          "line": 115
+        },
+        {
+          "name": "getCharacterHpBreakdown",
+          "line": 128
+        },
+        {
+          "name": "getBaseInitiative",
+          "line": 151
+        },
+        {
+          "name": "getMovementInitiative",
+          "line": 155
+        },
+        {
+          "name": "normalizeSkillAttributeKey",
+          "line": 162
+        },
+        {
+          "name": "isSpecialAbilitySkill",
+          "line": 172
+        },
+        {
+          "name": "getCharacterBaseMovementBonus",
+          "line": 188
+        },
+        {
+          "name": "getCharacterMovementBaseValue",
+          "line": 194
+        },
+        {
+          "name": "getCharacterBaseMagic",
+          "line": 201
+        },
+        {
+          "name": "getCharacterBaseMagicBonus",
+          "line": 208
+        },
+        {
+          "name": "CharacterSkillGroupKey",
+          "line": 214
+        },
+        {
+          "name": "getCharacterSkillGroupKey",
+          "line": 216
+        },
+        {
+          "name": "getSkillTierLabel",
+          "line": 227
+        },
+        {
+          "name": "isSpellSkill",
+          "line": 239
+        },
+        {
+          "name": "getEffectiveSkillMaximum",
+          "line": 248
+        },
+        {
+          "name": "getRacialSkillGrant",
+          "line": 257
+        },
+        {
+          "name": "getEffectiveSkillPoints",
+          "line": 271
+        },
+        {
+          "name": "getPurchasedSkillMaximum",
+          "line": 279
+        },
+        {
+          "name": "getCreationPurchasedSkillMaximum",
+          "line": 290
+        },
+        {
+          "name": "getSkillRank",
+          "line": 302
+        },
+        {
+          "name": "hasSkillPoints",
+          "line": 314
+        },
+        {
+          "name": "getSkillRollTarget",
+          "line": 318
+        },
+        {
+          "name": "getSpecialAbilityRollTarget",
+          "line": 325
+        },
+        {
+          "name": "getAttributePointsUsed",
+          "line": 329
+        },
+        {
+          "name": "getSkillPointsUsed",
+          "line": 336
+        },
+        {
+          "name": "getStartingFundsSpent",
+          "line": 343
+        },
+        {
+          "name": "getStartingFundsRemaining",
+          "line": 350
+        },
+        {
+          "name": "getCreationPurchaseBudget",
+          "line": 358
+        },
+        {
+          "name": "getRaceAttributeCap",
+          "line": 362
+        },
+        {
+          "name": "getRecordedSpellLevel",
+          "line": 383
+        },
+        {
+          "name": "getSpellAccessLevelForManaPool",
+          "line": 394
+        },
+        {
+          "name": "getCharacterMagicSystem",
+          "line": 405
+        },
+        {
+          "name": "getSkillUnlockThreshold",
+          "line": 427
+        },
+        {
+          "name": "isSkillAllowedByCampaign",
+          "line": 437
+        },
+        {
+          "name": "canAccessSpellAtLevel",
+          "line": 448
+        },
+        {
+          "name": "requiresCastingLevel",
+          "line": 464
+        },
+        {
+          "name": "canAccessSupernaturalSkillAtLevel",
+          "line": 474
+        },
+        {
+          "name": "reconcileRacialSkillAnchors",
+          "line": 491
+        },
+        {
+          "name": "removeSkillAllocationDescendants",
+          "line": 576
+        },
+        {
+          "name": "getCharacterManaProfiles",
+          "line": 599
+        },
+        {
+          "name": "characterAggregateToDraft",
+          "line": 653
+        },
+        {
+          "name": "getCharacterSkillRanks",
+          "line": 736
+        },
+        {
+          "name": "getCharacterSkillPointsById",
+          "line": 787
+        },
+        {
+          "name": "evaluateCharacterReadiness",
+          "line": 800
+        },
+        {
+          "name": "getQuintessenceCost",
+          "line": 1134
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "attributes-creation-derived",
+      "path": "src/features/characters/attribute-reference.ts",
+      "gitBlob": "54fe650818ef7858a80be8b9520c28a8ec47b0b5",
+      "sha256": "c649eeb62059dd1521feef016a8f7bdcc052c0c9bb787446e68aa38e1f0a27de",
+      "lines": 71,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/attribute-reference.ts",
+      "imports": [
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "CharacterAttributeReferenceField",
+          "line": 7
+        },
+        {
+          "name": "CHARACTER_ATTRIBUTE_REFERENCE_KEYS",
+          "line": 12
+        },
+        {
+          "name": "getAttributeReference",
+          "line": 38
+        },
+        {
+          "name": "getAttributeReferenceFields",
+          "line": 63
+        }
+      ],
+      "adjacentTests": [
+        "src/features/characters/attribute-reference.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "attributes-creation-derived",
+      "path": "src/features/characters/character-creation.ts",
+      "gitBlob": "52b14221316ca02fe954dc7b7458eed49b555569",
+      "sha256": "0d4a80b41e4e6fbefe3969869805c83cf1b141467f379e15873a16152178fa5f",
+      "lines": 15,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/character-creation.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "CHARACTER_CREATION_TABS",
+          "line": 1
+        },
+        {
+          "name": "CharacterCreationTab",
+          "line": 10
+        },
+        {
+          "name": "getCharacterCreationTabs",
+          "line": 12
+        }
+      ],
+      "adjacentTests": [
+        "src/features/characters/character-creation.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "attributes-creation-derived",
+      "path": "src/app/characters/actions.ts",
+      "gitBlob": "76b631360da4ddb0f133544ead46a11ef1c0bb3d",
+      "sha256": "488270298c77e10b2f799c32cbe743fbfc84fe6b42a89ca4d3c17679d796cc7f",
+      "lines": 2345,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/app/characters/actions.ts",
+      "imports": [
+        "@/features/catalog-visibility/campaign-catalog-access",
+        "@/features/characters/character-special-ability-rules",
+        "@/features/special-abilities/score",
+        "@/features/campaigns/campaign-skill-access-service",
+        "@/features/campaigns/campaign-skill-access",
+        "@/features/characters/character-campaign-skill-access",
+        "@/features/creatures/creature-vessel-guards",
+        "@/features/special-abilities/read-service",
+        "@/features/evolutions/retained-historical-race",
+        "@/features/races/race-form-preview-service",
+        "@/features/characters/character-sheet-access",
+        "@/features/tabletop-operations/combat-freeze-service",
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "next/cache",
+        "@/db",
+        "@/db/attribute-reference-schema",
+        "@/db/auth-schema",
+        "@/db/campaign-schema",
+        "@/db/derived-ability-schema",
+        "@/db/item-schema",
+        "@/db/race-schema",
+        "@/db/creature-schema",
+        "@/db/realm-schema",
+        "@/db/skill-schema",
+        "@/features/characters/models",
+        "@/features/characters/character-rules",
+        "@/features/characters/character-advancement-rules",
+        "@/features/campaigns/campaign-systems",
+        "@/features/lifecycle/lifecycle-service",
+        "@/features/lifecycle/policy",
+        "@/features/characters/currency-rules",
+        "@/features/characters/quintessence-rules",
+        "@/features/derived-abilities/derived-ability-catalog",
+        "@/features/derived-abilities/derived-ability-effects",
+        "@/features/derived-abilities/character-derived-ability-resolver",
+        "@/features/derived-abilities/character-derived-ability-service",
+        "@/features/derived-abilities/models",
+        "@/features/items/item-ownership",
+        "@/features/items/equipment-state-service",
+        "@/features/items/weapon-governance-management-service",
+        "@/features/items/item-runtime",
+        "@/lib/server-access"
+      ],
+      "symbols": [
+        {
+          "name": "PlayerCampaignSummary",
+          "line": 186
+        },
+        {
+          "name": "CharacterSummary",
+          "line": 187
+        },
+        {
+          "name": "CampaignPlayerSummary",
+          "line": 199
+        },
+        {
+          "name": "GodCampaignSummary",
+          "line": 205
+        },
+        {
+          "name": "listPlayerCampaigns",
+          "line": 359
+        },
+        {
+          "name": "listGodCampaigns",
+          "line": 372
+        },
+        {
+          "name": "listCampaignPlayers",
+          "line": 384
+        },
+        {
+          "name": "listCharactersForCampaign",
+          "line": 408
+        },
+        {
+          "name": "createCharacterForPlayer",
+          "line": 469
+        },
+        {
+          "name": "deleteCharacterAsGod",
+          "line": 521
+        },
+        {
+          "name": "getCharacter",
+          "line": 551
+        },
+        {
+          "name": "getAllowedRaceForCharacter",
+          "line": 1144
+        },
+        {
+          "name": "saveCharacter",
+          "line": 1332
+        },
+        {
+          "name": "advanceCharacterSkills",
+          "line": 1661
+        },
+        {
+          "name": "advanceCharacterSkill",
+          "line": 2146
+        },
+        {
+          "name": "spendCharacterQuintessence",
+          "line": 2161
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "website-actions"
+    },
+    {
+      "area": "attributes-creation-derived",
+      "path": "src/db/attribute-reference-schema.ts",
+      "gitBlob": "be7ef97ffd576640a32511c9bd0428efae0d150f",
+      "sha256": "f9911e4a0524f138a9f6718305db9f35de301c6c2f2da6452ca4cae198113817",
+      "lines": 79,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/attribute-reference-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core"
+      ],
+      "symbols": [
+        {
+          "name": "attributeScoreReference",
+          "line": 10
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "attributes-creation-derived",
+      "path": "src/db/realm-schema.ts",
+      "gitBlob": "2fc18e43fad3be81d618c0d3da67f6b80fd9862d",
+      "sha256": "7eff9177207a471c46f9ab38af68c9dfc0c55e865238c798bdddb6df24c499f6",
+      "lines": 928,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/realm-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./auth-schema",
+        "./campaign-schema",
+        "./creature-schema",
+        "./item-schema",
+        "./race-schema",
+        "./skill-schema"
+      ],
+      "symbols": [
+        {
+          "name": "CHARACTER_ATTRIBUTE_KEYS",
+          "line": 31
+        },
+        {
+          "name": "CharacterAttributeKey",
+          "line": 40
+        },
+        {
+          "name": "campaignRace",
+          "line": 42
+        },
+        {
+          "name": "campaignAllowedRace",
+          "line": 64
+        },
+        {
+          "name": "campaignInventoryItem",
+          "line": 86
+        },
+        {
+          "name": "campaignInventoryTag",
+          "line": 108
+        },
+        {
+          "name": "campaignCharacter",
+          "line": 130
+        },
+        {
+          "name": "campaignCharacterProfile",
+          "line": 215
+        },
+        {
+          "name": "campaignCharacterAttribute",
+          "line": 309
+        },
+        {
+          "name": "campaignCharacterSkillAllocation",
+          "line": 331
+        },
+        {
+          "name": "campaignCharacterCurrencyHolding",
+          "line": 385
+        },
+        {
+          "name": "campaignCharacterItem",
+          "line": 411
+        },
+        {
+          "name": "campaignCharacterWeaponOverride",
+          "line": 438
+        },
+        {
+          "name": "campaignCharacterItemEquipmentState",
+          "line": 530
+        },
+        {
+          "name": "campaignCharacterItemInstance",
+          "line": 554
+        },
+        {
+          "name": "campaignCharacterSpellDocument",
+          "line": 622
+        },
+        {
+          "name": "campaignCreatureNpcProfile",
+          "line": 662
+        },
+        {
+          "name": "campaignCharacterActiveHealth",
+          "line": 700
+        },
+        {
+          "name": "campaignCharacterActiveMana",
+          "line": 722
+        },
+        {
+          "name": "campaignCharacterActiveCondition",
+          "line": 750
+        },
+        {
+          "name": "campaignCharacterActiveModifier",
+          "line": 789
+        },
+        {
+          "name": "campaignCharacterActiveHealthPool",
+          "line": 834
+        },
+        {
+          "name": "campaignCharacterInjury",
+          "line": 869
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "skills-prerequisites",
+      "path": "src/features/skills/recursive-skill-library.ts",
+      "gitBlob": "776cb64b12e49a9a6ab83fbdfb0e02a878a01b30",
+      "sha256": "e5a02f5d6b05a72b8770744d7f378faff022f97464d2b368c30e547726fdcfc2",
+      "lines": 980,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/skills/recursive-skill-library.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "CORE_SKILL_ATTRIBUTE_KEYS",
+          "line": 1
+        },
+        {
+          "name": "REVIEW_REQUIRED_ATTRIBUTE_KEY",
+          "line": 10
+        },
+        {
+          "name": "CanonicalSkillDefinition",
+          "line": 12
+        },
+        {
+          "name": "RecursiveSkillDefinition",
+          "line": 21
+        },
+        {
+          "name": "CanonicalSkillParentRelationship",
+          "line": 31
+        },
+        {
+          "name": "CANONICAL_SKILL_PATH_PROBLEM_CODES",
+          "line": 39
+        },
+        {
+          "name": "CanonicalSkillPathProblemCode",
+          "line": 48
+        },
+        {
+          "name": "CanonicalSkillPathProblem",
+          "line": 51
+        },
+        {
+          "name": "CanonicalSkillPathNode",
+          "line": 57
+        },
+        {
+          "name": "CanonicalSkillPathValidation",
+          "line": 59
+        },
+        {
+          "name": "SKILL_HIERARCHY_REVIEW_CODES",
+          "line": 69
+        },
+        {
+          "name": "SkillHierarchyReviewCode",
+          "line": 81
+        },
+        {
+          "name": "SkillHierarchyReviewReason",
+          "line": 84
+        },
+        {
+          "name": "RecursiveSkillNode",
+          "line": 92
+        },
+        {
+          "name": "RecursiveSkillPath",
+          "line": 98
+        },
+        {
+          "name": "RecursiveSkillRoot",
+          "line": 110
+        },
+        {
+          "name": "RecursiveSkillAttributeGroup",
+          "line": 119
+        },
+        {
+          "name": "RecursiveSkillLibrary",
+          "line": 125
+        },
+        {
+          "name": "RecursiveSkillSearchResult",
+          "line": 140
+        },
+        {
+          "name": "SkillStructureChangePreview",
+          "line": 146
+        },
+        {
+          "name": "getEffectiveRootAttribute",
+          "line": 202
+        },
+        {
+          "name": "validateCanonicalSkillPath",
+          "line": 227
+        },
+        {
+          "name": "validateSelectedCanonicalSkillPath",
+          "line": 347
+        },
+        {
+          "name": "enumerateCanonicalSkillPathAlternatives",
+          "line": 431
+        },
+        {
+          "name": "buildRecursiveSkillLibrary",
+          "line": 483
+        },
+        {
+          "name": "searchRecursiveSkillLibrary",
+          "line": 815
+        },
+        {
+          "name": "getRecursiveSkillPath",
+          "line": 853
+        },
+        {
+          "name": "getRecursiveSkillChildren",
+          "line": 861
+        },
+        {
+          "name": "previewSkillStructureChange",
+          "line": 871
+        }
+      ],
+      "adjacentTests": [
+        "src/features/skills/recursive-skill-library.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "skills-prerequisites",
+      "path": "src/features/characters/character-campaign-skill-access.ts",
+      "gitBlob": "01664c685a402f75360fc0716c02f9aadcad2190",
+      "sha256": "7a90a48c6a40dc8b982a7ec758479c62df73b8dae11e4d3184de535a3bbd9367",
+      "lines": 24,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/character-campaign-skill-access.ts",
+      "imports": [
+        "@/features/skills/recursive-skill-library",
+        "@/features/campaigns/campaign-skill-access",
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "characterCampaignSkillAccess",
+          "line": 6
+        },
+        {
+          "name": "draftSkillAllocations",
+          "line": 16
+        },
+        {
+          "name": "characterSkillChoiceAccess",
+          "line": 20
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "skills-prerequisites",
+      "path": "src/features/campaigns/campaign-skill-access.ts",
+      "gitBlob": "649c6e9456e2de5294e7746f3a6ddbbff1dc5ea6",
+      "sha256": "2f9a707199df88a844f902526eec600c62e7518e4753384a2bb511fd1853a7bc",
+      "lines": 118,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/campaigns/campaign-skill-access.ts",
+      "imports": [
+        "@/db/campaign-schema",
+        "@/features/skills/recursive-skill-library"
+      ],
+      "symbols": [
+        {
+          "name": "CampaignSkillExclusion",
+          "line": 4
+        },
+        {
+          "name": "CampaignSkillAccess",
+          "line": 5
+        },
+        {
+          "name": "getNamedSupernaturalSkillSystems",
+          "line": 8
+        },
+        {
+          "name": "getSkillRootSystems",
+          "line": 20
+        },
+        {
+          "name": "skillSystemsAllow",
+          "line": 29
+        },
+        {
+          "name": "createCampaignSkillAccess",
+          "line": 41
+        },
+        {
+          "name": "validateCampaignSkillExclusions",
+          "line": 70
+        },
+        {
+          "name": "SkillPathAllocation",
+          "line": 82
+        },
+        {
+          "name": "allocationSkillPath",
+          "line": 84
+        },
+        {
+          "name": "assertCampaignSkillAllocationChanges",
+          "line": 101
+        }
+      ],
+      "adjacentTests": [
+        "src/features/campaigns/campaign-skill-access.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "skills-prerequisites",
+      "path": "src/db/skill-schema.ts",
+      "gitBlob": "653f5900992eb44dde065f17a553b5d5ff38e7a7",
+      "sha256": "57cd673445be6aedf53c2732bfb65af4ec662831365b6e3ebacb19559f36b8ea",
+      "lines": 334,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/skill-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./auth-schema",
+        "./system-canon-columns"
+      ],
+      "symbols": [
+        {
+          "name": "skill",
+          "line": 16
+        },
+        {
+          "name": "skillRelationship",
+          "line": 157
+        },
+        {
+          "name": "skillExtension",
+          "line": 219
+        },
+        {
+          "name": "skillRelations",
+          "line": 283
+        },
+        {
+          "name": "skillRelationshipRelations",
+          "line": 303
+        },
+        {
+          "name": "skillExtensionRelations",
+          "line": 324
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "skills-prerequisites",
+      "path": "docs/architecture/campaign-skill-restrictions.md",
+      "gitBlob": "c249af84de9c8e671ce2824b142ff38d24599ada",
+      "sha256": "1b409b25e34c1e62a14330209607d2666d6d16deac66945cf1500a90e0ea119c",
+      "lines": 50,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/docs/architecture/campaign-skill-restrictions.md",
+      "imports": [],
+      "symbols": [],
+      "adjacentTests": [
+        "docs/architecture/campaign-skill-restrictions.md"
+      ],
+      "classification": "documentation"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/item-ownership.ts",
+      "gitBlob": "d83ac8d39ae1c6c5bd964c015f4abecf081e6ee5",
+      "sha256": "4b60c5f26fe4feb2a2f647e6661049798f0d21b566e9b4669556914c4bc422e0",
+      "lines": 254,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/item-ownership.ts",
+      "imports": [
+        "./item-runtime"
+      ],
+      "symbols": [
+        {
+          "name": "ITEM_OWNERSHIP_STRATEGIES",
+          "line": 6
+        },
+        {
+          "name": "ItemOwnershipStrategy",
+          "line": 8
+        },
+        {
+          "name": "ItemOwnershipRuntimeProfile",
+          "line": 10
+        },
+        {
+          "name": "ItemPowerResourceDefinition",
+          "line": 15
+        },
+        {
+          "name": "OwnedItemStackLike",
+          "line": 17
+        },
+        {
+          "name": "OwnedItemInstanceLike",
+          "line": 22
+        },
+        {
+          "name": "DraftOwnedItemInstance",
+          "line": 26
+        },
+        {
+          "name": "ItemOwnershipDefinition",
+          "line": 33
+        },
+        {
+          "name": "getItemOwnershipStrategy",
+          "line": 48
+        },
+        {
+          "name": "validateCurrentItemCharges",
+          "line": 58
+        },
+        {
+          "name": "getStartingItemInstanceCharges",
+          "line": 65
+        },
+        {
+          "name": "assertItemOwnershipStrategy",
+          "line": 77
+        },
+        {
+          "name": "assertNoStackInstanceOwnershipCollision",
+          "line": 96
+        },
+        {
+          "name": "getOwnedItemQuantity",
+          "line": 131
+        },
+        {
+          "name": "getOwnedItemPurchaseCost",
+          "line": 142
+        },
+        {
+          "name": "getStartingStackUnitCost",
+          "line": 153
+        },
+        {
+          "name": "createDraftOwnedItemInstances",
+          "line": 159
+        },
+        {
+          "name": "resizeDraftOwnedItemInstances",
+          "line": 186
+        },
+        {
+          "name": "removeDraftOwnedItemInstance",
+          "line": 218
+        },
+        {
+          "name": "planOwnedItemInstancePersistence",
+          "line": 227
+        },
+        {
+          "name": "getItemChargeDisplay",
+          "line": 240
+        }
+      ],
+      "adjacentTests": [
+        "src/features/items/item-ownership.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/equipment-state.ts",
+      "gitBlob": "591535c20f0fc2377b30e6676bd2e4f567dea372",
+      "sha256": "c87223d9aa6005a1b42ca000e1ff3f66006d8324a2b8db3ffd6a32f380581f6f",
+      "lines": 198,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/equipment-state.ts",
+      "imports": [
+        "@/features/mechanical-effects",
+        "./firearm-timing"
+      ],
+      "symbols": [
+        {
+          "name": "EQUIPMENT_STATES",
+          "line": 7
+        },
+        {
+          "name": "ACTIVE_EQUIPMENT_STATES",
+          "line": 8
+        },
+        {
+          "name": "PASSIVE_REQUIRED_EQUIPMENT_STATES",
+          "line": 9
+        },
+        {
+          "name": "EquipmentState",
+          "line": 11
+        },
+        {
+          "name": "ActiveEquipmentState",
+          "line": 12
+        },
+        {
+          "name": "PassiveRequiredEquipmentState",
+          "line": 13
+        },
+        {
+          "name": "ItemPassiveEffectDefinition",
+          "line": 15
+        },
+        {
+          "name": "StackEquipmentState",
+          "line": 21
+        },
+        {
+          "name": "InstanceEquipmentState",
+          "line": 32
+        },
+        {
+          "name": "WornArmorRuntimeContext",
+          "line": 42
+        },
+        {
+          "name": "WieldedWeaponRuntimeContext",
+          "line": 55
+        },
+        {
+          "name": "ActiveManualPassiveEffect",
+          "line": 83
+        },
+        {
+          "name": "CharacterEquipmentStateView",
+          "line": 93
+        },
+        {
+          "name": "stateSatisfiesEquipmentRequirement",
+          "line": 102
+        },
+        {
+          "name": "passiveLifecycleLabel",
+          "line": 110
+        },
+        {
+          "name": "getActiveStackQuantity",
+          "line": 114
+        },
+        {
+          "name": "getInactiveStackQuantity",
+          "line": 122
+        },
+        {
+          "name": "validatePassiveItemEffect",
+          "line": 132
+        },
+        {
+          "name": "passiveSourceEffectKey",
+          "line": 167
+        },
+        {
+          "name": "passiveSourceEffectKeyForOwner",
+          "line": 174
+        },
+        {
+          "name": "shouldPassiveEffectBeActive",
+          "line": 178
+        },
+        {
+          "name": "copyPassiveItemEffects",
+          "line": 189
+        }
+      ],
+      "adjacentTests": [
+        "src/features/items/equipment-state.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/weapon-profile-authoring.ts",
+      "gitBlob": "07a4246f80ff497e5aae38ac81aecbc9c2bc9fab",
+      "sha256": "4a6f36ae5251619c2f8c45fa952395677c22897868f8304c66a97543102ec27f",
+      "lines": 41,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/weapon-profile-authoring.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "WEAPON_PROFILE_RECORD_TYPES",
+          "line": 1
+        },
+        {
+          "name": "WEAPON_HANDEDNESS_CHOICES",
+          "line": 2
+        },
+        {
+          "name": "WEAPON_DAMAGE_SOURCE_CHOICES",
+          "line": 3
+        },
+        {
+          "name": "WEAPON_TYPE_CHOICES",
+          "line": 5
+        },
+        {
+          "name": "isSupportedWeaponProfileRecordType",
+          "line": 22
+        },
+        {
+          "name": "isSupportedWeaponHandedness",
+          "line": 26
+        },
+        {
+          "name": "isSupportedWeaponDamageSource",
+          "line": 30
+        },
+        {
+          "name": "isSupportedWeaponType",
+          "line": 34
+        },
+        {
+          "name": "defaultWeaponProfileRecordType",
+          "line": 38
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/armor-coverage.ts",
+      "gitBlob": "bfe37c6061208e26a4acea3be2657f0c2c69df09",
+      "sha256": "4143da33b8c25cf4889059e6a3a17d846bf09bae34a5c840d897d7c3ac555224",
+      "lines": 80,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/armor-coverage.ts",
+      "imports": [
+        "@/features/characters/character-rules"
+      ],
+      "symbols": [
+        {
+          "name": "ARMOR_BODY_LOCATION_CHOICES",
+          "line": 3
+        },
+        {
+          "name": "STANDARD_ARMOR_LOCATIONS",
+          "line": 14
+        },
+        {
+          "name": "ArmorLocationReference",
+          "line": 15
+        },
+        {
+          "name": "otherArmorLocationKeys",
+          "line": 20
+        },
+        {
+          "name": "armorLocationDefinition",
+          "line": 30
+        },
+        {
+          "name": "normalizeArmorCoverageKeys",
+          "line": 39
+        },
+        {
+          "name": "armorCoverageDraftKey",
+          "line": 54
+        },
+        {
+          "name": "armorLocationLabel",
+          "line": 58
+        },
+        {
+          "name": "armorCoverageEntries",
+          "line": 63
+        },
+        {
+          "name": "armorCoversLocation",
+          "line": 76
+        }
+      ],
+      "adjacentTests": [
+        "src/features/items/armor-coverage.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/container-rules.ts",
+      "gitBlob": "8615c9468a00f9a9a95962903a0059a8bb4eb81b",
+      "sha256": "261dfd95035826cf90836336e40c3bfe2ac2ac18d2fbd3d7830aa177d9ad1209",
+      "lines": 116,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/container-rules.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "Substance",
+          "line": 2
+        },
+        {
+          "name": "ContainerSource",
+          "line": 7
+        },
+        {
+          "name": "ContainerRules",
+          "line": 11
+        },
+        {
+          "name": "emptyContainerRules",
+          "line": 28
+        },
+        {
+          "name": "emptyContainerSource",
+          "line": 34
+        },
+        {
+          "name": "ruleNames",
+          "line": 41
+        },
+        {
+          "name": "normalizeSubstance",
+          "line": 49
+        },
+        {
+          "name": "normalizeContainerRules",
+          "line": 56
+        },
+        {
+          "name": "BulkContent",
+          "line": 88
+        },
+        {
+          "name": "adjustSubstanceQuantity",
+          "line": 92
+        },
+        {
+          "name": "TimeSubject",
+          "line": 106
+        },
+        {
+          "name": "timeRuleApplies",
+          "line": 107
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/container-physics.ts",
+      "gitBlob": "93464b0e34aa6dd8bf555eb01d4f72434fd16228",
+      "sha256": "03edebf51e3d90be39b0925c91e427e8c56dc83d945fbd9dc1d0d1cbe5b5feee",
+      "lines": 186,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/container-physics.ts",
+      "imports": [
+        "./container-rules"
+      ],
+      "symbols": [
+        {
+          "name": "CONTAINER_CLASSIFICATIONS",
+          "line": 3
+        },
+        {
+          "name": "ContainerPhysicalProfile",
+          "line": 4
+        },
+        {
+          "name": "emptyContainerPhysicalProfile",
+          "line": 15
+        },
+        {
+          "name": "normalizePhysicalForm",
+          "line": 18
+        },
+        {
+          "name": "physicalAmount",
+          "line": 24
+        },
+        {
+          "name": "normalizeContainerPhysicalProfile",
+          "line": 29
+        },
+        {
+          "name": "weightInLb",
+          "line": 44
+        },
+        {
+          "name": "PhysicalItem",
+          "line": 54
+        },
+        {
+          "name": "PhysicalGraph",
+          "line": 56
+        },
+        {
+          "name": "SpecializedLoad",
+          "line": 60
+        },
+        {
+          "name": "PhysicalAttachment",
+          "line": 61
+        },
+        {
+          "name": "Measurement",
+          "line": 62
+        },
+        {
+          "name": "ContainerLoad",
+          "line": 67
+        },
+        {
+          "name": "calculateContainerPhysics",
+          "line": 73
+        },
+        {
+          "name": "resolveContainedElapsedTime",
+          "line": 164
+        },
+        {
+          "name": "formatPhysical",
+          "line": 182
+        },
+        {
+          "name": "displayMeasurement",
+          "line": 183
+        }
+      ],
+      "adjacentTests": [
+        "src/features/items/container-physics.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/inventory-access.ts",
+      "gitBlob": "283966cf1d7fc705e66d2c1b3862cad4392ff3e9",
+      "sha256": "2716a8beb8776e41d6c1102495934c3d3ef5d35aef77582edafb73e829657e65",
+      "lines": 59,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/inventory-access.ts",
+      "imports": [
+        "./container-physics"
+      ],
+      "symbols": [
+        {
+          "name": "CustodyStatus",
+          "line": 3
+        },
+        {
+          "name": "ContainerAccessState",
+          "line": 4
+        },
+        {
+          "name": "InventoryAccessGraph",
+          "line": 5
+        },
+        {
+          "name": "InventoryAvailability",
+          "line": 11
+        },
+        {
+          "name": "containerAccessState",
+          "line": 16
+        },
+        {
+          "name": "resolveInventoryAvailability",
+          "line": 21
+        },
+        {
+          "name": "availableLooseQuantity",
+          "line": 47
+        },
+        {
+          "name": "requireInventoryAvailability",
+          "line": 55
+        }
+      ],
+      "adjacentTests": [
+        "src/features/items/inventory-access.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/inventory-containment-service.ts",
+      "gitBlob": "d7b829bcb0c6ae566c17ee2a3f56db134d71ba45",
+      "sha256": "02e82f8a36fc6ec747a6dee7ef7f25edc93e10d75d7995a19a8216d1d74b7539",
+      "lines": 311,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/inventory-containment-service.ts",
+      "imports": [
+        "@/features/forms/form-capability-service",
+        "server-only",
+        "drizzle-orm",
+        "@/db",
+        "@/db/authorization-schema",
+        "@/db/campaign-schema",
+        "@/db/container-schema",
+        "@/db/realm-schema",
+        "@/db/tabletop-operations-schema",
+        "@/features/active-state/authorization",
+        "@/features/tabletop-operations/combat-freeze-service",
+        "@/features/tabletop-operations/tabletop-live-events",
+        "@/lib/server-access",
+        "./equipment-state-service",
+        "./magazine-inventory-service",
+        "./inventory-physical-service",
+        "./container-physics",
+        "@/db/inventory-access-schema",
+        "./inventory-access-service",
+        "./inventory-access",
+        "./container-rules"
+      ],
+      "symbols": [
+        {
+          "name": "ContainmentTransaction",
+          "line": 24
+        },
+        {
+          "name": "ContainmentCommand",
+          "line": 25
+        },
+        {
+          "name": "authorizeInventoryInTransaction",
+          "line": 37
+        },
+        {
+          "name": "InventoryContainmentView",
+          "line": 78
+        },
+        {
+          "name": "readInventoryContainmentInTransaction",
+          "line": 81
+        },
+        {
+          "name": "resolveContainmentAncestry",
+          "line": 94
+        },
+        {
+          "name": "readItemLocationInTransaction",
+          "line": 109
+        },
+        {
+          "name": "readContainerContentsInTransaction",
+          "line": 118
+        },
+        {
+          "name": "beginContainerMutation",
+          "line": 130
+        },
+        {
+          "name": "moveInventoryContentInTransaction",
+          "line": 145
+        },
+        {
+          "name": "readInventoryContainment",
+          "line": 216
+        },
+        {
+          "name": "moveInventoryContent",
+          "line": 221
+        },
+        {
+          "name": "readPhysicalInventoryInTransaction",
+          "line": 226
+        },
+        {
+          "name": "PhysicalInventoryView",
+          "line": 241
+        },
+        {
+          "name": "readPhysicalInventory",
+          "line": 242
+        },
+        {
+          "name": "readContainedElapsedTimeInTransaction",
+          "line": 249
+        },
+        {
+          "name": "SubstanceCommand",
+          "line": 268
+        },
+        {
+          "name": "changeContainerSubstanceInTransaction",
+          "line": 272
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/features/items/weapon-skill-governance.ts",
+      "gitBlob": "ee41f0cf04d132ad21464f3a777ff4a14cb13d8a",
+      "sha256": "e9738957b1b796d33e765071fe5c82d044a6b2493ebdd60a39ce8ce33f975df7",
+      "lines": 69,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/weapon-skill-governance.ts",
+      "imports": [
+        "@/features/skills/recursive-skill-library"
+      ],
+      "symbols": [
+        {
+          "name": "WEAPON_SKILL_GOVERNANCE_REVIEW_STATES",
+          "line": 18
+        },
+        {
+          "name": "WeaponSkillGovernanceReviewState",
+          "line": 20
+        },
+        {
+          "name": "CanonicalWeaponSkillOption",
+          "line": 23
+        },
+        {
+          "name": "CanonicalWeaponSkillScope",
+          "line": 33
+        },
+        {
+          "name": "ApplicableCanonicalWeaponSkillPaths",
+          "line": 38
+        },
+        {
+          "name": "selectApplicableCanonicalWeaponSkillPaths",
+          "line": 50
+        }
+      ],
+      "adjacentTests": [
+        "src/features/items/weapon-skill-governance.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/app/heavens/items/actions.ts",
+      "gitBlob": "91ea57bf00d2343eb170e208dad3d7308a01348e",
+      "sha256": "9d0cf252fda1b0283986f8a65303b1476c2747550f999cfa114cb1cf9e28ad50",
+      "lines": 1477,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/app/heavens/items/actions.ts",
+      "imports": [
+        "@/features/catalog-visibility/catalog-access",
+        "@/features/items/item-damage-types",
+        "@/features/catalog-visibility/admin-catalog-browse",
+        "@/features/catalog-visibility/item-catalog-service",
+        "@/features/catalog-visibility/catalog-query",
+        "@/features/catalog-visibility/catalog-reference-ids",
+        "drizzle-orm",
+        "next/cache",
+        "@/db",
+        "@/db/companion-schema",
+        "@/db/creature-schema",
+        "@/db/item-schema",
+        "@/db/tabletop-shop-visit-schema",
+        "@/db/skill-schema",
+        "@/db/realm-schema",
+        "@/features/items/equipment-state",
+        "@/features/items/item-runtime",
+        "@/features/items/firearm-timing",
+        "@/features/items/weapon-skill-governance",
+        "@/features/items/weapon-skill-governance-service",
+        "@/features/mechanical-effects",
+        "@/features/authorization/shared-library-access",
+        "@/lib/server-access",
+        "@/db/magazine-schema",
+        "@/features/items/magazine-catalog-service",
+        "@/db/container-schema",
+        "@/features/items/container-catalog-service",
+        "@/features/items/container-physics",
+        "@/features/items/item-powers",
+        "@/features/spell-construction/spellDocumentCodec",
+        "@/features/spell-construction/models/rules",
+        "@/features/items/weapon-range",
+        "@/features/items/weapon-profile-authoring",
+        "@/features/items/armor-coverage",
+        "@/features/items/armor-coverage-service"
+      ],
+      "symbols": [
+        {
+          "name": "ItemLibraryFilters",
+          "line": 114
+        },
+        {
+          "name": "ItemSummary",
+          "line": 128
+        },
+        {
+          "name": "ItemLibraryResult",
+          "line": 150
+        },
+        {
+          "name": "ItemFacets",
+          "line": 159
+        },
+        {
+          "name": "ItemAuthoringReferences",
+          "line": 165
+        },
+        {
+          "name": "RelatedItemCandidate",
+          "line": 187
+        },
+        {
+          "name": "RelatedCreatureCandidate",
+          "line": 195
+        },
+        {
+          "name": "ItemLineageSummary",
+          "line": 196
+        },
+        {
+          "name": "ItemDraft",
+          "line": 204
+        },
+        {
+          "name": "ItemAggregate",
+          "line": 309
+        },
+        {
+          "name": "listItems",
+          "line": 502
+        },
+        {
+          "name": "listItemFacets",
+          "line": 507
+        },
+        {
+          "name": "listItemAuthoringReferences",
+          "line": 512
+        },
+        {
+          "name": "createItemTag",
+          "line": 596
+        },
+        {
+          "name": "getWeaponSkillGovernance",
+          "line": 656
+        },
+        {
+          "name": "saveCanonicalWeaponSkillGovernance",
+          "line": 662
+        },
+        {
+          "name": "getItem",
+          "line": 712
+        },
+        {
+          "name": "findRelatedItems",
+          "line": 930
+        },
+        {
+          "name": "findRelatedCreatures",
+          "line": 955
+        },
+        {
+          "name": "findGrantCreatures",
+          "line": 968
+        },
+        {
+          "name": "saveItem",
+          "line": 1426
+        },
+        {
+          "name": "createItemVariant",
+          "line": 1430
+        },
+        {
+          "name": "findMagazineItems",
+          "line": 1468
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "website-actions"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/db/item-schema.ts",
+      "gitBlob": "e860374f80cd7e68aefe77c2b2398a690f68b2eb",
+      "sha256": "d625fb6e438cbbd8d7571c09d3d2d24ab2cd1d4703cf339851c00c30849caf8d",
+      "lines": 581,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/item-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./auth-schema",
+        "./system-canon-columns",
+        "./creature-schema",
+        "./skill-schema"
+      ],
+      "symbols": [
+        {
+          "name": "ITEM_CATALOG_SCOPES",
+          "line": 25
+        },
+        {
+          "name": "EQUIPMENT_GROUPS",
+          "line": 26
+        },
+        {
+          "name": "WEAPON_SKILL_GOVERNANCE_REVIEW_STATES",
+          "line": 27
+        },
+        {
+          "name": "ItemCatalogScope",
+          "line": 29
+        },
+        {
+          "name": "EquipmentCatalogGroup",
+          "line": 30
+        },
+        {
+          "name": "WeaponSkillGovernanceReviewState",
+          "line": 31
+        },
+        {
+          "name": "itemCreatureGrant",
+          "line": 35
+        },
+        {
+          "name": "item",
+          "line": 40
+        },
+        {
+          "name": "itemRuntimeProfile",
+          "line": 122
+        },
+        {
+          "name": "itemEffect",
+          "line": 150
+        },
+        {
+          "name": "itemPassiveEffect",
+          "line": 170
+        },
+        {
+          "name": "itemPower",
+          "line": 191
+        },
+        {
+          "name": "itemPowerResource",
+          "line": 224
+        },
+        {
+          "name": "itemPowerEffect",
+          "line": 238
+        },
+        {
+          "name": "itemPowerSource",
+          "line": 256
+        },
+        {
+          "name": "itemPowerConstruction",
+          "line": 274
+        },
+        {
+          "name": "weaponProfile",
+          "line": 289
+        },
+        {
+          "name": "weaponFiringMode",
+          "line": 354
+        },
+        {
+          "name": "weaponSkillPathMapping",
+          "line": 388
+        },
+        {
+          "name": "armorProfile",
+          "line": 436
+        },
+        {
+          "name": "itemArmorDamageModifier",
+          "line": 455
+        },
+        {
+          "name": "armorLocationReference",
+          "line": 476
+        },
+        {
+          "name": "armorLocation",
+          "line": 490
+        },
+        {
+          "name": "itemProperty",
+          "line": 503
+        },
+        {
+          "name": "itemTagCatalog",
+          "line": 529
+        },
+        {
+          "name": "itemTagLink",
+          "line": 549
+        },
+        {
+          "name": "itemRule",
+          "line": 561
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "items-equipment-inventory",
+      "path": "src/db/container-schema.ts",
+      "gitBlob": "afed53b2c51a846984afb3e66e5ddfafc9286116",
+      "sha256": "2b6a2e7130e03ddab2f5c3f36a1163504dcfde13fb96c4bd647e56b206024e90",
+      "lines": 97,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/container-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "@/features/items/container-rules",
+        "./item-schema",
+        "./realm-schema"
+      ],
+      "symbols": [
+        {
+          "name": "containerProfile",
+          "line": 8
+        },
+        {
+          "name": "inventoryContainerSubstance",
+          "line": 52
+        },
+        {
+          "name": "inventoryInstanceLocation",
+          "line": 66
+        },
+        {
+          "name": "inventoryStackLocation",
+          "line": 82
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "movement-initiative",
+      "path": "src/features/tabletop-operations/initiative-runtime.ts",
+      "gitBlob": "a9ee5f16b1b91158031fa269bd8dfd33635949cb",
+      "sha256": "e5fa000ced01af6da03d8fb1c20f81ed455c7e5c693242bf27b4c2a0ecc663bc",
+      "lines": 838,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/initiative-runtime.ts",
+      "imports": [
+        "@/lib/decimal",
+        "@/features/characters/character-rules",
+        "./initiative-affordability"
+      ],
+      "symbols": [
+        {
+          "name": "INITIATIVE_RUNTIME_STATUSES",
+          "line": 5
+        },
+        {
+          "name": "INITIATIVE_PARTICIPATION_STATUSES",
+          "line": 6
+        },
+        {
+          "name": "PENDING_ACTION_STATUSES",
+          "line": 7
+        },
+        {
+          "name": "InitiativeRuntimeStatus",
+          "line": 9
+        },
+        {
+          "name": "InitiativeParticipationStatus",
+          "line": 10
+        },
+        {
+          "name": "PendingInitiativeActionStatus",
+          "line": 11
+        },
+        {
+          "name": "CapacityChangeMode",
+          "line": 12
+        },
+        {
+          "name": "InitiativeRuntimeState",
+          "line": 14
+        },
+        {
+          "name": "InitiativeParticipantState",
+          "line": 24
+        },
+        {
+          "name": "PendingInitiativeActionState",
+          "line": 35
+        },
+        {
+          "name": "InitiativeEngineState",
+          "line": 54
+        },
+        {
+          "name": "InitiativeTimelineEvent",
+          "line": 60
+        },
+        {
+          "name": "StartInitiativeActionInput",
+          "line": 66
+        },
+        {
+          "name": "hasUnfinishedInitiativeAction",
+          "line": 117
+        },
+        {
+          "name": "calculateNormalTotalInitiative",
+          "line": 185
+        },
+        {
+          "name": "initializeInitiativeRuntime",
+          "line": 192
+        },
+        {
+          "name": "enrollLateInitiativeParticipant",
+          "line": 235
+        },
+        {
+          "name": "getNextInitiativeTimelineEvent",
+          "line": 260
+        },
+        {
+          "name": "canParticipantReactToAction",
+          "line": 320
+        },
+        {
+          "name": "canHoldingParticipantIntervene",
+          "line": 329
+        },
+        {
+          "name": "startInitiativeAction",
+          "line": 338
+        },
+        {
+          "name": "advanceInitiativeTimeline",
+          "line": 400
+        },
+        {
+          "name": "advanceInitiativeToNextEvent",
+          "line": 457
+        },
+        {
+          "name": "holdInitiative",
+          "line": 491
+        },
+        {
+          "name": "passInitiative",
+          "line": 509
+        },
+        {
+          "name": "setInitiativeParticipationStatus",
+          "line": 523
+        },
+        {
+          "name": "setCurrentInitiative",
+          "line": 544
+        },
+        {
+          "name": "applyDirectInitiativeDelta",
+          "line": 554
+        },
+        {
+          "name": "changeNormalTotalInitiative",
+          "line": 565
+        },
+        {
+          "name": "addDeferredInitiativeCost",
+          "line": 586
+        },
+        {
+          "name": "settleDeferredInitiativeCost",
+          "line": 600
+        },
+        {
+          "name": "interruptPendingInitiativeAction",
+          "line": 644
+        },
+        {
+          "name": "abandonPendingInitiativeAction",
+          "line": 648
+        },
+        {
+          "name": "endPendingInitiativeAction",
+          "line": 652
+        },
+        {
+          "name": "completePendingInitiativeActionManually",
+          "line": 656
+        },
+        {
+          "name": "resumePendingInitiativeAction",
+          "line": 692
+        },
+        {
+          "name": "restartPendingInitiativeAction",
+          "line": 697
+        },
+        {
+          "name": "adjustPendingInitiativeActionRemainingCost",
+          "line": 702
+        },
+        {
+          "name": "extendPendingInitiativeActionCost",
+          "line": 727
+        },
+        {
+          "name": "resumePendingInitiativeActionWithAdjustedCost",
+          "line": 749
+        },
+        {
+          "name": "canAdvanceInitiativeRound",
+          "line": 757
+        },
+        {
+          "name": "advanceInitiativeRound",
+          "line": 766
+        },
+        {
+          "name": "correctInitiativeRuntimePosition",
+          "line": 798
+        },
+        {
+          "name": "closeInitiativeRuntime",
+          "line": 809
+        },
+        {
+          "name": "getMaximumMovementDistance",
+          "line": 817
+        },
+        {
+          "name": "getDodgeInitiativeCost",
+          "line": 823
+        },
+        {
+          "name": "resolveBlockParryInitiativeCosts",
+          "line": 827
+        }
+      ],
+      "adjacentTests": [
+        "src/features/tabletop-operations/initiative-runtime.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "movement-initiative",
+      "path": "src/features/tabletop-operations/initiative-affordability.ts",
+      "gitBlob": "9bfe080eca5c60e5d3dd7f0b50c3fee5197dff82",
+      "sha256": "462c84007cb63bbee99fb4e0422b794965648a9f0309676bbf5eeb863ef91fd7",
+      "lines": 6,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/initiative-affordability.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "initiativeAffordabilityIssue",
+          "line": 1
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "movement-initiative",
+      "path": "src/features/tabletop-operations/combat-movement-service.ts",
+      "gitBlob": "0b254f9e051ecd1df44fc6453191c9e44d27e408",
+      "sha256": "79ece73aba5241ff5d31d1387e3680e16c855554ef84cc779308b44b158820e7",
+      "lines": 105,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/combat-movement-service.ts",
+      "imports": [
+        "@/features/forms/effective-form-service",
+        "server-only",
+        "drizzle-orm",
+        "node:util",
+        "@/db/realm-schema",
+        "@/db/tabletop-operations-schema",
+        "@/features/creatures/creature-size-rules",
+        "./combat-modifier-timing-service",
+        "./initiative-capacity-service",
+        "./combat-freeze-service",
+        "./action-declaration-service",
+        "./action-declaration",
+        "./initiative-runtime",
+        "./runtime-integration-service",
+        "./combat-injury-timing",
+        "./combat-injury-timing-service"
+      ],
+      "symbols": [
+        {
+          "name": "CombatMovementCommand",
+          "line": 19
+        },
+        {
+          "name": "resolveCombatMovementInTransaction",
+          "line": 23
+        },
+        {
+          "name": "declareCombatMovementInTransaction",
+          "line": 55
+        },
+        {
+          "name": "recordCombatMovementProgressInTransaction",
+          "line": 81
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "movement-initiative",
+      "path": "src/lib/decimal.ts",
+      "gitBlob": "ee1376ffe19aacf16ecb231617f6b4a6e0afbd1e",
+      "sha256": "4909867aafa2a552a65f8f6c143f2e82a1464951b1024c4e815c66b89b352891",
+      "lines": 41,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/lib/decimal.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "decimalAdd",
+          "line": 19
+        },
+        {
+          "name": "decimalSubtract",
+          "line": 24
+        },
+        {
+          "name": "decimalMultiply",
+          "line": 29
+        },
+        {
+          "name": "completedDecimalUnits",
+          "line": 36
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "movement-initiative",
+      "path": "src/db/tabletop-operations-schema.ts",
+      "gitBlob": "7957c0a43279008a3708b2927b778537934a625f",
+      "sha256": "a2304f9576bdecfc32fa1d0e242380934a8d4597d04f6e25d179ab3d514a85f6",
+      "lines": 2982,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/tabletop-operations-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./campaign-schema",
+        "./auth-schema",
+        "./creature-schema",
+        "./realm-schema",
+        "./item-schema",
+        "./skill-schema"
+      ],
+      "symbols": [
+        {
+          "name": "campaignSessionStatus",
+          "line": 35
+        },
+        {
+          "name": "campaignSessionSceneStatus",
+          "line": 41
+        },
+        {
+          "name": "campaignSessionEncounterStatus",
+          "line": 47
+        },
+        {
+          "name": "campaignSessionEncounterType",
+          "line": 53
+        },
+        {
+          "name": "campaignSessionEncounterInitiativeStatus",
+          "line": 62
+        },
+        {
+          "name": "campaignSessionEncounterInitiativeParticipantStatus",
+          "line": 67
+        },
+        {
+          "name": "campaignSessionEncounterPendingActionStatus",
+          "line": 72
+        },
+        {
+          "name": "campaignSessionEncounterActionSourceKind",
+          "line": 77
+        },
+        {
+          "name": "campaignSessionEncounterActionResolutionStatus",
+          "line": 94
+        },
+        {
+          "name": "campaignSessionEncounterReactionType",
+          "line": 99
+        },
+        {
+          "name": "campaignSessionEncounterReactionStatus",
+          "line": 104
+        },
+        {
+          "name": "campaignSessionEncounterActionDeclarationStatus",
+          "line": 109
+        },
+        {
+          "name": "campaignSessionEncounterResponderOpportunityStatus",
+          "line": 125
+        },
+        {
+          "name": "campaignSessionEncounterResponderOpportunitySource",
+          "line": 130
+        },
+        {
+          "name": "campaignSessionEncounterEffectPlanStatus",
+          "line": 135
+        },
+        {
+          "name": "campaignSessionEncounterEffectStatus",
+          "line": 150
+        },
+        {
+          "name": "campaignSessionEffectDurationBindingStatus",
+          "line": 163
+        },
+        {
+          "name": "campaignSessionEncounterRewardKind",
+          "line": 168
+        },
+        {
+          "name": "defenseSkillPathMapping",
+          "line": 173
+        },
+        {
+          "name": "campaignSessionRollMethod",
+          "line": 198
+        },
+        {
+          "name": "campaignSessionRollVisibility",
+          "line": 203
+        },
+        {
+          "name": "campaignSessionRollPurpose",
+          "line": 208
+        },
+        {
+          "name": "campaignSessionRollStatus",
+          "line": 213
+        },
+        {
+          "name": "campaignSessionRollAmendmentKind",
+          "line": 218
+        },
+        {
+          "name": "campaignSessionCalledCheckSourceKind",
+          "line": 223
+        },
+        {
+          "name": "campaignSessionCalledCheckStatus",
+          "line": 228
+        },
+        {
+          "name": "campaignSessionHighLowMode",
+          "line": 233
+        },
+        {
+          "name": "campaignSessionHighLowSide",
+          "line": 238
+        },
+        {
+          "name": "campaignSessionPlayerRulingRequestStatus",
+          "line": 243
+        },
+        {
+          "name": "campaignSessionPlayerRulingRequestType",
+          "line": 248
+        },
+        {
+          "name": "campaignSession",
+          "line": 253
+        },
+        {
+          "name": "campaignSessionRoster",
+          "line": 294
+        },
+        {
+          "name": "campaignSessionScene",
+          "line": 323
+        },
+        {
+          "name": "campaignSessionSceneMember",
+          "line": 370
+        },
+        {
+          "name": "campaignSessionEncounter",
+          "line": 403
+        },
+        {
+          "name": "campaignSessionEncounterParticipant",
+          "line": 462
+        },
+        {
+          "name": "campaignSessionEncounterInitiative",
+          "line": 511
+        },
+        {
+          "name": "campaignSessionEncounterInitiativeParticipant",
+          "line": 558
+        },
+        {
+          "name": "campaignSessionEncounterPendingAction",
+          "line": 619
+        },
+        {
+          "name": "campaignSessionEncounterPendingActionSource",
+          "line": 695
+        },
+        {
+          "name": "campaignSessionEncounterReaction",
+          "line": 764
+        },
+        {
+          "name": "campaignSessionEncounterReactionEvent",
+          "line": 910
+        },
+        {
+          "name": "campaignSessionEncounterDeclarationCheckpoint",
+          "line": 946
+        },
+        {
+          "name": "campaignSessionEncounterActionDeclaration",
+          "line": 969
+        },
+        {
+          "name": "campaignSessionEncounterResponderOpportunity",
+          "line": 1147
+        },
+        {
+          "name": "campaignSessionEncounterActionDeclarationEvent",
+          "line": 1232
+        },
+        {
+          "name": "campaignCharacterFirearmState",
+          "line": 1268
+        },
+        {
+          "name": "campaignCharacterFirearmPreparation",
+          "line": 1354
+        },
+        {
+          "name": "campaignCharacterFirearmEvent",
+          "line": 1461
+        },
+        {
+          "name": "campaignSessionEncounterEffectPlan",
+          "line": 1507
+        },
+        {
+          "name": "campaignSessionEncounterEffect",
+          "line": 1591
+        },
+        {
+          "name": "campaignSessionEncounterEffectPlanEvent",
+          "line": 1655
+        },
+        {
+          "name": "campaignSessionEffectDurationBinding",
+          "line": 1691
+        },
+        {
+          "name": "campaignSessionPeriodicHealthEffect",
+          "line": 1802
+        },
+        {
+          "name": "campaignSessionEncounterRewardDecision",
+          "line": 1852
+        },
+        {
+          "name": "campaignSessionEncounterReward",
+          "line": 1881
+        },
+        {
+          "name": "campaignSessionRoll",
+          "line": 1948
+        },
+        {
+          "name": "campaignSessionEncounterFirearmAttack",
+          "line": 2118
+        },
+        {
+          "name": "campaignSessionEncounterFirearmBullet",
+          "line": 2255
+        },
+        {
+          "name": "campaignSessionEncounterFirearmAttackEvent",
+          "line": 2297
+        },
+        {
+          "name": "campaignSessionRollAmendment",
+          "line": 2328
+        },
+        {
+          "name": "campaignSessionCalledCheckBatch",
+          "line": 2400
+        },
+        {
+          "name": "campaignSessionCalledCheckRequest",
+          "line": 2450
+        },
+        {
+          "name": "campaignSessionCalledCheckEvent",
+          "line": 2533
+        },
+        {
+          "name": "campaignSessionHighLowRequest",
+          "line": 2560
+        },
+        {
+          "name": "campaignSessionHighLowEvent",
+          "line": 2644
+        },
+        {
+          "name": "campaignSessionPlayerRulingRequest",
+          "line": 2671
+        },
+        {
+          "name": "campaignSessionPlayerRulingRequestEvent",
+          "line": 2759
+        },
+        {
+          "name": "campaignSessionRelations",
+          "line": 2789
+        },
+        {
+          "name": "campaignSessionRosterRelations",
+          "line": 2800
+        },
+        {
+          "name": "campaignSessionSceneRelations",
+          "line": 2812
+        },
+        {
+          "name": "campaignSessionSceneMemberRelations",
+          "line": 2822
+        },
+        {
+          "name": "campaignSessionEncounterRelations",
+          "line": 2834
+        },
+        {
+          "name": "campaignSessionRollRelations",
+          "line": 2846
+        },
+        {
+          "name": "campaignSessionRollAmendmentRelations",
+          "line": 2886
+        },
+        {
+          "name": "campaignSessionEncounterParticipantRelations",
+          "line": 2907
+        },
+        {
+          "name": "campaignSessionEncounterInitiativeRelations",
+          "line": 2919
+        },
+        {
+          "name": "campaignSessionEncounterInitiativeParticipantRelations",
+          "line": 2928
+        },
+        {
+          "name": "campaignSessionEncounterPendingActionRelations",
+          "line": 2946
+        },
+        {
+          "name": "CampaignSessionStatus",
+          "line": 2963
+        },
+        {
+          "name": "CampaignSessionSceneStatus",
+          "line": 2964
+        },
+        {
+          "name": "CampaignSessionEncounterStatus",
+          "line": 2965
+        },
+        {
+          "name": "CampaignSessionEncounterType",
+          "line": 2966
+        },
+        {
+          "name": "CampaignSessionEncounterInitiativeStatus",
+          "line": 2967
+        },
+        {
+          "name": "CampaignSessionEncounterInitiativeParticipantStatus",
+          "line": 2968
+        },
+        {
+          "name": "CampaignSessionEncounterPendingActionStatus",
+          "line": 2969
+        },
+        {
+          "name": "CampaignSessionEncounterActionDeclarationStatus",
+          "line": 2970
+        },
+        {
+          "name": "CampaignSessionEncounterResponderOpportunityStatus",
+          "line": 2971
+        },
+        {
+          "name": "CampaignSessionEncounterResponderOpportunitySource",
+          "line": 2972
+        },
+        {
+          "name": "CampaignSessionEffectDurationBindingStatus",
+          "line": 2973
+        },
+        {
+          "name": "CampaignSessionEncounterRewardKind",
+          "line": 2974
+        },
+        {
+          "name": "CampaignSessionRollMethod",
+          "line": 2975
+        },
+        {
+          "name": "CampaignSessionRollVisibility",
+          "line": 2976
+        },
+        {
+          "name": "CampaignSessionRollPurpose",
+          "line": 2977
+        },
+        {
+          "name": "CampaignSessionRollStatus",
+          "line": 2978
+        },
+        {
+          "name": "CampaignSessionRollAmendmentKind",
+          "line": 2979
+        },
+        {
+          "name": "CampaignSessionPlayerRulingRequestStatus",
+          "line": 2980
+        },
+        {
+          "name": "CampaignSessionPlayerRulingRequestType",
+          "line": 2981
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "combat-defense-damage",
+      "path": "src/features/tabletop-operations/percentile-resolution.ts",
+      "gitBlob": "1c1402885490cb3b50c90119a1ce1409d09b05c8",
+      "sha256": "d6037012a9162e1b5712d05bc107405a9f390508c0195f901b06103fdf94372c",
+      "lines": 323,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/percentile-resolution.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "PERCENTILE_ROLL_LABEL",
+          "line": 1
+        },
+        {
+          "name": "PERCENTILE_NUMERIC_BOUND",
+          "line": 2
+        },
+        {
+          "name": "PercentileTargetModifier",
+          "line": 4
+        },
+        {
+          "name": "PercentileRulingReason",
+          "line": 17
+        },
+        {
+          "name": "PercentileResolutionInput",
+          "line": 22
+        },
+        {
+          "name": "PercentileResolution",
+          "line": 28
+        },
+        {
+          "name": "PerSuccessQuantity",
+          "line": 50
+        },
+        {
+          "name": "formatAttackPercentileResult",
+          "line": 58
+        },
+        {
+          "name": "OpposedObjectiveOutcome",
+          "line": 65
+        },
+        {
+          "name": "OpposedPercentileOutcome",
+          "line": 70
+        },
+        {
+          "name": "OpposedPercentileRulingReason",
+          "line": 72
+        },
+        {
+          "name": "OpposedPercentileComparison",
+          "line": 81
+        },
+        {
+          "name": "validateRollResult",
+          "line": 106
+        },
+        {
+          "name": "calculateFinalPercentileTarget",
+          "line": 141
+        },
+        {
+          "name": "resolvePercentileCheck",
+          "line": 154
+        },
+        {
+          "name": "calculatePerSuccessQuantity",
+          "line": 218
+        },
+        {
+          "name": "compareAttackAndDefense",
+          "line": 269
+        }
+      ],
+      "adjacentTests": [
+        "src/features/tabletop-operations/percentile-resolution.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "combat-defense-damage",
+      "path": "src/features/tabletop-operations/defense-intervention.ts",
+      "gitBlob": "85ef5178e171670ad8e05f5a526c9ff72631b3d8",
+      "sha256": "977a8002b977e6c19f8d6792377b72aac5b1d370663e96f150a82703785e0ef7",
+      "lines": 409,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/defense-intervention.ts",
+      "imports": [
+        "@/features/items/character-weapon-governance",
+        "@/features/items/weapon-skill-governance",
+        "./roll-mechanical-snapshot",
+        "./percentile-resolution"
+      ],
+      "symbols": [
+        {
+          "name": "DEFENSE_INTERVENTION_TYPES",
+          "line": 21
+        },
+        {
+          "name": "DEFENSE_SOURCE_KINDS",
+          "line": 30
+        },
+        {
+          "name": "ORIGINAL_ACTION_DISPOSITIONS",
+          "line": 43
+        },
+        {
+          "name": "DefenseInterventionType",
+          "line": 53
+        },
+        {
+          "name": "DefenseSourceKind",
+          "line": 54
+        },
+        {
+          "name": "OriginalActionDisposition",
+          "line": 55
+        },
+        {
+          "name": "DefenseSkillPathMapping",
+          "line": 57
+        },
+        {
+          "name": "DodgeGovernanceResolution",
+          "line": 67
+        },
+        {
+          "name": "DefenseSourceSnapshot",
+          "line": 81
+        },
+        {
+          "name": "DefenseInterventionSnapshot",
+          "line": 95
+        },
+        {
+          "name": "IndividualDefenseOutcome",
+          "line": 115
+        },
+        {
+          "name": "DefenseGroupOutcome",
+          "line": 134
+        },
+        {
+          "name": "getDefenseInitiativeCommitment",
+          "line": 156
+        },
+        {
+          "name": "resolveDodgeGovernance",
+          "line": 169
+        },
+        {
+          "name": "reconcileDefenseCost",
+          "line": 241
+        },
+        {
+          "name": "resolveDefenseGroup",
+          "line": 265
+        },
+        {
+          "name": "resolveTackle",
+          "line": 333
+        },
+        {
+          "name": "buildDefenseInterventionSnapshot",
+          "line": 360
+        },
+        {
+          "name": "parseDefenseInterventionSnapshot",
+          "line": 378
+        },
+        {
+          "name": "rollGoverningRequestFromLockedActionSource",
+          "line": 387
+        }
+      ],
+      "adjacentTests": [
+        "src/features/tabletop-operations/defense-intervention.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "combat-defense-damage",
+      "path": "src/features/tabletop-operations/ordinary-attack-consequence-service.ts",
+      "gitBlob": "5c3dd7ecb59affe03ce424ba3d07c41b496a3d65",
+      "sha256": "244999066d756e0c444dd981f3b9043a40b883e7022ba6e5fe2c6dbfe0a99543",
+      "lines": 228,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/ordinary-attack-consequence-service.ts",
+      "imports": [
+        "server-only",
+        "@/features/items/armor-coverage",
+        "drizzle-orm",
+        "@/db",
+        "@/db/realm-schema",
+        "@/db/item-schema",
+        "@/db/tabletop-operations-schema",
+        "@/features/active-state/active-health-service",
+        "@/features/active-state/active-effects-service",
+        "@/features/active-state/active-effects",
+        "@/features/mechanical-effects",
+        "@/features/items/equipment-state-service",
+        "./action-declaration",
+        "./action-effect-bridge",
+        "./roll-mechanical-snapshot",
+        "./runtime-integration-service",
+        "./creature-protection",
+        "./weapon-hit-resource-service",
+        "./percentile-resolution"
+      ],
+      "symbols": [
+        {
+          "name": "OrdinaryAttackRuling",
+          "line": 30
+        },
+        {
+          "name": "calculateOrdinaryAttackDamage",
+          "line": 41
+        },
+        {
+          "name": "isSimpleAdditiveWeaponHitDamage",
+          "line": 53
+        },
+        {
+          "name": "buildOrdinaryAttackConsequenceProposalInTransaction",
+          "line": 58
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "combat-defense-damage",
+      "path": "src/features/tabletop-operations/action-effect-bridge.ts",
+      "gitBlob": "539f046e00010355bc8868ff3451f0fc34818d91",
+      "sha256": "e32164e40c5592fa13c7d0435bcdf11e7a701418da621b79406740c5ac7c1a6f",
+      "lines": 337,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/action-effect-bridge.ts",
+      "imports": [
+        "@/features/mechanical-effects",
+        "@/features/incoming-effects/source-facts",
+        "./percentile-resolution",
+        "./roll-mechanical-snapshot"
+      ],
+      "symbols": [
+        {
+          "name": "ACTION_EFFECT_SOURCE_KINDS",
+          "line": 11
+        },
+        {
+          "name": "ACTION_EFFECT_PLAN_STATUSES",
+          "line": 25
+        },
+        {
+          "name": "ACTION_EFFECT_STATUSES",
+          "line": 37
+        },
+        {
+          "name": "ActionEffectSourceKind",
+          "line": 47
+        },
+        {
+          "name": "ActionEffectPlanStatus",
+          "line": 48
+        },
+        {
+          "name": "ActionEffectStatus",
+          "line": 49
+        },
+        {
+          "name": "ActionSourceResolutionMode",
+          "line": 51
+        },
+        {
+          "name": "FrozenActionResourceCost",
+          "line": 59
+        },
+        {
+          "name": "FrozenActionAuthoredEffect",
+          "line": 69
+        },
+        {
+          "name": "FrozenActionSourceSnapshot",
+          "line": 79
+        },
+        {
+          "name": "ActionEffectProposal",
+          "line": 100
+        },
+        {
+          "name": "ActionEffectPlanProposal",
+          "line": 115
+        },
+        {
+          "name": "ActionEffectPlanInput",
+          "line": 121
+        },
+        {
+          "name": "frozenAoeSelections",
+          "line": 130
+        },
+        {
+          "name": "buildActionEffectPlanProposal",
+          "line": 198
+        },
+        {
+          "name": "assertFrozenActionSourceSnapshot",
+          "line": 320
+        }
+      ],
+      "adjacentTests": [
+        "src/features/tabletop-operations/action-effect-bridge.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "combat-defense-damage",
+      "path": "src/features/tabletop-operations/runtime-integration-service.ts",
+      "gitBlob": "c51d38579c8e9848cb3c1c317a298c71d90be65d",
+      "sha256": "1d84943f3f9243e1aab5e7d3eb957c0c653a30ddec2b37b456dabf6896fe05d3",
+      "lines": 1704,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/runtime-integration-service.ts",
+      "imports": [
+        "@/features/forms/effective-form-service",
+        "./creature-attack-runtime",
+        "./combat-freeze-service",
+        "server-only",
+        "./declaration-checkpoint-service",
+        "drizzle-orm",
+        "node:util",
+        "@/db",
+        "@/db/campaign-schema",
+        "@/db/realm-schema",
+        "@/db/tabletop-operations-schema",
+        "@/features/active-state/active-health-service",
+        "@/features/active-state/models",
+        "@/features/active-state/active-effects-service",
+        "@/features/active-state/active-mana-service",
+        "@/features/characters/character-rules",
+        "@/features/characters/character-spell-runtime-service",
+        "@/features/characters/character-spell-runtime",
+        "@/features/creatures/creature-ability-runtime-service",
+        "@/features/creatures/creature-ability-runtime",
+        "@/features/items/equipment-state-service",
+        "@/features/items/equipment-state",
+        "@/features/items/active-item-root-service",
+        "@/features/items/item-use",
+        "@/features/mechanical-effects",
+        "@/app/characters/item-use-actions",
+        "./initiative-runtime",
+        "./runtime-integration",
+        "./initiative-capacity-service",
+        "./session-foundation",
+        "./duration-lifecycle-service"
+      ],
+      "symbols": [
+        {
+          "name": "RuntimeIntegrationTransaction",
+          "line": 120
+        },
+        {
+          "name": "OwnedEncounterRuntimeContext",
+          "line": 122
+        },
+        {
+          "name": "StartAuthoredActionInput",
+          "line": 133
+        },
+        {
+          "name": "AttackOutcome",
+          "line": 146
+        },
+        {
+          "name": "ResolveAuthoredActionInput",
+          "line": 148
+        },
+        {
+          "name": "ResolveAuthoredActionResult",
+          "line": 158
+        },
+        {
+          "name": "EncounterCreatureAttack",
+          "line": 183
+        },
+        {
+          "name": "EncounterCreatureAbility",
+          "line": 197
+        },
+        {
+          "name": "DirectCreatureAbilityRuling",
+          "line": 206
+        },
+        {
+          "name": "lockOwnedEncounterRuntimeInTransaction",
+          "line": 235
+        },
+        {
+          "name": "loadInitiativeEngineInTransaction",
+          "line": 327
+        },
+        {
+          "name": "persistInitiativeEngineInTransaction",
+          "line": 383
+        },
+        {
+          "name": "holdParticipantInitiativeInTransaction",
+          "line": 564
+        },
+        {
+          "name": "passParticipantInitiativeInTransaction",
+          "line": 581
+        },
+        {
+          "name": "spendImmediateInitiativeInTransaction",
+          "line": 603
+        },
+        {
+          "name": "startAuthoredActionInTransaction",
+          "line": 624
+        },
+        {
+          "name": "startWeaponActionInTransaction",
+          "line": 645
+        },
+        {
+          "name": "readEncounterCreatureAttacksInTransaction",
+          "line": 732
+        },
+        {
+          "name": "readEncounterCreatureAbilitiesInTransaction",
+          "line": 741
+        },
+        {
+          "name": "startCreatureAttackInTransaction",
+          "line": 767
+        },
+        {
+          "name": "prepareEncounterSpellActionInTransaction",
+          "line": 811
+        },
+        {
+          "name": "startSpellActionInTransaction",
+          "line": 829
+        },
+        {
+          "name": "startItemActionInTransaction",
+          "line": 856
+        },
+        {
+          "name": "prepareEncounterItemActionInTransaction",
+          "line": 885
+        },
+        {
+          "name": "startCreatureAbilityActionInTransaction",
+          "line": 904
+        },
+        {
+          "name": "prepareEncounterCreatureAbilityActionInTransaction",
+          "line": 937
+        },
+        {
+          "name": "resolveAuthoredActionInTransaction",
+          "line": 1110
+        },
+        {
+          "name": "cancelAuthoredActionBindingInTransaction",
+          "line": 1221
+        },
+        {
+          "name": "declareEncounterReactionInTransaction",
+          "line": 1249
+        },
+        {
+          "name": "resolveEncounterReactionInTransaction",
+          "line": 1313
+        },
+        {
+          "name": "ruleOnInterruptedReactionInTransaction",
+          "line": 1364
+        },
+        {
+          "name": "enrollSpawnedCreatureInInitiativeInTransaction",
+          "line": 1391
+        },
+        {
+          "name": "setEncounterEquipmentStateInTransaction",
+          "line": 1409
+        },
+        {
+          "name": "applyEncounterDamageInTransaction",
+          "line": 1415
+        },
+        {
+          "name": "healEncounterParticipantInTransaction",
+          "line": 1442
+        },
+        {
+          "name": "addEncounterInjuryInTransaction",
+          "line": 1457
+        },
+        {
+          "name": "resolveEncounterInjuryInTransaction",
+          "line": 1470
+        },
+        {
+          "name": "mutateEncounterManaInTransaction",
+          "line": 1484
+        },
+        {
+          "name": "addEncounterConditionInTransaction",
+          "line": 1504
+        },
+        {
+          "name": "resolveEncounterConditionInTransaction",
+          "line": 1528
+        },
+        {
+          "name": "addEncounterModifierInTransaction",
+          "line": 1549
+        },
+        {
+          "name": "endEncounterModifierInTransaction",
+          "line": 1573
+        },
+        {
+          "name": "executeImmediateEncounterSpellInTransaction",
+          "line": 1646
+        },
+        {
+          "name": "executeImmediateEncounterItemInTransaction",
+          "line": 1665
+        },
+        {
+          "name": "executeImmediateEncounterCreatureAbilityInTransaction",
+          "line": 1686
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "combat-defense-damage",
+      "path": "src/features/tabletop-operations/action-declaration-service.ts",
+      "gitBlob": "b94e8b7b979ca99207d7b934871c019ba91413d9",
+      "sha256": "2c81ad2d29037f60d3fbe3af5aa58039e8ec9b485d3ef0c3752d8ac98e9889fe",
+      "lines": 2214,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/action-declaration-service.ts",
+      "imports": [
+        "@/features/forms/effective-form-service",
+        "@/features/forms/form-capability-service",
+        "@/features/forms/form-lifecycle-service",
+        "./combat-freeze-service",
+        "server-only",
+        "node:util",
+        "drizzle-orm",
+        "@/db",
+        "@/db/campaign-schema",
+        "@/db/item-schema",
+        "@/features/items/firearm-classification",
+        "@/features/items/projectile-combat",
+        "@/db/realm-schema",
+        "@/db/tabletop-operations-schema",
+        "@/features/items/equipment-state-service",
+        "@/features/items/character-weapon-governance-service",
+        "./action-declaration",
+        "./initiative-runtime",
+        "./runtime-integration-service",
+        "./action-source-resolver-service",
+        "./player-combat-ruling-service",
+        "./declaration-checkpoint-service",
+        "./roll-runtime"
+      ],
+      "symbols": [
+        {
+          "name": "DeclarationRollInput",
+          "line": 84
+        },
+        {
+          "name": "ActionDeclarationTransaction",
+          "line": 89
+        },
+        {
+          "name": "ActionDeclarationActor",
+          "line": 91
+        },
+        {
+          "name": "ActionDeclarationOpportunityView",
+          "line": 96
+        },
+        {
+          "name": "ActionDeclarationEventView",
+          "line": 112
+        },
+        {
+          "name": "ActionDeclarationView",
+          "line": 122
+        },
+        {
+          "name": "ActionDeclarationWorkspaceView",
+          "line": 159
+        },
+        {
+          "name": "assertActionChoiceAuthority",
+          "line": 247
+        },
+        {
+          "name": "previewCombatDeclarationInTransaction",
+          "line": 640
+        },
+        {
+          "name": "assertInstantPreparationOpportunity",
+          "line": 648
+        },
+        {
+          "name": "createActionDeclarationDraftInTransaction",
+          "line": 664
+        },
+        {
+          "name": "editActionDeclarationDraftInTransaction",
+          "line": 724
+        },
+        {
+          "name": "lockActionDeclarationInTransaction",
+          "line": 745
+        },
+        {
+          "name": "reviseLockedActionDeclarationInTransaction",
+          "line": 768
+        },
+        {
+          "name": "commitActionDeclarationInTransaction",
+          "line": 829
+        },
+        {
+          "name": "refreshActionDeclarationRollingReadinessInTransaction",
+          "line": 1043
+        },
+        {
+          "name": "reconcileActionResponseWindowsInTransaction",
+          "line": 1053
+        },
+        {
+          "name": "reconcileUnavailableResponderOpportunitiesInTransaction",
+          "line": 1113
+        },
+        {
+          "name": "recordActionDeclarationAuditEventInTransaction",
+          "line": 1152
+        },
+        {
+          "name": "extendActionDeclarationCostInTransaction",
+          "line": 1166
+        },
+        {
+          "name": "reconcileResponderOpportunityInTransaction",
+          "line": 1220
+        },
+        {
+          "name": "addExceptionalResponderOpportunityInTransaction",
+          "line": 1289
+        },
+        {
+          "name": "markActionDeclarationAwaitingRulingInTransaction",
+          "line": 1488
+        },
+        {
+          "name": "continueActionDeclarationAfterRulingInTransaction",
+          "line": 1500
+        },
+        {
+          "name": "interruptActionDeclarationInTransaction",
+          "line": 1517
+        },
+        {
+          "name": "cancelActionDeclarationInTransaction",
+          "line": 1528
+        },
+        {
+          "name": "abandonActionDeclarationInTransaction",
+          "line": 1561
+        },
+        {
+          "name": "resolveActionDeclarationInTransaction",
+          "line": 1572
+        },
+        {
+          "name": "resumeInterruptedActionDeclarationInTransaction",
+          "line": 1583
+        },
+        {
+          "name": "restartInterruptedActionDeclarationInTransaction",
+          "line": 1639
+        },
+        {
+          "name": "correctActionDeclarationRemainingCostInTransaction",
+          "line": 1698
+        },
+        {
+          "name": "completeActionDeclarationTimingInTransaction",
+          "line": 1771
+        },
+        {
+          "name": "recordActionTimingCompletionsInTransaction",
+          "line": 1800
+        },
+        {
+          "name": "assertActionRollAllowedInTransaction",
+          "line": 1817
+        },
+        {
+          "name": "assertResponseRollAllowedInTransaction",
+          "line": 1836
+        },
+        {
+          "name": "recordActionRollStateInTransaction",
+          "line": 1854
+        },
+        {
+          "name": "recordLongActionRoundContinuationsInTransaction",
+          "line": 1890
+        },
+        {
+          "name": "readActionDeclarationWorkspaceInTransaction",
+          "line": 1951
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "combat-defense-damage",
+      "path": "src/features/attacks/attack-authoring.ts",
+      "gitBlob": "63afb8db398cba7cf544b1f9de3c0a12faa4f865",
+      "sha256": "fda689c84d2dafd11227c2a2f1e55a580016b1f8b0b09bfe232e75b3cd781f11",
+      "lines": 82,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/attacks/attack-authoring.ts",
+      "imports": [
+        "@/features/items/weapon-range",
+        "@/features/spell-construction/spellDocumentCodec",
+        "@/features/spell-construction/models/spell",
+        "@/features/mechanical-effects/effect-definitions"
+      ],
+      "symbols": [
+        {
+          "name": "ATTACK_MODES",
+          "line": 7
+        },
+        {
+          "name": "AttackMagicConstruction",
+          "line": 8
+        },
+        {
+          "name": "AttackAuthoring",
+          "line": 9
+        },
+        {
+          "name": "AttackDescription",
+          "line": 18
+        },
+        {
+          "name": "normalizeAttackDescription",
+          "line": 19
+        },
+        {
+          "name": "emptyAttackAuthoring",
+          "line": 26
+        },
+        {
+          "name": "normalizeAttackAuthoring",
+          "line": 60
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "combat-defense-damage",
+      "path": "src/features/items/firearm-timing.ts",
+      "gitBlob": "3390e24dc769c28c35abc44cbbbfaddef0e2d62a",
+      "sha256": "96e43871098b7b2c71987f7753c2de069f71f5ae807d8c254ec352751e19fc76",
+      "lines": 151,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/items/firearm-timing.ts",
+      "imports": [
+        "@/lib/decimal"
+      ],
+      "symbols": [
+        {
+          "name": "ORDINARY_TRIGGER_PULL_INITIATIVE_COST",
+          "line": 3
+        },
+        {
+          "name": "FIREARM_DELIVERY_CADENCES",
+          "line": 4
+        },
+        {
+          "name": "FirearmDeliveryCadence",
+          "line": 6
+        },
+        {
+          "name": "FirearmTimingInput",
+          "line": 8
+        },
+        {
+          "name": "FirearmTimingResult",
+          "line": 15
+        },
+        {
+          "name": "FirearmFiringModeDraft",
+          "line": 22
+        },
+        {
+          "name": "ResolvedFirearmFiringMode",
+          "line": 33
+        },
+        {
+          "name": "calculateFirearmTiming",
+          "line": 54
+        },
+        {
+          "name": "resolveFirearmFiringMode",
+          "line": 70
+        },
+        {
+          "name": "normalizeFiringModeName",
+          "line": 86
+        },
+        {
+          "name": "normalizeFirearmFiringModes",
+          "line": 90
+        },
+        {
+          "name": "copyFirearmFiringModes",
+          "line": 146
+        }
+      ],
+      "adjacentTests": [
+        "src/features/items/firearm-timing.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/active-state/health-rules.ts",
+      "gitBlob": "7ec427d6791cdb667215bb32a9c5b352555c3ad1",
+      "sha256": "f5bbd203f13ec6ae77b73dc90171505b4ca04f0919900a45e1b30c6a746fdf97",
+      "lines": 231,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/active-state/health-rules.ts",
+      "imports": [
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "createEmptyActiveHealthState",
+          "line": 41
+        },
+        {
+          "name": "resolveLocalizedDamageTarget",
+          "line": 45
+        },
+        {
+          "name": "applyLocalizedDamage",
+          "line": 80
+        },
+        {
+          "name": "applyAreaDamage",
+          "line": 99
+        },
+        {
+          "name": "applyFullBodyDamage",
+          "line": 116
+        },
+        {
+          "name": "applyFullBodyHealing",
+          "line": 132
+        },
+        {
+          "name": "applyAreaHealing",
+          "line": 147
+        },
+        {
+          "name": "restoreAllHealth",
+          "line": 168
+        },
+        {
+          "name": "resolveActiveHealthView",
+          "line": 199
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/active-state/active-health-service.ts",
+      "gitBlob": "321a8fda4e514eb2b6bd38aefb3d32a6c0743db3",
+      "sha256": "b8d805f3ef65dac9b0286047d1a78c0f8c31cda446b13ded93094a8e559992cc",
+      "lines": 736,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/active-state/active-health-service.ts",
+      "imports": [
+        "@/features/forms/effective-form-service",
+        "@/features/tabletop-operations/combat-freeze-service",
+        "server-only",
+        "drizzle-orm",
+        "@/db",
+        "@/db/authorization-schema",
+        "@/db/race-schema",
+        "@/db/campaign-schema",
+        "@/db/realm-schema",
+        "@/lib/server-access",
+        "./anatomy",
+        "./authorization",
+        "@/features/characters/character-sheet-access",
+        "./health-rules",
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "ActiveHealthTransaction",
+          "line": 40
+        },
+        {
+          "name": "ActiveHealthTransactionContext",
+          "line": 42
+        },
+        {
+          "name": "ApplyLocalizedDamageCommand",
+          "line": 55
+        },
+        {
+          "name": "AddInjuryCommand",
+          "line": 64
+        },
+        {
+          "name": "lockActiveHealthInTransaction",
+          "line": 301
+        },
+        {
+          "name": "readActiveHealthInTransaction",
+          "line": 319
+        },
+        {
+          "name": "persistActiveHealthStateInTransaction",
+          "line": 340
+        },
+        {
+          "name": "getActiveHealth",
+          "line": 475
+        },
+        {
+          "name": "applyLocalizedDamageInTransaction",
+          "line": 480
+        },
+        {
+          "name": "healFullBodyInTransaction",
+          "line": 527
+        },
+        {
+          "name": "healAreaInTransaction",
+          "line": 548
+        },
+        {
+          "name": "damageFullBodyInTransaction",
+          "line": 571
+        },
+        {
+          "name": "damageAreaInTransaction",
+          "line": 588
+        },
+        {
+          "name": "addInjuryInTransaction",
+          "line": 606
+        },
+        {
+          "name": "resolveInjuryInTransaction",
+          "line": 634
+        },
+        {
+          "name": "applyLocalizedDamageToCharacter",
+          "line": 657
+        },
+        {
+          "name": "healCharacterFullBody",
+          "line": 667
+        },
+        {
+          "name": "healCharacterArea",
+          "line": 679
+        },
+        {
+          "name": "addCharacterInjury",
+          "line": 693
+        },
+        {
+          "name": "resolveCharacterInjury",
+          "line": 701
+        },
+        {
+          "name": "restoreCharacterHealth",
+          "line": 713
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/active-state/active-mana-service.ts",
+      "gitBlob": "2074fb86c399b9f5610a7170ed0423c2e0d1a69b",
+      "sha256": "83f51315ffb23be7cd142658bfc8e2f4a7ac073168ddbb6576844abeba282ab3",
+      "lines": 442,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/active-state/active-mana-service.ts",
+      "imports": [
+        "@/features/forms/effective-form-service",
+        "@/features/forms/effective-form-mechanics",
+        "@/features/tabletop-operations/combat-freeze-service",
+        "@/features/tabletop-operations/combat-resource-projection-service",
+        "server-only",
+        "@/features/characters/character-sheet-access",
+        "drizzle-orm",
+        "@/db",
+        "@/db/authorization-schema",
+        "@/db/campaign-schema",
+        "@/db/race-schema",
+        "@/db/realm-schema",
+        "@/db/skill-schema",
+        "@/features/characters/character-rules",
+        "@/features/characters/models",
+        "@/lib/server-access",
+        "./active-mana",
+        "./authorization",
+        "./active-health-service"
+      ],
+      "symbols": [
+        {
+          "name": "ActiveManaTransaction",
+          "line": 46
+        },
+        {
+          "name": "ActiveManaMutationCommand",
+          "line": 48
+        },
+        {
+          "name": "ActiveManaPoolCommand",
+          "line": 54
+        },
+        {
+          "name": "readActiveManaInTransaction",
+          "line": 186
+        },
+        {
+          "name": "spendActiveManaInTransaction",
+          "line": 252
+        },
+        {
+          "name": "restoreActiveManaInTransaction",
+          "line": 269
+        },
+        {
+          "name": "restoreActiveManaPoolInTransaction",
+          "line": 286
+        },
+        {
+          "name": "restoreAllActiveManaInTransaction",
+          "line": 303
+        },
+        {
+          "name": "getActiveMana",
+          "line": 405
+        },
+        {
+          "name": "spendCharacterMana",
+          "line": 410
+        },
+        {
+          "name": "restoreCharacterMana",
+          "line": 419
+        },
+        {
+          "name": "restoreCharacterManaPool",
+          "line": 428
+        },
+        {
+          "name": "restoreAllCharacterMana",
+          "line": 437
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/active-state/active-effects.ts",
+      "gitBlob": "b9df046ad283454ae3cd01cc515ed17b6b44552b",
+      "sha256": "fbc60d6d88fc671f5803165e84492b94cc5bef8f9965724b4225bd10b8eee3b3",
+      "lines": 131,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/active-state/active-effects.ts",
+      "imports": [
+        "@/features/mechanical-effects"
+      ],
+      "symbols": [
+        {
+          "name": "ActiveEffectDuration",
+          "line": 7
+        },
+        {
+          "name": "ActiveEffectSourceSnapshot",
+          "line": 13
+        },
+        {
+          "name": "ActiveCondition",
+          "line": 20
+        },
+        {
+          "name": "ActiveModifier",
+          "line": 32
+        },
+        {
+          "name": "ActiveEffectsView",
+          "line": 46
+        },
+        {
+          "name": "ActiveModifierTotal",
+          "line": 52
+        },
+        {
+          "name": "formatRuntimeDuration",
+          "line": 58
+        },
+        {
+          "name": "getActiveModifierTotal",
+          "line": 71
+        },
+        {
+          "name": "getActiveModifierTotals",
+          "line": 85
+        },
+        {
+          "name": "getActiveModifierTotalRows",
+          "line": 97
+        },
+        {
+          "name": "getRuntimeEffectiveValue",
+          "line": 114
+        },
+        {
+          "name": "validateMovementModifierTarget",
+          "line": 123
+        }
+      ],
+      "adjacentTests": [
+        "src/features/active-state/active-effects.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/mechanical-effects/planning.ts",
+      "gitBlob": "a17e70074be6df2cf3bf1da60cd61b725a724c4d",
+      "sha256": "b5027ea98c5dd816b2e17488a2debe433b421485f95bc03783f0b5b4cf256b44",
+      "lines": 191,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/mechanical-effects/planning.ts",
+      "imports": [
+        "./health-adapter",
+        "./models",
+        "./requirements",
+        "./summaries",
+        "./validation"
+      ],
+      "symbols": [
+        {
+          "name": "PlanMechanicalEffectInput",
+          "line": 17
+        },
+        {
+          "name": "planMechanicalEffect",
+          "line": 79
+        }
+      ],
+      "adjacentTests": [
+        "src/features/mechanical-effects/planning.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/tabletop-operations/periodic-health.ts",
+      "gitBlob": "0beee81967c36fea667eb21ef9dcc032fadf9480",
+      "sha256": "8a0ebd3075616a49d99c78a7e85ee2b416cca11473c5d5b18fb700c83429f27b",
+      "lines": 41,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/periodic-health.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "PeriodicHealthApplication",
+          "line": 1
+        },
+        {
+          "name": "PeriodicHealthFrequency",
+          "line": 2
+        },
+        {
+          "name": "requirePeriodicHealthApplication",
+          "line": 4
+        },
+        {
+          "name": "getPeriodicDueCount",
+          "line": 17
+        },
+        {
+          "name": "consumePeriodicApplications",
+          "line": 32
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/mechanical-effects/effect-definitions.ts",
+      "gitBlob": "7d7f9d885f0d675cd26197cb85fd0d8f4c6a6ef0",
+      "sha256": "d9c5e757ff23237cfc58777c7df8a307d77c5075d477b5c3d20339aa518e874d",
+      "lines": 39,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/mechanical-effects/effect-definitions.ts",
+      "imports": [
+        "@/features/mechanical-effects"
+      ],
+      "symbols": [
+        {
+          "name": "EffectDefinition",
+          "line": 3
+        },
+        {
+          "name": "normalizeEffectDefinitions",
+          "line": 19
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/mechanical-effects/validation.ts",
+      "gitBlob": "b3796a1b0be552a519d861e8f3673a370531f00c",
+      "sha256": "740e09f4dfd5476434a4a0ce352049d8afcf83f0fd2dfca525cd7a4d5b955d2c",
+      "lines": 214,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/mechanical-effects/validation.ts",
+      "imports": [
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "normalizeRuntimeDuration",
+          "line": 37
+        },
+        {
+          "name": "validateMechanicalEffect",
+          "line": 73
+        }
+      ],
+      "adjacentTests": [
+        "src/features/mechanical-effects/validation.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "health-healing-effects",
+      "path": "src/features/incoming-effects/runtime-plan-service.ts",
+      "gitBlob": "ec2db8d0be9d0f4ff0cb6cdf26c203a298555f0d",
+      "sha256": "ca554e19b4d1a0fb3252fc840b25da463513b0fc9a3efc169ab7d69d1cc25564",
+      "lines": 54,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/incoming-effects/runtime-plan-service.ts",
+      "imports": [
+        "server-only",
+        "@/db",
+        "@/features/mechanical-effects",
+        "@/features/tabletop-operations/action-effect-bridge",
+        "./effect-proposal",
+        "./incoming-effect-target-service",
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "resolveRuntimeMechanicalPlansInTransaction",
+          "line": 12
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "magic",
+      "path": "src/features/spell-construction/engine/calculateSpell.ts",
+      "gitBlob": "c7a15548dacc278395cbed507ded08df4a7dc9ba",
+      "sha256": "8fe1821af4befae35484e92a18321c741e47cebe6e8845cb679876d93373622b",
+      "lines": 278,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/spell-construction/engine/calculateSpell.ts",
+      "imports": [
+        "../data/spellRules",
+        "../models/rules",
+        "../models/spell",
+        "./mastery"
+      ],
+      "symbols": [
+        {
+          "name": "BreakdownCategory",
+          "line": 6
+        },
+        {
+          "name": "CostBreakdownLine",
+          "line": 8
+        },
+        {
+          "name": "SpellCalculation",
+          "line": 20
+        },
+        {
+          "name": "calculateRuleCost",
+          "line": 41
+        },
+        {
+          "name": "calculateModifierCost",
+          "line": 53
+        },
+        {
+          "name": "calculateSpell",
+          "line": 217
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "magic",
+      "path": "src/features/spell-construction/engine/validateSpell.ts",
+      "gitBlob": "0fcad789db395aa9cf3e3913e22118ca8ce439d8",
+      "sha256": "efc629f0c707e7f1628de237a6d2699fec62cee31a93084a76fc9aa29f851c05",
+      "lines": 554,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/spell-construction/engine/validateSpell.ts",
+      "imports": [
+        "./calculateSpell",
+        "../data/spellIdentity",
+        "../data/spellRules",
+        "../models/rules",
+        "../models/spell",
+        "../runtime-application"
+      ],
+      "symbols": [
+        {
+          "name": "ValidationSeverity",
+          "line": 16
+        },
+        {
+          "name": "ValidationIssue",
+          "line": 18
+        },
+        {
+          "name": "ValidationResult",
+          "line": 27
+        },
+        {
+          "name": "validateSpell",
+          "line": 492
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "magic",
+      "path": "src/features/spell-construction/data/spellRules.ts",
+      "gitBlob": "8bee8d9decdf30de1c88e23c6389ac4ab6d8c7ad",
+      "sha256": "f0cc1208937d301a16220364e7f3cb914ee5949115c009c399061d13126abc33",
+      "lines": 342,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/spell-construction/data/spellRules.ts",
+      "imports": [
+        "../models/rules"
+      ],
+      "symbols": [
+        {
+          "name": "serrianTideRules",
+          "line": 185
+        },
+        {
+          "name": "rulesById",
+          "line": 334
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "magic",
+      "path": "src/features/characters/character-spell-runtime.ts",
+      "gitBlob": "1fab792bd71b015facd0f6bf7f7d79117bd1ba03",
+      "sha256": "dba9d7926e5d84372c28c3635e32530a56ab1fbafc3e70c466fcbd8ffeba0878",
+      "lines": 609,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/character-spell-runtime.ts",
+      "imports": [
+        "@/features/active-state/active-mana",
+        "@/features/active-state/health-rules",
+        "@/features/active-state/models",
+        "@/features/mechanical-effects",
+        "@/features/spell-construction/data/rawCastingRules",
+        "@/features/spell-construction/engine/calculateCastingCircumstance",
+        "@/features/spell-construction/engine/calculatePractitioner",
+        "@/features/spell-construction/engine/calculateSpell",
+        "@/features/spell-construction/engine/progressiveSpell",
+        "@/features/spell-construction/engine/validateSpell",
+        "@/features/spell-construction/mechanical-effects-adapter",
+        "@/features/spell-construction/spell-target-groups",
+        "@/features/spell-construction/models/rules",
+        "@/features/spell-construction/models/spell"
+      ],
+      "symbols": [
+        {
+          "name": "SpellCastSourceRequest",
+          "line": 33
+        },
+        {
+          "name": "LoadedSpellCastSource",
+          "line": 47
+        },
+        {
+          "name": "SpellCastRuntimeSelections",
+          "line": 55
+        },
+        {
+          "name": "SpellCastRequest",
+          "line": 64
+        },
+        {
+          "name": "SpellCastTargetContext",
+          "line": 70
+        },
+        {
+          "name": "SpellCasterContext",
+          "line": 80
+        },
+        {
+          "name": "SpellCastPlanStatus",
+          "line": 89
+        },
+        {
+          "name": "SpellCastTargetGroup",
+          "line": 95
+        },
+        {
+          "name": "analyzeAuthoredSpellTargetGroups",
+          "line": 110
+        },
+        {
+          "name": "PlannedSpellCastApplication",
+          "line": 125
+        },
+        {
+          "name": "PlannedSpellAutomaticEffect",
+          "line": 136
+        },
+        {
+          "name": "PlannedSpellManualEffect",
+          "line": 143
+        },
+        {
+          "name": "SpellCastTargetResult",
+          "line": 150
+        },
+        {
+          "name": "SpellCastPlan",
+          "line": 158
+        },
+        {
+          "name": "SpellCastAccessSubject",
+          "line": 181
+        },
+        {
+          "name": "SpellCastAccessEntity",
+          "line": 186
+        },
+        {
+          "name": "canInitiateSpellCast",
+          "line": 196
+        },
+        {
+          "name": "canTargetSpellCast",
+          "line": 214
+        },
+        {
+          "name": "getSpellCastApplicationKey",
+          "line": 236
+        },
+        {
+          "name": "resolveSpellCastTargetSelection",
+          "line": 243
+        },
+        {
+          "name": "planSpellCast",
+          "line": 310
+        },
+        {
+          "name": "SpellCastExecutionResult",
+          "line": 529
+        },
+        {
+          "name": "SpellCastExecutionOperations",
+          "line": 548
+        },
+        {
+          "name": "SpellCastTransactionRunner",
+          "line": 556
+        },
+        {
+          "name": "executeSpellCastInTransaction",
+          "line": 562
+        }
+      ],
+      "adjacentTests": [
+        "src/features/characters/character-spell-runtime.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "magic",
+      "path": "src/features/characters/character-spell-runtime-service.ts",
+      "gitBlob": "a90e9e0065c1d5ffa1a0c19e62fcce853123067d",
+      "sha256": "276f49a395fce81c99fa2a6f6ac5dbbbd51a1c295f8c9d10a5a555fc20bbe1c8",
+      "lines": 674,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/character-spell-runtime-service.ts",
+      "imports": [
+        "server-only",
+        "@/features/incoming-effects/runtime-plan-service",
+        "@/features/active-state/health-rules",
+        "drizzle-orm",
+        "@/db",
+        "@/db/authorization-schema",
+        "@/db/campaign-schema",
+        "@/db/realm-schema",
+        "@/db/skill-schema",
+        "@/features/active-state/active-health-service",
+        "@/features/active-state/mechanical-effect-service",
+        "@/features/active-state/active-mana-service",
+        "@/features/active-state/active-mana",
+        "@/features/spell-construction/data/rawCastingRules",
+        "@/features/spell-construction/spellDocumentCodec",
+        "@/features/spell-construction/models/spell",
+        "@/lib/server-access",
+        "./character-spell-casting",
+        "./character-spell-runtime",
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "SpellCastTargetOption",
+          "line": 59
+        },
+        {
+          "name": "SpellCastPreparation",
+          "line": 66
+        },
+        {
+          "name": "prepareCharacterSpellCast",
+          "line": 579
+        },
+        {
+          "name": "prepareCharacterSpellCastInTransaction",
+          "line": 593
+        },
+        {
+          "name": "executeCharacterSpellCastInCallerTransaction",
+          "line": 616
+        },
+        {
+          "name": "executeCharacterSpellCast",
+          "line": 659
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "magic",
+      "path": "src/features/characters/character-spell-casting.ts",
+      "gitBlob": "66889fc6c6a869b2ca72723719e7ed7dfb5cfb87",
+      "sha256": "33da94fa1f964b018d27e093b5dc0122eaea90261b934dd7014273c9dac518bb",
+      "lines": 101,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/character-spell-casting.ts",
+      "imports": [
+        "@/features/spell-construction/models/spell",
+        "./character-rules",
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "CharacterSpellCastingContext",
+          "line": 16
+        },
+        {
+          "name": "getCastingSystemForAllocation",
+          "line": 45
+        },
+        {
+          "name": "getAvailableSpellCastingContexts",
+          "line": 53
+        },
+        {
+          "name": "resolveCharacterSpellCastingContext",
+          "line": 74
+        }
+      ],
+      "adjacentTests": [
+        "src/features/characters/character-spell-casting.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "advancement",
+      "path": "src/features/characters/character-advancement-rules.ts",
+      "gitBlob": "da7d66ec5f5ec41658ae3eef65b0dac8ef9b0689",
+      "sha256": "6a4abcd21a26e4b17f117cc80a837a4e765c0701350ccd360d02b3deac10b86d",
+      "lines": 506,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/character-advancement-rules.ts",
+      "imports": [
+        "./character-campaign-skill-access",
+        "@/features/special-abilities/score",
+        "./character-rules",
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "CharacterSkillAdvancementRequest",
+          "line": 33
+        },
+        {
+          "name": "CharacterAdvancementTreeEntry",
+          "line": 41
+        },
+        {
+          "name": "CharacterAdvancementPlanEntry",
+          "line": 64
+        },
+        {
+          "name": "CharacterAdvancementPlan",
+          "line": 74
+        },
+        {
+          "name": "getExperienceSpendingLedger",
+          "line": 81
+        },
+        {
+          "name": "getSkillAdvancementCost",
+          "line": 95
+        },
+        {
+          "name": "getMaximumAffordableSkillPoints",
+          "line": 112
+        },
+        {
+          "name": "canPlayerAdvanceSkillWithExperience",
+          "line": 132
+        },
+        {
+          "name": "getInitialAdvancementAllocations",
+          "line": 164
+        },
+        {
+          "name": "buildCharacterAdvancementTree",
+          "line": 170
+        },
+        {
+          "name": "pruneUnavailableProjectedAllocations",
+          "line": 379
+        },
+        {
+          "name": "setProjectedSkillNumber",
+          "line": 403
+        },
+        {
+          "name": "buildCharacterAdvancementPlan",
+          "line": 464
+        }
+      ],
+      "adjacentTests": [
+        "src/features/characters/character-advancement-rules.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "advancement",
+      "path": "src/features/characters/quintessence-rules.ts",
+      "gitBlob": "315f85608e8e78f13bacfaec9c1ebd31cff78a12",
+      "sha256": "b01146d5079e63da518bd68b525f6c66c10dad7a3f784de6c4384d02d6e480af",
+      "lines": 166,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/quintessence-rules.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "ATTRIBUTE_QUINTESSENCE_COST",
+          "line": 1
+        },
+        {
+          "name": "FATE_POINT_QUINTESSENCE_COST",
+          "line": 2
+        },
+        {
+          "name": "EXPERIENCE_PER_QUINTESSENCE",
+          "line": 3
+        },
+        {
+          "name": "HP_MULTIPLIER_QUINTESSENCE_COST",
+          "line": 4
+        },
+        {
+          "name": "HP_MULTIPLIER_STEP",
+          "line": 5
+        },
+        {
+          "name": "BASE_MOVEMENT_QUINTESSENCE_COST",
+          "line": 6
+        },
+        {
+          "name": "BASE_MOVEMENT_STEP",
+          "line": 7
+        },
+        {
+          "name": "BASE_MAGIC_QUINTESSENCE_COST",
+          "line": 8
+        },
+        {
+          "name": "BASE_MAGIC_STEP",
+          "line": 9
+        },
+        {
+          "name": "CharacterQuintessencePurchaseType",
+          "line": 11
+        },
+        {
+          "name": "CharacterQuintessenceLedger",
+          "line": 19
+        },
+        {
+          "name": "getQuintessenceCost",
+          "line": 26
+        },
+        {
+          "name": "getHpMultiplierStepsAfterPurchase",
+          "line": 57
+        },
+        {
+          "name": "getBaseMovementStepsAfterPurchase",
+          "line": 85
+        },
+        {
+          "name": "getBaseMagicStepsAfterPurchase",
+          "line": 92
+        },
+        {
+          "name": "getExperienceFromQuintessence",
+          "line": 99
+        },
+        {
+          "name": "getMaximumQuintessenceAttributeIncrease",
+          "line": 105
+        },
+        {
+          "name": "validateQuintessenceAttributeIncrease",
+          "line": 122
+        },
+        {
+          "name": "getQuintessenceSpendingLedger",
+          "line": 142
+        }
+      ],
+      "adjacentTests": [
+        "src/features/characters/quintessence-rules.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "advancement",
+      "path": "src/features/tabletop-operations/combat-xp.ts",
+      "gitBlob": "2018bc00a8afe854d6454e6d55d1fa0254b8e8fd",
+      "sha256": "ddcd66990e9d4566fe46f87b4804e18bb976522c4f291f4caa5f2e276b0a3403",
+      "lines": 79,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/combat-xp.ts",
+      "imports": [
+        "./encounter-closeout",
+        "./combat-condition-state"
+      ],
+      "symbols": [
+        {
+          "name": "creatureExperienceEvidence",
+          "line": 6
+        },
+        {
+          "name": "creatureDefeatFameEvidence",
+          "line": 16
+        },
+        {
+          "name": "CreatureExperienceMode",
+          "line": 27
+        },
+        {
+          "name": "wholeExperience",
+          "line": 29
+        },
+        {
+          "name": "experienceRecipients",
+          "line": 34
+        },
+        {
+          "name": "allocateCreatureExperience",
+          "line": 41
+        },
+        {
+          "name": "allocateEncounterExperience",
+          "line": 61
+        },
+        {
+          "name": "positiveExperienceAwards",
+          "line": 66
+        },
+        {
+          "name": "npcRewardEvidence",
+          "line": 72
+        }
+      ],
+      "adjacentTests": [
+        "src/features/tabletop-operations/combat-xp.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "advancement",
+      "path": "src/features/tabletop-operations/closeout-awards.ts",
+      "gitBlob": "5708d2abffc39495f02b9ea8dfef2d1320714dd2",
+      "sha256": "d2c9ee08971d955ce5aed21f332822b15a19206ccf4a074f2058e9e02af6d7ec",
+      "lines": 38,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/closeout-awards.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "CloseoutAwardTarget",
+          "line": 1
+        },
+        {
+          "name": "CloseoutAward",
+          "line": 2
+        },
+        {
+          "name": "CloseoutAwardInput",
+          "line": 3
+        },
+        {
+          "name": "CloseoutAwardView",
+          "line": 4
+        },
+        {
+          "name": "PlayerCloseoutAward",
+          "line": 14
+        },
+        {
+          "name": "normalizeCloseoutAwards",
+          "line": 18
+        },
+        {
+          "name": "closeoutAwardTotalIsSafe",
+          "line": 34
+        }
+      ],
+      "adjacentTests": [
+        "src/features/tabletop-operations/closeout-awards.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "creatures-npcs",
+      "path": "src/features/creatures/creature-size-rules.ts",
+      "gitBlob": "d18c86d0bd2153fe0b9a4765ed8755e319448323",
+      "sha256": "84dd17f2b4dffdc9f1af8e0d580fe99ba1e369f5dec2da4671f6bad187c5053e",
+      "lines": 236,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/creatures/creature-size-rules.ts",
+      "imports": [
+        "@/db/creature-schema",
+        "@/features/characters/character-rules"
+      ],
+      "symbols": [
+        {
+          "name": "CREATURE_SIZE_ATTRIBUTE_MULTIPLIERS",
+          "line": 10
+        },
+        {
+          "name": "CREATURE_ATTRIBUTE_NAMES",
+          "line": 21
+        },
+        {
+          "name": "CreatureAttributeName",
+          "line": 30
+        },
+        {
+          "name": "CreatureStatisticsSource",
+          "line": 32
+        },
+        {
+          "name": "CreatureHpPoolSource",
+          "line": 49
+        },
+        {
+          "name": "CreatureHpModel",
+          "line": 54
+        },
+        {
+          "name": "EffectiveCreatureStatistics",
+          "line": 61
+        },
+        {
+          "name": "getCreatureSizeAttributeMultiplier",
+          "line": 85
+        },
+        {
+          "name": "resolveEffectiveCreatureStatistics",
+          "line": 92
+        },
+        {
+          "name": "resolveCreatureTotalMaximumHp",
+          "line": 148
+        },
+        {
+          "name": "resolveCreatureHpPoolMaximum",
+          "line": 159
+        },
+        {
+          "name": "resolveCreatureHpModel",
+          "line": 170
+        },
+        {
+          "name": "normalizeCreatureHpSnapshot",
+          "line": 189
+        },
+        {
+          "name": "getCreatureHpPercentageStatus",
+          "line": 213
+        },
+        {
+          "name": "resolveCreatureHitLocationMaximumHp",
+          "line": 228
+        }
+      ],
+      "adjacentTests": [
+        "src/features/creatures/creature-size-rules.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "creatures-npcs",
+      "path": "src/features/creatures/creature-ability.ts",
+      "gitBlob": "591810cc06f4679e894f13b6d04df9e86e8ea124",
+      "sha256": "c3bf9b15e130f09ae7c27f5f611e4e890b52b5c1022df0f9b4c4d200c34e0ca6",
+      "lines": 229,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/creatures/creature-ability.ts",
+      "imports": [
+        "./creature-effects",
+        "./creature-authoring",
+        "@/features/tabletop-operations/attached-magic-effects",
+        "@/features/tabletop-operations/action-effect-bridge",
+        "@/features/mechanical-effects"
+      ],
+      "symbols": [
+        {
+          "name": "CreatureAbilityDefinition",
+          "line": 16
+        },
+        {
+          "name": "AdaptedCreatureAbilityEffect",
+          "line": 32
+        },
+        {
+          "name": "CreatureAbilityAdapterResult",
+          "line": 42
+        },
+        {
+          "name": "normalizeCreatureAbilityDefinition",
+          "line": 69
+        },
+        {
+          "name": "normalizeCreatureSnapshotAbilities",
+          "line": 88
+        },
+        {
+          "name": "copyCreatureAbility",
+          "line": 100
+        },
+        {
+          "name": "createCreatureAbilityEffectKey",
+          "line": 111
+        },
+        {
+          "name": "createCreatureAbilityEffect",
+          "line": 122
+        },
+        {
+          "name": "reorderCreatureAbilityEffects",
+          "line": 136
+        },
+        {
+          "name": "adaptCreatureAbilityToMechanicalEffects",
+          "line": 151
+        }
+      ],
+      "adjacentTests": [
+        "src/features/creatures/creature-ability.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "creatures-npcs",
+      "path": "src/features/npcs/npc-workflow.ts",
+      "gitBlob": "8329aa0c4e2853d58c9340a712a18d65ac8e231a",
+      "sha256": "e36ddcd82273fe2d1c039ec4452a1e38a9195a5c0f92d4a202b0dfe400251f0e",
+      "lines": 178,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/npcs/npc-workflow.ts",
+      "imports": [
+        "@/features/lifecycle/policy"
+      ],
+      "symbols": [
+        {
+          "name": "NPC_ORIGINS",
+          "line": 6
+        },
+        {
+          "name": "NPC_BUILD_MODES",
+          "line": 7
+        },
+        {
+          "name": "NPC_ARCHIVE_STATUSES",
+          "line": 8
+        },
+        {
+          "name": "NpcOrigin",
+          "line": 10
+        },
+        {
+          "name": "NpcBuildMode",
+          "line": 11
+        },
+        {
+          "name": "NpcArchiveStatus",
+          "line": 12
+        },
+        {
+          "name": "NpcManagerRole",
+          "line": 13
+        },
+        {
+          "name": "CreateNpcValues",
+          "line": 15
+        },
+        {
+          "name": "NormalizedCreateNpcValues",
+          "line": 27
+        },
+        {
+          "name": "NpcSearchRecord",
+          "line": 37
+        },
+        {
+          "name": "normalizeCreateNpcValues",
+          "line": 56
+        },
+        {
+          "name": "normalizeSimpleNpcValues",
+          "line": 83
+        },
+        {
+          "name": "canManageNpc",
+          "line": 105
+        },
+        {
+          "name": "assertCanManageNpc",
+          "line": 116
+        },
+        {
+          "name": "matchesNpcSearch",
+          "line": 128
+        },
+        {
+          "name": "getDetailedNpcHref",
+          "line": 139
+        },
+        {
+          "name": "getSimpleNpcHref",
+          "line": 151
+        },
+        {
+          "name": "assertNpcCanBeChanged",
+          "line": 164
+        },
+        {
+          "name": "needsNpcUpgrade",
+          "line": 175
+        }
+      ],
+      "adjacentTests": [
+        "src/features/npcs/npc-workflow.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "creatures-npcs",
+      "path": "src/features/forms/effective-form-mechanics.ts",
+      "gitBlob": "85f430dff8fda907c2cb056033723ef6284babbc",
+      "sha256": "2da8ec70e3cda67423674b6bcd0a592c77a66528d318122e7cbf27678475d693",
+      "lines": 50,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/forms/effective-form-mechanics.ts",
+      "imports": [
+        "@/features/characters/models",
+        "@/features/races/race-form-mechanics",
+        "@/features/interaction-rules/interaction-rules"
+      ],
+      "symbols": [
+        {
+          "name": "resolveFormInteractionRules",
+          "line": 7
+        },
+        {
+          "name": "resolveRaceFormAttribute",
+          "line": 17
+        },
+        {
+          "name": "resolveRaceFormMechanics",
+          "line": 23
+        },
+        {
+          "name": "resolveFormSkillInputs",
+          "line": 40
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "creatures-npcs",
+      "path": "src/db/creature-schema.ts",
+      "gitBlob": "a6dcde566a75f502c8c968015a0139b406006e0e",
+      "sha256": "ae61aafb603e28a0f66db49ddf002db22995821be916a54eecaf786714bc010d",
+      "lines": 558,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/creature-schema.ts",
+      "imports": [
+        "@/features/forms/form-access",
+        "@/features/creatures/evolution-requirements",
+        "@/features/creatures/creature-authoring",
+        "@/features/creatures/creature-forms",
+        "@/features/forms/form-transformation",
+        "@/features/interaction-rules/interaction-rules",
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./auth-schema",
+        "./system-canon-columns",
+        "./skill-schema"
+      ],
+      "symbols": [
+        {
+          "name": "creatureEvolutionPath",
+          "line": 30
+        },
+        {
+          "name": "creatureForm",
+          "line": 53
+        },
+        {
+          "name": "creatureFormSkillLink",
+          "line": 74
+        },
+        {
+          "name": "CREATURE_SIZE_OPTIONS",
+          "line": 83
+        },
+        {
+          "name": "CREATURE_CR_IMPACTS",
+          "line": 94
+        },
+        {
+          "name": "CreatureSize",
+          "line": 102
+        },
+        {
+          "name": "CreatureCrImpact",
+          "line": 103
+        },
+        {
+          "name": "challengeRatingReference",
+          "line": 105
+        },
+        {
+          "name": "creature",
+          "line": 126
+        },
+        {
+          "name": "creatureVariant",
+          "line": 205
+        },
+        {
+          "name": "creatureAttribute",
+          "line": 240
+        },
+        {
+          "name": "creatureMovement",
+          "line": 270
+        },
+        {
+          "name": "creatureHpPool",
+          "line": 302
+        },
+        {
+          "name": "creatureHitLocation",
+          "line": 334
+        },
+        {
+          "name": "creatureAttack",
+          "line": 379
+        },
+        {
+          "name": "creatureSkillLink",
+          "line": 416
+        },
+        {
+          "name": "creatureAbility",
+          "line": 446
+        },
+        {
+          "name": "creatureAbilityEffect",
+          "line": 483
+        },
+        {
+          "name": "creatureDefense",
+          "line": 505
+        },
+        {
+          "name": "creatureUse",
+          "line": 534
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "economy",
+      "path": "src/features/characters/currency-rules.ts",
+      "gitBlob": "226078d0923d8ab26a3fe6140bf8060f496dac81",
+      "sha256": "a8d50c2ed2cd710e2b4a46fa34a08b481f996628909337555738fbcb6440fac5",
+      "lines": 220,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/characters/currency-rules.ts",
+      "imports": [
+        "./models"
+      ],
+      "symbols": [
+        {
+          "name": "CampaignMoneyFormatCurrency",
+          "line": 5
+        },
+        {
+          "name": "CampaignMoneyEntry",
+          "line": 10
+        },
+        {
+          "name": "CampaignMoneyBreakdown",
+          "line": 14
+        },
+        {
+          "name": "CampaignCurrencyHolding",
+          "line": 20
+        },
+        {
+          "name": "convertCreditsToDerivedUnits",
+          "line": 55
+        },
+        {
+          "name": "getCampaignMoneyBreakdown",
+          "line": 64
+        },
+        {
+          "name": "getCanonicalCreditsFromHoldings",
+          "line": 128
+        },
+        {
+          "name": "getStoredCampaignMoneyBreakdown",
+          "line": 144
+        },
+        {
+          "name": "formatCampaignMoney",
+          "line": 205
+        }
+      ],
+      "adjacentTests": [
+        "src/features/characters/currency-rules.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "economy",
+      "path": "src/features/tabletop-operations/shop-commerce-service.ts",
+      "gitBlob": "e79b1616d3e6fc8227380f51225910364c316aaf",
+      "sha256": "33f4426c448c5585db9aad4cd707b15f30c236d99c486b4f2f4b65d3d521f863",
+      "lines": 2630,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/shop-commerce-service.ts",
+      "imports": [
+        "@/features/creatures/creature-vessel-guards",
+        "@/features/items/inventory-access-service",
+        "server-only",
+        "node:crypto",
+        "drizzle-orm",
+        "@/db",
+        "@/db/auth-schema",
+        "@/db/campaign-schema",
+        "@/db/item-schema",
+        "@/db/realm-schema",
+        "@/db/shop-schema",
+        "@/db/tabletop-location-schema",
+        "@/db/tabletop-shop-visit-schema",
+        "@/db/tabletop-operations-schema",
+        "@/db/authorization-schema",
+        "@/features/characters/currency-rules",
+        "@/features/items/item-ownership",
+        "@/features/items/equipment-state-service",
+        "@/features/creatures/creature-commerce-service",
+        " : "
+      ],
+      "symbols": [
+        {
+          "name": "ShopCommerceTransaction",
+          "line": 71
+        },
+        {
+          "name": "ShopCommerceActor",
+          "line": 72
+        },
+        {
+          "name": "ShopCommerceRequestStatus",
+          "line": 73
+        },
+        {
+          "name": "PurchaseLineInput",
+          "line": 75
+        },
+        {
+          "name": "SaleLineInput",
+          "line": 84
+        },
+        {
+          "name": "RevisedRequestLineInput",
+          "line": 90
+        },
+        {
+          "name": "ShopCommerceLineView",
+          "line": 96
+        },
+        {
+          "name": "ShopCommerceRequestView",
+          "line": 112
+        },
+        {
+          "name": "ShopCommerceHistoryView",
+          "line": 130
+        },
+        {
+          "name": "ShopCommerceView",
+          "line": 156
+        },
+        {
+          "name": "submitPlayerPurchaseInTransaction",
+          "line": 1633
+        },
+        {
+          "name": "completeGodOverridePurchaseInTransaction",
+          "line": 1700
+        },
+        {
+          "name": "submitPlayerSaleInTransaction",
+          "line": 1873
+        },
+        {
+          "name": "reviewShopRequestInTransaction",
+          "line": 1957
+        },
+        {
+          "name": "acceptShopRequestTermsInTransaction",
+          "line": 2100
+        },
+        {
+          "name": "cancelShopRequestInTransaction",
+          "line": 2166
+        },
+        {
+          "name": "cancelOpenShopRequestsForMembershipsInTransaction",
+          "line": 2197
+        },
+        {
+          "name": "giveCharacterMoneyInTransaction",
+          "line": 2253
+        },
+        {
+          "name": "correctCharacterBalanceInTransaction",
+          "line": 2288
+        },
+        {
+          "name": "correctShopBalanceInTransaction",
+          "line": 2329
+        },
+        {
+          "name": "readShopCommerceInTransaction",
+          "line": 2377
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "economy",
+      "path": "src/db/shop-schema.ts",
+      "gitBlob": "34535854ccaade2e57e9b66243ccedc56cd99d22",
+      "sha256": "7735744128e4196a603c12ebcd81d21a4a3f45471d5fc247160d252ffddbe866",
+      "lines": 191,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/shop-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./auth-schema",
+        "./campaign-schema",
+        "./item-schema",
+        "./realm-schema"
+      ],
+      "symbols": [
+        {
+          "name": "shop",
+          "line": 22
+        },
+        {
+          "name": "shopStaffAssignment",
+          "line": 94
+        },
+        {
+          "name": "shopOffering",
+          "line": 132
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "god-permissions",
+      "path": "src/lib/server-access.ts",
+      "gitBlob": "8672f60ad25c5847ea68c839988bbe78055bd7b2",
+      "sha256": "42627ec02120c085df34ec28f6e885968c60014e8c81d90cca4e878298d7974c",
+      "lines": 134,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/lib/server-access.ts",
+      "imports": [
+        "drizzle-orm",
+        "next/headers",
+        "@/db",
+        "@/db/authorization-schema",
+        "@/db/campaign-schema",
+        "@/lib/auth"
+      ],
+      "symbols": [
+        {
+          "name": "requireSession",
+          "line": 9
+        },
+        {
+          "name": "requireRole",
+          "line": 21
+        },
+        {
+          "name": "requireAccessContext",
+          "line": 40
+        },
+        {
+          "name": "requireGodOrAdminAccessContext",
+          "line": 52
+        },
+        {
+          "name": "requireWorldsAccessContext",
+          "line": 64
+        },
+        {
+          "name": "requireAdmin",
+          "line": 71
+        },
+        {
+          "name": "requireGod",
+          "line": 75
+        },
+        {
+          "name": "requirePlayer",
+          "line": 79
+        },
+        {
+          "name": "requireCampaignOwner",
+          "line": 83
+        },
+        {
+          "name": "requireCampaignAccess",
+          "line": 104
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "god-permissions",
+      "path": "src/features/lifecycle/policy.ts",
+      "gitBlob": "5e77ab514a2a99ca085bbe827fc807d20bc85155",
+      "sha256": "d95566fe010072a41c64332a714857778cff1410a84cfef59b7597a5f76d54e9",
+      "lines": 126,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/lifecycle/policy.ts",
+      "imports": [
+        "./types"
+      ],
+      "symbols": [
+        {
+          "name": "PERMANENT_DELETION_ENVIRONMENT_VARIABLE",
+          "line": 8
+        },
+        {
+          "name": "PermanentDeletionEnvironment",
+          "line": 11
+        },
+        {
+          "name": "isPermanentDeletionEnabled",
+          "line": 16
+        },
+        {
+          "name": "assertPermanentDeletionEnabled",
+          "line": 23
+        },
+        {
+          "name": "isLifecycleEntityKind",
+          "line": 33
+        },
+        {
+          "name": "parseLifecycleTarget",
+          "line": 38
+        },
+        {
+          "name": "normalizeLifecycleReason",
+          "line": 48
+        },
+        {
+          "name": "isLifecycleActor",
+          "line": 56
+        },
+        {
+          "name": "isAdministrator",
+          "line": 60
+        },
+        {
+          "name": "canManageOwnedRoot",
+          "line": 64
+        },
+        {
+          "name": "isProtectedSharedRoot",
+          "line": 72
+        },
+        {
+          "name": "canManageSharedRoot",
+          "line": 79
+        },
+        {
+          "name": "assertOwnedRootManager",
+          "line": 87
+        },
+        {
+          "name": "assertSharedRootManager",
+          "line": 100
+        },
+        {
+          "name": "assertExactConfirmation",
+          "line": 118
+        }
+      ],
+      "adjacentTests": [
+        "src/features/lifecycle/policy.test.ts"
+      ],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "god-permissions",
+      "path": "src/features/tabletop-operations/player-encounter-policy.ts",
+      "gitBlob": "b66c7d8df248c348392a6cf1bf58bf3417824575",
+      "sha256": "dd9ea54cec053d67cc1db8009e3d396b95c5aa144fd31dd881961585a2520f3e",
+      "lines": 111,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/player-encounter-policy.ts",
+      "imports": [],
+      "symbols": [
+        {
+          "name": "PlayerPendingActionSummary",
+          "line": 1
+        },
+        {
+          "name": "PLAYER_ENCOUNTER_CAPABILITIES",
+          "line": 9
+        },
+        {
+          "name": "PlayerEncounterCapability",
+          "line": 18
+        },
+        {
+          "name": "AuthorizedEncounterActor",
+          "line": 20
+        },
+        {
+          "name": "authorizePlayerEncounterActor",
+          "line": 34
+        },
+        {
+          "name": "assertPlayerEncounterCapability",
+          "line": 53
+        },
+        {
+          "name": "PlayerParticipantProjectionInput",
+          "line": 62
+        },
+        {
+          "name": "PlayerParticipantProjection",
+          "line": 74
+        },
+        {
+          "name": "projectPlayerParticipantSummaries",
+          "line": 83
+        },
+        {
+          "name": "assertPlayerRollVisibility",
+          "line": 100
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "domain-or-presentation-review-required"
+    },
+    {
+      "area": "god-permissions",
+      "path": "src/features/tabletop-operations/player-combat-ruling-service.ts",
+      "gitBlob": "8c57e938dfd742a7dd560a01bdbd01e1cb3921ba",
+      "sha256": "89df43d2de5de5717a5c341c1e9f746d24585577a54833201ede677ae9b80ef6",
+      "lines": 815,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/features/tabletop-operations/player-combat-ruling-service.ts",
+      "imports": [
+        "@/features/forms/effective-form-service",
+        "server-only",
+        "node:util",
+        "./race-natural-attack-service",
+        "drizzle-orm",
+        "@/db",
+        "@/db/campaign-schema",
+        "@/db/item-schema",
+        "@/db/realm-schema",
+        "@/features/derived-abilities/character-derived-ability-service",
+        "@/db/tabletop-operations-schema",
+        "./runtime-integration-service",
+        "@/features/items/weapon-range"
+      ],
+      "symbols": [
+        {
+          "name": "PlayerCombatRulingTransaction",
+          "line": 36
+        },
+        {
+          "name": "PlayerCombatRulingRequestView",
+          "line": 38
+        },
+        {
+          "name": "CreatePlayerCombatRulingRequest",
+          "line": 72
+        },
+        {
+          "name": "WeaponDistanceRequestIdentity",
+          "line": 85
+        },
+        {
+          "name": "lockPlayerCombatContextInTransaction",
+          "line": 276
+        },
+        {
+          "name": "createPlayerCombatRulingRequestInTransaction",
+          "line": 472
+        },
+        {
+          "name": "addPlayerCombatClarificationInTransaction",
+          "line": 560
+        },
+        {
+          "name": "cancelPlayerCombatRulingRequestInTransaction",
+          "line": 578
+        },
+        {
+          "name": "ruleOnPlayerCombatRequestInTransaction",
+          "line": 596
+        },
+        {
+          "name": "linkPlayerCombatRulingOutcomeInTransaction",
+          "line": 630
+        },
+        {
+          "name": "assertApprovedNaturalAttackDistanceInTransaction",
+          "line": 662
+        },
+        {
+          "name": "assertApprovedWeaponDistanceRequestInTransaction",
+          "line": 676
+        },
+        {
+          "name": "readPlayerCombatRulingRequestsInTransaction",
+          "line": 786
+        },
+        {
+          "name": "readGodCombatRulingRequestsInTransaction",
+          "line": 800
+        },
+        {
+          "name": "assertRulingFormBoundary",
+          "line": 809
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "service-with-server-or-database-coupling"
+    },
+    {
+      "area": "god-permissions",
+      "path": "src/db/authorization-schema.ts",
+      "gitBlob": "d10b180e33e5ccc251da5ec29caab21ed3e02843",
+      "sha256": "2811d28ddbbac06614e89cd1bdff610f4516bdeef266833119e8ec356c6bdbfd",
+      "lines": 46,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/authorization-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./auth-schema"
+      ],
+      "symbols": [
+        {
+          "name": "serrianRole",
+          "line": 13
+        },
+        {
+          "name": "userRole",
+          "line": 19
+        },
+        {
+          "name": "userRoleRelations",
+          "line": 39
+        },
+        {
+          "name": "SerrianRole",
+          "line": 46
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "god-permissions",
+      "path": "src/db/campaign-schema.ts",
+      "gitBlob": "90d637630fbb2a53db0fa8638cdcf9cb3321b066",
+      "sha256": "ffebc8d43364c875e413068d36cb26505f2a1089bd21a69feea4f9ccf2ef485d",
+      "lines": 300,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/src/db/campaign-schema.ts",
+      "imports": [
+        "drizzle-orm",
+        "drizzle-orm/pg-core",
+        "./auth-schema",
+        "./skill-schema"
+      ],
+      "symbols": [
+        {
+          "name": "campaignCurrencySystem",
+          "line": 19
+        },
+        {
+          "name": "campaignFatePointMethod",
+          "line": 24
+        },
+        {
+          "name": "campaignSystem",
+          "line": 29
+        },
+        {
+          "name": "campaign",
+          "line": 45
+        },
+        {
+          "name": "campaignDerivedCurrency",
+          "line": 131
+        },
+        {
+          "name": "campaignAllowedSystem",
+          "line": 161
+        },
+        {
+          "name": "campaignSkillExclusion",
+          "line": 190
+        },
+        {
+          "name": "campaignPlayer",
+          "line": 200
+        },
+        {
+          "name": "campaignRelations",
+          "line": 237
+        },
+        {
+          "name": "campaignDerivedCurrencyRelations",
+          "line": 257
+        },
+        {
+          "name": "campaignAllowedSystemRelations",
+          "line": 270
+        },
+        {
+          "name": "campaignPlayerRelations",
+          "line": 283
+        },
+        {
+          "name": "CampaignSystem",
+          "line": 298
+        }
+      ],
+      "adjacentTests": [],
+      "classification": "database-definition"
+    },
+    {
+      "area": "historical-specification",
+      "path": "docs/reports/combat-and-initiative-audit-2026-09-08.md",
+      "gitBlob": "e8ca759315719b938ac2d0473698379390e45f52",
+      "sha256": "8c4592c49843e8cc51755c6d889c0592096c6465a5609e328eb64efb4919a813",
+      "lines": 352,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/docs/reports/combat-and-initiative-audit-2026-09-08.md",
+      "imports": [],
+      "symbols": [],
+      "adjacentTests": [
+        "docs/reports/combat-and-initiative-audit-2026-09-08.md"
+      ],
+      "classification": "documentation"
+    },
+    {
+      "area": "historical-specification",
+      "path": "docs/architecture/incoming-effect-resolver.md",
+      "gitBlob": "8fb668242b347f3e622ea01577cb174497970971",
+      "sha256": "ea77032296915e43c83df2c6e13c499e90412ad121c99e22d93536077c0c9305",
+      "lines": 141,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/docs/architecture/incoming-effect-resolver.md",
+      "imports": [],
+      "symbols": [],
+      "adjacentTests": [
+        "docs/architecture/incoming-effect-resolver.md"
+      ],
+      "classification": "documentation"
+    },
+    {
+      "area": "historical-specification",
+      "path": "docs/architecture/special-ability-mechanics-pass-5.md",
+      "gitBlob": "da91f6a8e4c0d3a8a4cfdabf72daea0f1cd30d73",
+      "sha256": "ddee2425d04f95526bcfea3d5fc468fa0e4b8ce4451e0410eb3a8ccee06bfd44",
+      "lines": 150,
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/docs/architecture/special-ability-mechanics-pass-5.md",
+      "imports": [],
+      "symbols": [],
+      "adjacentTests": [
+        "docs/architecture/special-ability-mechanics-pass-5.md"
+      ],
+      "classification": "documentation"
+    }
+  ],
+  "content": [
+    {
+      "path": "data/canon/catalog-classification-manifest.json",
+      "gitBlob": "ccd62738f096b70fb4a2b92fd923bc25559ba019",
+      "sha256": "e895cbcec4b05336a7146fd41ff56f05d5f134fee582623e82ec7f129e3326ef",
+      "topLevelKeys": [
+        "version",
+        "sources",
+        "race",
+        "creature",
+        "skill",
+        "derivedAbility"
+      ],
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/data/canon/catalog-classification-manifest.json"
+    },
+    {
+      "path": "data/canon/serrian-tide-attribute-reference-canon.json",
+      "gitBlob": "8ab45d1c7116a81713841a9f9341450e4ecc430f",
+      "sha256": "e0fd95ab4129151761eeb1286ec163ebc53310eb64c99a2c17f80865935184e9",
+      "topLevelKeys": [
+        "title",
+        "version",
+        "scope",
+        "sources",
+        "notes",
+        "strength",
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ],
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/data/canon/serrian-tide-attribute-reference-canon.json"
+    },
+    {
+      "path": "data/canon/serrian-tide-cr-xp-canon.json",
+      "gitBlob": "065d2465f4d2c9eb8326dcf5913be2e2389c79d4",
+      "sha256": "6c5803208351850a8b790fb1f38bc5e0762d7f1315a6630f457252f70849781b",
+      "topLevelKeys": [
+        "title",
+        "version",
+        "rewards"
+      ],
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/data/canon/serrian-tide-cr-xp-canon.json"
+    },
+    {
+      "path": "data/canon/serrian-tide-firearm-skills-canon.json",
+      "gitBlob": "949f7bed2c389f773e4955ba03681d8c3984feba",
+      "sha256": "f804139b21648e78aaae2d686decccdc92bc1d1520b785f5624a438cb1f7994e",
+      "topLevelKeys": [
+        "schemaVersion",
+        "sourceSystem",
+        "recordCount",
+        "records"
+      ],
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/data/canon/serrian-tide-firearm-skills-canon.json"
+    },
+    {
+      "path": "data/canon/serrian-tide-human-skill-system.json",
+      "gitBlob": "1702d5291a09635573508cd124cbf79a36e3f6e4",
+      "sha256": "b5696a93700aa23173a88afa33351c6b48cf92b495e6f083a3219fc392b60abf",
+      "topLevelKeys": [
+        "schemaVersion",
+        "sourceFile",
+        "sourceSha256",
+        "sqlFile",
+        "sqlSha256",
+        "sourceComparison",
+        "records"
+      ],
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/data/canon/serrian-tide-human-skill-system.json"
+    },
+    {
+      "path": "data/canon/serrian-tide-six-attribute-skill-rebuild.json",
+      "gitBlob": "ecd1e162ef06643474ca05659a7cf83fa18f2299",
+      "sha256": "9650f0781f5be62790009df0f1ed2eb7974f8858986489012a4899e2501bca00",
+      "topLevelKeys": [
+        "schemaVersion",
+        "sourceFile",
+        "sourceSha256",
+        "scope",
+        "reviewedDevelopmentBaseline",
+        "records"
+      ],
+      "sourceUrl": "https://github.com/Revty79/serrian-tide-website/blob/d6b0721df0bfa29cd3e91cced1a621f29fc2ef76/data/canon/serrian-tide-six-attribute-skill-rebuild.json"
+    }
+  ],
+  "missing": []
+}

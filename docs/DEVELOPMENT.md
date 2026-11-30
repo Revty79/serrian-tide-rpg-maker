@@ -1,12 +1,13 @@
 # Development and Git checkpoint procedures
 
-Current authorization is Supplement 003: finish and push the bounded V0.0.4
-checkpoint, prepare V0.0.5-PLAN.md and stop before implementation. Earlier dated
-version stops below are historical and superseded only for this authorized queue.
+Current authorization is the explicit V005 request from55d224c: physical world
+interaction plus read-only canonical audit/planning, validation and Git delivery.
+Prepare V0.0.6-PLAN.md and stop before V006 or canonical implementation. Earlier
+dated stops below are historical and superseded only for this authorized scope.
 Owner art/gameplay acceptance and the mass-assets/full-creator gate remain pending.
-WINDOWS-V0.0.4.md contains current launch and sequential four-browser commands.
+WINDOWS-V0.0.5.md contains current launch and sequential four-browser commands.
 APPEARANCE-PIPELINE.md defines the optional authoring/registration workflow.
-`appearance:check` is read-only; `appearance:test`, `character:test`,
+`appearance:check` and `physical:check` are read-only; `physical:test`, `appearance:test`, `character:test`,
 `environment:test` and `preview:test` temporarily mutate local fixture data and
 must run sequentially with exact registry recovery. `PREVIEW_EVIDENCE_ROOT` can
 separate current regression receipts from earlier milestones; defaults preserve

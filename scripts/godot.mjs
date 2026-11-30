@@ -42,6 +42,10 @@ if (mode === "open") {
     : mode === "export" ? [["--headless", "--path", project, "--export-release", "Web", resolve("apps/web/public/game/index.html")]] : [];
   if (runs.length === 0) throw new Error("Usage: godot.mjs check|open|export");
   if (mode === "check") runs.push(["--headless", "--path", project, "--script", "res://scripts/appearance-import-check.gd", "--", resolve(".local/appearance-native-plans.json"), resolve("assets/runtime/appearance")]);
+  if (mode === "check") {
+    runs.push(["--headless", "--path", project, "res://scenes/physical.tscn", "--quit-after", "2"]);
+    runs.push(["--headless", "--path", project, "--script", "res://scripts/physical-check.gd", "--", resolve("assets/scenes/physical")]);
+  }
   mkdirSync(".local", { recursive: true });
   for (const args of runs) {
     const result = spawnSync(executable, args, { encoding: "utf8", windowsHide: true, timeout: 120000 });

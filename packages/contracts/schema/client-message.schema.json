@@ -6,7 +6,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -36,7 +36,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -60,7 +60,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -84,7 +84,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -108,7 +108,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -149,7 +149,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -166,7 +166,8 @@
             "artwork",
             "server",
             "character",
-            "appearance"
+            "appearance",
+            "physical"
           ]
         },
         "state": {
@@ -197,7 +198,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -288,7 +289,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -603,7 +604,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -858,7 +859,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -1261,6 +1262,269 @@
             "bodyDisposals",
             "bodyGroups",
             "anchors"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type",
+        "metrics"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.5"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.physical-metrics"
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "presentationVersion": {
+              "type": "string",
+              "const": "0.0.1"
+            },
+            "authority": {
+              "type": "string",
+              "const": "local-presentation-only"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "worldHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "activeChunks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 49
+            },
+            "cachedChunks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 64
+            },
+            "surfaces": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "barriers": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "collisionTests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "collisionContacts": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "collisionLastUs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "collisionPeakUs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "floorId": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "supportY": {
+              "type": "number",
+              "minimum": -8,
+              "maximum": 8
+            },
+            "cameraY": {
+              "type": "number"
+            },
+            "doorOpen": {
+              "type": "boolean"
+            },
+            "interior": {
+              "type": "boolean"
+            },
+            "interiorTransitions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "roofVisible": {
+              "type": "boolean"
+            },
+            "navigationState": {
+              "type": "string",
+              "enum": [
+                "idle",
+                "traveling",
+                "arrived",
+                "unavailable",
+                "cancelled"
+              ]
+            },
+            "destination": {
+              "anyOf": [
+                {
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "path": {
+              "maxItems": 256,
+              "type": "array",
+              "items": {
+                "minItems": 3,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "remainingWaypoints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 256
+            },
+            "navigationExpanded": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6561
+            },
+            "navigationLastUs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "adapterCreations": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "adapterDisposals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "adapterNodes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "interiorAdapterInstance": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "supportTriangles": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "nativePhysicsBodies": {
+              "type": "number",
+              "const": 0
+            },
+            "sceneNodes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "physicsFrameMs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "directionalShadows": {
+              "type": "boolean"
+            },
+            "localLights": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "shadowPolicy": {
+              "type": "string",
+              "enum": [
+                "directional-and-contact",
+                "contact-only"
+              ]
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "presentationVersion",
+            "authority",
+            "revision",
+            "worldHash",
+            "valid",
+            "activeChunks",
+            "cachedChunks",
+            "surfaces",
+            "barriers",
+            "collisionTests",
+            "collisionContacts",
+            "collisionLastUs",
+            "collisionPeakUs",
+            "floorId",
+            "supportY",
+            "cameraY",
+            "doorOpen",
+            "interior",
+            "interiorTransitions",
+            "roofVisible",
+            "navigationState",
+            "destination",
+            "path",
+            "remainingWaypoints",
+            "navigationExpanded",
+            "navigationLastUs",
+            "adapterCreations",
+            "adapterDisposals",
+            "adapterNodes",
+            "interiorAdapterInstance",
+            "supportTriangles",
+            "nativePhysicsBodies",
+            "sceneNodes",
+            "physicsFrameMs",
+            "directionalShadows",
+            "localLights",
+            "shadowPolicy",
+            "sequence"
           ],
           "additionalProperties": false
         }

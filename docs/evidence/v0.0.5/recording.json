@@ -1,0 +1,1255 @@
+{
+  "method": "Actual Godot Web canvas, real female equipped actor and keyboard movement; ramp ascent, stairs descent/ascent and ramp return. Requested24fps/1Mbps after timed browser cohort. No frame fabrication, speed edits or simulated rendering.",
+  "wallMs": 15224,
+  "bytes": 2247180,
+  "before": {
+    "client.character-metrics": {
+      "presentationVersion": "0.0.1",
+      "characterId": "preview-traveler",
+      "authority": "local-presentation-only",
+      "assetId": "serrian.appearance.body-female",
+      "revision": 1,
+      "modelHash": "97b046c212239f3e4225ea6f371116052b13c06ab78971a9100ff299cadcef01",
+      "quality": "standard",
+      "position": [
+        -10.4652519226074,
+        0,
+        8.98344898223877
+      ],
+      "yaw": -1.6758291721344,
+      "speedMps": 0,
+      "desiredDirection": {
+        "x": 0,
+        "z": 0
+      },
+      "gait": "idle",
+      "animation": "Idle",
+      "animationTime": 1.25,
+      "poseHash": "f05158e2899d7340267ea99a44b9427c9e8a298f20ea02ecf8fc61f10d4d9bef",
+      "bones": 53,
+      "skinnedMeshes": 15,
+      "triangles": 31504,
+      "modelBytes": 1099328,
+      "initializationMs": 1287,
+      "modelDownloads": 2,
+      "modelImports": 2,
+      "creations": 1,
+      "disposals": 0,
+      "liveCharacters": 1,
+      "templateCacheEntries": 2,
+      "cameraMode": "follow",
+      "followingErrorM": 0.0000148050066854921,
+      "blocked": false,
+      "animationEnabled": true,
+      "leftAnkleY": 0.0902562290430069,
+      "rightAnkleY": 0.0902562290430069
+    },
+    "client.appearance-metrics": {
+      "presentationVersion": "0.0.2",
+      "authority": "local-presentation-only",
+      "catalogRevision": 1,
+      "selection": {
+        "body": "serrian.appearance.body-female",
+        "skin": "serrian.palette.skin.copper",
+        "cloth": "serrian.palette.cloth.forest",
+        "hairColor": "serrian.palette.hair.chestnut",
+        "slots": {
+          "hair": "serrian.appearance.short-hair",
+          "inner": "serrian.appearance.linen",
+          "outer": "serrian.appearance.cuirass",
+          "legs": "serrian.appearance.trousers",
+          "feet": "serrian.appearance.boots",
+          "head": "serrian.appearance.cap",
+          "right": "serrian.appearance.sword",
+          "left": "serrian.appearance.shield"
+        },
+        "carry": "hand"
+      },
+      "sequence": 2,
+      "activeResources": 8,
+      "liveSkeletons": 1,
+      "livePlayers": 1,
+      "componentGroups": 1,
+      "renderedMeshes": 18,
+      "triangles": 28948,
+      "drawCalls": 97,
+      "componentCreations": 3,
+      "componentDisposals": 2,
+      "templateEntries": 10,
+      "templateSourceBytes": 2106488,
+      "downloads": 10,
+      "imports": 10,
+      "lastSwapMs": 624,
+      "visibleBase": [
+        "BodyExposed",
+        "BaseEyeL",
+        "BaseEyeR",
+        "BaseIrisL",
+        "BaseIrisR",
+        "BasePupilL",
+        "BasePupilR",
+        "BaseEyebrowL",
+        "BaseEyebrowR"
+      ],
+      "visibleComponents": [
+        "LinenSleeves",
+        "ChestPlate",
+        "WovenTrousers",
+        "BootL",
+        "BootR",
+        "BootShafts",
+        "LeatherCap",
+        "StudySword",
+        "StudyShield"
+      ],
+      "sockets": [
+        {
+          "resource": "serrian.appearance.cap",
+          "bone": "head",
+          "position": [
+            -10.5173597335815,
+            1.66679120063782,
+            8.97795486450195
+          ]
+        },
+        {
+          "resource": "serrian.appearance.sword",
+          "bone": "hand_r",
+          "position": [
+            -10.5334739685059,
+            0.921038031578064,
+            8.73366546630859
+          ]
+        },
+        {
+          "resource": "serrian.appearance.shield",
+          "bone": "hand_l",
+          "position": [
+            -10.5840587615967,
+            0.921038031578064,
+            9.21351432800293
+          ]
+        }
+      ],
+      "materialHash": "010e48becbcc5a7af993afe0eebd66b8d727b8eeb301ddeb49a12f0e8a3dc879",
+      "skeletonInstance": "109404226893",
+      "playerInstance": "109655886201",
+      "bodyCreations": 2,
+      "bodyDisposals": 1,
+      "bodyGroups": 1,
+      "anchors": [
+        {
+          "id": "main-hand",
+          "bone": "hand_r",
+          "position": [
+            -10.5334739685059,
+            0.921038031578064,
+            8.73366546630859
+          ]
+        },
+        {
+          "id": "off-hand",
+          "bone": "hand_l",
+          "position": [
+            -10.5840587615967,
+            0.921038031578064,
+            9.21351432800293
+          ]
+        },
+        {
+          "id": "head",
+          "bone": "head",
+          "position": [
+            -10.5173597335815,
+            1.66679120063782,
+            8.97795486450195
+          ]
+        },
+        {
+          "id": "back",
+          "bone": "spine_03",
+          "position": [
+            -10.4368629455566,
+            1.20505666732788,
+            8.98644065856934
+          ]
+        },
+        {
+          "id": "waist",
+          "bone": "pelvis",
+          "position": [
+            -10.4686784744263,
+            0.976684093475342,
+            8.98308658599854
+          ]
+        },
+        {
+          "id": "left-shoulder",
+          "bone": "clavicle_l",
+          "position": [
+            -10.4940605163574,
+            1.48667287826538,
+            9.00459575653076
+          ]
+        },
+        {
+          "id": "right-shoulder",
+          "bone": "clavicle_r",
+          "position": [
+            -10.4890184402466,
+            1.48667287826538,
+            8.95675754547119
+          ]
+        }
+      ]
+    },
+    "client.environment-metrics": {
+      "fps": 55,
+      "frameP50Ms": 17.857,
+      "frameP95Ms": 17.857,
+      "staticMemoryBytes": 0,
+      "textureMemoryBytes": 70112619,
+      "zoom": 12,
+      "cameraX": -10.4652376174927,
+      "cameraZ": 8.18345260620117,
+      "chunkSizeM": 16,
+      "worldRevision": 1,
+      "loadedChunks": 25,
+      "loadedInstances": 59,
+      "missingChunks": 0,
+      "addedChunks": 164,
+      "removedChunks": 139,
+      "peakSceneChunks": 34,
+      "chunkRequests": 46,
+      "chunkCacheHits": 654,
+      "cacheEntries": 13,
+      "cacheBytes": 69905075,
+      "cacheHits": 351,
+      "downloads": 13,
+      "downloadBytes": 23955809,
+      "decodes": 13,
+      "lastLoadMs": 11,
+      "textureMaxDimension": 1024,
+      "quality": "standard",
+      "loadPhases": {
+        "metadataMs": 1,
+        "chunkMs": 5,
+        "imageWaitMs": 0,
+        "validationDecodeUploadMs": 0,
+        "metadataPairParses": 0,
+        "metadataPairHits": 25,
+        "chunkParallelism": 4
+      },
+      "placementHash": "a8fc976b3169ae22acc9aacf43d1a7cd66b4b81a55b5a2f602e2dc54c82cbef0",
+      "loadedKeys": [
+        "serrian.environment.clearing:-1:-1",
+        "serrian.environment.clearing:-1:-2",
+        "serrian.environment.clearing:-1:0",
+        "serrian.environment.clearing:-1:1",
+        "serrian.environment.clearing:-1:2",
+        "serrian.environment.clearing:-2:-1",
+        "serrian.environment.clearing:-2:-2",
+        "serrian.environment.clearing:-2:0",
+        "serrian.environment.clearing:-2:1",
+        "serrian.environment.clearing:-2:2",
+        "serrian.environment.clearing:-3:-1",
+        "serrian.environment.clearing:-3:-2",
+        "serrian.environment.clearing:-3:0",
+        "serrian.environment.clearing:-3:1",
+        "serrian.environment.clearing:-3:2",
+        "serrian.environment.clearing:0:-1",
+        "serrian.environment.clearing:0:-2",
+        "serrian.environment.clearing:0:0",
+        "serrian.environment.clearing:0:1",
+        "serrian.environment.clearing:0:2",
+        "serrian.environment.clearing:1:-1",
+        "serrian.environment.clearing:1:-2",
+        "serrian.environment.clearing:1:0",
+        "serrian.environment.clearing:1:1",
+        "serrian.environment.clearing:1:2"
+      ],
+      "inspection": {
+        "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+        "x": 15.8000001907349,
+        "y": 0,
+        "z": 3,
+        "width": 2.51999989032745,
+        "height": 1.81999990224838
+      }
+    },
+    "client.physical-metrics": {
+      "presentationVersion": "0.0.1",
+      "authority": "local-presentation-only",
+      "revision": 1,
+      "worldHash": "8c9073426e3c6e68555207ce7d3fad6e698f1fa5ae69548db19d58a30f4c4e9c",
+      "valid": true,
+      "activeChunks": 25,
+      "cachedChunks": 46,
+      "surfaces": 35,
+      "barriers": 13,
+      "collisionTests": 4211,
+      "collisionContacts": 2,
+      "collisionLastUs": 300,
+      "collisionPeakUs": 500,
+      "floorId": "clearing",
+      "supportY": 0,
+      "cameraY": 6.34026286958058e-7,
+      "doorOpen": false,
+      "interior": false,
+      "interiorTransitions": 0,
+      "roofVisible": true,
+      "navigationState": "cancelled",
+      "destination": [
+        -10.5,
+        9
+      ],
+      "path": [
+        [
+          1.5,
+          0,
+          4
+        ],
+        [
+          1.5,
+          0,
+          4.5
+        ],
+        [
+          1.5,
+          0,
+          5
+        ],
+        [
+          1.5,
+          0,
+          5.5
+        ],
+        [
+          1.5,
+          0,
+          6
+        ],
+        [
+          1.5,
+          0,
+          6.5
+        ],
+        [
+          1,
+          0,
+          6.5
+        ],
+        [
+          0.5,
+          0,
+          6.5
+        ],
+        [
+          0,
+          0,
+          6.5
+        ],
+        [
+          -0.5,
+          0,
+          6.5
+        ],
+        [
+          -1,
+          0,
+          6.5
+        ],
+        [
+          -1.5,
+          0,
+          6.5
+        ],
+        [
+          -2,
+          0,
+          6.5
+        ],
+        [
+          -2.5,
+          0,
+          6.5
+        ],
+        [
+          -3,
+          0,
+          6.5
+        ],
+        [
+          -3.5,
+          0,
+          6.5
+        ],
+        [
+          -4,
+          0,
+          6.5
+        ],
+        [
+          -4.5,
+          0,
+          6.5
+        ],
+        [
+          -5,
+          0,
+          6.5
+        ],
+        [
+          -5.5,
+          0,
+          6.5
+        ],
+        [
+          -6,
+          0,
+          6.5
+        ],
+        [
+          -6.5,
+          0,
+          6.5
+        ],
+        [
+          -6.5,
+          0,
+          7
+        ],
+        [
+          -6.5,
+          0,
+          7.5
+        ],
+        [
+          -7,
+          0,
+          7.5
+        ],
+        [
+          -7.5,
+          0,
+          7.5
+        ],
+        [
+          -8,
+          0,
+          7.5
+        ],
+        [
+          -8.5,
+          0,
+          7.5
+        ],
+        [
+          -9,
+          0,
+          7.5
+        ],
+        [
+          -9,
+          0.239999994635582,
+          8
+        ],
+        [
+          -9,
+          0.239999994635582,
+          8.5
+        ],
+        [
+          -9,
+          0.239999994635582,
+          9
+        ],
+        [
+          -9.5,
+          0.119999997317791,
+          9
+        ],
+        [
+          -10,
+          0,
+          9
+        ],
+        [
+          -10.5,
+          0,
+          9
+        ]
+      ],
+      "remainingWaypoints": 0,
+      "navigationExpanded": 220,
+      "navigationLastUs": 142900,
+      "adapterCreations": 124,
+      "adapterDisposals": 99,
+      "adapterNodes": 56,
+      "interiorAdapterInstance": "133848630904",
+      "supportTriangles": 366,
+      "nativePhysicsBodies": 0,
+      "sceneNodes": 225,
+      "physicsFrameMs": 16.8,
+      "directionalShadows": true,
+      "localLights": 1,
+      "shadowPolicy": "directional-and-contact",
+      "sequence": 1
+    }
+  },
+  "after": {
+    "client.character-metrics": {
+      "presentationVersion": "0.0.1",
+      "characterId": "preview-traveler",
+      "authority": "local-presentation-only",
+      "assetId": "serrian.appearance.body-female",
+      "revision": 1,
+      "modelHash": "97b046c212239f3e4225ea6f371116052b13c06ab78971a9100ff299cadcef01",
+      "quality": "standard",
+      "position": [
+        -10.4652500152588,
+        0,
+        8.95344924926758
+      ],
+      "yaw": -1.57079637050629,
+      "speedMps": 0,
+      "desiredDirection": {
+        "x": 0,
+        "z": 0
+      },
+      "gait": "idle",
+      "animation": "Idle",
+      "animationTime": 1.5,
+      "poseHash": "5564a8231029d3f1eb18bdf54301233d7ae5ca9d384805d17fc4baecc455b2ae",
+      "bones": 53,
+      "skinnedMeshes": 15,
+      "triangles": 31504,
+      "modelBytes": 1099328,
+      "initializationMs": 1287,
+      "modelDownloads": 2,
+      "modelImports": 2,
+      "creations": 1,
+      "disposals": 0,
+      "liveCharacters": 1,
+      "templateCacheEntries": 2,
+      "cameraMode": "follow",
+      "followingErrorM": 0.00000539479651706642,
+      "blocked": false,
+      "animationEnabled": true,
+      "leftAnkleY": 0.0902562886476517,
+      "rightAnkleY": 0.0902562886476517
+    },
+    "client.appearance-metrics": {
+      "presentationVersion": "0.0.2",
+      "authority": "local-presentation-only",
+      "catalogRevision": 1,
+      "selection": {
+        "body": "serrian.appearance.body-female",
+        "skin": "serrian.palette.skin.copper",
+        "cloth": "serrian.palette.cloth.forest",
+        "hairColor": "serrian.palette.hair.chestnut",
+        "slots": {
+          "hair": "serrian.appearance.short-hair",
+          "inner": "serrian.appearance.linen",
+          "outer": "serrian.appearance.cuirass",
+          "legs": "serrian.appearance.trousers",
+          "feet": "serrian.appearance.boots",
+          "head": "serrian.appearance.cap",
+          "right": "serrian.appearance.sword",
+          "left": "serrian.appearance.shield"
+        },
+        "carry": "hand"
+      },
+      "sequence": 2,
+      "activeResources": 8,
+      "liveSkeletons": 1,
+      "livePlayers": 1,
+      "componentGroups": 1,
+      "renderedMeshes": 18,
+      "triangles": 28948,
+      "drawCalls": 97,
+      "componentCreations": 3,
+      "componentDisposals": 2,
+      "templateEntries": 10,
+      "templateSourceBytes": 2106488,
+      "downloads": 10,
+      "imports": 10,
+      "lastSwapMs": 624,
+      "visibleBase": [
+        "BodyExposed",
+        "BaseEyeL",
+        "BaseEyeR",
+        "BaseIrisL",
+        "BaseIrisR",
+        "BasePupilL",
+        "BasePupilR",
+        "BaseEyebrowL",
+        "BaseEyebrowR"
+      ],
+      "visibleComponents": [
+        "LinenSleeves",
+        "ChestPlate",
+        "WovenTrousers",
+        "BootL",
+        "BootR",
+        "BootShafts",
+        "LeatherCap",
+        "StudySword",
+        "StudyShield"
+      ],
+      "sockets": [
+        {
+          "resource": "serrian.appearance.cap",
+          "bone": "head",
+          "position": [
+            -10.516960144043,
+            1.66645979881287,
+            8.95344924926758
+          ]
+        },
+        {
+          "resource": "serrian.appearance.sword",
+          "bone": "hand_r",
+          "position": [
+            -10.5559768676758,
+            0.920275092124939,
+            8.71219539642334
+          ]
+        },
+        {
+          "resource": "serrian.appearance.shield",
+          "bone": "hand_l",
+          "position": [
+            -10.5559768676758,
+            0.920275092124939,
+            9.19470310211182
+          ]
+        }
+      ],
+      "materialHash": "010e48becbcc5a7af993afe0eebd66b8d727b8eeb301ddeb49a12f0e8a3dc879",
+      "skeletonInstance": "109404226893",
+      "playerInstance": "109655886201",
+      "bodyCreations": 2,
+      "bodyDisposals": 1,
+      "bodyGroups": 1,
+      "anchors": [
+        {
+          "id": "main-hand",
+          "bone": "hand_r",
+          "position": [
+            -10.5559768676758,
+            0.920275092124939,
+            8.71219539642334
+          ]
+        },
+        {
+          "id": "off-hand",
+          "bone": "hand_l",
+          "position": [
+            -10.5559768676758,
+            0.920275092124939,
+            9.19470310211182
+          ]
+        },
+        {
+          "id": "head",
+          "bone": "head",
+          "position": [
+            -10.516960144043,
+            1.66645979881287,
+            8.95344924926758
+          ]
+        },
+        {
+          "id": "back",
+          "bone": "spine_03",
+          "position": [
+            -10.436616897583,
+            1.20462048053741,
+            8.95344924926758
+          ]
+        },
+        {
+          "id": "waist",
+          "bone": "pelvis",
+          "position": [
+            -10.4686965942383,
+            0.976251184940338,
+            8.95344924926758
+          ]
+        },
+        {
+          "id": "left-shoulder",
+          "bone": "clavicle_l",
+          "position": [
+            -10.4912309646606,
+            1.48630785942078,
+            8.97750091552734
+          ]
+        },
+        {
+          "id": "right-shoulder",
+          "bone": "clavicle_r",
+          "position": [
+            -10.4912309646606,
+            1.48630785942078,
+            8.92939758300781
+          ]
+        }
+      ]
+    },
+    "client.environment-metrics": {
+      "fps": 56,
+      "frameP50Ms": 17.857,
+      "frameP95Ms": 19.047619047619,
+      "staticMemoryBytes": 0,
+      "textureMemoryBytes": 70112619,
+      "zoom": 12,
+      "cameraX": -10.4652462005615,
+      "cameraZ": 8.15345287322998,
+      "chunkSizeM": 16,
+      "worldRevision": 1,
+      "loadedChunks": 25,
+      "loadedInstances": 59,
+      "missingChunks": 0,
+      "addedChunks": 194,
+      "removedChunks": 169,
+      "peakSceneChunks": 34,
+      "chunkRequests": 46,
+      "chunkCacheHits": 804,
+      "cacheEntries": 13,
+      "cacheBytes": 69905075,
+      "cacheHits": 429,
+      "downloads": 13,
+      "downloadBytes": 23955809,
+      "decodes": 13,
+      "lastLoadMs": 10,
+      "textureMaxDimension": 1024,
+      "quality": "standard",
+      "loadPhases": {
+        "metadataMs": 0,
+        "chunkMs": 6,
+        "imageWaitMs": 0,
+        "validationDecodeUploadMs": 0,
+        "metadataPairParses": 0,
+        "metadataPairHits": 25,
+        "chunkParallelism": 4
+      },
+      "placementHash": "a8fc976b3169ae22acc9aacf43d1a7cd66b4b81a55b5a2f602e2dc54c82cbef0",
+      "loadedKeys": [
+        "serrian.environment.clearing:-1:-1",
+        "serrian.environment.clearing:-1:-2",
+        "serrian.environment.clearing:-1:0",
+        "serrian.environment.clearing:-1:1",
+        "serrian.environment.clearing:-1:2",
+        "serrian.environment.clearing:-2:-1",
+        "serrian.environment.clearing:-2:-2",
+        "serrian.environment.clearing:-2:0",
+        "serrian.environment.clearing:-2:1",
+        "serrian.environment.clearing:-2:2",
+        "serrian.environment.clearing:-3:-1",
+        "serrian.environment.clearing:-3:-2",
+        "serrian.environment.clearing:-3:0",
+        "serrian.environment.clearing:-3:1",
+        "serrian.environment.clearing:-3:2",
+        "serrian.environment.clearing:0:-1",
+        "serrian.environment.clearing:0:-2",
+        "serrian.environment.clearing:0:0",
+        "serrian.environment.clearing:0:1",
+        "serrian.environment.clearing:0:2",
+        "serrian.environment.clearing:1:-1",
+        "serrian.environment.clearing:1:-2",
+        "serrian.environment.clearing:1:0",
+        "serrian.environment.clearing:1:1",
+        "serrian.environment.clearing:1:2"
+      ],
+      "inspection": {
+        "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+        "x": 15.8000001907349,
+        "y": 0,
+        "z": 3,
+        "width": 2.51999989032745,
+        "height": 1.81999990224838
+      }
+    },
+    "client.physical-metrics": {
+      "presentationVersion": "0.0.1",
+      "authority": "local-presentation-only",
+      "revision": 1,
+      "worldHash": "8c9073426e3c6e68555207ce7d3fad6e698f1fa5ae69548db19d58a30f4c4e9c",
+      "valid": true,
+      "activeChunks": 25,
+      "cachedChunks": 46,
+      "surfaces": 35,
+      "barriers": 13,
+      "collisionTests": 6151,
+      "collisionContacts": 2,
+      "collisionLastUs": 200,
+      "collisionPeakUs": 600,
+      "floorId": "clearing",
+      "supportY": 0,
+      "cameraY": 1.99339872655623e-8,
+      "doorOpen": false,
+      "interior": false,
+      "interiorTransitions": 0,
+      "roofVisible": true,
+      "navigationState": "cancelled",
+      "destination": [
+        -10.5,
+        9
+      ],
+      "path": [
+        [
+          1.5,
+          0,
+          4
+        ],
+        [
+          1.5,
+          0,
+          4.5
+        ],
+        [
+          1.5,
+          0,
+          5
+        ],
+        [
+          1.5,
+          0,
+          5.5
+        ],
+        [
+          1.5,
+          0,
+          6
+        ],
+        [
+          1.5,
+          0,
+          6.5
+        ],
+        [
+          1,
+          0,
+          6.5
+        ],
+        [
+          0.5,
+          0,
+          6.5
+        ],
+        [
+          0,
+          0,
+          6.5
+        ],
+        [
+          -0.5,
+          0,
+          6.5
+        ],
+        [
+          -1,
+          0,
+          6.5
+        ],
+        [
+          -1.5,
+          0,
+          6.5
+        ],
+        [
+          -2,
+          0,
+          6.5
+        ],
+        [
+          -2.5,
+          0,
+          6.5
+        ],
+        [
+          -3,
+          0,
+          6.5
+        ],
+        [
+          -3.5,
+          0,
+          6.5
+        ],
+        [
+          -4,
+          0,
+          6.5
+        ],
+        [
+          -4.5,
+          0,
+          6.5
+        ],
+        [
+          -5,
+          0,
+          6.5
+        ],
+        [
+          -5.5,
+          0,
+          6.5
+        ],
+        [
+          -6,
+          0,
+          6.5
+        ],
+        [
+          -6.5,
+          0,
+          6.5
+        ],
+        [
+          -6.5,
+          0,
+          7
+        ],
+        [
+          -6.5,
+          0,
+          7.5
+        ],
+        [
+          -7,
+          0,
+          7.5
+        ],
+        [
+          -7.5,
+          0,
+          7.5
+        ],
+        [
+          -8,
+          0,
+          7.5
+        ],
+        [
+          -8.5,
+          0,
+          7.5
+        ],
+        [
+          -9,
+          0,
+          7.5
+        ],
+        [
+          -9,
+          0.239999994635582,
+          8
+        ],
+        [
+          -9,
+          0.239999994635582,
+          8.5
+        ],
+        [
+          -9,
+          0.239999994635582,
+          9
+        ],
+        [
+          -9.5,
+          0.119999997317791,
+          9
+        ],
+        [
+          -10,
+          0,
+          9
+        ],
+        [
+          -10.5,
+          0,
+          9
+        ]
+      ],
+      "remainingWaypoints": 0,
+      "navigationExpanded": 220,
+      "navigationLastUs": 142900,
+      "adapterCreations": 154,
+      "adapterDisposals": 129,
+      "adapterNodes": 56,
+      "interiorAdapterInstance": "133848630904",
+      "supportTriangles": 366,
+      "nativePhysicsBodies": 0,
+      "sceneNodes": 225,
+      "physicsFrameMs": 17.3,
+      "directionalShadows": true,
+      "localLights": 1,
+      "shadowPolicy": "directional-and-contact",
+      "sequence": 1
+    }
+  },
+  "history": [
+    {
+      "ms": 46880.39999997616,
+      "position": [
+        -10.0530309677124,
+        0,
+        8.98344898223877
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 47871.799999952316,
+      "position": [
+        -8.22304725646973,
+        0.426468670368195,
+        8.98344898223877
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 48104.200000047684,
+      "position": [
+        -7.86304807662964,
+        0.512868463993073,
+        8.98344898223877
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 48104.60000002384,
+      "position": [
+        -7.86304807662964,
+        0.512868463993073,
+        8.98344898223877
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 48895.60000002384,
+      "position": [
+        -6.42303800582886,
+        0.858470857143402,
+        8.98344898223877
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 49885.60000002384,
+      "position": [
+        -4.60135889053345,
+        0.959999978542328,
+        8.98344898223877
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 50081.60000002384,
+      "position": [
+        -4.50580358505249,
+        0.959999978542328,
+        8.98344898223877
+      ],
+      "gait": "idle"
+    },
+    {
+      "ms": 50081.89999997616,
+      "position": [
+        -4.50580358505249,
+        0.959999978542328,
+        8.98344898223877
+      ],
+      "gait": "idle"
+    },
+    {
+      "ms": 50189.299999952316,
+      "position": [
+        -4.50580358505249,
+        0.959999978542328,
+        9.01678276062012
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 50189.700000047684,
+      "position": [
+        -4.50580358505249,
+        0.959999978542328,
+        9.01678276062012
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 50911.10000002384,
+      "position": [
+        -4.50580358505249,
+        0.959999978542328,
+        10.2656621932983
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 51900.89999997616,
+      "position": [
+        -4.50580358505249,
+        0.639999985694885,
+        12.0656461715698
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 52925.700000047684,
+      "position": [
+        -4.50580358505249,
+        0.159999996423721,
+        13.8956298828125
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 53589.200000047684,
+      "position": [
+        -4.50580358505249,
+        0,
+        14.7006244659424
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 53589.60000002384,
+      "position": [
+        -4.50580358505249,
+        0,
+        14.7006244659424
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 53950.39999997616,
+      "position": [
+        -4.50580358505249,
+        0,
+        14.1706266403198
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 54938.700000047684,
+      "position": [
+        -4.50580358505249,
+        0.639999985694885,
+        12.3706426620483
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 55963.60000002384,
+      "position": [
+        -4.50580358505249,
+        0.959999978542328,
+        10.5406589508057
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 56987.200000047684,
+      "position": [
+        -4.50580358505249,
+        0.959999978542328,
+        8.95344924926758
+      ],
+      "gait": "idle"
+    },
+    {
+      "ms": 57975.5,
+      "position": [
+        -6.05803489685059,
+        0.946071624755859,
+        8.95344924926758
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 59000.89999997616,
+      "position": [
+        -7.88804769515991,
+        0.506868541240692,
+        8.95344924926758
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 59177.89999997616,
+      "position": [
+        -8.1880464553833,
+        0.434868842363358,
+        8.95344924926758
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 59178.39999997616,
+      "position": [
+        -8.1880464553833,
+        0.434868842363358,
+        8.95344924926758
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 60007.299999952316,
+      "position": [
+        -9.68803310394287,
+        0.0748720541596413,
+        8.95344924926758
+      ],
+      "gait": "walk"
+    },
+    {
+      "ms": 60562.200000047684,
+      "position": [
+        -10.4652500152588,
+        0,
+        8.95344924926758
+      ],
+      "gait": "idle"
+    },
+    {
+      "ms": 60562.60000002384,
+      "position": [
+        -10.4652500152588,
+        0,
+        8.95344924926758
+      ],
+      "gait": "idle"
+    },
+    {
+      "ms": 61015.799999952316,
+      "position": [
+        -10.4652500152588,
+        0,
+        8.95344924926758
+      ],
+      "gait": "idle"
+    },
+    {
+      "ms": 62012.200000047684,
+      "position": [
+        -10.4652500152588,
+        0,
+        8.95344924926758
+      ],
+      "gait": "idle"
+    }
+  ],
+  "playback": {
+    "headerDuration": null,
+    "played": 1.103495,
+    "sought": 3.001696
+  },
+  "errors": []
+}

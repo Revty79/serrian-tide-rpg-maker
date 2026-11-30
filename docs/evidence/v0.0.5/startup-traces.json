@@ -1,0 +1,4467 @@
+{
+  "method": "Separate post-cohort real message/resource timeline, fresh contexts; no application instrumentation changes or relaxed validation. Parent message arrival includes scheduling delay. Not isolated engine/compiler/GPU profiling or cold OS/Internet.",
+  "artifacts": {
+    "apps/web/public/game/index.pck": "17384ebae3350b192bdd786579a4d9e8083dace0602372afba7fb2482c954e78",
+    "apps/web/public/game/preview-bridge.js": "b6db172073b8123f7a8575906a20758dc083af6023a47c86613c8c4e8bec3294",
+    "apps/web/.next/BUILD_ID": "824bab0587af34093639db1563e3e65462dd4c29664078fb95bd2855a787e531",
+    "apps/server/dist/physical.js": "b4631970ad935e5809d8d38152cfa6a64c8a023ff9f681610aca4458ede00dae"
+  },
+  "records": [
+    {
+      "channel": "chrome",
+      "version": "134.0.6998.166",
+      "quality": "standard",
+      "elapsed": 29467.799999952316,
+      "events": [
+        {
+          "ms": 4181.899999976158,
+          "type": "client.booted"
+        },
+        {
+          "ms": 4192.699999928474,
+          "type": "client.status",
+          "scope": "character",
+          "state": "loading",
+          "message": "Loading the compatible body and modular appearance…"
+        },
+        {
+          "ms": 4192.799999952316,
+          "type": "client.status",
+          "scope": "appearance",
+          "state": "loading",
+          "message": "Preparing and validating visual layers…"
+        },
+        {
+          "ms": 4192.899999976158,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "loading",
+          "message": "Loading nearby landscape and validating its artwork…"
+        },
+        {
+          "ms": 4192.899999976158,
+          "type": "client.status",
+          "scope": "server",
+          "state": "loading",
+          "message": "Checking the independent game server…"
+        },
+        {
+          "ms": 4214.699999928474,
+          "type": "client.status",
+          "scope": "server",
+          "state": "ok",
+          "message": "Website ↔ Godot ↔ independent server verified · protocol 0.0.0"
+        },
+        {
+          "ms": 9895.299999952316,
+          "type": "client.status",
+          "scope": "appearance",
+          "state": "ok",
+          "message": "Appearance verified · visual layers and sockets · no inventory or mechanics"
+        },
+        {
+          "ms": 9895.600000023842,
+          "type": "client.status",
+          "scope": "character",
+          "state": "ok",
+          "message": "Traveler verified · idle, walk and run · local presentation only"
+        },
+        {
+          "ms": 9895.699999928474,
+          "type": "client.character-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.1",
+            "characterId": "preview-traveler",
+            "authority": "local-presentation-only",
+            "assetId": "serrian.appearance.body",
+            "revision": 1,
+            "modelHash": "57c610be9e4ed24254a47ed283a32b91056102636a08c57f8a6313c3f8cfdbb6",
+            "quality": "standard",
+            "position": [
+              1.5,
+              0,
+              4
+            ],
+            "yaw": 0,
+            "speedMps": 0,
+            "desiredDirection": {
+              "x": 0,
+              "z": 0
+            },
+            "gait": "idle",
+            "animation": "Idle",
+            "animationTime": 0,
+            "poseHash": "b55706395e12e4df39d5f18dd4a8b26f146b75b936d423e5458f31b79bc1b351",
+            "bones": 53,
+            "skinnedMeshes": 16,
+            "triangles": 30264,
+            "modelBytes": 1060436,
+            "initializationMs": 1314,
+            "modelDownloads": 1,
+            "modelImports": 1,
+            "creations": 1,
+            "disposals": 0,
+            "liveCharacters": 1,
+            "templateCacheEntries": 1,
+            "cameraMode": "follow",
+            "followingErrorM": 0,
+            "blocked": false,
+            "animationEnabled": true,
+            "leftAnkleY": 0.0902562886476517,
+            "rightAnkleY": 0.0902562886476517
+          }
+        },
+        {
+          "ms": 9896,
+          "type": "client.appearance-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.2",
+            "authority": "local-presentation-only",
+            "catalogRevision": 1,
+            "selection": {
+              "body": "serrian.appearance.body",
+              "skin": "serrian.palette.skin.copper",
+              "cloth": "serrian.palette.cloth.forest",
+              "hairColor": "serrian.palette.hair.chestnut",
+              "slots": {
+                "hair": "serrian.appearance.short-hair",
+                "inner": "serrian.appearance.linen",
+                "outer": null,
+                "legs": "serrian.appearance.trousers",
+                "feet": "serrian.appearance.boots",
+                "head": null,
+                "right": null,
+                "left": null
+              },
+              "carry": "hand"
+            },
+            "sequence": -1,
+            "activeResources": 5,
+            "liveSkeletons": 1,
+            "livePlayers": 1,
+            "componentGroups": 1,
+            "renderedMeshes": 16,
+            "triangles": 28452,
+            "drawCalls": 1,
+            "componentCreations": 1,
+            "componentDisposals": 0,
+            "templateEntries": 4,
+            "templateSourceBytes": 896152,
+            "downloads": 4,
+            "imports": 4,
+            "lastSwapMs": 1314,
+            "visibleBase": [
+              "BodyExposed",
+              "BaseEyeL",
+              "BaseEyeR",
+              "BaseIrisL",
+              "BaseIrisR",
+              "BasePupilL",
+              "BasePupilR",
+              "BaseEyebrowL",
+              "BaseEyebrowR"
+            ],
+            "visibleComponents": [
+              "ShortHair",
+              "LinenSleeves",
+              "LinenTorso",
+              "WovenTrousers",
+              "BootL",
+              "BootR",
+              "BootShafts"
+            ],
+            "sockets": [],
+            "materialHash": "93667f1839c8e2a717f144e1bd59e36a0003b6daff681f1e7f29a7fd5ecfb1c0",
+            "skeletonInstance": "109471335796",
+            "playerInstance": "109722995065",
+            "bodyCreations": 1,
+            "bodyDisposals": 0,
+            "bodyGroups": 1,
+            "anchors": [
+              {
+                "id": "main-hand",
+                "bone": "hand_r",
+                "position": [
+                  1.25874662399292,
+                  0.917888939380646,
+                  4.07990884780884
+                ]
+              },
+              {
+                "id": "off-hand",
+                "bone": "hand_l",
+                "position": [
+                  1.74125337600708,
+                  0.917888939380646,
+                  4.07990884780884
+                ]
+              },
+              {
+                "id": "head",
+                "bone": "head",
+                "position": [
+                  1.5,
+                  1.66537177562714,
+                  4.04946565628052
+                ]
+              },
+              {
+                "id": "back",
+                "bone": "spine_03",
+                "position": [
+                  1.5,
+                  1.20319581031799,
+                  3.97108268737793
+                ]
+              },
+              {
+                "id": "waist",
+                "bone": "pelvis",
+                "position": [
+                  1.5,
+                  0.974836945533752,
+                  4.00344657897949
+                ]
+              },
+              {
+                "id": "left-shoulder",
+                "bone": "clavicle_l",
+                "position": [
+                  1.52405142784119,
+                  1.48511230945587,
+                  4.02450084686279
+                ]
+              },
+              {
+                "id": "right-shoulder",
+                "bone": "clavicle_r",
+                "position": [
+                  1.47594857215881,
+                  1.48511230945587,
+                  4.02450084686279
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ms": 23517.199999928474,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "ok",
+          "message": "Environment verified · 25 nearby chunks · standard artwork"
+        },
+        {
+          "ms": 23519.799999952316,
+          "type": "client.environment-metrics",
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 0,
+            "frameP95Ms": 0,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 70112619,
+            "zoom": 12,
+            "cameraX": 1.5,
+            "cameraZ": 3.20000004768372,
+            "chunkSizeM": 16,
+            "worldRevision": 1,
+            "loadedChunks": 25,
+            "loadedInstances": 59,
+            "missingChunks": 0,
+            "addedChunks": 25,
+            "removedChunks": 0,
+            "peakSceneChunks": 25,
+            "chunkRequests": 25,
+            "chunkCacheHits": 0,
+            "cacheEntries": 13,
+            "cacheBytes": 69905075,
+            "cacheHits": 0,
+            "downloads": 13,
+            "downloadBytes": 23955809,
+            "decodes": 13,
+            "lastLoadMs": 13552,
+            "textureMaxDimension": 1024,
+            "quality": "standard",
+            "loadPhases": {
+              "metadataMs": 203,
+              "chunkMs": 855,
+              "imageWaitMs": 12143,
+              "validationDecodeUploadMs": 334,
+              "metadataPairParses": 1,
+              "metadataPairHits": 49,
+              "chunkParallelism": 4
+            },
+            "placementHash": "fe10e0fe8d21aeee614edebac067855aa2ae749baae9d12ee6c675b7595163ed",
+            "loadedKeys": [
+              "serrian.environment.clearing:-1:-1",
+              "serrian.environment.clearing:-1:-2",
+              "serrian.environment.clearing:-1:-3",
+              "serrian.environment.clearing:-1:0",
+              "serrian.environment.clearing:-1:1",
+              "serrian.environment.clearing:-2:-1",
+              "serrian.environment.clearing:-2:-2",
+              "serrian.environment.clearing:-2:-3",
+              "serrian.environment.clearing:-2:0",
+              "serrian.environment.clearing:-2:1",
+              "serrian.environment.clearing:0:-1",
+              "serrian.environment.clearing:0:-2",
+              "serrian.environment.clearing:0:-3",
+              "serrian.environment.clearing:0:0",
+              "serrian.environment.clearing:0:1",
+              "serrian.environment.clearing:1:-1",
+              "serrian.environment.clearing:1:-2",
+              "serrian.environment.clearing:1:-3",
+              "serrian.environment.clearing:1:0",
+              "serrian.environment.clearing:1:1",
+              "serrian.environment.clearing:2:-1",
+              "serrian.environment.clearing:2:-2",
+              "serrian.environment.clearing:2:-3",
+              "serrian.environment.clearing:2:0",
+              "serrian.environment.clearing:2:1"
+            ],
+            "inspection": {
+              "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+              "x": 15.8000001907349,
+              "y": 0,
+              "z": 3,
+              "width": 2.51999989032745,
+              "height": 1.81999990224838
+            }
+          }
+        },
+        {
+          "ms": 23520.5,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "loading",
+          "message": "Validating independent surfaces and barriers..."
+        },
+        {
+          "ms": 24386.699999928474,
+          "type": "client.physical-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.1",
+            "authority": "local-presentation-only",
+            "revision": 1,
+            "worldHash": "8c9073426e3c6e68555207ce7d3fad6e698f1fa5ae69548db19d58a30f4c4e9c",
+            "valid": false,
+            "activeChunks": 0,
+            "cachedChunks": 6,
+            "surfaces": 0,
+            "barriers": 0,
+            "collisionTests": 0,
+            "collisionContacts": 0,
+            "collisionLastUs": 0,
+            "collisionPeakUs": 0,
+            "floorId": "clearing",
+            "supportY": 0,
+            "cameraY": 0,
+            "doorOpen": false,
+            "interior": false,
+            "interiorTransitions": 0,
+            "roofVisible": true,
+            "navigationState": "idle",
+            "destination": null,
+            "path": [],
+            "remainingWaypoints": 0,
+            "navigationExpanded": 0,
+            "navigationLastUs": 0,
+            "adapterCreations": 0,
+            "adapterDisposals": 0,
+            "adapterNodes": 0,
+            "interiorAdapterInstance": "",
+            "supportTriangles": 0,
+            "nativePhysicsBodies": 0,
+            "sceneNodes": 162,
+            "physicsFrameMs": 0.3,
+            "directionalShadows": true,
+            "localLights": 1,
+            "shadowPolicy": "directional-and-contact",
+            "sequence": -1
+          }
+        },
+        {
+          "ms": 28721.199999928474,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "ok",
+          "message": "Physical world verified; E opens a nearby door; click the ground to travel; local demonstration only"
+        },
+        {
+          "ms": 28723.199999928474,
+          "type": "client.ready"
+        },
+        {
+          "ms": 28736.5,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "loading",
+          "message": "Loading nearby landscape and validating its artwork…"
+        },
+        {
+          "ms": 29345.199999928474,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "ok",
+          "message": "Environment verified · 25 nearby chunks · standard artwork"
+        },
+        {
+          "ms": 29895.100000023842,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "ok",
+          "message": "Physical world verified; E opens a nearby door; click the ground to travel; local demonstration only"
+        }
+      ],
+      "resources": [
+        {
+          "path": "/game/index.js",
+          "startMs": 13.800000071525574,
+          "endMs": 23.600000023841858,
+          "durationMs": 9.799999952316284,
+          "transferBytes": 69448,
+          "encodedBytes": 69148
+        },
+        {
+          "path": "/game/preview-config.js",
+          "startMs": 14,
+          "endMs": 16.600000023841858,
+          "durationMs": 2.600000023841858,
+          "transferBytes": 585,
+          "encodedBytes": 285
+        },
+        {
+          "path": "/game/preview-bridge.js",
+          "startMs": 14.100000023841858,
+          "endMs": 32.60000002384186,
+          "durationMs": 18.5,
+          "transferBytes": 107455,
+          "encodedBytes": 107155
+        },
+        {
+          "path": "/game/index.wasm",
+          "startMs": 90.30000007152557,
+          "endMs": 958.9000000953674,
+          "durationMs": 868.6000000238419,
+          "transferBytes": 10185694,
+          "encodedBytes": 10185394
+        },
+        {
+          "path": "/game/index.pck",
+          "startMs": 90.70000004768372,
+          "endMs": 92.90000009536743,
+          "durationMs": 2.200000047683716,
+          "transferBytes": 122560,
+          "encodedBytes": 122260
+        },
+        {
+          "path": "/api/appearance/catalog",
+          "startMs": 4124.800000071526,
+          "endMs": 4141.900000095367,
+          "durationMs": 17.100000023841858,
+          "transferBytes": 11169,
+          "encodedBytes": 10869
+        },
+        {
+          "path": "/api/environment/catalog",
+          "startMs": 4125,
+          "endMs": 4135.900000095367,
+          "durationMs": 10.900000095367432,
+          "transferBytes": 3365,
+          "encodedBytes": 3065
+        },
+        {
+          "path": "/api/environment/world",
+          "startMs": 4231.100000023842,
+          "endMs": 4240.200000047684,
+          "durationMs": 9.100000023841858,
+          "transferBytes": 3686,
+          "encodedBytes": 3386
+        },
+        {
+          "path": "/api/appearance/models/appearance-short-hair-r1-standard.glb",
+          "startMs": 4248.600000023842,
+          "endMs": 4267.200000047684,
+          "durationMs": 18.600000023841858,
+          "transferBytes": 40150,
+          "encodedBytes": 39850
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm3-r1.json",
+          "startMs": 4338.300000071526,
+          "endMs": 4354.5,
+          "durationMs": 16.199999928474426,
+          "transferBytes": 559,
+          "encodedBytes": 259
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm2-r1.json",
+          "startMs": 4338.400000095367,
+          "endMs": 4354.600000023842,
+          "durationMs": 16.199999928474426,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm1-r1.json",
+          "startMs": 4338.700000047684,
+          "endMs": 4354.800000071526,
+          "durationMs": 16.100000023841858,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp0-r1.json",
+          "startMs": 4338.900000095367,
+          "endMs": 4354.700000047684,
+          "durationMs": 15.799999952316284,
+          "transferBytes": 559,
+          "encodedBytes": 259
+        },
+        {
+          "path": "/api/appearance/models/appearance-linen-r1-standard.glb",
+          "startMs": 4410.900000095367,
+          "endMs": 4442.200000047684,
+          "durationMs": 31.299999952316284,
+          "transferBytes": 106680,
+          "encodedBytes": 106380
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp1-r1.json",
+          "startMs": 4464.5,
+          "endMs": 4479.800000071526,
+          "durationMs": 15.300000071525574,
+          "transferBytes": 556,
+          "encodedBytes": 256
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm3-r1.json",
+          "startMs": 4464.800000071526,
+          "endMs": 4479.900000095367,
+          "durationMs": 15.100000023841858,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm2-r1.json",
+          "startMs": 4465,
+          "endMs": 4480,
+          "durationMs": 15,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm1-r1.json",
+          "startMs": 4465.200000047684,
+          "endMs": 4480.200000047684,
+          "durationMs": 15,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp0-r1.json",
+          "startMs": 4571.200000047684,
+          "endMs": 4589.100000023842,
+          "durationMs": 17.899999976158142,
+          "transferBytes": 650,
+          "encodedBytes": 350
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp1-r1.json",
+          "startMs": 4571.400000095367,
+          "endMs": 4588.900000095367,
+          "durationMs": 17.5,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm3-r1.json",
+          "startMs": 4571.600000023842,
+          "endMs": 4589.400000095367,
+          "durationMs": 17.800000071525574,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm2-r1.json",
+          "startMs": 4571.900000095367,
+          "endMs": 4589.200000047684,
+          "durationMs": 17.299999952316284,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-trousers-r1-standard.glb",
+          "startMs": 4606.800000071526,
+          "endMs": 4629.200000047684,
+          "durationMs": 22.399999976158142,
+          "transferBytes": 75873,
+          "encodedBytes": 75573
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm1-r1.json",
+          "startMs": 4677.900000095367,
+          "endMs": 4698.300000071526,
+          "durationMs": 20.399999976158142,
+          "transferBytes": 581,
+          "encodedBytes": 281
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp0-r1.json",
+          "startMs": 4678.100000023842,
+          "endMs": 4698.5,
+          "durationMs": 20.399999976158142,
+          "transferBytes": 718,
+          "encodedBytes": 418
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp1-r1.json",
+          "startMs": 4678.300000071526,
+          "endMs": 4698.600000023842,
+          "durationMs": 20.299999952316284,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm3-r1.json",
+          "startMs": 4678.5,
+          "endMs": 4698.800000071526,
+          "durationMs": 20.300000071525574,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-boots-r1-standard.glb",
+          "startMs": 4785.400000095367,
+          "endMs": 4830.900000095367,
+          "durationMs": 45.5,
+          "transferBytes": 66874,
+          "encodedBytes": 66574
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm2-r1.json",
+          "startMs": 4803.200000047684,
+          "endMs": 4830.100000023842,
+          "durationMs": 26.899999976158142,
+          "transferBytes": 555,
+          "encodedBytes": 255
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm1-r1.json",
+          "startMs": 4803.5,
+          "endMs": 4830.400000095367,
+          "durationMs": 26.90000009536743,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp0-r1.json",
+          "startMs": 4803.800000071526,
+          "endMs": 4830.200000047684,
+          "durationMs": 26.399999976158142,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp1-r1.json",
+          "startMs": 4804,
+          "endMs": 4830.5,
+          "durationMs": 26.5,
+          "transferBytes": 553,
+          "encodedBytes": 253
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm3-r1.json",
+          "startMs": 4926.900000095367,
+          "endMs": 4946.700000047684,
+          "durationMs": 19.799999952316284,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm2-r1.json",
+          "startMs": 4927.200000047684,
+          "endMs": 4946.800000071526,
+          "durationMs": 19.600000023841858,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm1-r1.json",
+          "startMs": 4927.400000095367,
+          "endMs": 4947,
+          "durationMs": 19.59999990463257,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp0-r1.json",
+          "startMs": 4927.700000047684,
+          "endMs": 4953.300000071526,
+          "durationMs": 25.600000023841858,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-body-r1-standard.glb",
+          "startMs": 4980.5,
+          "endMs": 5039.800000071526,
+          "durationMs": 59.300000071525574,
+          "transferBytes": 516478,
+          "encodedBytes": 516178
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp1-r1.json",
+          "startMs": 5053,
+          "endMs": 5076.5,
+          "durationMs": 23.5,
+          "transferBytes": 555,
+          "encodedBytes": 255
+        },
+        {
+          "path": "/api/environment/artwork/grass-r1-standard.png",
+          "startMs": 5177.800000071526,
+          "endMs": 5216.5,
+          "durationMs": 38.699999928474426,
+          "transferBytes": 2451878,
+          "encodedBytes": 2451578
+        },
+        {
+          "path": "/api/environment/artwork/dirt-r1-standard.png",
+          "startMs": 10395.900000095367,
+          "endMs": 10440.200000047684,
+          "durationMs": 44.299999952316284,
+          "transferBytes": 2243232,
+          "encodedBytes": 2242932
+        },
+        {
+          "path": "/api/environment/artwork/stone-r1-standard.png",
+          "startMs": 11133.700000047684,
+          "endMs": 11211.400000095367,
+          "durationMs": 77.70000004768372,
+          "transferBytes": 2644330,
+          "encodedBytes": 2644030
+        },
+        {
+          "path": "/api/environment/artwork/sand-r1-standard.png",
+          "startMs": 12001.600000023842,
+          "endMs": 12060.900000095367,
+          "durationMs": 59.300000071525574,
+          "transferBytes": 2235654,
+          "encodedBytes": 2235354
+        },
+        {
+          "path": "/api/environment/artwork/oak-r1-standard.png",
+          "startMs": 12750.300000071526,
+          "endMs": 12809.900000095367,
+          "durationMs": 59.60000002384186,
+          "transferBytes": 2122357,
+          "encodedBytes": 2122057
+        },
+        {
+          "path": "/api/environment/artwork/bush-r1-standard.png",
+          "startMs": 13462.100000023842,
+          "endMs": 13488.900000095367,
+          "durationMs": 26.800000071525574,
+          "transferBytes": 1637457,
+          "encodedBytes": 1637157
+        },
+        {
+          "path": "/api/environment/artwork/cottage-r1-standard.png",
+          "startMs": 14015,
+          "endMs": 14035.700000047684,
+          "durationMs": 20.700000047683716,
+          "transferBytes": 2080643,
+          "encodedBytes": 2080343
+        },
+        {
+          "path": "/api/environment/artwork/fern-r1-standard.png",
+          "startMs": 14694.100000023842,
+          "endMs": 14718.400000095367,
+          "durationMs": 24.300000071525574,
+          "transferBytes": 1814961,
+          "encodedBytes": 1814661
+        },
+        {
+          "path": "/api/environment/artwork/boulder-r1-standard.png",
+          "startMs": 15300.400000095367,
+          "endMs": 15315.300000071526,
+          "durationMs": 14.899999976158142,
+          "transferBytes": 1512422,
+          "encodedBytes": 1512122
+        },
+        {
+          "path": "/api/environment/artwork/flowers-r1-standard.png",
+          "startMs": 15818.200000047684,
+          "endMs": 15836.700000047684,
+          "durationMs": 18.5,
+          "transferBytes": 1612879,
+          "encodedBytes": 1612579
+        },
+        {
+          "path": "/api/environment/artwork/workshop-r1-standard.png",
+          "startMs": 16353.900000095367,
+          "endMs": 16394,
+          "durationMs": 40.09999990463257,
+          "transferBytes": 2118094,
+          "encodedBytes": 2117794
+        },
+        {
+          "path": "/api/environment/artwork/fallen-log-r1-standard.png",
+          "startMs": 17032.900000095367,
+          "endMs": 17054.400000095367,
+          "durationMs": 21.5,
+          "transferBytes": 744335,
+          "encodedBytes": 744035
+        },
+        {
+          "path": "/api/environment/artwork/lantern-r1-standard.png",
+          "startMs": 17354.200000047684,
+          "endMs": 17367.900000095367,
+          "durationMs": 13.700000047683716,
+          "transferBytes": 741467,
+          "encodedBytes": 741167
+        },
+        {
+          "path": "/api/physical/world",
+          "startMs": 23457,
+          "endMs": 23464.700000047684,
+          "durationMs": 7.700000047683716,
+          "transferBytes": 3261,
+          "encodedBytes": 2961
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm3-r1.json",
+          "startMs": 23563,
+          "endMs": 23572.700000047684,
+          "durationMs": 9.700000047683716,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm2-r1.json",
+          "startMs": 23669.600000023842,
+          "endMs": 23683.300000071526,
+          "durationMs": 13.700000047683716,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm1-r1.json",
+          "startMs": 23777.700000047684,
+          "endMs": 23792.900000095367,
+          "durationMs": 15.200000047683716,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp0-r1.json",
+          "startMs": 23884.200000047684,
+          "endMs": 23903.400000095367,
+          "durationMs": 19.200000047683716,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp1-r1.json",
+          "startMs": 24008.100000023842,
+          "endMs": 24028.700000047684,
+          "durationMs": 20.600000023841858,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm3-r1.json",
+          "startMs": 24133.300000071526,
+          "endMs": 24139.300000071526,
+          "durationMs": 6,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm2-r1.json",
+          "startMs": 24239.5,
+          "endMs": 24248.100000023842,
+          "durationMs": 8.600000023841858,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm1-r1.json",
+          "startMs": 24347.200000047684,
+          "endMs": 24358.800000071526,
+          "durationMs": 11.600000023841858,
+          "transferBytes": 636,
+          "encodedBytes": 336
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp0-r1.json",
+          "startMs": 24455,
+          "endMs": 24468.900000095367,
+          "durationMs": 13.900000095367432,
+          "transferBytes": 850,
+          "encodedBytes": 550
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp1-r1.json",
+          "startMs": 24562.5,
+          "endMs": 24579.400000095367,
+          "durationMs": 16.90000009536743,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm3-r1.json",
+          "startMs": 24669.200000047684,
+          "endMs": 24674.700000047684,
+          "durationMs": 5.5,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm2-r1.json",
+          "startMs": 24776.400000095367,
+          "endMs": 24784.700000047684,
+          "durationMs": 8.299999952316284,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm1-r1.json",
+          "startMs": 24883.600000023842,
+          "endMs": 24894.200000047684,
+          "durationMs": 10.600000023841858,
+          "transferBytes": 882,
+          "encodedBytes": 582
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp0-r1.json",
+          "startMs": 24990.700000047684,
+          "endMs": 25004.200000047684,
+          "durationMs": 13.5,
+          "transferBytes": 708,
+          "encodedBytes": 408
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp1-r1.json",
+          "startMs": 25097.900000095367,
+          "endMs": 25113.100000023842,
+          "durationMs": 15.199999928474426,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm3-r1.json",
+          "startMs": 25204.400000095367,
+          "endMs": 25209.100000023842,
+          "durationMs": 4.699999928474426,
+          "transferBytes": 566,
+          "encodedBytes": 266
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm2-r1.json",
+          "startMs": 25312,
+          "endMs": 25333.200000047684,
+          "durationMs": 21.200000047683716,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm1-r1.json",
+          "startMs": 25437.300000071526,
+          "endMs": 25442.700000047684,
+          "durationMs": 5.399999976158142,
+          "transferBytes": 561,
+          "encodedBytes": 261
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp0-r1.json",
+          "startMs": 25545,
+          "endMs": 25552,
+          "durationMs": 7,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp1-r1.json",
+          "startMs": 25652.5,
+          "endMs": 25660.800000071526,
+          "durationMs": 8.300000071525574,
+          "transferBytes": 557,
+          "encodedBytes": 257
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm3-r1.json",
+          "startMs": 25760.700000047684,
+          "endMs": 25770.800000071526,
+          "durationMs": 10.100000023841858,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm2-r1.json",
+          "startMs": 25867.900000095367,
+          "endMs": 25881.300000071526,
+          "durationMs": 13.399999976158142,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm1-r1.json",
+          "startMs": 25975.600000023842,
+          "endMs": 25990.900000095367,
+          "durationMs": 15.300000071525574,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp0-r1.json",
+          "startMs": 26082.600000023842,
+          "endMs": 26100.300000071526,
+          "durationMs": 17.700000047683716,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp1-r1.json",
+          "startMs": 26206.900000095367,
+          "endMs": 26224.900000095367,
+          "durationMs": 18,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp2-r1.json",
+          "startMs": 28658.600000023842,
+          "endMs": 28678.5,
+          "durationMs": 19.899999976158142,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp2-r1.json",
+          "startMs": 28780.700000047684,
+          "endMs": 28802.5,
+          "durationMs": 21.799999952316284,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp2-r1.json",
+          "startMs": 28906.900000095367,
+          "endMs": 28928.5,
+          "durationMs": 21.59999990463257,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp2-r1.json",
+          "startMs": 29033.100000023842,
+          "endMs": 29053.700000047684,
+          "durationMs": 20.600000023841858,
+          "transferBytes": 554,
+          "encodedBytes": 254
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp2-r1.json",
+          "startMs": 29158.5,
+          "endMs": 29166.400000095367,
+          "durationMs": 7.900000095367432,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp2-r1.json",
+          "startMs": 29264.400000095367,
+          "endMs": 29284.200000047684,
+          "durationMs": 19.799999952316284,
+          "transferBytes": 566,
+          "encodedBytes": 266
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp2-r1.json",
+          "startMs": 29389.100000023842,
+          "endMs": 29394.200000047684,
+          "durationMs": 5.100000023841858,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp2-r1.json",
+          "startMs": 29499.700000047684,
+          "endMs": 29520.5,
+          "durationMs": 20.799999952316284,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp2-r1.json",
+          "startMs": 29623.700000047684,
+          "endMs": 29630.5,
+          "durationMs": 6.799999952316284,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp2-r1.json",
+          "startMs": 29730.400000095367,
+          "endMs": 29735.100000023842,
+          "durationMs": 4.699999928474426,
+          "transferBytes": 561,
+          "encodedBytes": 261
+        }
+      ],
+      "errors": []
+    },
+    {
+      "channel": "chrome",
+      "version": "134.0.6998.166",
+      "quality": "low",
+      "elapsed": 9814.399999976158,
+      "events": [
+        {
+          "ms": 1915.3999999761581,
+          "type": "client.booted"
+        },
+        {
+          "ms": 1940.7000000476837,
+          "type": "client.status",
+          "scope": "character",
+          "state": "loading",
+          "message": "Loading the compatible body and modular appearance…"
+        },
+        {
+          "ms": 1940.8999999761581,
+          "type": "client.status",
+          "scope": "appearance",
+          "state": "loading",
+          "message": "Preparing and validating visual layers…"
+        },
+        {
+          "ms": 1940.8999999761581,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "loading",
+          "message": "Loading nearby landscape and validating its artwork…"
+        },
+        {
+          "ms": 1940.8999999761581,
+          "type": "client.status",
+          "scope": "server",
+          "state": "loading",
+          "message": "Checking the independent game server…"
+        },
+        {
+          "ms": 1991.6000000238419,
+          "type": "client.status",
+          "scope": "server",
+          "state": "ok",
+          "message": "Website ↔ Godot ↔ independent server verified · protocol 0.0.0"
+        },
+        {
+          "ms": 3316.2000000476837,
+          "type": "client.status",
+          "scope": "appearance",
+          "state": "ok",
+          "message": "Appearance verified · visual layers and sockets · no inventory or mechanics"
+        },
+        {
+          "ms": 3316.399999976158,
+          "type": "client.status",
+          "scope": "character",
+          "state": "ok",
+          "message": "Traveler verified · idle, walk and run · local presentation only"
+        },
+        {
+          "ms": 3316.5,
+          "type": "client.character-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.1",
+            "characterId": "preview-traveler",
+            "authority": "local-presentation-only",
+            "assetId": "serrian.appearance.body",
+            "revision": 1,
+            "modelHash": "d1c87dcc1bf36fb8bbc338ff8e158563d122998b4040491f9bd60b22b9c4242e",
+            "quality": "low",
+            "position": [
+              1.5,
+              0,
+              4
+            ],
+            "yaw": 0,
+            "speedMps": 0,
+            "desiredDirection": {
+              "x": 0,
+              "z": 0
+            },
+            "gait": "idle",
+            "animation": "Idle",
+            "animationTime": 0,
+            "poseHash": "b55706395e12e4df39d5f18dd4a8b26f146b75b936d423e5458f31b79bc1b351",
+            "bones": 53,
+            "skinnedMeshes": 16,
+            "triangles": 19562,
+            "modelBytes": 760636,
+            "initializationMs": 1228,
+            "modelDownloads": 1,
+            "modelImports": 1,
+            "creations": 1,
+            "disposals": 0,
+            "liveCharacters": 1,
+            "templateCacheEntries": 1,
+            "cameraMode": "follow",
+            "followingErrorM": 0,
+            "blocked": false,
+            "animationEnabled": true,
+            "leftAnkleY": 0.0902562886476517,
+            "rightAnkleY": 0.0902562886476517
+          }
+        },
+        {
+          "ms": 3316.7000000476837,
+          "type": "client.appearance-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.2",
+            "authority": "local-presentation-only",
+            "catalogRevision": 1,
+            "selection": {
+              "body": "serrian.appearance.body",
+              "skin": "serrian.palette.skin.copper",
+              "cloth": "serrian.palette.cloth.forest",
+              "hairColor": "serrian.palette.hair.chestnut",
+              "slots": {
+                "hair": "serrian.appearance.short-hair",
+                "inner": "serrian.appearance.linen",
+                "outer": null,
+                "legs": "serrian.appearance.trousers",
+                "feet": "serrian.appearance.boots",
+                "head": null,
+                "right": null,
+                "left": null
+              },
+              "carry": "hand"
+            },
+            "sequence": -1,
+            "activeResources": 5,
+            "liveSkeletons": 1,
+            "livePlayers": 1,
+            "componentGroups": 1,
+            "renderedMeshes": 16,
+            "triangles": 19555,
+            "drawCalls": 1,
+            "componentCreations": 1,
+            "componentDisposals": 0,
+            "templateEntries": 4,
+            "templateSourceBytes": 826140,
+            "downloads": 4,
+            "imports": 4,
+            "lastSwapMs": 1228,
+            "visibleBase": [
+              "BodyExposed",
+              "BaseEyeL",
+              "BaseEyeR",
+              "BaseIrisL",
+              "BaseIrisR",
+              "BasePupilL",
+              "BasePupilR",
+              "BaseEyebrowL",
+              "BaseEyebrowR"
+            ],
+            "visibleComponents": [
+              "ShortHair",
+              "LinenSleeves",
+              "LinenTorso",
+              "WovenTrousers",
+              "BootL",
+              "BootR",
+              "BootShafts"
+            ],
+            "sockets": [],
+            "materialHash": "93667f1839c8e2a717f144e1bd59e36a0003b6daff681f1e7f29a7fd5ecfb1c0",
+            "skeletonInstance": "109421004148",
+            "playerInstance": "109672663417",
+            "bodyCreations": 1,
+            "bodyDisposals": 0,
+            "bodyGroups": 1,
+            "anchors": [
+              {
+                "id": "main-hand",
+                "bone": "hand_r",
+                "position": [
+                  1.25874662399292,
+                  0.917888939380646,
+                  4.07990884780884
+                ]
+              },
+              {
+                "id": "off-hand",
+                "bone": "hand_l",
+                "position": [
+                  1.74125337600708,
+                  0.917888939380646,
+                  4.07990884780884
+                ]
+              },
+              {
+                "id": "head",
+                "bone": "head",
+                "position": [
+                  1.5,
+                  1.66537177562714,
+                  4.04946565628052
+                ]
+              },
+              {
+                "id": "back",
+                "bone": "spine_03",
+                "position": [
+                  1.5,
+                  1.20319581031799,
+                  3.97108268737793
+                ]
+              },
+              {
+                "id": "waist",
+                "bone": "pelvis",
+                "position": [
+                  1.5,
+                  0.974836945533752,
+                  4.00344657897949
+                ]
+              },
+              {
+                "id": "left-shoulder",
+                "bone": "clavicle_l",
+                "position": [
+                  1.52405142784119,
+                  1.48511230945587,
+                  4.02450084686279
+                ]
+              },
+              {
+                "id": "right-shoulder",
+                "bone": "clavicle_r",
+                "position": [
+                  1.47594857215881,
+                  1.48511230945587,
+                  4.02450084686279
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ms": 5795.800000071526,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "ok",
+          "message": "Environment verified · 25 nearby chunks · low artwork"
+        },
+        {
+          "ms": 5797.600000023842,
+          "type": "client.environment-metrics",
+          "metrics": {
+            "fps": 56,
+            "frameP50Ms": 0,
+            "frameP95Ms": 0,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 14843843,
+            "zoom": 12,
+            "cameraX": 1.5,
+            "cameraZ": 3.20000004768372,
+            "chunkSizeM": 16,
+            "worldRevision": 1,
+            "loadedChunks": 25,
+            "loadedInstances": 59,
+            "missingChunks": 0,
+            "addedChunks": 25,
+            "removedChunks": 0,
+            "peakSceneChunks": 25,
+            "chunkRequests": 25,
+            "chunkCacheHits": 0,
+            "cacheEntries": 13,
+            "cacheBytes": 9830400,
+            "cacheHits": 0,
+            "downloads": 13,
+            "downloadBytes": 3347978,
+            "decodes": 13,
+            "lastLoadMs": 3566,
+            "textureMaxDimension": 384,
+            "quality": "low",
+            "loadPhases": {
+              "metadataMs": 189,
+              "chunkMs": 909,
+              "imageWaitMs": 2403,
+              "validationDecodeUploadMs": 48,
+              "metadataPairParses": 1,
+              "metadataPairHits": 49,
+              "chunkParallelism": 4
+            },
+            "placementHash": "fe10e0fe8d21aeee614edebac067855aa2ae749baae9d12ee6c675b7595163ed",
+            "loadedKeys": [
+              "serrian.environment.clearing:-1:-1",
+              "serrian.environment.clearing:-1:-2",
+              "serrian.environment.clearing:-1:-3",
+              "serrian.environment.clearing:-1:0",
+              "serrian.environment.clearing:-1:1",
+              "serrian.environment.clearing:-2:-1",
+              "serrian.environment.clearing:-2:-2",
+              "serrian.environment.clearing:-2:-3",
+              "serrian.environment.clearing:-2:0",
+              "serrian.environment.clearing:-2:1",
+              "serrian.environment.clearing:0:-1",
+              "serrian.environment.clearing:0:-2",
+              "serrian.environment.clearing:0:-3",
+              "serrian.environment.clearing:0:0",
+              "serrian.environment.clearing:0:1",
+              "serrian.environment.clearing:1:-1",
+              "serrian.environment.clearing:1:-2",
+              "serrian.environment.clearing:1:-3",
+              "serrian.environment.clearing:1:0",
+              "serrian.environment.clearing:1:1",
+              "serrian.environment.clearing:2:-1",
+              "serrian.environment.clearing:2:-2",
+              "serrian.environment.clearing:2:-3",
+              "serrian.environment.clearing:2:0",
+              "serrian.environment.clearing:2:1"
+            ],
+            "inspection": {
+              "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+              "x": 15.8000001907349,
+              "y": 0,
+              "z": 3,
+              "width": 2.51999989032745,
+              "height": 1.81999990224838
+            }
+          }
+        },
+        {
+          "ms": 5798.5,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "loading",
+          "message": "Validating independent surfaces and barriers..."
+        },
+        {
+          "ms": 6686.899999976158,
+          "type": "client.physical-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.1",
+            "authority": "local-presentation-only",
+            "revision": 1,
+            "worldHash": "8c9073426e3c6e68555207ce7d3fad6e698f1fa5ae69548db19d58a30f4c4e9c",
+            "valid": false,
+            "activeChunks": 0,
+            "cachedChunks": 7,
+            "surfaces": 0,
+            "barriers": 0,
+            "collisionTests": 0,
+            "collisionContacts": 0,
+            "collisionLastUs": 0,
+            "collisionPeakUs": 0,
+            "floorId": "clearing",
+            "supportY": 0,
+            "cameraY": 0,
+            "doorOpen": false,
+            "interior": false,
+            "interiorTransitions": 0,
+            "roofVisible": true,
+            "navigationState": "idle",
+            "destination": null,
+            "path": [],
+            "remainingWaypoints": 0,
+            "navigationExpanded": 0,
+            "navigationLastUs": 0,
+            "adapterCreations": 0,
+            "adapterDisposals": 0,
+            "adapterNodes": 0,
+            "interiorAdapterInstance": "",
+            "supportTriangles": 0,
+            "nativePhysicsBodies": 0,
+            "sceneNodes": 162,
+            "physicsFrameMs": 0.3,
+            "directionalShadows": false,
+            "localLights": 0,
+            "shadowPolicy": "contact-only",
+            "sequence": -1
+          }
+        },
+        {
+          "ms": 9169.899999976158,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "ok",
+          "message": "Physical world verified; E opens a nearby door; click the ground to travel; local demonstration only"
+        },
+        {
+          "ms": 9171.5,
+          "type": "client.ready"
+        },
+        {
+          "ms": 9191.200000047684,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "loading",
+          "message": "Loading nearby landscape and validating its artwork…"
+        },
+        {
+          "ms": 9783.600000023842,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "ok",
+          "message": "Environment verified · 25 nearby chunks · low artwork"
+        },
+        {
+          "ms": 10386.800000071526,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "ok",
+          "message": "Physical world verified; E opens a nearby door; click the ground to travel; local demonstration only"
+        }
+      ],
+      "resources": [
+        {
+          "path": "/game/index.js",
+          "startMs": 9,
+          "endMs": 17.300000071525574,
+          "durationMs": 8.300000071525574,
+          "transferBytes": 69448,
+          "encodedBytes": 69148
+        },
+        {
+          "path": "/game/preview-config.js",
+          "startMs": 9.300000071525574,
+          "endMs": 11.600000023841858,
+          "durationMs": 2.299999952316284,
+          "transferBytes": 585,
+          "encodedBytes": 285
+        },
+        {
+          "path": "/game/preview-bridge.js",
+          "startMs": 9.300000071525574,
+          "endMs": 22.90000009536743,
+          "durationMs": 13.600000023841858,
+          "transferBytes": 107455,
+          "encodedBytes": 107155
+        },
+        {
+          "path": "/game/index.wasm",
+          "startMs": 77.20000004768372,
+          "endMs": 963.7000000476837,
+          "durationMs": 886.5,
+          "transferBytes": 10185694,
+          "encodedBytes": 10185394
+        },
+        {
+          "path": "/game/index.pck",
+          "startMs": 77.60000002384186,
+          "endMs": 79.30000007152557,
+          "durationMs": 1.7000000476837158,
+          "transferBytes": 122560,
+          "encodedBytes": 122260
+        },
+        {
+          "path": "/api/appearance/catalog",
+          "startMs": 1878.7000000476837,
+          "endMs": 1895.3000000715256,
+          "durationMs": 16.600000023841858,
+          "transferBytes": 11169,
+          "encodedBytes": 10869
+        },
+        {
+          "path": "/api/environment/catalog",
+          "startMs": 1878.8000000715256,
+          "endMs": 1889.6000000238419,
+          "durationMs": 10.799999952316284,
+          "transferBytes": 3365,
+          "encodedBytes": 3065
+        },
+        {
+          "path": "/api/environment/world",
+          "startMs": 1983.9000000953674,
+          "endMs": 1999.3000000715256,
+          "durationMs": 15.399999976158142,
+          "transferBytes": 3686,
+          "encodedBytes": 3386
+        },
+        {
+          "path": "/api/appearance/models/appearance-short-hair-r1-low.glb",
+          "startMs": 2001,
+          "endMs": 2025.9000000953674,
+          "durationMs": 24.90000009536743,
+          "transferBytes": 40150,
+          "encodedBytes": 39850
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm3-r1.json",
+          "startMs": 2090.9000000953674,
+          "endMs": 2113.8000000715256,
+          "durationMs": 22.899999976158142,
+          "transferBytes": 559,
+          "encodedBytes": 259
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm2-r1.json",
+          "startMs": 2091.2000000476837,
+          "endMs": 2114.100000023842,
+          "durationMs": 22.899999976158142,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm1-r1.json",
+          "startMs": 2091.3000000715256,
+          "endMs": 2114.2000000476837,
+          "durationMs": 22.899999976158142,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp0-r1.json",
+          "startMs": 2091.5,
+          "endMs": 2114.3000000715256,
+          "durationMs": 22.800000071525574,
+          "transferBytes": 559,
+          "encodedBytes": 259
+        },
+        {
+          "path": "/api/appearance/models/appearance-linen-r1-low.glb",
+          "startMs": 2199,
+          "endMs": 2233.9000000953674,
+          "durationMs": 34.90000009536743,
+          "transferBytes": 83976,
+          "encodedBytes": 83676
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp1-r1.json",
+          "startMs": 2253.4000000953674,
+          "endMs": 2281.2000000476837,
+          "durationMs": 27.799999952316284,
+          "transferBytes": 556,
+          "encodedBytes": 256
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm3-r1.json",
+          "startMs": 2254,
+          "endMs": 2281.5,
+          "durationMs": 27.5,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm2-r1.json",
+          "startMs": 2254.2000000476837,
+          "endMs": 2281.4000000953674,
+          "durationMs": 27.200000047683716,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm1-r1.json",
+          "startMs": 2254.4000000953674,
+          "endMs": 2282.8000000715256,
+          "durationMs": 28.399999976158142,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-trousers-r1-low.glb",
+          "startMs": 2378,
+          "endMs": 2413.100000023842,
+          "durationMs": 35.10000002384186,
+          "transferBytes": 62856,
+          "encodedBytes": 62556
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp0-r1.json",
+          "startMs": 2378.2000000476837,
+          "endMs": 2418.9000000953674,
+          "durationMs": 40.700000047683716,
+          "transferBytes": 650,
+          "encodedBytes": 350
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp1-r1.json",
+          "startMs": 2378.4000000953674,
+          "endMs": 2419.100000023842,
+          "durationMs": 40.699999928474426,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm3-r1.json",
+          "startMs": 2378.600000023842,
+          "endMs": 2419.600000023842,
+          "durationMs": 41,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm2-r1.json",
+          "startMs": 2378.8000000715256,
+          "endMs": 2419.4000000953674,
+          "durationMs": 40.60000002384186,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm1-r1.json",
+          "startMs": 2520.2000000476837,
+          "endMs": 2548.2000000476837,
+          "durationMs": 28,
+          "transferBytes": 581,
+          "encodedBytes": 281
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp0-r1.json",
+          "startMs": 2520.4000000953674,
+          "endMs": 2547.4000000953674,
+          "durationMs": 27,
+          "transferBytes": 718,
+          "encodedBytes": 418
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp1-r1.json",
+          "startMs": 2520.600000023842,
+          "endMs": 2547.7000000476837,
+          "durationMs": 27.100000023841858,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm3-r1.json",
+          "startMs": 2520.9000000953674,
+          "endMs": 2547.9000000953674,
+          "durationMs": 27,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-boots-r1-low.glb",
+          "startMs": 2555.7000000476837,
+          "endMs": 2595.4000000953674,
+          "durationMs": 39.700000047683716,
+          "transferBytes": 66874,
+          "encodedBytes": 66574
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm2-r1.json",
+          "startMs": 2628.100000023842,
+          "endMs": 2645.8000000715256,
+          "durationMs": 17.700000047683716,
+          "transferBytes": 555,
+          "encodedBytes": 255
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm1-r1.json",
+          "startMs": 2628.4000000953674,
+          "endMs": 2645.9000000953674,
+          "durationMs": 17.5,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp0-r1.json",
+          "startMs": 2628.600000023842,
+          "endMs": 2645.9000000953674,
+          "durationMs": 17.300000071525574,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp1-r1.json",
+          "startMs": 2628.7000000476837,
+          "endMs": 2646.100000023842,
+          "durationMs": 17.399999976158142,
+          "transferBytes": 553,
+          "encodedBytes": 253
+        },
+        {
+          "path": "/api/appearance/models/appearance-body-r1-low.glb",
+          "startMs": 2752.4000000953674,
+          "endMs": 2810.8000000715256,
+          "durationMs": 58.39999997615814,
+          "transferBytes": 323607,
+          "encodedBytes": 323307
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm3-r1.json",
+          "startMs": 2752.600000023842,
+          "endMs": 2773.9000000953674,
+          "durationMs": 21.300000071525574,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm2-r1.json",
+          "startMs": 2752.9000000953674,
+          "endMs": 2773.8000000715256,
+          "durationMs": 20.899999976158142,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm1-r1.json",
+          "startMs": 2753,
+          "endMs": 2774.100000023842,
+          "durationMs": 21.100000023841858,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp0-r1.json",
+          "startMs": 2753.2000000476837,
+          "endMs": 2774.100000023842,
+          "durationMs": 20.899999976158142,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp1-r1.json",
+          "startMs": 2878.3000000715256,
+          "endMs": 2888.7000000476837,
+          "durationMs": 10.399999976158142,
+          "transferBytes": 555,
+          "encodedBytes": 255
+        },
+        {
+          "path": "/api/environment/artwork/grass-r1-low.png",
+          "startMs": 2986.5,
+          "endMs": 2999.600000023842,
+          "durationMs": 13.100000023841858,
+          "transferBytes": 325537,
+          "encodedBytes": 325237
+        },
+        {
+          "path": "/api/environment/artwork/dirt-r1-low.png",
+          "startMs": 3344,
+          "endMs": 3353.7000000476837,
+          "durationMs": 9.700000047683716,
+          "transferBytes": 302215,
+          "encodedBytes": 301915
+        },
+        {
+          "path": "/api/environment/artwork/stone-r1-low.png",
+          "startMs": 3523.100000023842,
+          "endMs": 3546.100000023842,
+          "durationMs": 23,
+          "transferBytes": 357918,
+          "encodedBytes": 357618
+        },
+        {
+          "path": "/api/environment/artwork/sand-r1-low.png",
+          "startMs": 3737.3000000715256,
+          "endMs": 3748,
+          "durationMs": 10.699999928474426,
+          "transferBytes": 284453,
+          "encodedBytes": 284153
+        },
+        {
+          "path": "/api/environment/artwork/oak-r1-low.png",
+          "startMs": 3916.600000023842,
+          "endMs": 3936.8000000715256,
+          "durationMs": 20.200000047683716,
+          "transferBytes": 306358,
+          "encodedBytes": 306058
+        },
+        {
+          "path": "/api/environment/artwork/bush-r1-low.png",
+          "startMs": 4114.5,
+          "endMs": 4123.800000071526,
+          "durationMs": 9.300000071525574,
+          "transferBytes": 239974,
+          "encodedBytes": 239674
+        },
+        {
+          "path": "/api/environment/artwork/cottage-r1-low.png",
+          "startMs": 4274.200000047684,
+          "endMs": 4297.400000095367,
+          "durationMs": 23.200000047683716,
+          "transferBytes": 295732,
+          "encodedBytes": 295432
+        },
+        {
+          "path": "/api/environment/artwork/fern-r1-low.png",
+          "startMs": 4470.200000047684,
+          "endMs": 4483.600000023842,
+          "durationMs": 13.399999976158142,
+          "transferBytes": 265776,
+          "encodedBytes": 265476
+        },
+        {
+          "path": "/api/environment/artwork/boulder-r1-low.png",
+          "startMs": 4650.5,
+          "endMs": 4670.100000023842,
+          "durationMs": 19.600000023841858,
+          "transferBytes": 212833,
+          "encodedBytes": 212533
+        },
+        {
+          "path": "/api/environment/artwork/flowers-r1-low.png",
+          "startMs": 4828.800000071526,
+          "endMs": 4838.300000071526,
+          "durationMs": 9.5,
+          "transferBytes": 242213,
+          "encodedBytes": 241913
+        },
+        {
+          "path": "/api/environment/artwork/workshop-r1-low.png",
+          "startMs": 4989.700000047684,
+          "endMs": 4999.800000071526,
+          "durationMs": 10.100000023841858,
+          "transferBytes": 300157,
+          "encodedBytes": 299857
+        },
+        {
+          "path": "/api/environment/artwork/fallen-log-r1-low.png",
+          "startMs": 5168,
+          "endMs": 5188.200000047684,
+          "durationMs": 20.200000047683716,
+          "transferBytes": 108825,
+          "encodedBytes": 108525
+        },
+        {
+          "path": "/api/environment/artwork/lantern-r1-low.png",
+          "startMs": 5310.300000071526,
+          "endMs": 5329,
+          "durationMs": 18.699999928474426,
+          "transferBytes": 109887,
+          "encodedBytes": 109587
+        },
+        {
+          "path": "/api/physical/world",
+          "startMs": 5742.700000047684,
+          "endMs": 5752.800000071526,
+          "durationMs": 10.100000023841858,
+          "transferBytes": 3261,
+          "encodedBytes": 2961
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm3-r1.json",
+          "startMs": 5846.400000095367,
+          "endMs": 5860.800000071526,
+          "durationMs": 14.399999976158142,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm2-r1.json",
+          "startMs": 5953,
+          "endMs": 5970,
+          "durationMs": 17,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm1-r1.json",
+          "startMs": 6060.200000047684,
+          "endMs": 6081,
+          "durationMs": 20.799999952316284,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp0-r1.json",
+          "startMs": 6184.100000023842,
+          "endMs": 6190.900000095367,
+          "durationMs": 6.800000071525574,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp1-r1.json",
+          "startMs": 6291.200000047684,
+          "endMs": 6301.200000047684,
+          "durationMs": 10,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm3-r1.json",
+          "startMs": 6398.200000047684,
+          "endMs": 6403.400000095367,
+          "durationMs": 5.200000047683716,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm2-r1.json",
+          "startMs": 6506.600000023842,
+          "endMs": 6521.400000095367,
+          "durationMs": 14.800000071525574,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm1-r1.json",
+          "startMs": 6617.200000047684,
+          "endMs": 6630.600000023842,
+          "durationMs": 13.399999976158142,
+          "transferBytes": 636,
+          "encodedBytes": 336
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp0-r1.json",
+          "startMs": 6722,
+          "endMs": 6741.5,
+          "durationMs": 19.5,
+          "transferBytes": 850,
+          "encodedBytes": 550
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp1-r1.json",
+          "startMs": 6846.300000071526,
+          "endMs": 6867,
+          "durationMs": 20.699999928474426,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm3-r1.json",
+          "startMs": 6971.400000095367,
+          "endMs": 6978.400000095367,
+          "durationMs": 7,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm2-r1.json",
+          "startMs": 7078.700000047684,
+          "endMs": 7087.600000023842,
+          "durationMs": 8.899999976158142,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm1-r1.json",
+          "startMs": 7186.300000071526,
+          "endMs": 7197.100000023842,
+          "durationMs": 10.799999952316284,
+          "transferBytes": 882,
+          "encodedBytes": 582
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp0-r1.json",
+          "startMs": 7293.700000047684,
+          "endMs": 7307.200000047684,
+          "durationMs": 13.5,
+          "transferBytes": 708,
+          "encodedBytes": 408
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp1-r1.json",
+          "startMs": 7401.200000047684,
+          "endMs": 7416.900000095367,
+          "durationMs": 15.700000047683716,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm3-r1.json",
+          "startMs": 7508.5,
+          "endMs": 7526.100000023842,
+          "durationMs": 17.600000023841858,
+          "transferBytes": 566,
+          "encodedBytes": 266
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm2-r1.json",
+          "startMs": 7633.600000023842,
+          "endMs": 7653.700000047684,
+          "durationMs": 20.100000023841858,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm1-r1.json",
+          "startMs": 7759.400000095367,
+          "endMs": 7779.700000047684,
+          "durationMs": 20.299999952316284,
+          "transferBytes": 561,
+          "encodedBytes": 261
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp0-r1.json",
+          "startMs": 7884.700000047684,
+          "endMs": 7890.5,
+          "durationMs": 5.799999952316284,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp1-r1.json",
+          "startMs": 7992.300000071526,
+          "endMs": 8000.400000095367,
+          "durationMs": 8.100000023841858,
+          "transferBytes": 557,
+          "encodedBytes": 257
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm3-r1.json",
+          "startMs": 8099.800000071526,
+          "endMs": 8110,
+          "durationMs": 10.199999928474426,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm2-r1.json",
+          "startMs": 8206.600000023842,
+          "endMs": 8220.100000023842,
+          "durationMs": 13.5,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm1-r1.json",
+          "startMs": 8313.400000095367,
+          "endMs": 8328.700000047684,
+          "durationMs": 15.299999952316284,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp0-r1.json",
+          "startMs": 8420.600000023842,
+          "endMs": 8440.200000047684,
+          "durationMs": 19.600000023841858,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp1-r1.json",
+          "startMs": 8544.200000047684,
+          "endMs": 8551,
+          "durationMs": 6.799999952316284,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp2-r1.json",
+          "startMs": 9130.400000095367,
+          "endMs": 9149,
+          "durationMs": 18.59999990463257,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp2-r1.json",
+          "startMs": 9240.100000023842,
+          "endMs": 9259.200000047684,
+          "durationMs": 19.100000023841858,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp2-r1.json",
+          "startMs": 9364.800000071526,
+          "endMs": 9385.400000095367,
+          "durationMs": 20.600000023841858,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp2-r1.json",
+          "startMs": 9490.400000095367,
+          "endMs": 9509.900000095367,
+          "durationMs": 19.5,
+          "transferBytes": 554,
+          "encodedBytes": 254
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp2-r1.json",
+          "startMs": 9617.600000023842,
+          "endMs": 9625.600000023842,
+          "durationMs": 8,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp2-r1.json",
+          "startMs": 9724.100000023842,
+          "endMs": 9743.700000047684,
+          "durationMs": 19.600000023841858,
+          "transferBytes": 566,
+          "encodedBytes": 266
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp2-r1.json",
+          "startMs": 9849,
+          "endMs": 9867.200000047684,
+          "durationMs": 18.200000047683716,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp2-r1.json",
+          "startMs": 9973.600000023842,
+          "endMs": 9993.600000023842,
+          "durationMs": 20,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp2-r1.json",
+          "startMs": 10098.900000095367,
+          "endMs": 10119,
+          "durationMs": 20.09999990463257,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp2-r1.json",
+          "startMs": 10225.200000047684,
+          "endMs": 10242.800000071526,
+          "durationMs": 17.600000023841858,
+          "transferBytes": 561,
+          "encodedBytes": 261
+        }
+      ],
+      "errors": []
+    },
+    {
+      "channel": "firefox",
+      "version": "159.0",
+      "quality": "standard",
+      "elapsed": 34047,
+      "events": [
+        {
+          "ms": 4713,
+          "type": "client.booted"
+        },
+        {
+          "ms": 4717,
+          "type": "client.status",
+          "scope": "character",
+          "state": "loading",
+          "message": "Loading the compatible body and modular appearance…"
+        },
+        {
+          "ms": 4718,
+          "type": "client.status",
+          "scope": "appearance",
+          "state": "loading",
+          "message": "Preparing and validating visual layers…"
+        },
+        {
+          "ms": 4719,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "loading",
+          "message": "Loading nearby landscape and validating its artwork…"
+        },
+        {
+          "ms": 4719,
+          "type": "client.status",
+          "scope": "server",
+          "state": "loading",
+          "message": "Checking the independent game server…"
+        },
+        {
+          "ms": 4766,
+          "type": "client.status",
+          "scope": "server",
+          "state": "ok",
+          "message": "Website ↔ Godot ↔ independent server verified · protocol 0.0.0"
+        },
+        {
+          "ms": 11157,
+          "type": "client.status",
+          "scope": "appearance",
+          "state": "ok",
+          "message": "Appearance verified · visual layers and sockets · no inventory or mechanics"
+        },
+        {
+          "ms": 11157,
+          "type": "client.status",
+          "scope": "character",
+          "state": "ok",
+          "message": "Traveler verified · idle, walk and run · local presentation only"
+        },
+        {
+          "ms": 11158,
+          "type": "client.character-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.1",
+            "characterId": "preview-traveler",
+            "authority": "local-presentation-only",
+            "assetId": "serrian.appearance.body",
+            "revision": 1,
+            "modelHash": "57c610be9e4ed24254a47ed283a32b91056102636a08c57f8a6313c3f8cfdbb6",
+            "quality": "standard",
+            "position": [
+              1.5,
+              0,
+              4
+            ],
+            "yaw": 0,
+            "speedMps": 0,
+            "desiredDirection": {
+              "x": 0,
+              "z": 0
+            },
+            "gait": "idle",
+            "animation": "Idle",
+            "animationTime": 0,
+            "poseHash": "b55706395e12e4df39d5f18dd4a8b26f146b75b936d423e5458f31b79bc1b351",
+            "bones": 53,
+            "skinnedMeshes": 16,
+            "triangles": 30264,
+            "modelBytes": 1060436,
+            "initializationMs": 1535,
+            "modelDownloads": 1,
+            "modelImports": 1,
+            "creations": 1,
+            "disposals": 0,
+            "liveCharacters": 1,
+            "templateCacheEntries": 1,
+            "cameraMode": "follow",
+            "followingErrorM": 0,
+            "blocked": false,
+            "animationEnabled": true,
+            "leftAnkleY": 0.0902562886476517,
+            "rightAnkleY": 0.0902562886476517
+          }
+        },
+        {
+          "ms": 11158,
+          "type": "client.appearance-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.2",
+            "authority": "local-presentation-only",
+            "catalogRevision": 1,
+            "selection": {
+              "body": "serrian.appearance.body",
+              "skin": "serrian.palette.skin.copper",
+              "cloth": "serrian.palette.cloth.forest",
+              "hairColor": "serrian.palette.hair.chestnut",
+              "slots": {
+                "hair": "serrian.appearance.short-hair",
+                "inner": "serrian.appearance.linen",
+                "outer": null,
+                "legs": "serrian.appearance.trousers",
+                "feet": "serrian.appearance.boots",
+                "head": null,
+                "right": null,
+                "left": null
+              },
+              "carry": "hand"
+            },
+            "sequence": -1,
+            "activeResources": 5,
+            "liveSkeletons": 1,
+            "livePlayers": 1,
+            "componentGroups": 1,
+            "renderedMeshes": 16,
+            "triangles": 28452,
+            "drawCalls": 1,
+            "componentCreations": 1,
+            "componentDisposals": 0,
+            "templateEntries": 4,
+            "templateSourceBytes": 896152,
+            "downloads": 4,
+            "imports": 4,
+            "lastSwapMs": 1535,
+            "visibleBase": [
+              "BodyExposed",
+              "BaseEyeL",
+              "BaseEyeR",
+              "BaseIrisL",
+              "BaseIrisR",
+              "BasePupilL",
+              "BasePupilR",
+              "BaseEyebrowL",
+              "BaseEyebrowR"
+            ],
+            "visibleComponents": [
+              "ShortHair",
+              "LinenSleeves",
+              "LinenTorso",
+              "WovenTrousers",
+              "BootL",
+              "BootR",
+              "BootShafts"
+            ],
+            "sockets": [],
+            "materialHash": "93667f1839c8e2a717f144e1bd59e36a0003b6daff681f1e7f29a7fd5ecfb1c0",
+            "skeletonInstance": "109605553524",
+            "playerInstance": "109857212793",
+            "bodyCreations": 1,
+            "bodyDisposals": 0,
+            "bodyGroups": 1,
+            "anchors": [
+              {
+                "id": "main-hand",
+                "bone": "hand_r",
+                "position": [
+                  1.25874662399292,
+                  0.917888939380646,
+                  4.07990884780884
+                ]
+              },
+              {
+                "id": "off-hand",
+                "bone": "hand_l",
+                "position": [
+                  1.74125337600708,
+                  0.917888939380646,
+                  4.07990884780884
+                ]
+              },
+              {
+                "id": "head",
+                "bone": "head",
+                "position": [
+                  1.5,
+                  1.66537177562714,
+                  4.04946565628052
+                ]
+              },
+              {
+                "id": "back",
+                "bone": "spine_03",
+                "position": [
+                  1.5,
+                  1.20319581031799,
+                  3.97108268737793
+                ]
+              },
+              {
+                "id": "waist",
+                "bone": "pelvis",
+                "position": [
+                  1.5,
+                  0.974836945533752,
+                  4.00344657897949
+                ]
+              },
+              {
+                "id": "left-shoulder",
+                "bone": "clavicle_l",
+                "position": [
+                  1.52405142784119,
+                  1.48511230945587,
+                  4.02450084686279
+                ]
+              },
+              {
+                "id": "right-shoulder",
+                "bone": "clavicle_r",
+                "position": [
+                  1.47594857215881,
+                  1.48511230945587,
+                  4.02450084686279
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ms": 27015,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "ok",
+          "message": "Environment verified · 25 nearby chunks · standard artwork"
+        },
+        {
+          "ms": 27017,
+          "type": "client.environment-metrics",
+          "metrics": {
+            "fps": 43,
+            "frameP50Ms": 0,
+            "frameP95Ms": 0,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 70112619,
+            "zoom": 12,
+            "cameraX": 1.5,
+            "cameraZ": 3.20000004768372,
+            "chunkSizeM": 16,
+            "worldRevision": 1,
+            "loadedChunks": 25,
+            "loadedInstances": 59,
+            "missingChunks": 0,
+            "addedChunks": 25,
+            "removedChunks": 0,
+            "peakSceneChunks": 25,
+            "chunkRequests": 25,
+            "chunkCacheHits": 0,
+            "cacheEntries": 13,
+            "cacheBytes": 69905075,
+            "cacheHits": 0,
+            "downloads": 13,
+            "downloadBytes": 23955809,
+            "decodes": 13,
+            "lastLoadMs": 16169,
+            "textureMaxDimension": 1024,
+            "quality": "standard",
+            "loadPhases": {
+              "metadataMs": 284,
+              "chunkMs": 1011,
+              "imageWaitMs": 14508,
+              "validationDecodeUploadMs": 352,
+              "metadataPairParses": 1,
+              "metadataPairHits": 49,
+              "chunkParallelism": 4
+            },
+            "placementHash": "fe10e0fe8d21aeee614edebac067855aa2ae749baae9d12ee6c675b7595163ed",
+            "loadedKeys": [
+              "serrian.environment.clearing:-1:-1",
+              "serrian.environment.clearing:-1:-2",
+              "serrian.environment.clearing:-1:-3",
+              "serrian.environment.clearing:-1:0",
+              "serrian.environment.clearing:-1:1",
+              "serrian.environment.clearing:-2:-1",
+              "serrian.environment.clearing:-2:-2",
+              "serrian.environment.clearing:-2:-3",
+              "serrian.environment.clearing:-2:0",
+              "serrian.environment.clearing:-2:1",
+              "serrian.environment.clearing:0:-1",
+              "serrian.environment.clearing:0:-2",
+              "serrian.environment.clearing:0:-3",
+              "serrian.environment.clearing:0:0",
+              "serrian.environment.clearing:0:1",
+              "serrian.environment.clearing:1:-1",
+              "serrian.environment.clearing:1:-2",
+              "serrian.environment.clearing:1:-3",
+              "serrian.environment.clearing:1:0",
+              "serrian.environment.clearing:1:1",
+              "serrian.environment.clearing:2:-1",
+              "serrian.environment.clearing:2:-2",
+              "serrian.environment.clearing:2:-3",
+              "serrian.environment.clearing:2:0",
+              "serrian.environment.clearing:2:1"
+            ],
+            "inspection": {
+              "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+              "x": 15.8000001907349,
+              "y": 0,
+              "z": 3,
+              "width": 2.51999989032745,
+              "height": 1.81999990224838
+            }
+          }
+        },
+        {
+          "ms": 27019,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "loading",
+          "message": "Validating independent surfaces and barriers..."
+        },
+        {
+          "ms": 27901,
+          "type": "client.physical-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.1",
+            "authority": "local-presentation-only",
+            "revision": 1,
+            "worldHash": "8c9073426e3c6e68555207ce7d3fad6e698f1fa5ae69548db19d58a30f4c4e9c",
+            "valid": false,
+            "activeChunks": 0,
+            "cachedChunks": 4,
+            "surfaces": 0,
+            "barriers": 0,
+            "collisionTests": 0,
+            "collisionContacts": 0,
+            "collisionLastUs": 0,
+            "collisionPeakUs": 0,
+            "floorId": "clearing",
+            "supportY": 0,
+            "cameraY": 0,
+            "doorOpen": false,
+            "interior": false,
+            "interiorTransitions": 0,
+            "roofVisible": true,
+            "navigationState": "idle",
+            "destination": null,
+            "path": [],
+            "remainingWaypoints": 0,
+            "navigationExpanded": 0,
+            "navigationLastUs": 0,
+            "adapterCreations": 0,
+            "adapterDisposals": 0,
+            "adapterNodes": 0,
+            "interiorAdapterInstance": "",
+            "supportTriangles": 0,
+            "nativePhysicsBodies": 0,
+            "sceneNodes": 162,
+            "physicsFrameMs": 1,
+            "directionalShadows": true,
+            "localLights": 1,
+            "shadowPolicy": "directional-and-contact",
+            "sequence": -1
+          }
+        },
+        {
+          "ms": 33203,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "ok",
+          "message": "Physical world verified; E opens a nearby door; click the ground to travel; local demonstration only"
+        },
+        {
+          "ms": 33206,
+          "type": "client.ready"
+        },
+        {
+          "ms": 33221,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "loading",
+          "message": "Loading nearby landscape and validating its artwork…"
+        },
+        {
+          "ms": 34035,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "ok",
+          "message": "Environment verified · 25 nearby chunks · standard artwork"
+        },
+        {
+          "ms": 34792,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "ok",
+          "message": "Physical world verified; E opens a nearby door; click the ground to travel; local demonstration only"
+        }
+      ],
+      "resources": [
+        {
+          "path": "/game/index.js",
+          "startMs": 26,
+          "endMs": 43,
+          "durationMs": 17,
+          "transferBytes": 69448,
+          "encodedBytes": 69148
+        },
+        {
+          "path": "/game/preview-config.js",
+          "startMs": 27,
+          "endMs": 33,
+          "durationMs": 6,
+          "transferBytes": 585,
+          "encodedBytes": 285
+        },
+        {
+          "path": "/game/preview-bridge.js",
+          "startMs": 27,
+          "endMs": 69,
+          "durationMs": 42,
+          "transferBytes": 107455,
+          "encodedBytes": 107155
+        },
+        {
+          "path": "/game/index.pck",
+          "startMs": 219,
+          "endMs": 224,
+          "durationMs": 5,
+          "transferBytes": 122560,
+          "encodedBytes": 122260
+        },
+        {
+          "path": "/game/index.wasm",
+          "startMs": 219,
+          "endMs": 1270,
+          "durationMs": 1051,
+          "transferBytes": 10185694,
+          "encodedBytes": 10185394
+        },
+        {
+          "path": "/game/index.audio.position.worklet.js",
+          "startMs": 4359,
+          "endMs": 4364,
+          "durationMs": 5,
+          "transferBytes": 1473,
+          "encodedBytes": 1173
+        },
+        {
+          "path": "/game/index.audio.worklet.js",
+          "startMs": 4360,
+          "endMs": 4364,
+          "durationMs": 4,
+          "transferBytes": 2502,
+          "encodedBytes": 2202
+        },
+        {
+          "path": "/api/environment/catalog",
+          "startMs": 4411,
+          "endMs": 4423,
+          "durationMs": 12,
+          "transferBytes": 3365,
+          "encodedBytes": 3065
+        },
+        {
+          "path": "/api/appearance/catalog",
+          "startMs": 4411,
+          "endMs": 4427,
+          "durationMs": 16,
+          "transferBytes": 11169,
+          "encodedBytes": 10869
+        },
+        {
+          "path": "/api/appearance/models/appearance-short-hair-r1-standard.glb",
+          "startMs": 4567,
+          "endMs": 4585,
+          "durationMs": 18,
+          "transferBytes": 40150,
+          "encodedBytes": 39850
+        },
+        {
+          "path": "/api/environment/world",
+          "startMs": 4567,
+          "endMs": 4587,
+          "durationMs": 20,
+          "transferBytes": 3686,
+          "encodedBytes": 3386
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm3-r1.json",
+          "startMs": 4675,
+          "endMs": 4688,
+          "durationMs": 13,
+          "transferBytes": 559,
+          "encodedBytes": 259
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm2-r1.json",
+          "startMs": 4675,
+          "endMs": 4692,
+          "durationMs": 17,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm1-r1.json",
+          "startMs": 4675,
+          "endMs": 4692,
+          "durationMs": 17,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp0-r1.json",
+          "startMs": 4675,
+          "endMs": 4692,
+          "durationMs": 17,
+          "transferBytes": 559,
+          "encodedBytes": 259
+        },
+        {
+          "path": "/api/appearance/models/appearance-linen-r1-standard.glb",
+          "startMs": 4706,
+          "endMs": 4737,
+          "durationMs": 31,
+          "transferBytes": 106680,
+          "encodedBytes": 106380
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm3-r1.json",
+          "startMs": 4814,
+          "endMs": 4828,
+          "durationMs": 14,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp1-r1.json",
+          "startMs": 4814,
+          "endMs": 4828,
+          "durationMs": 14,
+          "transferBytes": 556,
+          "encodedBytes": 256
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm2-r1.json",
+          "startMs": 4815,
+          "endMs": 4834,
+          "durationMs": 19,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm1-r1.json",
+          "startMs": 4815,
+          "endMs": 4834,
+          "durationMs": 19,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp0-r1.json",
+          "startMs": 4925,
+          "endMs": 4942,
+          "durationMs": 17,
+          "transferBytes": 650,
+          "encodedBytes": 350
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm3-r1.json",
+          "startMs": 4925,
+          "endMs": 4950,
+          "durationMs": 25,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp1-r1.json",
+          "startMs": 4925,
+          "endMs": 4950,
+          "durationMs": 25,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm2-r1.json",
+          "startMs": 4925,
+          "endMs": 4950,
+          "durationMs": 25,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-trousers-r1-standard.glb",
+          "startMs": 4925,
+          "endMs": 4951,
+          "durationMs": 26,
+          "transferBytes": 75873,
+          "encodedBytes": 75573
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm1-r1.json",
+          "startMs": 5082,
+          "endMs": 5101,
+          "durationMs": 19,
+          "transferBytes": 581,
+          "encodedBytes": 281
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp1-r1.json",
+          "startMs": 5082,
+          "endMs": 5101,
+          "durationMs": 19,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp0-r1.json",
+          "startMs": 5082,
+          "endMs": 5101,
+          "durationMs": 19,
+          "transferBytes": 718,
+          "encodedBytes": 418
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm3-r1.json",
+          "startMs": 5082,
+          "endMs": 5101,
+          "durationMs": 19,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-boots-r1-standard.glb",
+          "startMs": 5144,
+          "endMs": 5175,
+          "durationMs": 31,
+          "transferBytes": 66874,
+          "encodedBytes": 66574
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm2-r1.json",
+          "startMs": 5220,
+          "endMs": 5238,
+          "durationMs": 18,
+          "transferBytes": 555,
+          "encodedBytes": 255
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp0-r1.json",
+          "startMs": 5221,
+          "endMs": 5238,
+          "durationMs": 17,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm1-r1.json",
+          "startMs": 5221,
+          "endMs": 5238,
+          "durationMs": 17,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp1-r1.json",
+          "startMs": 5221,
+          "endMs": 5238,
+          "durationMs": 17,
+          "transferBytes": 553,
+          "encodedBytes": 253
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm2-r1.json",
+          "startMs": 5395,
+          "endMs": 5416,
+          "durationMs": 21,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm3-r1.json",
+          "startMs": 5395,
+          "endMs": 5416,
+          "durationMs": 21,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp0-r1.json",
+          "startMs": 5395,
+          "endMs": 5416,
+          "durationMs": 21,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm1-r1.json",
+          "startMs": 5395,
+          "endMs": 5416,
+          "durationMs": 21,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/appearance/models/appearance-body-r1-standard.glb",
+          "startMs": 5410,
+          "endMs": 5463,
+          "durationMs": 53,
+          "transferBytes": 516478,
+          "encodedBytes": 516178
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp1-r1.json",
+          "startMs": 5517,
+          "endMs": 5527,
+          "durationMs": 10,
+          "transferBytes": 555,
+          "encodedBytes": 255
+        },
+        {
+          "path": "/api/environment/artwork/grass-r1-standard.png",
+          "startMs": 5659,
+          "endMs": 5688,
+          "durationMs": 29,
+          "transferBytes": 2451878,
+          "encodedBytes": 2451578
+        },
+        {
+          "path": "/api/environment/artwork/dirt-r1-standard.png",
+          "startMs": 11647,
+          "endMs": 11671,
+          "durationMs": 24,
+          "transferBytes": 2243232,
+          "encodedBytes": 2242932
+        },
+        {
+          "path": "/api/environment/artwork/stone-r1-standard.png",
+          "startMs": 12503,
+          "endMs": 12548,
+          "durationMs": 45,
+          "transferBytes": 2644330,
+          "encodedBytes": 2644030
+        },
+        {
+          "path": "/api/environment/artwork/sand-r1-standard.png",
+          "startMs": 13573,
+          "endMs": 13594,
+          "durationMs": 21,
+          "transferBytes": 2235654,
+          "encodedBytes": 2235354
+        },
+        {
+          "path": "/api/environment/artwork/oak-r1-standard.png",
+          "startMs": 14425,
+          "endMs": 14444,
+          "durationMs": 19,
+          "transferBytes": 2122357,
+          "encodedBytes": 2122057
+        },
+        {
+          "path": "/api/environment/artwork/bush-r1-standard.png",
+          "startMs": 15249,
+          "endMs": 15269,
+          "durationMs": 20,
+          "transferBytes": 1637457,
+          "encodedBytes": 1637157
+        },
+        {
+          "path": "/api/environment/artwork/cottage-r1-standard.png",
+          "startMs": 16008,
+          "endMs": 16052,
+          "durationMs": 44,
+          "transferBytes": 2080643,
+          "encodedBytes": 2080343
+        },
+        {
+          "path": "/api/environment/artwork/fern-r1-standard.png",
+          "startMs": 16922,
+          "endMs": 16978,
+          "durationMs": 56,
+          "transferBytes": 1814961,
+          "encodedBytes": 1814661
+        },
+        {
+          "path": "/api/environment/artwork/boulder-r1-standard.png",
+          "startMs": 17625,
+          "endMs": 17655,
+          "durationMs": 30,
+          "transferBytes": 1512422,
+          "encodedBytes": 1512122
+        },
+        {
+          "path": "/api/environment/artwork/flowers-r1-standard.png",
+          "startMs": 18217,
+          "endMs": 18245,
+          "durationMs": 28,
+          "transferBytes": 1612879,
+          "encodedBytes": 1612579
+        },
+        {
+          "path": "/api/environment/artwork/workshop-r1-standard.png",
+          "startMs": 18912,
+          "endMs": 18938,
+          "durationMs": 26,
+          "transferBytes": 2118094,
+          "encodedBytes": 2117794
+        },
+        {
+          "path": "/api/environment/artwork/fallen-log-r1-standard.png",
+          "startMs": 19768,
+          "endMs": 19781,
+          "durationMs": 13,
+          "transferBytes": 744335,
+          "encodedBytes": 744035
+        },
+        {
+          "path": "/api/environment/artwork/lantern-r1-standard.png",
+          "startMs": 20127,
+          "endMs": 20147,
+          "durationMs": 20,
+          "transferBytes": 741467,
+          "encodedBytes": 741167
+        },
+        {
+          "path": "/api/physical/world",
+          "startMs": 26687,
+          "endMs": 26697,
+          "durationMs": 10,
+          "transferBytes": 3261,
+          "encodedBytes": 2961
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm3-r1.json",
+          "startMs": 26802,
+          "endMs": 26815,
+          "durationMs": 13,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm2-r1.json",
+          "startMs": 26967,
+          "endMs": 26985,
+          "durationMs": 18,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm1-r1.json",
+          "startMs": 27123,
+          "endMs": 27141,
+          "durationMs": 18,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp0-r1.json",
+          "startMs": 27292,
+          "endMs": 27310,
+          "durationMs": 18,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp1-r1.json",
+          "startMs": 27447,
+          "endMs": 27466,
+          "durationMs": 19,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm3-r1.json",
+          "startMs": 27604,
+          "endMs": 27621,
+          "durationMs": 17,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm2-r1.json",
+          "startMs": 27746,
+          "endMs": 27762,
+          "durationMs": 16,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm1-r1.json",
+          "startMs": 27884,
+          "endMs": 27901,
+          "durationMs": 17,
+          "transferBytes": 636,
+          "encodedBytes": 336
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp0-r1.json",
+          "startMs": 28009,
+          "endMs": 28027,
+          "durationMs": 18,
+          "transferBytes": 850,
+          "encodedBytes": 550
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp1-r1.json",
+          "startMs": 28150,
+          "endMs": 28166,
+          "durationMs": 16,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm3-r1.json",
+          "startMs": 28303,
+          "endMs": 28322,
+          "durationMs": 19,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm2-r1.json",
+          "startMs": 28445,
+          "endMs": 28466,
+          "durationMs": 21,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm1-r1.json",
+          "startMs": 28582,
+          "endMs": 28600,
+          "durationMs": 18,
+          "transferBytes": 882,
+          "encodedBytes": 582
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp0-r1.json",
+          "startMs": 28722,
+          "endMs": 28740,
+          "durationMs": 18,
+          "transferBytes": 708,
+          "encodedBytes": 408
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp1-r1.json",
+          "startMs": 28879,
+          "endMs": 28896,
+          "durationMs": 17,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm3-r1.json",
+          "startMs": 28978,
+          "endMs": 28990,
+          "durationMs": 12,
+          "transferBytes": 566,
+          "encodedBytes": 266
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm2-r1.json",
+          "startMs": 29113,
+          "endMs": 29129,
+          "durationMs": 16,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm1-r1.json",
+          "startMs": 29224,
+          "endMs": 29239,
+          "durationMs": 15,
+          "transferBytes": 561,
+          "encodedBytes": 261
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp0-r1.json",
+          "startMs": 29335,
+          "endMs": 29349,
+          "durationMs": 14,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp1-r1.json",
+          "startMs": 29459,
+          "endMs": 29475,
+          "durationMs": 16,
+          "transferBytes": 557,
+          "encodedBytes": 257
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm3-r1.json",
+          "startMs": 29597,
+          "endMs": 29603,
+          "durationMs": 6,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm2-r1.json",
+          "startMs": 29724,
+          "endMs": 29739,
+          "durationMs": 15,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm1-r1.json",
+          "startMs": 29877,
+          "endMs": 29895,
+          "durationMs": 18,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp0-r1.json",
+          "startMs": 30004,
+          "endMs": 30021,
+          "durationMs": 17,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp1-r1.json",
+          "startMs": 30144,
+          "endMs": 30160,
+          "durationMs": 16,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp2-r1.json",
+          "startMs": 32897,
+          "endMs": 32906,
+          "durationMs": 9,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp2-r1.json",
+          "startMs": 33051,
+          "endMs": 33068,
+          "durationMs": 17,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp2-r1.json",
+          "startMs": 33159,
+          "endMs": 33178,
+          "durationMs": 19,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp2-r1.json",
+          "startMs": 33344,
+          "endMs": 33364,
+          "durationMs": 20,
+          "transferBytes": 554,
+          "encodedBytes": 254
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp2-r1.json",
+          "startMs": 33519,
+          "endMs": 33528,
+          "durationMs": 9,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp2-r1.json",
+          "startMs": 33701,
+          "endMs": 33718,
+          "durationMs": 17,
+          "transferBytes": 566,
+          "encodedBytes": 266
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp2-r1.json",
+          "startMs": 33888,
+          "endMs": 33895,
+          "durationMs": 7,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp2-r1.json",
+          "startMs": 34016,
+          "endMs": 34031,
+          "durationMs": 15,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp2-r1.json",
+          "startMs": 34184,
+          "endMs": 34201,
+          "durationMs": 17,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp2-r1.json",
+          "startMs": 34341,
+          "endMs": 34353,
+          "durationMs": 12,
+          "transferBytes": 561,
+          "encodedBytes": 261
+        }
+      ],
+      "errors": []
+    },
+    {
+      "channel": "firefox",
+      "version": "159.0",
+      "quality": "low",
+      "elapsed": 29050,
+      "events": [
+        {
+          "ms": 4279,
+          "type": "client.booted"
+        },
+        {
+          "ms": 4285,
+          "type": "client.status",
+          "scope": "character",
+          "state": "loading",
+          "message": "Loading the compatible body and modular appearance…"
+        },
+        {
+          "ms": 4286,
+          "type": "client.status",
+          "scope": "appearance",
+          "state": "loading",
+          "message": "Preparing and validating visual layers…"
+        },
+        {
+          "ms": 4286,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "loading",
+          "message": "Loading nearby landscape and validating its artwork…"
+        },
+        {
+          "ms": 4286,
+          "type": "client.status",
+          "scope": "server",
+          "state": "loading",
+          "message": "Checking the independent game server…"
+        },
+        {
+          "ms": 4346,
+          "type": "client.status",
+          "scope": "server",
+          "state": "ok",
+          "message": "Website ↔ Godot ↔ independent server verified · protocol 0.0.0"
+        },
+        {
+          "ms": 11286,
+          "type": "client.status",
+          "scope": "appearance",
+          "state": "ok",
+          "message": "Appearance verified · visual layers and sockets · no inventory or mechanics"
+        },
+        {
+          "ms": 11286,
+          "type": "client.status",
+          "scope": "character",
+          "state": "ok",
+          "message": "Traveler verified · idle, walk and run · local presentation only"
+        },
+        {
+          "ms": 11287,
+          "type": "client.character-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.1",
+            "characterId": "preview-traveler",
+            "authority": "local-presentation-only",
+            "assetId": "serrian.appearance.body",
+            "revision": 1,
+            "modelHash": "d1c87dcc1bf36fb8bbc338ff8e158563d122998b4040491f9bd60b22b9c4242e",
+            "quality": "low",
+            "position": [
+              1.5,
+              0,
+              4
+            ],
+            "yaw": 0,
+            "speedMps": 0,
+            "desiredDirection": {
+              "x": 0,
+              "z": 0
+            },
+            "gait": "idle",
+            "animation": "Idle",
+            "animationTime": 0,
+            "poseHash": "b55706395e12e4df39d5f18dd4a8b26f146b75b936d423e5458f31b79bc1b351",
+            "bones": 53,
+            "skinnedMeshes": 16,
+            "triangles": 19562,
+            "modelBytes": 760636,
+            "initializationMs": 1758,
+            "modelDownloads": 1,
+            "modelImports": 1,
+            "creations": 1,
+            "disposals": 0,
+            "liveCharacters": 1,
+            "templateCacheEntries": 1,
+            "cameraMode": "follow",
+            "followingErrorM": 0,
+            "blocked": false,
+            "animationEnabled": true,
+            "leftAnkleY": 0.0902562886476517,
+            "rightAnkleY": 0.0902562886476517
+          }
+        },
+        {
+          "ms": 11288,
+          "type": "client.appearance-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.2",
+            "authority": "local-presentation-only",
+            "catalogRevision": 1,
+            "selection": {
+              "body": "serrian.appearance.body",
+              "skin": "serrian.palette.skin.copper",
+              "cloth": "serrian.palette.cloth.forest",
+              "hairColor": "serrian.palette.hair.chestnut",
+              "slots": {
+                "hair": "serrian.appearance.short-hair",
+                "inner": "serrian.appearance.linen",
+                "outer": null,
+                "legs": "serrian.appearance.trousers",
+                "feet": "serrian.appearance.boots",
+                "head": null,
+                "right": null,
+                "left": null
+              },
+              "carry": "hand"
+            },
+            "sequence": -1,
+            "activeResources": 5,
+            "liveSkeletons": 1,
+            "livePlayers": 1,
+            "componentGroups": 1,
+            "renderedMeshes": 16,
+            "triangles": 19555,
+            "drawCalls": 1,
+            "componentCreations": 1,
+            "componentDisposals": 0,
+            "templateEntries": 4,
+            "templateSourceBytes": 826140,
+            "downloads": 4,
+            "imports": 4,
+            "lastSwapMs": 1758,
+            "visibleBase": [
+              "BodyExposed",
+              "BaseEyeL",
+              "BaseEyeR",
+              "BaseIrisL",
+              "BaseIrisR",
+              "BasePupilL",
+              "BasePupilR",
+              "BaseEyebrowL",
+              "BaseEyebrowR"
+            ],
+            "visibleComponents": [
+              "ShortHair",
+              "LinenSleeves",
+              "LinenTorso",
+              "WovenTrousers",
+              "BootL",
+              "BootR",
+              "BootShafts"
+            ],
+            "sockets": [],
+            "materialHash": "93667f1839c8e2a717f144e1bd59e36a0003b6daff681f1e7f29a7fd5ecfb1c0",
+            "skeletonInstance": "109823657332",
+            "playerInstance": "110075316601",
+            "bodyCreations": 1,
+            "bodyDisposals": 0,
+            "bodyGroups": 1,
+            "anchors": [
+              {
+                "id": "main-hand",
+                "bone": "hand_r",
+                "position": [
+                  1.25874662399292,
+                  0.917888939380646,
+                  4.07990884780884
+                ]
+              },
+              {
+                "id": "off-hand",
+                "bone": "hand_l",
+                "position": [
+                  1.74125337600708,
+                  0.917888939380646,
+                  4.07990884780884
+                ]
+              },
+              {
+                "id": "head",
+                "bone": "head",
+                "position": [
+                  1.5,
+                  1.66537177562714,
+                  4.04946565628052
+                ]
+              },
+              {
+                "id": "back",
+                "bone": "spine_03",
+                "position": [
+                  1.5,
+                  1.20319581031799,
+                  3.97108268737793
+                ]
+              },
+              {
+                "id": "waist",
+                "bone": "pelvis",
+                "position": [
+                  1.5,
+                  0.974836945533752,
+                  4.00344657897949
+                ]
+              },
+              {
+                "id": "left-shoulder",
+                "bone": "clavicle_l",
+                "position": [
+                  1.52405142784119,
+                  1.48511230945587,
+                  4.02450084686279
+                ]
+              },
+              {
+                "id": "right-shoulder",
+                "bone": "clavicle_r",
+                "position": [
+                  1.47594857215881,
+                  1.48511230945587,
+                  4.02450084686279
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ms": 20671,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "ok",
+          "message": "Environment verified · 25 nearby chunks · low artwork"
+        },
+        {
+          "ms": 20675,
+          "type": "client.environment-metrics",
+          "metrics": {
+            "fps": 35,
+            "frameP50Ms": 0,
+            "frameP95Ms": 0,
+            "staticMemoryBytes": 0,
+            "textureMemoryBytes": 14843843,
+            "zoom": 12,
+            "cameraX": 1.5,
+            "cameraZ": 3.20000004768372,
+            "chunkSizeM": 16,
+            "worldRevision": 1,
+            "loadedChunks": 25,
+            "loadedInstances": 59,
+            "missingChunks": 0,
+            "addedChunks": 25,
+            "removedChunks": 0,
+            "peakSceneChunks": 25,
+            "chunkRequests": 25,
+            "chunkCacheHits": 0,
+            "cacheEntries": 13,
+            "cacheBytes": 9830400,
+            "cacheHits": 0,
+            "downloads": 13,
+            "downloadBytes": 3347978,
+            "decodes": 13,
+            "lastLoadMs": 10297,
+            "textureMaxDimension": 384,
+            "quality": "low",
+            "loadPhases": {
+              "metadataMs": 313,
+              "chunkMs": 1224,
+              "imageWaitMs": 8689,
+              "validationDecodeUploadMs": 58,
+              "metadataPairParses": 1,
+              "metadataPairHits": 49,
+              "chunkParallelism": 4
+            },
+            "placementHash": "fe10e0fe8d21aeee614edebac067855aa2ae749baae9d12ee6c675b7595163ed",
+            "loadedKeys": [
+              "serrian.environment.clearing:-1:-1",
+              "serrian.environment.clearing:-1:-2",
+              "serrian.environment.clearing:-1:-3",
+              "serrian.environment.clearing:-1:0",
+              "serrian.environment.clearing:-1:1",
+              "serrian.environment.clearing:-2:-1",
+              "serrian.environment.clearing:-2:-2",
+              "serrian.environment.clearing:-2:-3",
+              "serrian.environment.clearing:-2:0",
+              "serrian.environment.clearing:-2:1",
+              "serrian.environment.clearing:0:-1",
+              "serrian.environment.clearing:0:-2",
+              "serrian.environment.clearing:0:-3",
+              "serrian.environment.clearing:0:0",
+              "serrian.environment.clearing:0:1",
+              "serrian.environment.clearing:1:-1",
+              "serrian.environment.clearing:1:-2",
+              "serrian.environment.clearing:1:-3",
+              "serrian.environment.clearing:1:0",
+              "serrian.environment.clearing:1:1",
+              "serrian.environment.clearing:2:-1",
+              "serrian.environment.clearing:2:-2",
+              "serrian.environment.clearing:2:-3",
+              "serrian.environment.clearing:2:0",
+              "serrian.environment.clearing:2:1"
+            ],
+            "inspection": {
+              "instanceId": "serrian.environment.clearing:0:0/boundary-rock",
+              "x": 15.8000001907349,
+              "y": 0,
+              "z": 3,
+              "width": 2.51999989032745,
+              "height": 1.81999990224838
+            }
+          }
+        },
+        {
+          "ms": 20676,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "loading",
+          "message": "Validating independent surfaces and barriers..."
+        },
+        {
+          "ms": 21556,
+          "type": "client.physical-metrics",
+          "metrics": {
+            "presentationVersion": "0.0.1",
+            "authority": "local-presentation-only",
+            "revision": 1,
+            "worldHash": "8c9073426e3c6e68555207ce7d3fad6e698f1fa5ae69548db19d58a30f4c4e9c",
+            "valid": false,
+            "activeChunks": 0,
+            "cachedChunks": 4,
+            "surfaces": 0,
+            "barriers": 0,
+            "collisionTests": 0,
+            "collisionContacts": 0,
+            "collisionLastUs": 0,
+            "collisionPeakUs": 0,
+            "floorId": "clearing",
+            "supportY": 0,
+            "cameraY": 0,
+            "doorOpen": false,
+            "interior": false,
+            "interiorTransitions": 0,
+            "roofVisible": true,
+            "navigationState": "idle",
+            "destination": null,
+            "path": [],
+            "remainingWaypoints": 0,
+            "navigationExpanded": 0,
+            "navigationLastUs": 0,
+            "adapterCreations": 0,
+            "adapterDisposals": 0,
+            "adapterNodes": 0,
+            "interiorAdapterInstance": "",
+            "supportTriangles": 0,
+            "nativePhysicsBodies": 0,
+            "sceneNodes": 162,
+            "physicsFrameMs": 1,
+            "directionalShadows": false,
+            "localLights": 0,
+            "shadowPolicy": "contact-only",
+            "sequence": -1
+          }
+        },
+        {
+          "ms": 28032,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "ok",
+          "message": "Physical world verified; E opens a nearby door; click the ground to travel; local demonstration only"
+        },
+        {
+          "ms": 28035,
+          "type": "client.ready"
+        },
+        {
+          "ms": 28052,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "loading",
+          "message": "Loading nearby landscape and validating its artwork…"
+        },
+        {
+          "ms": 28978,
+          "type": "client.status",
+          "scope": "artwork",
+          "state": "ok",
+          "message": "Environment verified · 25 nearby chunks · low artwork"
+        },
+        {
+          "ms": 29828,
+          "type": "client.status",
+          "scope": "physical",
+          "state": "ok",
+          "message": "Physical world verified; E opens a nearby door; click the ground to travel; local demonstration only"
+        }
+      ],
+      "resources": [
+        {
+          "path": "/game/preview-config.js",
+          "startMs": 17,
+          "endMs": 22,
+          "durationMs": 5,
+          "transferBytes": 585,
+          "encodedBytes": 285
+        },
+        {
+          "path": "/game/index.js",
+          "startMs": 17,
+          "endMs": 30,
+          "durationMs": 13,
+          "transferBytes": 69448,
+          "encodedBytes": 69148
+        },
+        {
+          "path": "/game/preview-bridge.js",
+          "startMs": 17,
+          "endMs": 36,
+          "durationMs": 19,
+          "transferBytes": 107455,
+          "encodedBytes": 107155
+        },
+        {
+          "path": "/game/index.pck",
+          "startMs": 123,
+          "endMs": 126,
+          "durationMs": 3,
+          "transferBytes": 122560,
+          "encodedBytes": 122260
+        },
+        {
+          "path": "/game/index.wasm",
+          "startMs": 123,
+          "endMs": 1069,
+          "durationMs": 946,
+          "transferBytes": 10185694,
+          "encodedBytes": 10185394
+        },
+        {
+          "path": "/game/index.audio.position.worklet.js",
+          "startMs": 4136,
+          "endMs": 4142,
+          "durationMs": 6,
+          "transferBytes": 1473,
+          "encodedBytes": 1173
+        },
+        {
+          "path": "/game/index.audio.worklet.js",
+          "startMs": 4137,
+          "endMs": 4142,
+          "durationMs": 5,
+          "transferBytes": 2502,
+          "encodedBytes": 2202
+        },
+        {
+          "path": "/api/environment/catalog",
+          "startMs": 4200,
+          "endMs": 4213,
+          "durationMs": 13,
+          "transferBytes": 3365,
+          "encodedBytes": 3065
+        },
+        {
+          "path": "/api/appearance/catalog",
+          "startMs": 4200,
+          "endMs": 4219,
+          "durationMs": 19,
+          "transferBytes": 11169,
+          "encodedBytes": 10869
+        },
+        {
+          "path": "/api/environment/world",
+          "startMs": 4341,
+          "endMs": 4361,
+          "durationMs": 20,
+          "transferBytes": 3686,
+          "encodedBytes": 3386
+        },
+        {
+          "path": "/api/appearance/models/appearance-short-hair-r1-low.glb",
+          "startMs": 4372,
+          "endMs": 4402,
+          "durationMs": 30,
+          "transferBytes": 40150,
+          "encodedBytes": 39850
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm2-r1.json",
+          "startMs": 4512,
+          "endMs": 4530,
+          "durationMs": 18,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm3-r1.json",
+          "startMs": 4512,
+          "endMs": 4530,
+          "durationMs": 18,
+          "transferBytes": 559,
+          "encodedBytes": 259
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zm1-r1.json",
+          "startMs": 4512,
+          "endMs": 4530,
+          "durationMs": 18,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp0-r1.json",
+          "startMs": 4513,
+          "endMs": 4530,
+          "durationMs": 17,
+          "transferBytes": 559,
+          "encodedBytes": 259
+        },
+        {
+          "path": "/api/appearance/models/appearance-linen-r1-low.glb",
+          "startMs": 4590,
+          "endMs": 4621,
+          "durationMs": 31,
+          "transferBytes": 83976,
+          "encodedBytes": 83676
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp1-r1.json",
+          "startMs": 4684,
+          "endMs": 4701,
+          "durationMs": 17,
+          "transferBytes": 556,
+          "encodedBytes": 256
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm2-r1.json",
+          "startMs": 4685,
+          "endMs": 4701,
+          "durationMs": 16,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm3-r1.json",
+          "startMs": 4685,
+          "endMs": 4701,
+          "durationMs": 16,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zm1-r1.json",
+          "startMs": 4685,
+          "endMs": 4701,
+          "durationMs": 16,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp0-r1.json",
+          "startMs": 4827,
+          "endMs": 4849,
+          "durationMs": 22,
+          "transferBytes": 650,
+          "encodedBytes": 350
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm3-r1.json",
+          "startMs": 4827,
+          "endMs": 4851,
+          "durationMs": 24,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp1-r1.json",
+          "startMs": 4827,
+          "endMs": 4850,
+          "durationMs": 23,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/appearance/models/appearance-trousers-r1-low.glb",
+          "startMs": 4827,
+          "endMs": 4861,
+          "durationMs": 34,
+          "transferBytes": 62856,
+          "encodedBytes": 62556
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm2-r1.json",
+          "startMs": 4828,
+          "endMs": 4851,
+          "durationMs": 23,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zm1-r1.json",
+          "startMs": 4995,
+          "endMs": 5012,
+          "durationMs": 17,
+          "transferBytes": 581,
+          "encodedBytes": 281
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp0-r1.json",
+          "startMs": 4996,
+          "endMs": 5012,
+          "durationMs": 16,
+          "transferBytes": 718,
+          "encodedBytes": 418
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp1-r1.json",
+          "startMs": 4996,
+          "endMs": 5012,
+          "durationMs": 16,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm3-r1.json",
+          "startMs": 4996,
+          "endMs": 5012,
+          "durationMs": 16,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-boots-r1-low.glb",
+          "startMs": 5119,
+          "endMs": 5152,
+          "durationMs": 33,
+          "transferBytes": 66874,
+          "encodedBytes": 66574
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm2-r1.json",
+          "startMs": 5182,
+          "endMs": 5194,
+          "durationMs": 12,
+          "transferBytes": 555,
+          "encodedBytes": 255
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zm1-r1.json",
+          "startMs": 5182,
+          "endMs": 5194,
+          "durationMs": 12,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp0-r1.json",
+          "startMs": 5182,
+          "endMs": 5195,
+          "durationMs": 13,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp1-r1.json",
+          "startMs": 5182,
+          "endMs": 5199,
+          "durationMs": 17,
+          "transferBytes": 553,
+          "encodedBytes": 253
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm3-r1.json",
+          "startMs": 5367,
+          "endMs": 5385,
+          "durationMs": 18,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm2-r1.json",
+          "startMs": 5368,
+          "endMs": 5385,
+          "durationMs": 17,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zm1-r1.json",
+          "startMs": 5368,
+          "endMs": 5385,
+          "durationMs": 17,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp0-r1.json",
+          "startMs": 5368,
+          "endMs": 5386,
+          "durationMs": 18,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/appearance/models/appearance-body-r1-low.glb",
+          "startMs": 5429,
+          "endMs": 5486,
+          "durationMs": 57,
+          "transferBytes": 323607,
+          "encodedBytes": 323307
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp1-r1.json",
+          "startMs": 5537,
+          "endMs": 5546,
+          "durationMs": 9,
+          "transferBytes": 555,
+          "encodedBytes": 255
+        },
+        {
+          "path": "/api/environment/artwork/grass-r1-low.png",
+          "startMs": 5709,
+          "endMs": 5728,
+          "durationMs": 19,
+          "transferBytes": 325537,
+          "encodedBytes": 325237
+        },
+        {
+          "path": "/api/environment/artwork/dirt-r1-low.png",
+          "startMs": 11255,
+          "endMs": 11265,
+          "durationMs": 10,
+          "transferBytes": 302215,
+          "encodedBytes": 301915
+        },
+        {
+          "path": "/api/environment/artwork/stone-r1-low.png",
+          "startMs": 11548,
+          "endMs": 11567,
+          "durationMs": 19,
+          "transferBytes": 357918,
+          "encodedBytes": 357618
+        },
+        {
+          "path": "/api/environment/artwork/sand-r1-low.png",
+          "startMs": 11889,
+          "endMs": 11909,
+          "durationMs": 20,
+          "transferBytes": 284453,
+          "encodedBytes": 284153
+        },
+        {
+          "path": "/api/environment/artwork/oak-r1-low.png",
+          "startMs": 12182,
+          "endMs": 12202,
+          "durationMs": 20,
+          "transferBytes": 306358,
+          "encodedBytes": 306058
+        },
+        {
+          "path": "/api/environment/artwork/bush-r1-low.png",
+          "startMs": 12431,
+          "endMs": 12450,
+          "durationMs": 19,
+          "transferBytes": 239974,
+          "encodedBytes": 239674
+        },
+        {
+          "path": "/api/environment/artwork/cottage-r1-low.png",
+          "startMs": 12694,
+          "endMs": 12717,
+          "durationMs": 23,
+          "transferBytes": 295732,
+          "encodedBytes": 295432
+        },
+        {
+          "path": "/api/environment/artwork/fern-r1-low.png",
+          "startMs": 12990,
+          "endMs": 13009,
+          "durationMs": 19,
+          "transferBytes": 265776,
+          "encodedBytes": 265476
+        },
+        {
+          "path": "/api/environment/artwork/boulder-r1-low.png",
+          "startMs": 13270,
+          "endMs": 13288,
+          "durationMs": 18,
+          "transferBytes": 212833,
+          "encodedBytes": 212533
+        },
+        {
+          "path": "/api/environment/artwork/flowers-r1-low.png",
+          "startMs": 13534,
+          "endMs": 13554,
+          "durationMs": 20,
+          "transferBytes": 242213,
+          "encodedBytes": 241913
+        },
+        {
+          "path": "/api/environment/artwork/workshop-r1-low.png",
+          "startMs": 13784,
+          "endMs": 13794,
+          "durationMs": 10,
+          "transferBytes": 300157,
+          "encodedBytes": 299857
+        },
+        {
+          "path": "/api/environment/artwork/fallen-log-r1-low.png",
+          "startMs": 14063,
+          "endMs": 14082,
+          "durationMs": 19,
+          "transferBytes": 108825,
+          "encodedBytes": 108525
+        },
+        {
+          "path": "/api/environment/artwork/lantern-r1-low.png",
+          "startMs": 14265,
+          "endMs": 14284,
+          "durationMs": 19,
+          "transferBytes": 109887,
+          "encodedBytes": 109587
+        },
+        {
+          "path": "/api/physical/world",
+          "startMs": 20562,
+          "endMs": 20570,
+          "durationMs": 8,
+          "transferBytes": 3261,
+          "encodedBytes": 2961
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm3-r1.json",
+          "startMs": 20747,
+          "endMs": 20765,
+          "durationMs": 18,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm2-r1.json",
+          "startMs": 20919,
+          "endMs": 20936,
+          "durationMs": 17,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zm1-r1.json",
+          "startMs": 21091,
+          "endMs": 21108,
+          "durationMs": 17,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp0-r1.json",
+          "startMs": 21233,
+          "endMs": 21239,
+          "durationMs": 6,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp1-r1.json",
+          "startMs": 21406,
+          "endMs": 21420,
+          "durationMs": 14,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm3-r1.json",
+          "startMs": 21589,
+          "endMs": 21609,
+          "durationMs": 20,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm2-r1.json",
+          "startMs": 21777,
+          "endMs": 21795,
+          "durationMs": 18,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zm1-r1.json",
+          "startMs": 21947,
+          "endMs": 21965,
+          "durationMs": 18,
+          "transferBytes": 636,
+          "encodedBytes": 336
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp0-r1.json",
+          "startMs": 22134,
+          "endMs": 22140,
+          "durationMs": 6,
+          "transferBytes": 850,
+          "encodedBytes": 550
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp1-r1.json",
+          "startMs": 22321,
+          "endMs": 22339,
+          "durationMs": 18,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm3-r1.json",
+          "startMs": 22491,
+          "endMs": 22509,
+          "durationMs": 18,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm2-r1.json",
+          "startMs": 22648,
+          "endMs": 22665,
+          "durationMs": 17,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zm1-r1.json",
+          "startMs": 22803,
+          "endMs": 22821,
+          "durationMs": 18,
+          "transferBytes": 882,
+          "encodedBytes": 582
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp0-r1.json",
+          "startMs": 22990,
+          "endMs": 23008,
+          "durationMs": 18,
+          "transferBytes": 708,
+          "encodedBytes": 408
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp1-r1.json",
+          "startMs": 23179,
+          "endMs": 23225,
+          "durationMs": 46,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm3-r1.json",
+          "startMs": 23395,
+          "endMs": 23413,
+          "durationMs": 18,
+          "transferBytes": 566,
+          "encodedBytes": 266
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm2-r1.json",
+          "startMs": 23566,
+          "endMs": 23583,
+          "durationMs": 17,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zm1-r1.json",
+          "startMs": 23736,
+          "endMs": 23753,
+          "durationMs": 17,
+          "transferBytes": 561,
+          "encodedBytes": 261
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp0-r1.json",
+          "startMs": 23908,
+          "endMs": 23914,
+          "durationMs": 6,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp1-r1.json",
+          "startMs": 24093,
+          "endMs": 24110,
+          "durationMs": 17,
+          "transferBytes": 557,
+          "encodedBytes": 257
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm3-r1.json",
+          "startMs": 24250,
+          "endMs": 24267,
+          "durationMs": 17,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm2-r1.json",
+          "startMs": 24440,
+          "endMs": 24456,
+          "durationMs": 16,
+          "transferBytes": 567,
+          "encodedBytes": 267
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zm1-r1.json",
+          "startMs": 24608,
+          "endMs": 24625,
+          "durationMs": 17,
+          "transferBytes": 565,
+          "encodedBytes": 265
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp0-r1.json",
+          "startMs": 24779,
+          "endMs": 24799,
+          "durationMs": 20,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp1-r1.json",
+          "startMs": 24966,
+          "endMs": 24983,
+          "durationMs": 17,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm2-zp2-r1.json",
+          "startMs": 27938,
+          "endMs": 27955,
+          "durationMs": 17,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xm1-zp2-r1.json",
+          "startMs": 28121,
+          "endMs": 28139,
+          "durationMs": 18,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp0-zp2-r1.json",
+          "startMs": 28306,
+          "endMs": 28326,
+          "durationMs": 20,
+          "transferBytes": 558,
+          "encodedBytes": 258
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp1-zp2-r1.json",
+          "startMs": 28494,
+          "endMs": 28503,
+          "durationMs": 9,
+          "transferBytes": 554,
+          "encodedBytes": 254
+        },
+        {
+          "path": "/api/environment/chunks/demo-16-xp2-zp2-r1.json",
+          "startMs": 28664,
+          "endMs": 28686,
+          "durationMs": 22,
+          "transferBytes": 560,
+          "encodedBytes": 260
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm2-zp2-r1.json",
+          "startMs": 28852,
+          "endMs": 28869,
+          "durationMs": 17,
+          "transferBytes": 566,
+          "encodedBytes": 266
+        },
+        {
+          "path": "/api/physical/chunks/physical-xm1-zp2-r1.json",
+          "startMs": 29039,
+          "endMs": 29056,
+          "durationMs": 17,
+          "transferBytes": 564,
+          "encodedBytes": 264
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp0-zp2-r1.json",
+          "startMs": 29211,
+          "endMs": 29227,
+          "durationMs": 16,
+          "transferBytes": 563,
+          "encodedBytes": 263
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp1-zp2-r1.json",
+          "startMs": 29395,
+          "endMs": 29401,
+          "durationMs": 6,
+          "transferBytes": 562,
+          "encodedBytes": 262
+        },
+        {
+          "path": "/api/physical/chunks/physical-xp2-zp2-r1.json",
+          "startMs": 29567,
+          "endMs": 29573,
+          "durationMs": 6,
+          "transferBytes": 561,
+          "encodedBytes": 261
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

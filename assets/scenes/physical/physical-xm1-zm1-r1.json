@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.physical.clearing",
+  "revision": 1,
+  "x": -1,
+  "z": -1,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "clearing",
+      "bounds": {
+        "minX": -16,
+        "maxX": 0,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    }
+  ],
+  "barriers": [
+    {
+      "id": "cottage",
+      "bounds": {
+        "minX": -8.5,
+        "maxX": -1.5,
+        "minZ": -8,
+        "maxZ": -2
+      },
+      "minY": 0,
+      "maxY": 2
+    },
+    {
+      "id": "west-oak-trunk",
+      "bounds": {
+        "minX": -10.8,
+        "maxX": -10.2,
+        "minZ": -6.3,
+        "maxZ": -5.7
+      },
+      "minY": 0,
+      "maxY": 3
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [],
+  "floors": [
+    {
+      "id": "clearing",
+      "space": "outdoor",
+      "bounds": {
+        "minX": -16,
+        "maxX": 0,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "y": 0
+    }
+  ]
+}

@@ -1,5 +1,16 @@
 # Hybrid asset standards
 
+## V0.0.5 physical presentation profile
+
+The explicit V005 request supersedes the earlier implementation stop for this
+bounded study. Separate physical schema1 defines surfaces/footprints/elevations/
+doors/floors independently of illustrations and GLBs; [PHYSICAL-WORLD.md](PHYSICAL-WORLD.md)
+records ownership, authoring and immutable revision rules. Three spatial alpha
+bands retain depth-buffer occlusion for the fixed camera; future art needs clean
+alpha, ground anchors and deliberately prepared depth/roof/interior layers.
+Support geometry is data derived. Existing V004 artwork/models remain unchanged;
+no new external assets or mass production. All owner graphical gates remain pending.
+
 ## V0.0.4 bounded modular profile
 
 Catalog5 adds separate compatible body, garments, hair and rigid props while
@@ -254,4 +265,21 @@ marketplace, importer or Creator Studio is added. The original foundation scene
 is preserved. V0.0.2 adds only its separately authorized environmental subset
 described above. This is a historical V002 boundary: later V003 and Supplement003
 authorization permit the bounded character/appearance slices. Current stop is
-before V005 implementation, with owner visual acceptance still pending.
+after the explicitly authorized V005 physical/audit milestone, with owner visual
+acceptance still pending. See the current extension below.
+
+## V005 independent physical support
+
+Physical schema1 lives in its own hash-registered world/chunk JSON, without image/
+model identifiers, pixel dimensions, visual anchors or graphical variants. Legacy
+environment `physical` display dimensions never generate collision at runtime.
+See [PHYSICAL-WORLD.md](PHYSICAL-WORLD.md) and its preimplementation schema review.
+The original recipe explicitly authors supports, ramp, stair treads, barriers,
+open/closed door footprints and floor IDs. No external art/license dependency was
+added. New published revisions are immutable.
+
+Enterable illustrations should separate facade/roof/cutaway and interior. Clean
+binary alpha and deliberate depth bands/proxies support Compatibility Web depth.
+The three-band oak reuses registered PNGs and spatial depth; it is not a free-
+rotation/volumetric tree standard. Original procedural support shaders and reused
+stone floor art are bounded demonstration adapters, pending owner review.

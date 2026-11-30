@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { APP_VERSION, BRIDGE_VERSION, APPEARANCE_VERSION, clientMessageSchema, hostMessageSchema, type HostMessage, type PreviewMetrics, type EnvironmentMetrics, type CharacterMetrics, type AppearanceMetrics, type AppearanceSelection } from "@serrian/contracts";
+import { APP_VERSION, BRIDGE_VERSION, APPEARANCE_VERSION, clientMessageSchema, hostMessageSchema, type HostMessage, type PreviewMetrics, type EnvironmentMetrics, type CharacterMetrics, type AppearanceMetrics, type AppearanceSelection, PHYSICAL_VERSION, type PhysicalMetrics } from "@serrian/contracts";
 import AppearanceControls from "./appearance-controls";
+import PhysicalControls from "./physical-controls";
 
 type Phase = "idle" | "loading" | "ready" | "error";
 type Status = { state: "loading" | "ok" | "error"; message: string };
 type Action = Extract<HostMessage, { type: "host.command" }>["action"];
 
-export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "environment" | "character" | "appearance" }) {
+export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "environment" | "character" | "appearance" | "physical" }) {
   const environmental = mode !== "legacy";
-  const appearance = mode === "appearance";
+  const physical = mode === "physical";
+  const appearance = mode === "appearance" || physical;
   const character = mode === "character" || appearance;
   const [phase, setPhase] = useState<Phase>("idle");
   const [instance, setInstance] = useState<string | null>(null);
@@ -24,6 +26,9 @@ export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "enviro
   const [appearanceMetrics, setAppearanceMetrics] = useState<AppearanceMetrics | null>(null);
   const [appearanceStatus, setAppearanceStatus] = useState<Status | null>(null);
   const appearanceSequence = useRef(0);
+  const physicalSequence = useRef(0);
+  const [physicalMetrics, setPhysicalMetrics] = useState<PhysicalMetrics | null>(null);
+  const [physicalStatus, setPhysicalStatus] = useState<Status | null>(null);
   const [qualityPreference, setQualityPreference] = useState<"standard" | "low">("standard");
   const [launchQuality, setLaunchQuality] = useState<"standard" | "low">("standard");
   const [startupMs, setStartupMs] = useState<number | null>(null);
@@ -50,6 +55,9 @@ export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "enviro
     const sequence = ++appearanceSequence.current;
     if (currentId.current) post({ type: "host.appearance", bridgeVersion: BRIDGE_VERSION, instanceId: currentId.current, presentationVersion: APPEARANCE_VERSION, sequence, selection });
     return sequence;
+  }, [post]);
+  const requestPhysical = useCallback((action: "destination" | "cancel" | "door" | "reload", destination?: { x: number; z: number }) => {
+    if (currentId.current) post({ type: "host.physical", bridgeVersion: BRIDGE_VERSION, instanceId: currentId.current, presentationVersion: PHYSICAL_VERSION, sequence: ++physicalSequence.current, action, ...(destination ? { destination } : {}) });
   }, [post]);
   const release = useCallback(() => {
     currentId.current = null;
@@ -80,12 +88,14 @@ export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "enviro
           if (message.scope === "artwork") setArtwork({ state: message.state, message: message.message });
           else if (message.scope === "character") setCharacterStatus({ state: message.state, message: message.message });
           else if (message.scope === "appearance") setAppearanceStatus({ state: message.state, message: message.message });
+          else if (message.scope === "physical") setPhysicalStatus({ state: message.state, message: message.message });
           else setServer({ state: message.state, message: message.message });
           break;
         case "client.metrics": setMetrics(message.metrics); break;
         case "client.environment-metrics": setEnvironmentMetrics(message.metrics); break;
         case "client.character-metrics": setCharacterMetrics(message.metrics); break;
         case "client.appearance-metrics": setAppearanceMetrics(message.metrics); break;
+        case "client.physical-metrics": setPhysicalMetrics(message.metrics); break;
         case "client.return-focus": exitButton.current?.focus(); break;
         case "client.error":
           setError(message.message);
@@ -114,7 +124,7 @@ export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "enviro
   async function launch() {
     if (currentId.current || launching.current) return;
     launching.current = true;
-    setError(""); setProgress(0); setMetrics(null); setEnvironmentMetrics(null); setCharacterMetrics(null); setCharacterStatus(null); setAppearanceMetrics(null); setAppearanceStatus(null); appearanceSequence.current = 0; setStartupMs(null); setArtwork(null); setServer(null);
+    setError(""); setProgress(0); setMetrics(null); setEnvironmentMetrics(null); setCharacterMetrics(null); setCharacterStatus(null); setAppearanceMetrics(null); setAppearanceStatus(null); appearanceSequence.current = 0; physicalSequence.current = 0; setPhysicalMetrics(null); setPhysicalStatus(null); setStartupMs(null); setArtwork(null); setServer(null);
     setPhase("loading");
     startedAt.current = performance.now();
     try {
@@ -143,7 +153,7 @@ export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "enviro
   };
   return <main className="preview-page">
     <header className="masthead"><Link href="/" className="wordmark">SERRIAN TIDE <span>RPG MAKER</span></Link><Link className="back-link" href="/">Return to website</Link></header>
-    <div className="preview-heading"><div><p className="eyebrow">{appearance ? "Modular appearance study" : character ? "Character movement study" : environmental ? "Environmental rendering study" : "Original hybrid study"} · V{APP_VERSION}</p><h1>{appearance ? "A look of your own." : character ? "A traveler enters the clearing." : environmental ? "A clearing, coming to life." : "Illustration, with depth."}</h1><p>{appearance ? "Choose visual layers and props, then see them move in the illustrated world." : character ? "Walk among painted cottages and woodland. Follow the traveler, or step back to explore the landscape." : environmental ? "Follow the path through painted meadows, stone cottages and a changing landscape." : "A small browser study of painted surroundings and three-dimensional objects."}</p></div><span className={`preview-state state-${phase}`} data-testid="preview-state">{phase === "idle" ? "Ready to launch" : phase === "loading" ? "Loading environment" : phase === "ready" ? "Environment ready" : "Launch needs attention"}</span></div>
+    <div className="preview-heading"><div><p className="eyebrow">{physical ? "Physical world study" : appearance ? "Modular appearance study" : character ? "Character movement study" : environmental ? "Environmental rendering study" : "Original hybrid study"} · V{APP_VERSION}</p><h1>{physical ? "A world to move through." : appearance ? "A look of your own." : character ? "A traveler enters the clearing." : environmental ? "A clearing, coming to life." : "Illustration, with depth."}</h1><p>{physical ? "Dress your traveler, follow the paths, climb the terrace and step inside the workshop." : appearance ? "Choose visual layers and props, then see them move in the illustrated world." : character ? "Walk among painted cottages and woodland. Follow the traveler, or step back to explore the landscape." : environmental ? "Follow the path through painted meadows, stone cottages and a changing landscape." : "A small browser study of painted surroundings and three-dimensional objects."}</p></div><span className={`preview-state state-${phase}`} data-testid="preview-state">{phase === "idle" ? "Ready to launch" : phase === "loading" ? "Loading environment" : phase === "ready" ? "Environment ready" : "Launch needs attention"}</span></div>
     <div className="preview-layout">
       <section className="preview-viewport" aria-label="Graphical environment">
         {instance && <iframe ref={iframe} key={instance} src={`/game/index.html?instanceId=${instance}&scene=${mode}&quality=${launchQuality}`} title="Serrian Tide hybrid environment" data-ready={ready ? "true" : undefined} tabIndex={0} allow="fullscreen" />}
@@ -155,6 +165,7 @@ export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "enviro
         </div>}
       </section>
       <aside className="preview-controls" aria-label="Environment controls">
+        {physical && <PhysicalControls ready={ready} metrics={physicalMetrics} status={physicalStatus} request={requestPhysical} />}
         {appearance && <AppearanceControls key={instance ?? "idle"} ready={ready} metrics={appearanceMetrics} status={appearanceStatus} request={requestAppearance} reload={() => characterCommand("reload")} />}
         {character && <section><h2>Control the traveler</h2><p>WASD or arrow keys to walk. Hold Shift to run. Release to stand idle.</p><div className="button-row"><button disabled={!ready} onClick={() => characterCommand("walk")}>Walk mode</button><button disabled={!ready} onClick={() => characterCommand("run")}>Run mode</button></div><div className="button-row"><button disabled={!ready} aria-pressed={characterMetrics?.cameraMode === "follow"} onClick={() => characterCommand("follow")}>Control traveler</button><button disabled={!ready} aria-pressed={characterMetrics?.cameraMode === "inspect"} onClick={() => characterCommand("inspect")}>Inspect environment</button></div><p className="control-hint">{characterMetrics?.cameraMode === "inspect" ? "Inspection: WASD/arrows pan the view. Control traveler returns to following." : "Following: WASD/arrows move the traveler. Home returns to this view."} Demo speeds: walk 1.8 m/s, run 3.6 m/s. Canonical movement rules arrive in a later reviewed build.</p><button disabled={artBusy} onClick={() => characterCommand("reload")}>Reload character</button>{characterStatus && <p role="status" className={`preview-feedback feedback-${characterStatus.state}`}>{characterStatus.message}</p>}</section>}
         <section><h2>View the scene</h2><p>Fixed elevated camera. Zoom changes the view; the world keeps its dimensions.</p>
@@ -179,9 +190,10 @@ export default function Preview({ mode = "legacy" }: { mode?: "legacy" | "enviro
       <p>Engine static memory <strong>{readings?.staticMemoryBytes ? `${(readings.staticMemoryBytes / 1048576).toFixed(1)} MiB` : "Not reported"}</strong></p>
       <p>Engine texture memory <strong>{readings?.textureMemoryBytes ? `${(readings.textureMemoryBytes / 1048576).toFixed(1)} MiB` : "Not reported"}</strong></p>
       {character && <><p>Traveler / mode <strong>{characterMetrics ? `${characterMetrics.position.map(n => n.toFixed(2)).join(", ")} m · ${characterMetrics.gait} · ${characterMetrics.cameraMode}` : "—"}</strong></p><p>Rig / triangles <strong>{characterMetrics ? `${characterMetrics.bones} bones · ${characterMetrics.triangles.toLocaleString()} triangles` : "—"}</strong></p><p>Model / initialization <strong>{characterMetrics ? `${(characterMetrics.modelBytes/1048576).toFixed(2)} MiB · ${characterMetrics.initializationMs.toFixed(0)} ms` : "—"}</strong></p><p>Model requests / imports / live <strong>{characterMetrics ? `${characterMetrics.modelDownloads} / ${characterMetrics.modelImports} / ${characterMetrics.liveCharacters}` : "—"}</strong></p><p>Created / disposed <strong>{characterMetrics ? `${characterMetrics.creations} / ${characterMetrics.disposals}` : "—"}</strong></p><button disabled={!ready} onClick={() => characterCommand(characterMetrics?.animationEnabled ? "animation-off" : "animation-on")}>{characterMetrics?.animationEnabled ? "Pause skeletal animation" : "Resume skeletal animation"}</button></>}
+      {physical && <><p>Physical chunks / support triangles <strong>{physicalMetrics ? `${physicalMetrics.activeChunks} / ${physicalMetrics.supportTriangles}` : "—"}</strong></p><p>Collision last / peak <strong>{physicalMetrics ? `${physicalMetrics.collisionLastUs} / ${physicalMetrics.collisionPeakUs} μs` : "—"}</strong></p><p>Path search / expanded <strong>{physicalMetrics ? `${(physicalMetrics.navigationLastUs / 1000).toFixed(1)} ms / ${physicalMetrics.navigationExpanded}` : "—"}</strong></p><p>Physical adapters created / disposed <strong>{physicalMetrics ? `${physicalMetrics.adapterCreations} / ${physicalMetrics.adapterDisposals}` : "—"}</strong></p><p>Lighting <strong>{physicalMetrics?.shadowPolicy ?? "—"}</strong></p></>}
       {appearance && <><p>Appearance / draw calls <strong>{appearanceMetrics ? `${appearanceMetrics.renderedMeshes} meshes · ${appearanceMetrics.triangles.toLocaleString()} triangles · ${appearanceMetrics.drawCalls} scene draws` : "—"}</strong></p><p>Components created / disposed <strong>{appearanceMetrics ? `${appearanceMetrics.componentCreations} / ${appearanceMetrics.componentDisposals}` : "—"}</strong></p><p>Modular templates / source estimate <strong>{appearanceMetrics ? `${appearanceMetrics.templateEntries} · ${(appearanceMetrics.templateSourceBytes / 1048576).toFixed(2)} MiB` : "—"}</strong></p><p>Modular downloads / imports <strong>{appearanceMetrics ? `${appearanceMetrics.downloads} / ${appearanceMetrics.imports}` : "—"}</strong></p></>}
       {environmental ? <><p>Camera / world <strong>{environmentMetrics ? `${environmentMetrics.cameraX.toFixed(1)}, ${environmentMetrics.cameraZ.toFixed(1)} m · r${environmentMetrics.worldRevision}` : "—"}</strong></p><p>Resident chunks / instances <strong>{environmentMetrics ? `${environmentMetrics.loadedChunks} / ${environmentMetrics.loadedInstances} · ${environmentMetrics.chunkSizeM} m chunks` : "—"}</strong></p><p>Asset cache / hits <strong>{environmentMetrics ? `${environmentMetrics.cacheEntries} · ${(environmentMetrics.cacheBytes/1048576).toFixed(1)} MiB estimate · ${environmentMetrics.cacheHits} hits` : "—"}</strong></p><p>Image requests / decodes <strong>{environmentMetrics ? `${environmentMetrics.downloads} / ${environmentMetrics.decodes}` : "—"}</strong></p><p>Chunk additions / removals <strong>{environmentMetrics ? `${environmentMetrics.addedChunks} / ${environmentMetrics.removedChunks}` : "—"}</strong></p><p>Last landscape load <strong>{environmentMetrics ? `${environmentMetrics.lastLoadMs.toFixed(0)} ms` : "—"}</strong></p></> : <p>Camera size / tree revision <strong>{metrics ? `${metrics.zoom.toFixed(1)} m / r${metrics.treeRevision}` : "—"}</strong></p>}
     </div><p>Engine counters are partial observations, not total browser or GPU memory. This scene does not establish low-end hardware support.</p></details>
-    <p className="preview-footnote">{appearance ? "V0.0.4 visual appearance study. Body regions, separate clothing and props share one compatible rig. All choices are noncanonical and await owner review." : character ? "V0.0.3 local character study. One CC0-source rigged humanoid with separate test clothing; graphical approval and canonical gameplay remain future review." : environmental ? "Preserved V0.0.2 environmental study." : "Preserved V0.0.1 reference study."} Illustrated artwork, camera and visual execution await owner review. {appearance && <Link href="/character">Open movement study</Link>} {character && <Link href="/environment">Open environment study</Link>} {environmental && <Link href="/preview">Open original study</Link>}</p>
+    <p className="preview-footnote">{physical ? "V0.0.5 physical presentation study. Collision, routes and doors are local demonstrations; canonical gameplay remains a separate reviewed milestone." : appearance ? "V0.0.4 visual appearance study. Body regions, separate clothing and props share one compatible rig. All choices are noncanonical and await owner review." : character ? "V0.0.3 local character study. One CC0-source rigged humanoid with separate test clothing; graphical approval and canonical gameplay remain future review." : environmental ? "Preserved V0.0.2 environmental study." : "Preserved V0.0.1 reference study."} Illustrated artwork, camera and visual execution await owner review. {appearance && <Link href="/character">Open movement study</Link>} {character && <Link href="/environment">Open environment study</Link>} {environmental && <Link href="/preview">Open original study</Link>}</p>
   </main>;
 }

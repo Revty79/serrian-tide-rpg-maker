@@ -1,0 +1,31 @@
+{
+  "baseline": "55d224c079d9d05c1592750978d3f0107d6e6cb4",
+  "preservedAssets": 164,
+  "png": 42,
+  "glb": 32,
+  "lineEndingReceipts": [
+    {
+      "path": "assets/licenses/CHARACTER-SOURCE-CC0.txt",
+      "working": "CRLF",
+      "tracked": "LF",
+      "exactAfterExistingConversion": true
+    },
+    {
+      "path": "assets/source/appearance/preparation-report.json",
+      "working": "CRLF",
+      "tracked": "LF",
+      "exactAfterExistingConversion": true
+    },
+    {
+      "path": "assets/source/character/preparation-report.json",
+      "working": "CRLF",
+      "tracked": "LF",
+      "exactAfterExistingConversion": true
+    }
+  ],
+  "note": "All earlier tracked asset content remains unchanged. Only these three pre-existing working copies differ from Git bytes by CRLF; they were not modified/staged. Existing binary artwork/models and hash-critical definitions are exact.",
+  "requestByteExact": true,
+  "physicalChunkHashes": true,
+  "secretPatternsClear": true,
+  "review": "Explicit path allowlist, Markdown destinations and git diff --cached --check passed. No SDK/private config/build export/cache or bulk/failure evidence staged. Final B application artifacts and raw source fingerprints were independently compared with the recorded cohort."
+}

@@ -1,5 +1,34 @@
 # Technical risks and unresolved decisions
 
+## V005 additions
+
+- Circle/rectangle support queries are presentation geometry, not racial size,
+  canonical movement/reach/protection or a full overlapping-floor engine. Require
+  approved server mechanics before gameplay and reject missing physical support.
+- Local A* uses currently available nearby support; long/complex requests can
+  reject and cause CPU spikes. Preserve expansion/waypoint bounds and report
+  query timers plus frame times honestly.
+- A hash cache is not proof of chunk ownership. Check the exact registered
+  coordinates/revision on cache hits and wait for a stable graphical generation
+  before physical commit. Camera inspection must not fabricate floor transitions.
+- Facade cutaway and three-band binary-alpha foliage retain a fixed view, abrupt
+  visibility changes and incomplete volumetric depth. Baked paintings and lit
+  geometry approximate one light direction; owner visual review remains pending.
+- Partial scene/texture/source/JS counters do not prove total WASM/native/GPU
+  residency or driver reclamation. Windows WebKit/viewport emulation do not prove
+  Safari, iOS, physical touch,4GB or integrated-GPU support. Compare V004 startup
+  and Firefox variation without weakening validation.
+- Canonical source includes database/website coupling, manual effects, versioned
+  content and historical reports. Resolve applicable CAN-001–012 before extraction
+  and require parity/transaction tests. Source/test/schema presence does not prove
+  approved canon or live DB state.
+- Read-only remote-source permission does not authorize original local credentials,
+  config, DB, application/test execution, branch/service changes, runtime linking,
+  migration or canonical implementation. Proposed early rules/V006 work needs
+  owner authorization. Optional campaign-isolated V011/V012/V013 AI remains planning.
+
+## Preserved earlier risk register
+
 As of V0.0.0, 2026-11-29. These are explicit next-review inputs, not capability
 claims or permission to expand scope.
 Updated through V0.0.2. Its implementation is authorized from9e14685 while

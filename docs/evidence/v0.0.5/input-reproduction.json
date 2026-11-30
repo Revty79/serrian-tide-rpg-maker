@@ -1,0 +1,30 @@
+{
+  "method": "Real individual keyboard characters in the initial compiled UI, before the follow-up; no Godot launch or simulated input-state calculation.",
+  "intended": "-10.5",
+  "observations": [
+    {
+      "typed": "-",
+      "observed": "0"
+    },
+    {
+      "typed": "1",
+      "observed": "01"
+    },
+    {
+      "typed": "0",
+      "observed": "010"
+    },
+    {
+      "typed": ".",
+      "observed": "010"
+    },
+    {
+      "typed": "5",
+      "observed": "010.5"
+    }
+  ],
+  "typedResult": "010.5",
+  "emptyResult": "0",
+  "reproduced": true,
+  "buildIdSha256": "a1be8236a049ca5c84365a59f2d5bfb529739481c567a38d25c394896c6f6924"
+}

@@ -1,0 +1,155 @@
+{
+  "method": "Final follow-up build: actual old-route launch, complete graphical/server validation, canvas/Escape focus and iframe teardown; supplements the full unchanged-source legacy cohort.",
+  "artifacts": {
+    "apps/web/public/game/index.pck": "17384ebae3350b192bdd786579a4d9e8083dace0602372afba7fb2482c954e78",
+    "apps/web/public/game/preview-bridge.js": "b6db172073b8123f7a8575906a20758dc083af6023a47c86613c8c4e8bec3294",
+    "apps/web/.next/BUILD_ID": "824bab0587af34093639db1563e3e65462dd4c29664078fb95bd2855a787e531",
+    "apps/server/dist/physical.js": "b4631970ad935e5809d8d38152cfa6a64c8a023ff9f681610aca4458ede00dae"
+  },
+  "results": [
+    {
+      "channel": "chrome",
+      "version": "134.0.6998.166",
+      "route": "appearance",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "chrome",
+      "version": "134.0.6998.166",
+      "route": "character",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "chrome",
+      "version": "134.0.6998.166",
+      "route": "environment",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "chrome",
+      "version": "134.0.6998.166",
+      "route": "preview",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "msedge",
+      "version": "158.0.4370.45",
+      "route": "appearance",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "msedge",
+      "version": "158.0.4370.45",
+      "route": "character",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "msedge",
+      "version": "158.0.4370.45",
+      "route": "environment",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "msedge",
+      "version": "158.0.4370.45",
+      "route": "preview",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "firefox",
+      "version": "159.0",
+      "route": "appearance",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "firefox",
+      "version": "159.0",
+      "route": "character",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "firefox",
+      "version": "159.0",
+      "route": "environment",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "firefox",
+      "version": "159.0",
+      "route": "preview",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "webkit",
+      "version": "27.2",
+      "route": "appearance",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "webkit",
+      "version": "27.2",
+      "route": "character",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "webkit",
+      "version": "27.2",
+      "route": "environment",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    },
+    {
+      "channel": "webkit",
+      "version": "27.2",
+      "route": "preview",
+      "launchVerified": true,
+      "escapeFocus": true,
+      "exitDestroyedRuntime": true,
+      "errors": []
+    }
+  ]
+}

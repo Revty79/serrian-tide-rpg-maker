@@ -2,7 +2,14 @@
 
 ## Authorized boundary
 
-- Supplement 003 (docs/specifications/ARCHITECTURAL-SUPPLEMENT-003.md) authorizes
+- The later docs/specifications/V0.0.5-REQUEST.md explicitly authorizes V0.0.5
+  from baseline55d224c: physical graphical interaction and a read-only canonical
+  mechanics audit, rules integration proposal and proposed dependency roadmap.
+  Independently implement, validate, document and commit/push this milestone.
+  Stop after V0.0.5 and its recommended V0.0.6 plan. No V0.0.6 or canonical rules
+  implementation/migration is authorized. Presentation collision/navigation,
+  door state and demonstration dimensions/speeds confer no gameplay permission.
+- Supplement 003 (docs/specifications/ARCHITECTURAL-SUPPLEMENT-003.md) authorized
   unattended progression through V0.0.3 and queued V0.0.4 without intermediate
   owner approval. V0.0.3 is completed/tagged at735a841; preserve that checkpoint.
   Reproduce applicable regressions, implement the bounded modular appearance and
@@ -12,7 +19,7 @@
   head/back/waist/shoulder attachment standards before the V0.0.4 checkpoint.
   Make reversible technical/asset decisions independently and record rationale,
   alternatives and implications. Owner art/gameplay acceptance remains pending.
-  After V0.0.4, prepare a provisional V0.0.5 plan and stop before implementation.
+  That earlier V0.0.4 stop is superseded only by the later V0.0.5 request above.
   No deployment, mass assets/full creator, canonical equipment/inventory/stats,
   progression, persistence, production multiplayer, AI inference or foreign app/DB.
   Dimensions/coverage/visual compatibility never establish reach/protection/eligibility.
@@ -25,8 +32,11 @@
   environments with lightweight 3D support, within a 3D coordinate space. It
   supersedes fully modeled environment requirements and the prior 32×32 pixel-art
   standard. Preserve compatible foundation work; do not restart components.
-- Work only in this independent repository. Never read credentials from, import,
-  modify, link to, or use the database of the existing Serrian Tide website.
+- Work only in this independent repository. V0.0.5 permits read-only inspection
+  of Revty79/serrian-tide-website through separate remote/reference Git access
+  for the audit only. Pin the source revision. Do not execute that application,
+  read its local credentials/configuration, modify its files/branches/database/
+  deployments or create a runtime dependency on it. Do not invent absent canon.
 - No Atlas integration and no experimental 2D prototype as a foundation.
 - Canon and mechanics require separately reviewed specifications/packages. Do not
   invent rules, classes, statistics, races, combat, movement rules or progression.
@@ -53,7 +63,7 @@
   and removable/layered equipment without invented character-class restrictions.
 - A fixed/restricted elevated camera with zoom is a recommendation, not a final
   specification. Do not assume free rotation or finalize projection/occlusion.
-- Only database operator scripts may use PostgreSQL through V0.0.4. The server and
+- Only database operator scripts may use PostgreSQL through V0.0.5. The server and
   website have no database dependency or connection string.
 - Godot Standard 4.7.2 stable and exactly matching 4.7.2.stable export templates.
   Compatibility renderer, GDScript, single-thread Web preset. No .NET builds.

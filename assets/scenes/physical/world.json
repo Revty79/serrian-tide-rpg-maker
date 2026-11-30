@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.physical.clearing",
+  "revision": 1,
+  "chunkSizeM": 16,
+  "demonstrationBounds": {
+    "minX": -32,
+    "maxX": 32,
+    "minZ": -32,
+    "maxZ": 32
+  },
+  "chunks": [
+    {
+      "x": -4,
+      "z": -4,
+      "revision": 1,
+      "file": "physical-xm4-zm4-r1.json",
+      "sha256": "987a6afed60d733490608a326eb668b6c97d38ff2d1c976c1b44f666847c222f"
+    },
+    {
+      "x": -4,
+      "z": -3,
+      "revision": 1,
+      "file": "physical-xm4-zm3-r1.json",
+      "sha256": "2ff4d86b07228bfa179a0ddc9b2faa16b9ac13071607d54eee26234b2496fcad"
+    },
+    {
+      "x": -4,
+      "z": -2,
+      "revision": 1,
+      "file": "physical-xm4-zm2-r1.json",
+      "sha256": "6aaa9d48aea4f7d5e60ea449d59599fd0bab3beae0462cf77ad2895da29a18af"
+    },
+    {
+      "x": -4,
+      "z": -1,
+      "revision": 1,
+      "file": "physical-xm4-zm1-r1.json",
+      "sha256": "713c2165f8e6bd393d6e7946f52b67c19781b6a201af1468d066713c551f9651"
+    },
+    {
+      "x": -4,
+      "z": 0,
+      "revision": 1,
+      "file": "physical-xm4-zp0-r1.json",
+      "sha256": "eb90d5a7ea5a04ffb3ee38bf50a4be97321527184eca26be6f0b6513db4bc4ae"
+    },
+    {
+      "x": -4,
+      "z": 1,
+      "revision": 1,
+      "file": "physical-xm4-zp1-r1.json",
+      "sha256": "8165362b37e28b939d3dbe8f1e6b8815e749cd8a90b09c955b9fa9c6882de82c"
+    },
+    {
+      "x": -4,
+      "z": 2,
+      "revision": 1,
+      "file": "physical-xm4-zp2-r1.json",
+      "sha256": "b338d8cd0c728841c9f5347b5db06ab29f010a5a123e56f11e2204bfc448ac75"
+    },
+    {
+      "x": -4,
+      "z": 3,
+      "revision": 1,
+      "file": "physical-xm4-zp3-r1.json",
+      "sha256": "cc4de954cbc6c15dac36bde70cc031256b5cae187d1a01e6b0d21bcb5d8a54df"
+    },
+    {
+      "x": -3,
+      "z": -4,
+      "revision": 1,
+      "file": "physical-xm3-zm4-r1.json",
+      "sha256": "6ad4065fdcc137c779095ed35d4b9ce95dc5c8437f46d66a67c2cb662e4b9406"
+    },
+    {
+      "x": -3,
+      "z": -3,
+      "revision": 1,
+      "file": "physical-xm3-zm3-r1.json",
+      "sha256": "4d5f00af0bc7f1f7ce240e219b8aa021f2afe501e7e686457241a3866f1aa7d2"
+    },
+    {
+      "x": -3,
+      "z": -2,
+      "revision": 1,
+      "file": "physical-xm3-zm2-r1.json",
+      "sha256": "6371727e543028f359811f4af372046007ba27bcf97bc21d11aa62576550c972"
+    },
+    {
+      "x": -3,
+      "z": -1,
+      "revision": 1,
+      "file": "physical-xm3-zm1-r1.json",
+      "sha256": "0ed1a7dd7893b901368665c61028b6f791c46c7c5294caa7451f980b08879ae3"
+    },
+    {
+      "x": -3,
+      "z": 0,
+      "revision": 1,
+      "file": "physical-xm3-zp0-r1.json",
+      "sha256": "f2da2b12e931fae6ff69d858a787f4d174f7d1cedc3386066976c2904b78b401"
+    },
+    {
+      "x": -3,
+      "z": 1,
+      "revision": 1,
+      "file": "physical-xm3-zp1-r1.json",
+      "sha256": "791bc7e02063f7c82a3868327cb5bbc619f78470e11563bf3ba4f2d32490adea"
+    },
+    {
+      "x": -3,
+      "z": 2,
+      "revision": 1,
+      "file": "physical-xm3-zp2-r1.json",
+      "sha256": "27124b6618ca28aeacd5f9c56db2a3914a3ce4efc51f6de2332ac45d90770c20"
+    },
+    {
+      "x": -3,
+      "z": 3,
+      "revision": 1,
+      "file": "physical-xm3-zp3-r1.json",
+      "sha256": "22b3b8f937e0fae349302e90d4f6bdbb871e92d01f281345cb1bf857404e8af9"
+    },
+    {
+      "x": -2,
+      "z": -4,
+      "revision": 1,
+      "file": "physical-xm2-zm4-r1.json",
+      "sha256": "e567bafba345dab9ee4acc5adb2d861ade04c989964b9355db34af136d95e66f"
+    },
+    {
+      "x": -2,
+      "z": -3,
+      "revision": 1,
+      "file": "physical-xm2-zm3-r1.json",
+      "sha256": "06a8cdb8f9c192fbe26cdcc5f68c1991b18f7684d704afb3e343813a6ff64546"
+    },
+    {
+      "x": -2,
+      "z": -2,
+      "revision": 1,
+      "file": "physical-xm2-zm2-r1.json",
+      "sha256": "e1a6077e458db344b5a19985c7895154c89b486362783a16c4936c9a1210ef53"
+    },
+    {
+      "x": -2,
+      "z": -1,
+      "revision": 1,
+      "file": "physical-xm2-zm1-r1.json",
+      "sha256": "66ec369a3dbac9534e0194d7821e18e5ba40e0acae55e288bd3fa4d72d90722d"
+    },
+    {
+      "x": -2,
+      "z": 0,
+      "revision": 1,
+      "file": "physical-xm2-zp0-r1.json",
+      "sha256": "95c9c58f342d07c5d8ee4c7becd26ee1b3f3ee44bb93599b1a2cf8c44feb85c9"
+    },
+    {
+      "x": -2,
+      "z": 1,
+      "revision": 1,
+      "file": "physical-xm2-zp1-r1.json",
+      "sha256": "dcfbb0b73947f66009ff6c4e565f03680a6b320b9df4d8ac2ea012bd9f183068"
+    },
+    {
+      "x": -2,
+      "z": 2,
+      "revision": 1,
+      "file": "physical-xm2-zp2-r1.json",
+      "sha256": "b31b485241cb790bab65b0a2df3fd6240b38766495344591f16c769bd44575f1"
+    },
+    {
+      "x": -2,
+      "z": 3,
+      "revision": 1,
+      "file": "physical-xm2-zp3-r1.json",
+      "sha256": "d345c7ea4b3c0164196a6950fd2ad07cbec308ec938a8c3011f8bbced229709f"
+    },
+    {
+      "x": -1,
+      "z": -4,
+      "revision": 1,
+      "file": "physical-xm1-zm4-r1.json",
+      "sha256": "f39065ad9a0a789145d6e20dc75e690cb36fbd1a598cbf66299999dc7df2e118"
+    },
+    {
+      "x": -1,
+      "z": -3,
+      "revision": 1,
+      "file": "physical-xm1-zm3-r1.json",
+      "sha256": "763cc7a8d524a800244e8716f862c27b09dfb39d75126bdac2c73160ab42fdf3"
+    },
+    {
+      "x": -1,
+      "z": -2,
+      "revision": 1,
+      "file": "physical-xm1-zm2-r1.json",
+      "sha256": "ca147ddad73edb6021d30967bc2e066a66530fc2b7b5e0f6f44e2fe3b7e00bbd"
+    },
+    {
+      "x": -1,
+      "z": -1,
+      "revision": 1,
+      "file": "physical-xm1-zm1-r1.json",
+      "sha256": "5667e3c630dd0552f7ded0a61c806ff7b8d3a008787660a78a2a29e6bff45037"
+    },
+    {
+      "x": -1,
+      "z": 0,
+      "revision": 1,
+      "file": "physical-xm1-zp0-r1.json",
+      "sha256": "c605aede9596fc68570cdc204f821af104971c7219637efd1db81d96d7378959"
+    },
+    {
+      "x": -1,
+      "z": 1,
+      "revision": 1,
+      "file": "physical-xm1-zp1-r1.json",
+      "sha256": "e4657cd8b2fcba90723657d0b5044264e6a6f1c6835afdb87a6d43c0fb4bde0b"
+    },
+    {
+      "x": -1,
+      "z": 2,
+      "revision": 1,
+      "file": "physical-xm1-zp2-r1.json",
+      "sha256": "63537b69bcfbc8e97eef516f04ba1cd5aa72a694ebcddafa47ec3652ae70ee29"
+    },
+    {
+      "x": -1,
+      "z": 3,
+      "revision": 1,
+      "file": "physical-xm1-zp3-r1.json",
+      "sha256": "c64e8ac37ac99da6b98d2adb8dbe17bd4e2a4f88d3f40cd18ac3706f9bd16a0e"
+    },
+    {
+      "x": 0,
+      "z": -4,
+      "revision": 1,
+      "file": "physical-xp0-zm4-r1.json",
+      "sha256": "84e3d85bb1b26eae72d677b3ede9b682930154f895c65d6fcd5536f239e0fda6"
+    },
+    {
+      "x": 0,
+      "z": -3,
+      "revision": 1,
+      "file": "physical-xp0-zm3-r1.json",
+      "sha256": "6d8393830654d9bfbe6502c4544c7f1a64176dff45faebdea2d42af37aa2f83d"
+    },
+    {
+      "x": 0,
+      "z": -2,
+      "revision": 1,
+      "file": "physical-xp0-zm2-r1.json",
+      "sha256": "560fb7d78fc20bc0b75b43c4319383ea3444dd78e6f9c41eb71631154b8b7d51"
+    },
+    {
+      "x": 0,
+      "z": -1,
+      "revision": 1,
+      "file": "physical-xp0-zm1-r1.json",
+      "sha256": "b78adb50e6bfa8e8ae2b426978ee0914af3fa427e98ed09963d4a30f8188a41c"
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "revision": 1,
+      "file": "physical-xp0-zp0-r1.json",
+      "sha256": "5cb0944804f370a980e94be6c32cd9442d9c4d3d0f1084459abb7c8b1343d04a"
+    },
+    {
+      "x": 0,
+      "z": 1,
+      "revision": 1,
+      "file": "physical-xp0-zp1-r1.json",
+      "sha256": "de5f4e539251696f74530d948e8fc04be4f79656d33485247a9855b57b6feaed"
+    },
+    {
+      "x": 0,
+      "z": 2,
+      "revision": 1,
+      "file": "physical-xp0-zp2-r1.json",
+      "sha256": "08f81deea01a81f954c9fe1dd1512648674593c9cef491d63f1ad43a574361b9"
+    },
+    {
+      "x": 0,
+      "z": 3,
+      "revision": 1,
+      "file": "physical-xp0-zp3-r1.json",
+      "sha256": "3f5aa18e06993157b85243b77b0c6bbc17eee5761a8bf0b51d20a8f97cf93c73"
+    },
+    {
+      "x": 1,
+      "z": -4,
+      "revision": 1,
+      "file": "physical-xp1-zm4-r1.json",
+      "sha256": "de91fe0327257c1d7543a7fcfcee2737a4dad600f2ac4a203f60aaeee4cc6707"
+    },
+    {
+      "x": 1,
+      "z": -3,
+      "revision": 1,
+      "file": "physical-xp1-zm3-r1.json",
+      "sha256": "c5b38d3e09b113fcd7ddf61101e27d3fd5bb2b0efc04952140f607a18d5dadf1"
+    },
+    {
+      "x": 1,
+      "z": -2,
+      "revision": 1,
+      "file": "physical-xp1-zm2-r1.json",
+      "sha256": "538d79cdf4eba11d7960675a2acd9f9d3b412d19ad55a312a9840598bc152ad4"
+    },
+    {
+      "x": 1,
+      "z": -1,
+      "revision": 1,
+      "file": "physical-xp1-zm1-r1.json",
+      "sha256": "aa823bab610f9033b1757695eb4cd849416e22f04e90cae77063a19c4e98d929"
+    },
+    {
+      "x": 1,
+      "z": 0,
+      "revision": 1,
+      "file": "physical-xp1-zp0-r1.json",
+      "sha256": "b94ff96ea92ef6cad84bbf857e33f26516554916c402c1a62506575903afe800"
+    },
+    {
+      "x": 1,
+      "z": 1,
+      "revision": 1,
+      "file": "physical-xp1-zp1-r1.json",
+      "sha256": "1801449af0f11e04e43f311fd955ef33eb24c8e48b6a79034d05535799fe3b5e"
+    },
+    {
+      "x": 1,
+      "z": 2,
+      "revision": 1,
+      "file": "physical-xp1-zp2-r1.json",
+      "sha256": "1e0f76520b2569651c2f6f423134b390a35c58a0edfc9fb65877dfe9fe602cf9"
+    },
+    {
+      "x": 1,
+      "z": 3,
+      "revision": 1,
+      "file": "physical-xp1-zp3-r1.json",
+      "sha256": "39d77479afbe21f1795b28d0b376cfd19e6b5c83b3703201b24d391fb2f2c770"
+    },
+    {
+      "x": 2,
+      "z": -4,
+      "revision": 1,
+      "file": "physical-xp2-zm4-r1.json",
+      "sha256": "6a37fedbb5d70b7c68c997bce9eb9c7898b72e28b2dd673a3911f3538455aa57"
+    },
+    {
+      "x": 2,
+      "z": -3,
+      "revision": 1,
+      "file": "physical-xp2-zm3-r1.json",
+      "sha256": "ae84ffbd3a38d0f0745b4a6ec912fd8b974fb7071e2b826c04f3a8ee110b8e26"
+    },
+    {
+      "x": 2,
+      "z": -2,
+      "revision": 1,
+      "file": "physical-xp2-zm2-r1.json",
+      "sha256": "dc3e1fb10f0db32e5d062378540e2fd467b9b61378683e0049ebadc47e44394e"
+    },
+    {
+      "x": 2,
+      "z": -1,
+      "revision": 1,
+      "file": "physical-xp2-zm1-r1.json",
+      "sha256": "b5576347b47d85ba546f14ac518f328692d7652d4689371cee06e65857eee2fb"
+    },
+    {
+      "x": 2,
+      "z": 0,
+      "revision": 1,
+      "file": "physical-xp2-zp0-r1.json",
+      "sha256": "a4c004333cde87f442ba240d3817d8ce589bef5ecb58ce85c02e7e27bc80feda"
+    },
+    {
+      "x": 2,
+      "z": 1,
+      "revision": 1,
+      "file": "physical-xp2-zp1-r1.json",
+      "sha256": "d52d9c4729274612e9809b62d0c4f3fa16604bfa37962c9be3980eaef4ef85e9"
+    },
+    {
+      "x": 2,
+      "z": 2,
+      "revision": 1,
+      "file": "physical-xp2-zp2-r1.json",
+      "sha256": "4edfd61e9c3ae939365b0b60fd7efe43231c3c6b5b1b3ee302b09a0b485b840e"
+    },
+    {
+      "x": 2,
+      "z": 3,
+      "revision": 1,
+      "file": "physical-xp2-zp3-r1.json",
+      "sha256": "cf68e29d7abfc7d8da12fafdc2afa6c3ff473870a86457686ce5c645bab4e520"
+    },
+    {
+      "x": 3,
+      "z": -4,
+      "revision": 1,
+      "file": "physical-xp3-zm4-r1.json",
+      "sha256": "0aa4ee38ba6c21666dde2f6bbed4f581e4d3b19fbdd81c6aa4fd51aff6993305"
+    },
+    {
+      "x": 3,
+      "z": -3,
+      "revision": 1,
+      "file": "physical-xp3-zm3-r1.json",
+      "sha256": "9f4fbc11b08aa4891e103c9ce459b1e9b1bd5d3f00d6f24ea84e9ab3d8e068c9"
+    },
+    {
+      "x": 3,
+      "z": -2,
+      "revision": 1,
+      "file": "physical-xp3-zm2-r1.json",
+      "sha256": "ebf84c9c673d2ef6758719e8323d491631d38fe1c05166db2b7a43598571a206"
+    },
+    {
+      "x": 3,
+      "z": -1,
+      "revision": 1,
+      "file": "physical-xp3-zm1-r1.json",
+      "sha256": "50750dd68da0faa88627499646108ea28ca36aa900b7a966324d7507f1b22402"
+    },
+    {
+      "x": 3,
+      "z": 0,
+      "revision": 1,
+      "file": "physical-xp3-zp0-r1.json",
+      "sha256": "70aad4d082bac2ca30ceb1c14c537fb7518a600777602e72cdceadc7ffdab1c4"
+    },
+    {
+      "x": 3,
+      "z": 1,
+      "revision": 1,
+      "file": "physical-xp3-zp1-r1.json",
+      "sha256": "e21d791aadc6d78f6ee32bf1814e192ba770259032303cb41d1c422978ea93dc"
+    },
+    {
+      "x": 3,
+      "z": 2,
+      "revision": 1,
+      "file": "physical-xp3-zp2-r1.json",
+      "sha256": "736b6d3d28a35704f243c066426d16aa6b33e7c7d9f1f24c5be5902aa7d32d80"
+    },
+    {
+      "x": 3,
+      "z": 3,
+      "revision": 1,
+      "file": "physical-xp3-zp3-r1.json",
+      "sha256": "b0804aea91dcf85d0ef62f704a2218c2626a429f861a3d934376793db4546174"
+    }
+  ]
+}

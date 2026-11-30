@@ -1,17 +1,21 @@
 # Serrian Tide RPG Maker
 
-**V0.0.4 — modular character appearance and visible equipment, for owner review.**
+**V0.0.5 — physical world interaction and canonical integration preparation.**
 
 A browser-first interactive virtual tabletop and RPG creation platform with
 fully animated, customizable **3D characters in predominantly 2D illustrated
 environments**, supported by lightweight 3D geometry in a 3D coordinate space.
-The website is the main application; Godot presents the world controlled by an
-independent authoritative game server. This repository implements foundation
+The website is the main application; Godot renders the world. The independent
+server validates registered resources and will own authoritative gameplay; this
+preview's movement and interactions are local presentation. This repository implements foundation
 infrastructure, a data-driven embedded environment and one rigged moving character
-with two selectable bodies, removable clothes, armor, hair and visible props. Play, authentication and
-campaign persistence are future work. Supplement 003 authorizes unattended work
-through V0.0.4, preserving the V0.0.3 checkpoint at 735a841. Stop before V0.0.5
-implementation. Artistic, camera, gameplay and hardware acceptance remain pending.
+with two selectable bodies, removable clothes, armor, hair and visible props.
+The physical study adds collision/sliding, ramps/stairs, an interactable doorway,
+interior cutaway, spatial foliage depth, lighting and deterministic destination
+travel. Canonical play, authentication and campaign persistence remain future work.
+The explicit V005 request extends the completed V004 checkpoint55d224c; preserve
+all earlier checkpoints. Stop after V005 and its V006 recommendation. Artistic,
+camera, gameplay and hardware acceptance remain pending.
 
 [Architectural Supplement 001](docs/specifications/ARCHITECTURAL-SUPPLEMENT-001.md)
 is the approved rendering direction. It supersedes fully modeled environmental
@@ -28,7 +32,10 @@ adds no AI system to the graphical preview. Both supplements remain in force.
 [Architectural Supplement 003](docs/specifications/ARCHITECTURAL-SUPPLEMENT-003.md)
 authorizes the V0.0.3/V0.0.4 technical checkpoints and reversible implementation
 decisions. It preserves the combined owner graphical approval gate, canon and
-standalone application boundaries. It authorizes no deployment or V0.0.5 code.
+standalone application boundaries. The later [V005 request](docs/specifications/V0.0.5-REQUEST.md)
+authorizes this physical/audit milestone, with no deployment or canonical mechanics
+implementation. Its narrow remote read-only audit permission creates no runtime
+dependency on the original Serrian Tide application or database.
 
 ## Start locally
 
@@ -45,7 +52,7 @@ npm run dev
 ```
 
 Website: http://127.0.0.1:3100. Server: http://127.0.0.1:4100/healthz.
-Graphical preview: http://127.0.0.1:3100/appearance. Launch it from the website.
+Graphical preview: http://127.0.0.1:3100/physical. Launch it from the website.
 Try Traveler, Base layers, Armor study and Staff study, then individual colors, slots
 and hand/back carry. Export/reconstruct a bounded appearance JSON definition.
 These choices create no inventory or stats.
@@ -208,14 +215,18 @@ migration/container checks are recorded as unverified, not passed.
 
 ## Review and checkpoints
 
-Review [V0.0.4 completion evidence](docs/COMPLETION-V0.0.4.md),
-[Windows launch and owner tests](docs/WINDOWS-V0.0.4.md),
+Review [V0.0.5 completion evidence](docs/COMPLETION-V0.0.5.md),
+[Windows launch and owner tests](docs/WINDOWS-V0.0.5.md),
+[physical world architecture](docs/PHYSICAL-WORLD.md),
 [modular appearance pipeline](docs/APPEARANCE-PIPELINE.md),
-[browser performance](docs/PERFORMANCE-V0.0.4.md),
+[browser performance](docs/PERFORMANCE-V0.0.5.md),
+[canonical source audit](docs/CANONICAL-MECHANICS-AUDIT.md),
+[rules integration proposal](docs/RULES-INTEGRATION-PLAN.md),
+[proposed dependency roadmap](docs/PROPOSED-DEPENDENCY-ROADMAP.md),
 [acceptance criteria](docs/ACCEPTANCE-CRITERIA.md), the
 [decision register](docs/DECISION-REGISTER.md), and the
-[provisional V0.0.5 plan](docs/V0.0.5-PLAN.md).
-V0.0.4 extends the preserved browser hybrid foundation. The complete
+[provisional V0.0.6 plan](docs/V0.0.6-PLAN.md).
+V0.0.5 extends the preserved browser hybrid foundation. The complete
 graphical demonstration spans later milestones and must be approved
 before mass asset production or full Creator Studio development.
 

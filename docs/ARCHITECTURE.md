@@ -1,13 +1,22 @@
 # Architecture
 
-Current authorized queue: Supplement 003 delegates reversible technical decisions
+Current extension: V005 adds the bounded presentation geometry described in
+[PHYSICAL-WORLD.md](PHYSICAL-WORLD.md). Its independent registered physical world
+has no artwork dependency. The independent server serves validated read-only
+definitions; the local controller, door and navigation confer no RPG authority.
+The [canonical audit](CANONICAL-MECHANICS-AUDIT.md) and
+[rules proposal](RULES-INTEGRATION-PLAN.md) are planning only. No original-app
+runtime/DB connection or competing canonical rules engine was introduced.
+
+Preserved earlier queue: Supplement 003 delegated reversible technical decisions
 through V0.0.4 without intermediate approval, preserving all protected architecture
 and canon boundaries. V0.0.3 checkpoint735a841 remains reproducible. V0.0.4 adds a
 bounded nonpersistent appearance catalog/selection and separate visual resources;
 it does not introduce canonical equipment/inventory, eligibility, protection,
 reach, progression, AI or database state. Future authoritative character/equipment
 definitions will reference visual IDs and separately supplied reviewed mechanics.
-Stop after V0.0.4 and a provisional V0.0.5 plan. Owner artistic acceptance remains
+The explicit V005 request supersedes that earlier stop. Stop after V005 and its
+provisional V006 plan, before canonical implementation. Owner artistic acceptance remains
 separate from technical validation.
 
 V0.0.3 extends the existing environment with one actual rigged runtime GLB actor.
@@ -17,23 +26,24 @@ movement state, native skeletal animation and chunk-independent rendering are
 separate. The preview is explicitly local presentation only; the game server
 does not accept canonical movement, authenticate a player or persist a campaign.
 
-The primary /appearance route shares the existing website/iframe lifecycle.
-/character, /environment and /preview retain earlier studies. Models are independently served through
+The primary /physical route extends /appearance and shares the website/iframe
+lifecycle. /appearance, /character, /environment and /preview retain earlier studies.
+Models are independently served through
 registered read-only routes and validated in server/bridge before native Godot
 GLTFDocument import. One live model/two templates are bounded; quality/revision
 updates preserve coordinates. Follow/inspect remain candidate orthographic~35°.
 
 Future human, deterministic NPC, intelligent NPC and GOD controllers must request
 actions through the authoritative server. Accepted state then drives the common
-movement/animation presentation interface. Current0.0.1 intentions and0.0.4 bridge
+movement/animation presentation interface. Current0.0.1 intentions and0.0.5 bridge
 messages confer no such authority. Supplement 002 campaign isolation, knowledge/
 epistemic filtering, optional inference/providers and human continuity requirements
 remain in force; no AI system is implemented during this milestone.
 
-Status: V0.0.4 modular appearance foundation, for owner review under Supplement 003.
+Status: V005 physical presentation and read-only canonical planning, for owner review.
 See APPEARANCE-PIPELINE.md for catalog5, shared-rig extraction, coverage, socket,
 cache and atomic failure details. Decisions are numbered in DECISION-REGISTER.md.
-Stop before V0.0.5 implementation. Camera/visual/hardware and production-asset
+Stop before V006/canonical implementation. Camera/visual/hardware and production-asset
 acceptance remain separate.
 Architectural Supplement 001 governs the visual direction and early milestone
 sequence. Compatible component, authority and isolation decisions remain in force.

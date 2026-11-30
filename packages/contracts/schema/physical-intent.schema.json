@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "presentationVersion": {
+      "type": "string",
+      "const": "0.0.1"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "destination",
+        "cancel",
+        "door",
+        "reload"
+      ]
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -32,
+          "maximum": 32
+        },
+        "z": {
+          "type": "number",
+          "minimum": -32,
+          "maximum": 32
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "presentationVersion",
+    "sequence",
+    "action"
+  ],
+  "additionalProperties": false
+}

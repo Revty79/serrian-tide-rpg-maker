@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "worldId": {
+      "type": "string",
+      "const": "serrian.physical.clearing"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "chunkSizeM": {
+      "type": "number",
+      "const": 16
+    },
+    "demonstrationBounds": {
+      "type": "object",
+      "properties": {
+        "minX": {
+          "type": "number",
+          "minimum": -64,
+          "maximum": 64
+        },
+        "maxX": {
+          "type": "number",
+          "minimum": -64,
+          "maximum": 64
+        },
+        "minZ": {
+          "type": "number",
+          "minimum": -64,
+          "maximum": 64
+        },
+        "maxZ": {
+          "type": "number",
+          "minimum": -64,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "minX",
+        "maxX",
+        "minZ",
+        "maxZ"
+      ],
+      "additionalProperties": false
+    },
+    "chunks": {
+      "minItems": 64,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": -4,
+            "maximum": 3
+          },
+          "z": {
+            "type": "integer",
+            "minimum": -4,
+            "maximum": 3
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^physical-x[mp]\\d-z[mp]\\d-r\\d+\\.json$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "x",
+          "z",
+          "revision",
+          "file",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "worldId",
+    "revision",
+    "chunkSizeM",
+    "demonstrationBounds",
+    "chunks"
+  ],
+  "additionalProperties": false
+}

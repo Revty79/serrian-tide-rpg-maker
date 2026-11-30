@@ -1,5 +1,54 @@
 # Development ledger
 
+## V0.0.5 physical world and canonical preparation
+
+The explicit V005 request supersedes the earlier V004 stop only for its bounded
+scope. Baseline55d224c was reproduced, including38 JS tests, native appearance
+checks and27 actual Chrome appearance groups. Preserved all earlier routes/assets.
+
+Added independent physical schema1/world/64 signed16m chunk definitions, bounded
+circle/height collision and obstacle sliding, ramp/six stair treads/independent y,
+one local doorway/interior/cutaway, floor identities and deterministic bounded
+destination paths. Source-bound JSON reproduction remains separate from graphical
+artwork. Added spatial alpha-scissor oak depth bands, lit terrain/supports,
+directional/contact shadows and a small unshadowed local light; low retains
+contact shadow and prepared low assets. Existing bodies/layers/props/animations
+remain reusable. Dimensions, speed, door state and path availability confer no
+canonical mechanics or permission. ADR091 through104 record significant choices.
+
+Read-only canonical audit used a separate ignored sparse reference at
+d6b0721df0bfa29cd3e91cced1a621f29fc2ef76. Inventory records78 source/spec/schema
+files and six canonical JSON files with actual symbols/imports/blob identities.
+No original local app/config/credentials/DB/tests or branch/service modifications;
+no copied mechanics or runtime link. Recorded CAN001 through012 and proposed
+independent TypeScript extraction, parity evidence and early playable slices
+before dependent multiplayer. Approved numbering and V011/V012/V013 AI planning
+are preserved; V006 recommendation and detailed subversions remain provisional.
+
+Development checks found an incorrect zero-adapter-work assumption: preload strips
+legitimately change with travel direction. Replaced it with exact retained interior
+instance and live-count balance checks. A later genuine failure showed invalid
+physical data could auto-recover during unrelated graphical refresh; latched
+recovery now requires explicit successful physical reload. Another fault receipt
+restored its injected bad chunk before loading reached it; rejection tests now
+wait for actual error, not just loading. Failed/interrupted receipts remain ignored
+and are not reported as passes. Real keyboard input reproduced minus/empty numeric
+draft coercion; final controls retain string drafts and focus canvas only on a
+submitted physical destination. Held E repeat is ignored.
+
+The reviewed follow-up checks all circle-overlapped owners, data-derived ramp and
+door geometry, requested owner/revision even on cache hits, stable streaming
+generation before commit and retained actor floor/cutaway during distant camera
+inspection. Final root JS validation passed43/43 plus lint/type/schema/production
+build; native validation passed37 physical assertions, both original character
+variants,30 modular files,16 fit plans and seven anchors on both bodies/qualities.
+Web export used pinned Godot Standard4.7.2/Compatibility and matching templates.
+
+Actual browser results, artifact cohorts, startup investigation, captures and
+limits are recorded in COMPLETION-V0.0.5.md and PERFORMANCE-V0.0.5.md. Technical
+validation is distinct from the ten Pending owner graphical gates. Stop before
+V006 or canonical implementation; no deployment or original-app/DB work.
+
 ## 2026-11-29 — V0.0.0 foundation
 
 Authorization: the owner's pasted V0.0.0 request, preserved verbatim in

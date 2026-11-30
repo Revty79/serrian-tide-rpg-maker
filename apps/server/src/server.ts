@@ -7,6 +7,7 @@ import { readPreviewArtwork, readPreviewCatalog } from "./artwork.js";
 import { readEnvironmentArtwork, readEnvironmentCatalog, readEnvironmentChunk, readEnvironmentWorld } from "./environment.js";
 import { readCharacterAsset, readCharacterModel } from "./character.js";
 import { readAppearanceCatalog, readAppearanceModel } from "./appearance.js";
+import { readPhysicalWorld, readPhysicalChunk } from "./physical.js";
 
 export function createFoundationServer(config: ServerConfig) {
   const server = createServer((request, response) => {
@@ -88,6 +89,17 @@ export function createFoundationServer(config: ServerConfig) {
           }
         } catch {
           response.writeHead(422, { "Content-Type": "application/json" }); response.end(JSON.stringify({ error: "Visual appearance resource is missing or invalid. Check the registered package and retry." }));
+        }
+      })();
+      return;
+    }
+    if (request.method === "GET" && (request.url === "/physical/world" || /^\/physical\/chunks\/physical-x[mp]\d-z[mp]\d-r\d+\.json$/.test(request.url ?? ""))) {
+      void (async () => {
+        try {
+          const bytes = request.url === "/physical/world" ? Buffer.from(JSON.stringify(await readPhysicalWorld())) : (await readPhysicalChunk(request.url!.split("/").at(-1)!)).bytes;
+          response.writeHead(200, { "Content-Type": "application/json", "Content-Length": bytes.length }); response.end(bytes);
+        } catch {
+          response.writeHead(422, { "Content-Type": "application/json" }); response.end(JSON.stringify({ error: "Physical resource is missing or invalid. Restore the registered definition and reload." }));
         }
       })();
       return;

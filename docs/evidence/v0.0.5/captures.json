@@ -1,0 +1,58 @@
+{
+  "method": "Six byte-exact unretouched final ChromeB canvas screenshots plus actual MediaRecorder WebM. Saved recording decoded/played/sought in Chrome and real decoded frames at3/6/10s were visually inspected. No fabricated frames, retouching, cuts or speed changes.",
+  "artifactCohort": "physicalB in measurements.json",
+  "captures": [
+    {
+      "file": "clearing.png",
+      "bytes": 1073894,
+      "sha256": "02bb210e9a7bb5a93f35228687e8548d656f026b44af5183750e7851536a8832"
+    },
+    {
+      "file": "interior.png",
+      "bytes": 1062099,
+      "sha256": "6c3746b6c4b87dad26c52105cc266c84910edb147ac75bc15709b5ab75c3db35"
+    },
+    {
+      "file": "terrace.png",
+      "bytes": 1051965,
+      "sha256": "8bbf7ccb7833d25dc501f8d6b605ba811fe5589df4e9ffd2232b363207e62a0c"
+    },
+    {
+      "file": "terrace-low.png",
+      "bytes": 955537,
+      "sha256": "88acee7a406f061132860ffe3d457d1d12776aa00a07be43c41afbc99f4cabec"
+    },
+    {
+      "file": "oak-front.png",
+      "bytes": 1094750,
+      "sha256": "4789056339b6455d983a02de2e4e7d47a598d8de8b7a4ebb48ea5306324c6930"
+    },
+    {
+      "file": "oak-behind.png",
+      "bytes": 1082723,
+      "sha256": "2af9d261db4e5e06e9f6b008fec3b774a0dc2f64a37945b4c2eecb49342e87e9"
+    },
+    {
+      "file": "physical-world.webm",
+      "bytes": 2247180,
+      "sha256": "ef3d0ec19658ada52375cc62c2f8426dd328e6ce256abeec0e3206c35293c220"
+    }
+  ],
+  "recording": {
+    "wallMs": 15224,
+    "requestedFps": 24,
+    "requestedBitsPerSecond": 1000000,
+    "playback": {
+      "headerDuration": null,
+      "played": 1.103495,
+      "sought": 3.001696
+    },
+    "errors": [],
+    "reviewedFrameTimesSeconds": [
+      3,
+      6,
+      10
+    ]
+  },
+  "ownerArtisticAcceptance": "Pending"
+}

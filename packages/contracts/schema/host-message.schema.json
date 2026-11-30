@@ -6,7 +6,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -30,7 +30,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -71,7 +71,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -147,7 +147,7 @@
         },
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -176,7 +176,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -376,7 +376,7 @@
         },
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.4"
+          "const": "0.0.5"
         },
         "instanceId": {
           "type": "string",
@@ -392,6 +392,71 @@
         "presentationVersion",
         "sequence",
         "selection",
+        "bridgeVersion",
+        "instanceId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "presentationVersion": {
+          "type": "string",
+          "const": "0.0.1"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "destination",
+            "cancel",
+            "door",
+            "reload"
+          ]
+        },
+        "destination": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -32,
+              "maximum": 32
+            },
+            "z": {
+              "type": "number",
+              "minimum": -32,
+              "maximum": 32
+            }
+          },
+          "required": [
+            "x",
+            "z"
+          ],
+          "additionalProperties": false
+        },
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.5"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "host.physical"
+        }
+      },
+      "required": [
+        "presentationVersion",
+        "sequence",
+        "action",
         "bridgeVersion",
         "instanceId",
         "type"
