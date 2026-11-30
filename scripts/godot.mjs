@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
+import { appearanceCatalogSchema, resolveAppearance } from "@serrian/contracts";
 
 const toolchain = JSON.parse(readFileSync("toolchain.json", "utf8"));
 const local = resolve(`.tools/godot/Godot_v${toolchain.godot.release}_win64_console.exe`);
@@ -15,6 +16,11 @@ if (version.error || version.status !== 0 || !version.stdout.trim().startsWith(`
 }
 const project = resolve("apps/godot");
 const mode = process.argv[2];
+if (mode === "check") {
+  mkdirSync(".local", { recursive: true });
+  const catalog = appearanceCatalogSchema.parse(JSON.parse(readFileSync("assets/manifests/appearance.json", "utf8")));
+  writeFileSync(".local/appearance-native-plans.json", JSON.stringify({ catalog, plans: catalog.resources.filter(r => r.kind === "base").flatMap(body => catalog.presets.map(p => resolveAppearance(catalog, { ...p.selection, body: body.assetId }))) }));
+}
 if (mode === "export") {
   const templatesRoot = process.platform === "win32"
     ? resolve(process.env.APPDATA ?? "", "Godot/export_templates")
@@ -32,9 +38,10 @@ if (mode === "open") {
   child.unref();
 } else {
   const runs = mode === "check"
-    ? [["--headless", "--path", project, "--editor", "--import", "--quit"], ["--headless", "--path", project, "--quit-after", "2"], ["--headless", "--path", project, "res://scenes/environment.tscn", "--quit-after", "2"], ["--headless", "--path", project, "res://scenes/character.tscn", "--quit-after", "2"], ["--headless", "--path", project, "--script", "res://scripts/character-import-check.gd", "--", resolve("assets/runtime/character/traveler-r1-standard.glb"), resolve("assets/runtime/character/traveler-r1-low.glb")]]
+    ? [["--headless", "--path", project, "--editor", "--import", "--quit"], ["--headless", "--path", project, "--quit-after", "2"], ["--headless", "--path", project, "res://scenes/environment.tscn", "--quit-after", "2"], ["--headless", "--path", project, "res://scenes/character.tscn", "--quit-after", "2"], ["--headless", "--path", project, "res://scenes/appearance.tscn", "--quit-after", "2"], ["--headless", "--path", project, "--script", "res://scripts/character-import-check.gd", "--", resolve("assets/runtime/character/traveler-r1-standard.glb"), resolve("assets/runtime/character/traveler-r1-low.glb")]]
     : mode === "export" ? [["--headless", "--path", project, "--export-release", "Web", resolve("apps/web/public/game/index.html")]] : [];
   if (runs.length === 0) throw new Error("Usage: godot.mjs check|open|export");
+  if (mode === "check") runs.push(["--headless", "--path", project, "--script", "res://scripts/appearance-import-check.gd", "--", resolve(".local/appearance-native-plans.json"), resolve("assets/runtime/appearance")]);
   mkdirSync(".local", { recursive: true });
   for (const args of runs) {
     const result = spawnSync(executable, args, { encoding: "utf8", windowsHide: true, timeout: 120000 });

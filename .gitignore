@@ -19,6 +19,8 @@ assets/scenes/environment/demo-8-*.json
 assets/scenes/environment/demo-32-*.json
 assets/scenes/environment/chunk-*-r900*.json
 assets/runtime/character/traveler-r900*.glb
+assets/runtime/appearance/appearance-*-r900*.glb
+**/__pycache__/
 apps/web/public/game/*
 !apps/web/public/game/README.md
 *.log

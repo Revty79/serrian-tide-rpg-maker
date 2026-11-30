@@ -1,5 +1,29 @@
 # Hybrid asset standards
 
+## V0.0.4 bounded modular profile
+
+Catalog5 adds separate compatible body, garments, hair and rigid props while
+preserving prior1/2/3/4. APPEARANCE-PIPELINE.md defines the implemented subset:
+exact named rest/inverse binds/clips; immutable standard/reduced GLBs; palettes,
+named regions/layers/coverage; visual sockets; provenance and bounded ownership.
+One live skeleton/player drives compatible garments. Props use actual bone
+attachments. Physical dimensions and visual compatibility confer no mechanical
+reach, protection, inventory ownership or eligibility. No alternate anatomy,
+retargeting, automatic fitting, cloth simulation or general importer is claimed.
+
+The12-resource/30-file collection is provisional test art, including mandatory
+base underwear and the female chest wrap. Two adult body fit IDs share the exact
+53-bone profile/revision, with fitted linen/trousers/chest variants and declared
+shared extremities. Seven bone-local anchors include waist and shoulders. Future
+head/facial hair, glove/leg/shoulder armor, cloak, morph/marking and alternate
+anatomy extensions are provisional in APPEARANCE-PIPELINE.md. Current JSON
+definitions pin registered revisions/hashes and reject unavailable reconstruction.
+Future canon definitions reference visual IDs separately. Source
+preparation is reproducible with optional pinned Blender/MPFB tools; runtime
+clients install neither. Existing V003 files remain immutable. Supplement003
+authorizes this slice and stops before V005 implementation; mass assets/full
+Creator Studio still require the full combined owner graphical approval gate.
+
 ## V0.0.3 bounded character profile
 
 Character schema4 adds independently delivered GLB2 standard/reduced files,
@@ -228,4 +252,6 @@ same world dimensions. Browser tests compare actual reported mesh widths.
 No production asset authoring, Blender/Python export pipeline, character rigs,
 marketplace, importer or Creator Studio is added. The original foundation scene
 is preserved. V0.0.2 adds only its separately authorized environmental subset
-described above; stop before V0.0.3 pending owner review and explicit approval.
+described above. This is a historical V002 boundary: later V003 and Supplement003
+authorization permit the bounded character/appearance slices. Current stop is
+before V005 implementation, with owner visual acceptance still pending.

@@ -1,4 +1,5 @@
 import { BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, previewCatalogSchema, serverHelloSchema, environmentCatalogSchema, environmentWorldSchema, environmentChunkSchema, validateEnvironmentChunk, validateEnvironmentWorld, characterAssetSchema, characterVariantSchema, inspectCharacterDocument, matchCharacterDocument } from "@serrian/contracts";
+import { appearanceCatalogSchema, appearanceModelDescriptor, matchAppearanceDocument, resolveAppearance, appearanceVariantSchema, type AppearanceCatalog } from "@serrian/contracts";
 
 type RuntimeEngine = { startGame(options: { canvas: HTMLCanvasElement; onProgress(current: number, total: number): void }): Promise<void> };
 type EngineType = { new(config: object): RuntimeEngine; getMissingFeatures(options: { threads: boolean }): string[] };
@@ -15,6 +16,11 @@ let initialized = false;
 let environmentPair: { catalogText: string; worldText: string; catalog: ReturnType<typeof environmentCatalogSchema.parse>; world: ReturnType<typeof environmentWorldSchema.parse> } | undefined;
 let metadataPairParses = 0;
 let metadataPairHits = 0;
+let appearanceCache: { text: string; catalog: AppearanceCatalog } | undefined;
+function appearanceCatalog(text: string) {
+  if (!appearanceCache || appearanceCache.text !== text) appearanceCache = { text, catalog: appearanceCatalogSchema.parse(JSON.parse(text)) };
+  return appearanceCache.catalog;
+}
 
 function send(payload: object) {
   const parsed = clientMessageSchema.safeParse({ ...payload, bridgeVersion: BRIDGE_VERSION, instanceId });
@@ -28,7 +34,7 @@ function fail(code: "ENGINE" | "GRAPHICS" | "BRIDGE", message: string) {
 runtime.SerrianPreview = {
   register(fn: (json: string) => void) { callback = fn; send({ type: "client.booted" }); },
   get_origin() { return location.origin; },
-  get_mode() { const mode = new URLSearchParams(location.search).get("scene"); return mode === "character" || mode === "environment" ? mode : "legacy"; },
+  get_mode() { const mode = new URLSearchParams(location.search).get("scene"); return mode === "character" || mode === "appearance" || mode === "environment" ? mode : "legacy"; },
   is_canvas_focused() { return document.activeElement === canvas && document.hasFocus(); },
   get_chunk_parallelism() { return 4; },
   environment_validation_counts() { return JSON.stringify({ parses: metadataPairParses, hits: metadataPairHits }); },
@@ -61,6 +67,18 @@ runtime.SerrianPreview = {
   },
   validate_character_document(json: string, binLength: number, asset: string, variant: string) {
     try { matchCharacterDocument(inspectCharacterDocument(JSON.parse(json), binLength), characterAssetSchema.parse(JSON.parse(asset)), characterVariantSchema.parse(JSON.parse(variant))); return true; } catch { return false; }
+  },
+  validate_appearance_catalog(json: string) {
+    try { return JSON.stringify(appearanceCatalog(json)); } catch { return ""; }
+  },
+  appearance_descriptor(json: string, id: string) {
+    try { const c = appearanceCatalog(json), resource = c.resources.find(r => r.assetId === id); return resource ? JSON.stringify(appearanceModelDescriptor(c, resource)) : ""; } catch { return ""; }
+  },
+  appearance_plan(json: string, selection: string) {
+    try { return JSON.stringify(resolveAppearance(appearanceCatalog(json), JSON.parse(selection))); } catch { return ""; }
+  },
+  validate_appearance_document(json: string, binLength: number, catalog: string, id: string, variant: string) {
+    try { const c = appearanceCatalog(catalog), r = c.resources.find(r => r.assetId === id); if (!r) return false; matchAppearanceDocument(inspectCharacterDocument(JSON.parse(json), binLength), c, r, appearanceVariantSchema.parse(JSON.parse(variant))); return true; } catch { return false; }
   },
   send(json: string) {
     try {

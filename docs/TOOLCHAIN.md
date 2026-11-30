@@ -1,5 +1,9 @@
 # Verified toolchain
 
+V0.0.4 reuses the existing runtime and authoring pins unchanged. Modular preparation
+uses the same optional offline Blender/MPFB toolchain; players use checked-in GLBs.
+No new SDK/provider, paid asset or framework/engine upgrade was introduced.
+
 V0.0.3 retains all runtime pins and adds optional character authoring tools in
 toolchain.json: Blender4.5.17 LTS official portable archive (SHA256 checked by
 scripts/install-character-tools.ps1), MPFB2.0.18 at fixed commit

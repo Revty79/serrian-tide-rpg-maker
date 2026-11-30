@@ -10,7 +10,7 @@ import { BRIDGE_VERSION, type EnvironmentMetrics, type EnvironmentCatalog, type 
 declare global { interface Window { __environmentReceived: {type:string;metrics?:EnvironmentMetrics}[]; __environmentCompletions:number } }
 const channel=process.env.PREVIEW_BROWSER??"chrome";
 if(!["chrome","msedge","chromium","firefox","webkit"].includes(channel)) throw new Error("Unknown PREVIEW_BROWSER");
-const output=`.local/evidence/v0.0.2/${channel}`;
+const output=`${process.env.PREVIEW_EVIDENCE_ROOT??".local/evidence/v0.0.2"}/${channel}`;
 for(const revision of [9001,9002]){
  const file=`assets/scenes/environment/chunk-xp0-zp0-r${revision}.json`;
  assert(!existsSync(file),`Reserved test chunk already exists: ${file}. Follow WINDOWS-V0.0.2.md interrupted-run recovery before testing; do not overwrite authored data.`);

@@ -63,6 +63,18 @@ and detailed implementation choices remain deferred to reviewed builds.
 
 | R-50 | Firefox standard character scene is slower than the prior environmental-only study | Record actual frame/startup/quality and animation-toggle costs; initial final samples35–37FPS versus prior50–51. Functional checks do not establish the later performance milestone; optimize under reviewed scope before low-end or multiple-character claims |
 
+| R-51 | Modular parts can add duplicate rigs, invalid cached bindings or excess render work | One live skeleton/player, named Skin extraction, actual group/create/dispose/draw counters, native 22-model checks and repeated Web swaps; validate cached body/part/bind metadata again |
+| R-52 | Coverage can expose anatomy, remove sleeves or imply protection | Mandatory underwear, pelvis anatomy omitted, explicit highest-layer regions and restoration tests; visual coverage only; owner fit review pending |
+| R-53 | Props may align at rest but drift in animation | Known rest-space conversion, actual BoneAttachment3D and animated native world-position checks; open-hand grip remains provisional, no IK/combat proof |
+| R-54 | Concurrent changes or failed loads can leave a partial appearance | Invisible candidate group, latest sequence, retained old look and restored controls; explicit reload/retry and initial teardown |
+| R-55 | Authoring exports can vary despite pinned tools | Canonical rigid topology before triangulation; retain rounded boots rather than unstable decimation; compare expanded geometry, named weights/binds and animation semantics after a fresh build; pin released bytes |
+| R-56 | Separate GLBs repeat transport rig/clip overhead | Live controllers are shared, but standalone files carry compatible metadata/animation; measure bytes/startup and defer mesh/clip package optimization |
+| R-57 | Unattended technical authority can be confused with final acceptance | Supplement 003 authorizes reversible technical work/publication; retain ten Pending owner gates and stop before V0.0.5 implementation |
+
+| R-58 | A female body or future morph can be labeled compatible without an actual garment fit | Two deliberate fit IDs, fitted linen/trouser/chest GLBs, preserved shared extremities, both-body native/browser checks; unsupported body/quality combinations fail closed; no universal fit claim |
+| R-59 | JSON reconstruction can silently resolve newer resources or imply a saved authoritative character | Bounded strict definition pins catalog/profile, body/slots, revisions/quality hashes and palettes; mismatches fail closed, native equivalence checked; no account/campaign persistence |
+| R-60 | Repeated body/quality changes can reset controllers or retain duplicate meshes/anchors | Retain actual native skeleton/player IDs and actor/controller, stage mesh groups, measure body create/dispose and visible-group counts, test12 body replacements and seven animated anchors |
+
 No open choice is silently settled by a placeholder value. In particular, asset
 scale does not establish canonical body dimensions, the transport hello does not
 establish authentication, and liveness does not establish database readiness.

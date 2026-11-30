@@ -9,7 +9,7 @@ type Received = { type: string; metrics?: PreviewMetrics };
 declare global { interface Window { __previewReceived: Received[] } }
 const channel = process.env.PREVIEW_BROWSER ?? "chromium";
 if (!["chromium", "chrome", "msedge", "firefox", "webkit"].includes(channel)) throw new Error("PREVIEW_BROWSER must be chromium, chrome, msedge, firefox or webkit");
-const output = `.local/evidence/v0.0.1/${channel}`;
+const output = `${process.env.PREVIEW_EVIDENCE_ROOT ?? ".local/evidence/v0.0.1"}/${channel}`;
 await mkdir(output, { recursive: true });
 const catalogPath = "assets/manifests/preview.json";
 const savedCatalog = await readFile(catalogPath);

@@ -1,17 +1,17 @@
 # Serrian Tide RPG Maker
 
-**V0.0.3 — animated 3D character movement and character assets, for owner review.**
+**V0.0.4 — modular character appearance and visible equipment, for owner review.**
 
 A browser-first interactive virtual tabletop and RPG creation platform with
 fully animated, customizable **3D characters in predominantly 2D illustrated
 environments**, supported by lightweight 3D geometry in a 3D coordinate space.
 The website is the main application; Godot presents the world controlled by an
 independent authoritative game server. This repository implements foundation
-infrastructure, a data-driven embedded environment and one rigged moving character. Play,
-authentication and campaign persistence are future work. V0.0.0 and Supplement
-001 are approved; V0.0.3 is explicitly authorized from review baseline
-29254789726c77f14be964b1f0557e849b6ce069. Stop after V0.0.3 until owner review and
-explicit V0.0.4 approval. Artistic, camera and hardware acceptance remain pending.
+infrastructure, a data-driven embedded environment and one rigged moving character
+with two selectable bodies, removable clothes, armor, hair and visible props. Play, authentication and
+campaign persistence are future work. Supplement 003 authorizes unattended work
+through V0.0.4, preserving the V0.0.3 checkpoint at 735a841. Stop before V0.0.5
+implementation. Artistic, camera, gameplay and hardware acceptance remain pending.
 
 [Architectural Supplement 001](docs/specifications/ARCHITECTURAL-SUPPLEMENT-001.md)
 is the approved rendering direction. It supersedes fully modeled environmental
@@ -24,6 +24,11 @@ persistent living worlds (V0.13.0). AI use remains optional, campaign-isolated
 and subject to authoritative server permissions/mechanics. Earlier prerequisites
 are mapped in [the roadmap](docs/MASTER-ROADMAP.md); this is planning only and
 adds no AI system to the graphical preview. Both supplements remain in force.
+
+[Architectural Supplement 003](docs/specifications/ARCHITECTURAL-SUPPLEMENT-003.md)
+authorizes the V0.0.3/V0.0.4 technical checkpoints and reversible implementation
+decisions. It preserves the combined owner graphical approval gate, canon and
+standalone application boundaries. It authorizes no deployment or V0.0.5 code.
 
 ## Start locally
 
@@ -40,11 +45,14 @@ npm run dev
 ```
 
 Website: http://127.0.0.1:3100. Server: http://127.0.0.1:4100/healthz.
-Graphical preview: http://127.0.0.1:3100/character. Launch it from the website.
+Graphical preview: http://127.0.0.1:3100/appearance. Launch it from the website.
+Try Traveler, Base layers, Armor study and Staff study, then individual colors, slots
+and hand/back carry. Export/reconstruct a bounded appearance JSON definition.
+These choices create no inventory or stats.
 Click Control traveler, use WASD/arrows and Shift or Run mode; Escape releases
 keyboard control. Inspect environment pans separately; Follow traveler returns.
 The demo uses noncanonical 1.8/3.6 m/s values and flat ground only.
-The V0.0.2 environment remains at /environment.
+The V0.0.3 movement reference remains at /character; the environment at /environment.
 The original V0.0.1 reference study remains at /preview.
 The Windows bootstrap verifies and installs the pinned build editor and matching
 Web templates (initial template archive approximately 1.3 GB). Browser visitors
@@ -91,6 +99,28 @@ the described inputs/provenance. They are not website upload endpoints. Click
 [completion report](docs/COMPLETION-V0.0.2.md) and
 [browser measurements](docs/PERFORMANCE-V0.0.2.md).
 
+## Modular appearance study
+
+Separate body, clothing, armor, hair and props use one live skeleton/player.
+Declared coverage restores the inner layers when items are removed. Invalid later
+loads retain the last complete look; initial failures offer explicit retry.
+Models and palettes update independently of app/export code through registered
+read-only content. Only one compatible body/rest profile is implemented.
+
+```powershell
+npm.cmd run appearance:check
+# Optional pinned Blender/MPFB authoring; writes ignored review output only:
+npm.cmd run character:tools
+npm.cmd run appearance:build
+```
+
+The [appearance pipeline](docs/APPEARANCE-PIPELINE.md) records source licensing,
+immutable registration, coverage/sockets, cache limits and current fit/grip limits.
+The [Windows guide](docs/WINDOWS-V0.0.4.md) includes the safe revision demonstration,
+exact owner tests and sequential four-browser commands. Both base and modular
+model transport contain compatible rig/clips; live garments share the base rig.
+No canonical equipment rules or saved character record is created.
+
 ## Components
 
 | Path | Responsibility |
@@ -98,7 +128,7 @@ the described inputs/provenance. They are not website upload endpoints. Click
 | `apps/web` | Next.js / React / TypeScript primary application shell |
 | `apps/server` | Independent Node/TypeScript service; liveness, validated read-only artwork/world/chunks and bounded WS probe |
 | `apps/godot` | Godot Standard / GDScript / Compatibility hybrid scenes, terrain/instances/chunks, camera/input, resource ownership and bridge/WS proof |
-| `packages/contracts` | Strict schemas/types/JSON Schema/fixtures; retained GLB v1/preview PNG v2 plus environmental asset v3, catalogs/provenance, world/chunk and bridge contracts |
+| `packages/contracts` | Strict schemas/types/JSON Schema/fixtures; GLB1/preview PNG2, environment3, character4 and appearance5, provenance, world/chunk and bridge contracts |
 | `packages/database` | Local target guard; PostgreSQL is server-side infrastructure only |
 | `database/migrations` | Numbered immutable SQL; foundation metadata only |
 | `assets` | Source/runtime/export organization, provenance and revision conventions |
@@ -178,21 +208,21 @@ migration/container checks are recorded as unverified, not passed.
 
 ## Review and checkpoints
 
-Review [V0.0.3 completion evidence](docs/COMPLETION-V0.0.3.md),
-[Windows launch and owner tests](docs/WINDOWS-V0.0.3.md),
-[character pipeline](docs/CHARACTER-PIPELINE.md),
-[browser performance](docs/PERFORMANCE-V0.0.3.md),
+Review [V0.0.4 completion evidence](docs/COMPLETION-V0.0.4.md),
+[Windows launch and owner tests](docs/WINDOWS-V0.0.4.md),
+[modular appearance pipeline](docs/APPEARANCE-PIPELINE.md),
+[browser performance](docs/PERFORMANCE-V0.0.4.md),
 [acceptance criteria](docs/ACCEPTANCE-CRITERIA.md), the
 [decision register](docs/DECISION-REGISTER.md), and the
-[provisional V0.0.4 plan](docs/V0.0.4-PLAN.md).
-V0.0.3 extends the preserved browser hybrid foundation. The complete
+[provisional V0.0.5 plan](docs/V0.0.5-PLAN.md).
+V0.0.4 extends the preserved browser hybrid foundation. The complete
 graphical demonstration spans later milestones and must be approved
 before mass asset production or full Creator Studio development.
 
 Before committing, run the relevant checks, update the ledger, inspect
 `git status --short`, `git diff --check` and the staged diff, then commit only
 the reviewed scope. Keep secrets/exports/downloads ignored. Configure a remote
-only when authorized. The V0.0.3 request explicitly authorizes its checkpoint push
+only when authorized. Supplement 003 explicitly authorizes these checkpoint pushes
 to the established repository; public deployment remains excluded. See
 [development procedures](docs/DEVELOPMENT.md).
 

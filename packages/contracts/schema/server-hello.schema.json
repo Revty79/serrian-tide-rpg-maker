@@ -17,7 +17,7 @@
     },
     "serverVersion": {
       "type": "string",
-      "const": "0.0.3"
+      "const": "0.0.4"
     },
     "capabilities": {
       "type": "array",

@@ -6,6 +6,7 @@ import type { ServerConfig } from "./config.js";
 import { readPreviewArtwork, readPreviewCatalog } from "./artwork.js";
 import { readEnvironmentArtwork, readEnvironmentCatalog, readEnvironmentChunk, readEnvironmentWorld } from "./environment.js";
 import { readCharacterAsset, readCharacterModel } from "./character.js";
+import { readAppearanceCatalog, readAppearanceModel } from "./appearance.js";
 
 export function createFoundationServer(config: ServerConfig) {
   const server = createServer((request, response) => {
@@ -71,6 +72,22 @@ export function createFoundationServer(config: ServerConfig) {
           }
         } catch {
           response.writeHead(422, { "Content-Type": "application/json" }); response.end(JSON.stringify({ error: "Character resource is missing or invalid. Check the registered package and retry." }));
+        }
+      })();
+      return;
+    }
+    if (request.method === "GET" && (request.url === "/appearance/catalog" || /^\/appearance\/models\/[a-z0-9-]+\.glb$/.test(request.url ?? ""))) {
+      void (async () => {
+        try {
+          if (request.url === "/appearance/catalog") {
+            const bytes = Buffer.from(JSON.stringify(await readAppearanceCatalog()));
+            response.writeHead(200, { "Content-Type": "application/json", "Content-Length": bytes.length }); response.end(bytes);
+          } else {
+            const { bytes, variant } = await readAppearanceModel(request.url!.split("/").at(-1)!);
+            response.writeHead(200, { "Content-Type": "model/gltf-binary", "Content-Length": bytes.length, "ETag": `"${variant.sha256}"`, "Cache-Control": "private, max-age=3600, immutable" }); response.end(bytes);
+          }
+        } catch {
+          response.writeHead(422, { "Content-Type": "application/json" }); response.end(JSON.stringify({ error: "Visual appearance resource is missing or invalid. Check the registered package and retry." }));
         }
       })();
       return;

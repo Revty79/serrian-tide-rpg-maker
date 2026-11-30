@@ -521,3 +521,137 @@ The final receipt commit changes completion/ledger prose only. It alters no
 measured runtime/data source or artifact reference. `v0.0.3-review` identifies the
 published checkpoint; exact remote SHA and both branch/tag CI results are checked
 at delivery. Source publication authorizes no deployment or next milestone.
+
+## 2026-11-29 — Supplement 003 and V0.0.4 unattended appearance work
+
+The exact owner supplement is retained at specifications/ARCHITECTURAL-SUPPLEMENT-003.md.
+It supersedes the intermediate V0.0.3 to V0.0.4 stop and authorizes both technical
+checkpoints, fixes, documentation and GitHub publication. V0.0.3 main/tag 735a841
+is preserved. Owner artistic/gameplay acceptance remains pending. No deployment,
+V0.0.5 implementation, full creator/mass assets, canonical equipment/inventory/
+mechanics, campaign persistence, AI inference, Atlas or foreign application/DB work.
+
+Before extension, reproduced V0.0.3 lint/types, 29 tests, schemas/build, native
+scenes, both 53-bone/three-clip models, Web export, compiled-service smoke and Chrome
+22 character + 22 environment + 15 original groups with zero healthy errors.
+The original Escape harness read stale one-second telemetry; corrected it to wait
+for a fresh stopped sample while physical W remains held for 1300 ms. The stronger
+check passed. Initial failed receipt remains ignored and excluded from acceptance.
+
+Contract review preceded code in V0.0.4-SCHEMA-REVIEW.md. Reversible decisions:
+
+| Decision and rationale | Alternatives considered | Future implication |
+| --- | --- | --- |
+| Reuse exact 53-bone A-rest/body/clips and compatible core CC0 garments, plus original bounded props | Unrelated rig or full-outfit combinations complicate interchangeable parts | One profile; alternate anatomy/retargeting require review |
+| Eleven identities, two qualities, named regions/layers and mandatory underwear | Arbitrary fitting or deleting underlying body obscures restoration | Authored visual coverage grants no mechanical eligibility |
+| One live skeleton/player, named Skin extraction and real bone attachments | Complete rig/player per garment adds live ownership/synchronization | Transport still repeats small rig/clip data; packaging optimization is separate |
+| Invisible components then atomic commit, latest request and retained old look | Incremental visible mutation could leave partial outfits after failure | Strict full selections, sequence and cached-registration validation |
+| Clone per-instance palette materials; catalog-driven temporary controls | Cached-material mutation leaks changes between templates | Future accepted state can reference these visual IDs |
+| New catalog 5/read-only routes preserve prior assets | Overwriting V0.0.3 or general upload expands scope | Immutable revisions/provenance before catalog; no HTTP writes |
+| Canonical prop topology before triangulation; retain small rounded boots in low | Raw bevel n-gons and symmetric decimation varied across full rebuilds | Compare all 22 files semantically; no byte-identical export promise |
+| Retain engine/framework pins and optional offline authoring tools | Upgrading adds no necessary capability | No provider/service, paid asset or unclear license introduced |
+
+An initial browser prototype exposed ambiguous select labels. Explicit ARIA labels
+fixed appearance controls and the inherited quality select. A full debug run then
+passed 22 groups with no healthy errors: palettes/coverage, swaps, movement during
+2400 ms valid latency, latest-request discard, 20 replacements, paused phase at
+quality change, live revision, cached/binary/missing-resource failures, recovery,
+lifecycle and 390 px layout. Debug timings are excluded because authoring ran
+concurrently. Final sequential browser and publication receipts follow separately.
+
+Native checks cover all 22 models and four resolved presets at both qualities,
+shared named Skin and actual animated hand/back/head world transforms. Headless
+checks prove assembly behavior, not GPU rendering or artistic fit. Source,
+licensing/caches/limits are in APPEARANCE-PIPELINE.md. V0.0.5-PLAN.md is provisional;
+stop before implementation. AI Supplement 002 remains planning only.
+
+The first final-cohort attempt passed all 22 Chrome appearance groups, then the
+preserved character preview failed its initial strict rest-profile check. A native
+JSON round-trip reproduction proved that Godot reserialization rounded the
+JS-validated rest floats; original metadata passed and round-tripped metadata
+failed. The shared loader now passes the original validated text through the
+character validator. The appearance override continues using its validated
+catalog text. No comparison tolerance or validation gate was relaxed. Rebuilt
+native/Web outputs and restarted the full frozen cohort; the earlier attempt is
+retained as failed/development evidence and excluded from final measurements.
+
+### Formal V0.0.4 request reconciliation
+
+The owner subsequently supplied specifications/V0.0.4-REQUEST.md. Its conditional
+V003 progression requirement is met by the preserved735a841 checkpoint and the
+reproduced/corrected regressions. It explicitly adds the adult female body, body
+selection/replacement, serialized reconstruction and waist/shoulder standards to
+the queued slice. The earlier matrix completed all Chrome/Edge groups and Firefox
+appearance; its ongoing Firefox character run was deliberately interrupted for
+the extension. Only verified owned test processes were stopped, its exact fixture
+backups restored, and character/appearance integrity checks passed. Those partial
+receipts remain baseline/development evidence, not final V004 acceptance.
+
+Reviewed the schema extension before implementation. Selection/definition0.0.2
+adds a registered body, two explicit body fit IDs, per-variant supported bodies,
+seven versioned bone-local anchors and pinned JSON reconstruction. Reusing the
+exact53-bone rig and shared head/hands/feet avoids an unrelated skeleton or a
+controller reset; fitted core female trunk/upper-limb deltas retain authored
+weights. Linen/trousers/chest receive deliberate fitted files. A neutral base
+chest wrap remains with the female underwear. This is12 identities/30 files,
+not mass generation or a universal fitting claim. Alternate anatomy/morphing and
+the fuller component taxonomy remain provisional in APPEARANCE-PIPELINE.md.
+
+Rather than replace a live rig/player for body or quality, stage named-Skin body
+meshes and garments on the existing skeleton, then commit and dispose prior
+groups. Native instance IDs, body-group counts and disposal counters are measured.
+JSON export/restore pins catalog/profile, selection, resource revisions/hashes and
+palettes; mismatched/unavailable references retain the old look. No persistence,
+mechanics or AI inference was added. All previous architecture boundaries remain.
+
+The initial new-fit registration correctly rejected a male-only resource envelope.
+The manifest now computes its declared bounded envelope across all registered
+fit/quality variants; validation tolerances were unchanged. All30 registered
+models validate. A second complete pinned offline preparation matches all30 in
+expanded geometry/material/normal/UV/named weights, rig/rest/inverse binds and
+clip time/value tracks. Native30-file/16-plan checks cover both bodies/qualities
+and seven animated anchor/prop positions and orientations. All38 unit tests pass.
+
+Chrome debug27 groups passed with zero healthy errors, including2200ms valid body
+latency while moving, strict JSON equivalence/mismatched-revision rejection,
+12 body replacements on the same native skeleton/player and female low armor.
+Debug timings are excluded. Final coherent lint/types38tests/schema/build and
+compiled-service smoke passed; production audit found0 vulnerabilities. The final
+four-browser cohort runs sequentially on frozen artifacts without authoring,
+builds or recording. Its actual results/publication receipts follow below.
+
+### Final formal browser cohort and captures
+
+All16 suite executions completed successfully: 27 appearance +22 character +22
+environment +15 original groups on each of Chrome, Edge, Firefox and supporting
+Windows WebKit, 344 groups total, zero healthy errors. Deliberate404/422 failures
+are separately recorded. All12 selected application/server/export hashes and the
+overlapping earlier-route hashes match throughout. No source/build/authoring/
+recording work overlapped the timed cohort. Measurements include all three warm
+FPS samples to retain Firefox's observed38–51FPS variation, plus its37FPS movement
+and35FPS environmental samples. These are remaining performance costs, not an
+isolated per-character estimate or proof of low-end hardware support.
+
+Generated a bounded public measurements report with all30 registered fit/quality
+files, exact bytes/statistics,45,688 unique animation-buffer bytes and3,392 inverse-
+bind bytes per GLB. Both are part of the total download. Full cached PackedScene
+templates retain unused rig/clip data; only live controllers are shared. Later
+reviewed mesh/clip packaging may reduce that overhead. Source/GPU/JS counters remain
+partial. No Safari/physical-device/touch/4GB/integrated-GPU/DB/container proof follows.
+
+After timings, captured and inspected seven unretouched images, including matched
+male/female neutral and armor views at the same coordinates/8m camera. The actual
+approximately9.8second Godot-canvas WebM shows real keys, body changes, JSON restore,
+armor/back/staff and gait. Saved bytes decode/play/seek in Chrome; errors0. Header
+duration is not finite. No artistic acceptance is inferred. The compiled services
+were stopped only after checking their owned command identities; ports3100/4100
+were released. Publication and independent-checkout receipts follow separately.
+
+Staged-scope review passed117 intended paths with all130 baseline asset Git blobs
+preserved (42PNGs,64default chunks, bothV003GLBs). Two existing text files retain
+their original CRLF working-tree representation against LF tracked blobs: the
+CC0 license and V003 preparation report. Verified LF-normalized contents are exact
+and Git reports neither modified. No model/hash-reference comparison was relaxed.
+Both owner-request copies and all30 new staged model hashes match exactly. Secret
+patterns/ignored outputs/relative links/staged path assertions pass. Source and
+independent-checkout publication receipts follow next.

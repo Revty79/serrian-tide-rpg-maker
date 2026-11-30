@@ -1,0 +1,1003 @@
+{
+  "blender": "4.5.17 LTS",
+  "mpfb": "2.0.18",
+  "sourceCommit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+  "sourceRecipe": "scripts/prepare-character.py",
+  "recipe": "scripts/prepare-appearance.py",
+  "rigProfile": "serrian.humanoid.mh-game.v1",
+  "baseAnatomy": "adult male and female core-shape studies; shared head/hands/feet and exact rig; fitted trunk/upper limbs; no canonical race/body definition",
+  "units": [
+    {
+      "key": "body",
+      "assetId": "serrian.appearance.body",
+      "revision": 1,
+      "displayName": "Adult male body",
+      "kind": "base",
+      "slot": "base",
+      "layer": 0,
+      "parts": [
+        {
+          "mesh": "BodyExposed",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BodyTorso",
+          "regions": [
+            "torso"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BodyUpperArms",
+          "regions": [
+            "upper-arms"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BodyLegs",
+          "regions": [
+            "legs"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BodyFeet",
+          "regions": [
+            "feet"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseUnderwear",
+          "regions": [
+            "pelvis"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseEyeL",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseEyeR",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseIrisL",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseIrisR",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BasePupilL",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BasePupilR",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseEyebrowL",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseEyebrowR",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        }
+      ],
+      "tintMaterials": {
+        "skin": [
+          "Warm skin"
+        ],
+        "cloth": [],
+        "hair": [
+          "Chestnut hair"
+        ]
+      },
+      "attachment": null,
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body"
+          ],
+          "file": "appearance-body-r1-standard.glb",
+          "bytes": 1060436,
+          "sha256": "57c610be9e4ed24254a47ed283a32b91056102636a08c57f8a6313c3f8cfdbb6"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body"
+          ],
+          "file": "appearance-body-r1-low.glb",
+          "bytes": 760636,
+          "sha256": "d1c87dcc1bf36fb8bbc338ff8e158563d122998b4040491f9bd60b22b9c4242e"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body"
+      ],
+      "bodyFit": "serrian.bodyfit.adult-male.v1"
+    },
+    {
+      "key": "linen",
+      "assetId": "serrian.appearance.linen",
+      "revision": 1,
+      "displayName": "Linen tunic",
+      "kind": "skinned",
+      "slot": "inner",
+      "layer": 10,
+      "parts": [
+        {
+          "mesh": "LinenTorso",
+          "regions": [
+            "torso"
+          ],
+          "coversBody": true
+        },
+        {
+          "mesh": "LinenSleeves",
+          "regions": [
+            "upper-arms"
+          ],
+          "coversBody": true
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [
+          "Forest linen"
+        ],
+        "hair": []
+      },
+      "attachment": null,
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body"
+          ],
+          "file": "appearance-linen-r1-standard.glb",
+          "bytes": 266388,
+          "sha256": "d846d6a396c4218861344523a3ac6b89f47ed2ea0dc89ce37c3a2e08902a054d"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body"
+          ],
+          "file": "appearance-linen-r1-low.glb",
+          "bytes": 224220,
+          "sha256": "d94d256c9fe742f06f9926b9c3927a4ae86c252ff6be5e95c1411a43b42186be"
+        },
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-linen-female-r1-standard.glb",
+          "bytes": 266408,
+          "sha256": "6122176cd329178c6042faa9e35df7e46907de44159fd94af6d315f450c9967f"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-linen-female-r1-low.glb",
+          "bytes": 224188,
+          "sha256": "41406b618145e9952c3637abd13bf993b2758d0ecea42fdf1e661f4111663d9a"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "trousers",
+      "assetId": "serrian.appearance.trousers",
+      "revision": 1,
+      "displayName": "Woven trousers",
+      "kind": "skinned",
+      "slot": "legs",
+      "layer": 10,
+      "parts": [
+        {
+          "mesh": "WovenTrousers",
+          "regions": [
+            "pelvis",
+            "legs"
+          ],
+          "coversBody": true
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": []
+      },
+      "attachment": null,
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body"
+          ],
+          "file": "appearance-trousers-r1-standard.glb",
+          "bytes": 224812,
+          "sha256": "fac4b5d2bda57d9e6e868561c8762a93ad879c9cf113f606664e2f40ce3d2ff3"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body"
+          ],
+          "file": "appearance-trousers-r1-low.glb",
+          "bytes": 196968,
+          "sha256": "499ca1f33f699cfb8c97a94470050c381295c3a1bd04f290befa71b091ff1b11"
+        },
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-trousers-female-r1-standard.glb",
+          "bytes": 224824,
+          "sha256": "701d5a05e211664ae869da206d7ddcf75dc3861fc2bd30d0e8248f50e65c8593"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-trousers-female-r1-low.glb",
+          "bytes": 196884,
+          "sha256": "2c09c308f3470552cca2824ad7bca1c50d95d7ea3fa129da3841680c0ef499b4"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "boots",
+      "assetId": "serrian.appearance.boots",
+      "revision": 1,
+      "displayName": "Leather boots",
+      "kind": "skinned",
+      "slot": "feet",
+      "layer": 20,
+      "parts": [
+        {
+          "mesh": "BootShafts",
+          "regions": [
+            "feet"
+          ],
+          "coversBody": true
+        },
+        {
+          "mesh": "BootL",
+          "regions": [
+            "feet"
+          ],
+          "coversBody": true
+        },
+        {
+          "mesh": "BootR",
+          "regions": [
+            "feet"
+          ],
+          "coversBody": true
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": []
+      },
+      "attachment": null,
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-boots-r1-standard.glb",
+          "bytes": 240116,
+          "sha256": "b066c72e1be2595b5d1a2021c617c93b04758edb96a8a306f194a33880e2139c"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-boots-r1-low.glb",
+          "bytes": 240116,
+          "sha256": "b066c72e1be2595b5d1a2021c617c93b04758edb96a8a306f194a33880e2139c"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "cuirass",
+      "assetId": "serrian.appearance.cuirass",
+      "revision": 1,
+      "displayName": "Bronze chest armor study",
+      "kind": "skinned",
+      "slot": "outer",
+      "layer": 20,
+      "parts": [
+        {
+          "mesh": "ChestPlate",
+          "regions": [
+            "torso"
+          ],
+          "coversBody": true
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": []
+      },
+      "attachment": null,
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body"
+          ],
+          "file": "appearance-cuirass-r1-standard.glb",
+          "bytes": 229620,
+          "sha256": "bc024f574375f9fa8fb4421721efbda7fbd22d4795ee4f62e31fb6bed8b46e00"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body"
+          ],
+          "file": "appearance-cuirass-r1-low.glb",
+          "bytes": 200492,
+          "sha256": "a7a0243e644242030931662c71e036928b54bd5fda9301a383611129b4a58d99"
+        },
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-cuirass-female-r1-standard.glb",
+          "bytes": 229632,
+          "sha256": "639787bfd7520f45f2321170d7281cf10419ff1c2625f17de6cb0a41ea945b2c"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-cuirass-female-r1-low.glb",
+          "bytes": 200504,
+          "sha256": "069341f53c2c258848bac391763942ed5433c8167b92d3eacc0445127aa9c056"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "short-hair",
+      "assetId": "serrian.appearance.short-hair",
+      "revision": 1,
+      "displayName": "Short hair",
+      "kind": "skinned",
+      "slot": "hair",
+      "layer": 10,
+      "parts": [
+        {
+          "mesh": "ShortHair",
+          "regions": [
+            "hair"
+          ],
+          "coversBody": false
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": [
+          "Chestnut hair"
+        ]
+      },
+      "attachment": null,
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-short-hair-r1-standard.glb",
+          "bytes": 164836,
+          "sha256": "26082297818749f260416e2ae5b5f58c00c124bf45ceb148d04ea3e472fcaeaa"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-short-hair-r1-low.glb",
+          "bytes": 164836,
+          "sha256": "26082297818749f260416e2ae5b5f58c00c124bf45ceb148d04ea3e472fcaeaa"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "tied-hair",
+      "assetId": "serrian.appearance.tied-hair",
+      "revision": 1,
+      "displayName": "Tied hair",
+      "kind": "skinned",
+      "slot": "hair",
+      "layer": 10,
+      "parts": [
+        {
+          "mesh": "SweptHair",
+          "regions": [
+            "hair"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "HairKnot",
+          "regions": [
+            "hair"
+          ],
+          "coversBody": false
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": [
+          "Chestnut hair"
+        ]
+      },
+      "attachment": null,
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-tied-hair-r1-standard.glb",
+          "bytes": 177468,
+          "sha256": "d3beb41777a52ea2b82d5ab165637e0a900404ddf2786c132df838154abe0f0a"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-tied-hair-r1-low.glb",
+          "bytes": 177468,
+          "sha256": "d3beb41777a52ea2b82d5ab165637e0a900404ddf2786c132df838154abe0f0a"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "sword",
+      "assetId": "serrian.appearance.sword",
+      "revision": 1,
+      "displayName": "Visible sword study",
+      "kind": "rigid",
+      "slot": "right",
+      "layer": 10,
+      "parts": [
+        {
+          "mesh": "StudySword",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": []
+      },
+      "attachment": {
+        "bindBone": "hand_r",
+        "sockets": [
+          {
+            "id": "hand",
+            "bone": "hand_r",
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              -0.12727248668670654,
+              -0.08910888433456421,
+              -0.39134567975997925,
+              0.9070336818695068
+            ]
+          },
+          {
+            "id": "back",
+            "bone": "spine_03",
+            "position": [
+              0.0,
+              -0.001069026067852974,
+              -0.18247973918914795
+            ],
+            "rotation": [
+              0.3951704502105713,
+              -0.4418131411075592,
+              -0.3865134119987488,
+              0.7065754532814026
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-sword-r1-standard.glb",
+          "bytes": 168624,
+          "sha256": "9c0025f6d49c30a9413d9b2cd68ee76d2eeb60349c80387261acc7e132976c05"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-sword-r1-low.glb",
+          "bytes": 168624,
+          "sha256": "9c0025f6d49c30a9413d9b2cd68ee76d2eeb60349c80387261acc7e132976c05"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "staff",
+      "assetId": "serrian.appearance.staff",
+      "revision": 1,
+      "displayName": "Visible staff study",
+      "kind": "rigid",
+      "slot": "right",
+      "layer": 10,
+      "parts": [
+        {
+          "mesh": "StudyStaff",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": []
+      },
+      "attachment": {
+        "bindBone": "hand_r",
+        "sockets": [
+          {
+            "id": "hand",
+            "bone": "hand_r",
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              -0.12727248668670654,
+              -0.08910888433456421,
+              -0.39134567975997925,
+              0.9070336818695068
+            ]
+          },
+          {
+            "id": "back",
+            "bone": "spine_03",
+            "position": [
+              0.0,
+              -0.001069026067852974,
+              -0.18247973918914795
+            ],
+            "rotation": [
+              0.3951704502105713,
+              -0.4418131411075592,
+              -0.3865134119987488,
+              0.7065754532814026
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-staff-r1-standard.glb",
+          "bytes": 161300,
+          "sha256": "a9b42b8e40e95735259a3d2e754341f66be6ce5c9d608c88dab7dc0fa36d5f12"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-staff-r1-low.glb",
+          "bytes": 161300,
+          "sha256": "a9b42b8e40e95735259a3d2e754341f66be6ce5c9d608c88dab7dc0fa36d5f12"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "shield",
+      "assetId": "serrian.appearance.shield",
+      "revision": 1,
+      "displayName": "Visible wooden shield",
+      "kind": "rigid",
+      "slot": "left",
+      "layer": 10,
+      "parts": [
+        {
+          "mesh": "StudyShield",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": []
+      },
+      "attachment": {
+        "bindBone": "hand_l",
+        "sockets": [
+          {
+            "id": "hand",
+            "bone": "hand_l",
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              -0.12727248668670654,
+              0.08910888433456421,
+              0.39134567975997925,
+              0.9070336818695068
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-shield-r1-standard.glb",
+          "bytes": 156016,
+          "sha256": "feb9f86146a1de881917f6836af1055ea3d14a1eb99cfcd7f9e92010d8d0dc18"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-shield-r1-low.glb",
+          "bytes": 156016,
+          "sha256": "feb9f86146a1de881917f6836af1055ea3d14a1eb99cfcd7f9e92010d8d0dc18"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "cap",
+      "assetId": "serrian.appearance.cap",
+      "revision": 1,
+      "displayName": "Leather cap",
+      "kind": "rigid",
+      "slot": "head",
+      "layer": 30,
+      "parts": [
+        {
+          "mesh": "LeatherCap",
+          "regions": [
+            "hair"
+          ],
+          "coversBody": false
+        }
+      ],
+      "tintMaterials": {
+        "skin": [],
+        "cloth": [],
+        "hair": []
+      },
+      "attachment": {
+        "bindBone": "head",
+        "sockets": [
+          {
+            "id": "head",
+            "bone": "head",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-cap-r1-standard.glb",
+          "bytes": 164832,
+          "sha256": "3a679858564212ed1f3d940c5bf9920916ea9f1f91720a47b96604fb46a63b8c"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body",
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-cap-r1-low.glb",
+          "bytes": 164832,
+          "sha256": "3a679858564212ed1f3d940c5bf9920916ea9f1f91720a47b96604fb46a63b8c"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body",
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": null
+    },
+    {
+      "key": "body-female",
+      "assetId": "serrian.appearance.body-female",
+      "revision": 1,
+      "displayName": "Adult female body",
+      "kind": "base",
+      "slot": "base",
+      "layer": 0,
+      "parts": [
+        {
+          "mesh": "BodyExposed",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BodyTorso",
+          "regions": [
+            "torso"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BodyUpperArms",
+          "regions": [
+            "upper-arms"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BodyLegs",
+          "regions": [
+            "legs"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BodyFeet",
+          "regions": [
+            "feet"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseUnderwear",
+          "regions": [
+            "pelvis"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseEyeL",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseEyeR",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseIrisL",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseIrisR",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BasePupilL",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BasePupilR",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseEyebrowL",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseEyebrowR",
+          "regions": [
+            "head-hands"
+          ],
+          "coversBody": false
+        },
+        {
+          "mesh": "BaseChestWrap",
+          "regions": [
+            "torso"
+          ],
+          "coversBody": false
+        }
+      ],
+      "tintMaterials": {
+        "skin": [
+          "Warm skin"
+        ],
+        "cloth": [],
+        "hair": [
+          "Chestnut hair"
+        ]
+      },
+      "attachment": null,
+      "outputs": [
+        {
+          "quality": "standard",
+          "bodies": [
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-body-female-r1-standard.glb",
+          "bytes": 1099328,
+          "sha256": "97b046c212239f3e4225ea6f371116052b13c06ab78971a9100ff299cadcef01"
+        },
+        {
+          "quality": "low",
+          "bodies": [
+            "serrian.appearance.body-female"
+          ],
+          "file": "appearance-body-female-r1-low.glb",
+          "bytes": 785544,
+          "sha256": "8612a80ea52dc03e4623e9a9efbb676f60d460a469ed18bea261df6372d2c380"
+        }
+      ],
+      "fitBodies": [
+        "serrian.appearance.body-female"
+      ],
+      "bodyFit": "serrian.bodyfit.adult-female.v1"
+    }
+  ]
+}

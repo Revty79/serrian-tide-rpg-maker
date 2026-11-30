@@ -1,5 +1,14 @@
 # Browser export and implemented integration
 
+V0.0.4 adds primary /appearance, preserving all three earlier routes and the same
+Compatibility/single-thread export. External catalog 5 and independently validated
+modular GLBs assemble on one live base skeleton/player; real BoneAttachment3D
+owns rigid props. Templates, candidate components, coverage and failure behavior
+are described in APPEARANCE-PIPELINE.md. `npm.cmd run appearance:test` exercises
+actual Web assembly, palettes, swaps, latency, quality, revisions and recovery.
+See PERFORMANCE-V0.0.4.md and WINDOWS-V0.0.4.md for current receipts and limits.
+No authoring tool is needed by a player and no model is baked into PCK.
+
 V0.0.3 adds /character while preserving /environment and /preview. Character GLBs
 are external registered resources, not included in PCK. Godot Web's native
 GLTFDocument imports only validated bounded data, checks the53-bone rig/three

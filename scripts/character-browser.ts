@@ -15,7 +15,7 @@ declare global { interface Window {
 const channel = process.env.PREVIEW_BROWSER ?? "chrome";
 if (!["chrome", "msedge", "chromium", "firefox", "webkit"].includes(channel)) throw new Error("Unknown PREVIEW_BROWSER");
 for (const revision of [9001, 9002]) for (const quality of ["standard", "low"]) assert(!existsSync(`assets/runtime/character/traveler-r${revision}-${quality}.glb`), "Restore interrupted-run metadata and archive only known unregistered test GLBs before testing");
-const output = `.local/evidence/v0.0.3/${channel}`;
+const output = `${process.env.PREVIEW_EVIDENCE_ROOT ?? ".local/evidence/v0.0.3"}/${channel}`;
 await mkdir(output + "/recovery", { recursive: true });
 const paths = { asset: "assets/manifests/character.json", provenance: "assets/licenses/character-provenance.json" };
 const original = Object.fromEntries(await Promise.all(Object.entries(paths).map(async ([name, path]) => [name, await readFile(path)]))) as Record<keyof typeof paths, Buffer>;
@@ -95,7 +95,12 @@ try {
   await move(["ArrowLeft"], 1600); const arrow = (await character())!; assert(arrow.position[0]! < diagonal.position[0]! - 2); checks.push("real arrow keys control the same local movement state");
   await focus(); await page.keyboard.down("Shift"); await page.keyboard.down("KeyD"); await expect.poll(async () => (await character())?.gait).toBe("run"); await expect.poll(async () => (await character())?.animation).toBe("Run"); await expect.poll(async () => (await character())?.speedMps).toBeGreaterThan(3.4); await screenshot("traveler-running"); await page.keyboard.up("KeyD"); await page.keyboard.up("Shift"); await expect.poll(async () => (await character())?.gait).toBe("idle");
   checks.push("actual Shift run uses native Run clip and explicit noncanonical3.6m/s demonstration mode");
-  await focus(); await page.keyboard.down("KeyW"); await expect.poll(async () => (await character())?.gait).toBe("walk"); await expect.poll(async () => (await character())?.animation).toBe("Walk"); await page.keyboard.press("Escape"); await expect(page.getByRole("button", { name: "Exit environment" })).toBeFocused(); const escaped = (await character())!; await page.keyboard.up("KeyW"); await page.waitForTimeout(1300); assert(distance((await character())!.position, escaped.position) < .3);
+  await focus(); await page.keyboard.down("KeyW"); await expect.poll(async () => (await character())?.gait).toBe("walk"); await expect.poll(async () => (await character())?.animation).toBe("Walk");
+  const escapeSample = await page.evaluate(() => window.__characterHistory.length); await page.keyboard.press("Escape"); await expect(page.getByRole("button", { name: "Exit environment" })).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.__characterHistory.length)).toBeGreaterThan(escapeSample); await expect.poll(async () => (await character())?.speedMps).toBe(0); const escaped = (await character())!;
+  // Keep the physical key held while comparing fresh post-Escape samples. The
+  // previous snapshot could precede Escape by almost1s and falsely report drift.
+  await page.waitForTimeout(1300); assert(distance((await character())!.position, escaped.position) < .01); await page.keyboard.up("KeyW");
   checks.push("Escape and canvas focus loss release held movement and return accessible website focus");
   const inspected = (await character())!; await page.getByRole("button", { name: "Inspect environment", exact: true }).click(); await expect.poll(async () => (await character())?.cameraMode).toBe("inspect"); await focus(); await page.keyboard.press("ArrowRight"); await page.waitForTimeout(1400); assert(distance((await character())!.position, inspected.position) < .05);
   await page.getByRole("button", { name: "Control traveler", exact: true }).click(); await expect.poll(async () => (await character())?.cameraMode).toBe("follow"); await expect.poll(async () => (await character())?.followingErrorM).toBeLessThan(.2);

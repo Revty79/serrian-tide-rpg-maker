@@ -99,14 +99,25 @@ func _prepare_character(quality: String) -> Dictionary:
 			variant = item
 	if variant.is_empty():
 		return {}
+	return await _prepare_registered_character(asset, variant, "/api/character/models/", valid)
+
+func _validate_character_document(json: String, length: int, _asset: Dictionary, variant: Dictionary, registration_text: String) -> bool:
+	# Preserve JS-validated rest floats exactly; a native JSON round trip truncates
+	# them and cannot satisfy the original strict profile comparison.
+	return bool(_bridge.validate_character_document(json, length, registration_text, JSON.stringify(variant)))
+
+func _character_registration(asset: Dictionary, variant: Dictionary) -> String:
+	return JSON.stringify([asset["rig"], asset["animations"], asset["physical"], asset["orientation"], asset["groundContact"], asset["materials"], asset["textures"], variant["stats"], variant["bytes"]])
+
+func _prepare_registered_character(asset: Dictionary, variant: Dictionary, endpoint: String, registration_text: String = "") -> Dictionary:
 	var token: String = variant["sha256"]
 	if _templates.has(token):
 		var cached: Dictionary = _templates[token]
-		if cached["registration"] != JSON.stringify([asset["rig"], asset["animations"], asset["physical"], asset["orientation"], asset["groundContact"], asset["materials"], asset["textures"], variant["stats"], variant["bytes"]]):
+		if cached["registration"] != _character_registration(asset, variant):
 			return {}
 		cached["used"] = Time.get_ticks_msec()
 		return {"asset": asset, "variant": variant, "scene": cached["scene"]}
-	var model_response := await _http_get("/api/character/models/" + str(variant["file"]), 8388608, false)
+	var model_response := await _http_get(endpoint + str(variant["file"]), 8388608, false)
 	if model_response.is_empty():
 		return {}
 	var bytes: PackedByteArray = model_response["body"]
@@ -118,7 +129,7 @@ func _prepare_character(quality: String) -> Dictionary:
 		return {}
 	var binary_at := 20 + json_length
 	var bin_length := int(bytes.decode_u32(binary_at))
-	if bytes.decode_u32(binary_at + 4) != 0x004e4942 or binary_at + 8 + bin_length != bytes.size() or not bool(_bridge.validate_character_document(bytes.slice(20, binary_at).get_string_from_utf8(), bin_length, valid, JSON.stringify(variant))):
+	if bytes.decode_u32(binary_at + 4) != 0x004e4942 or binary_at + 8 + bin_length != bytes.size() or not _validate_character_document(bytes.slice(20, binary_at).get_string_from_utf8(), bin_length, asset, variant, registration_text):
 		return {}
 	var document := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -144,7 +155,7 @@ func _prepare_character(quality: String) -> Dictionary:
 		if oldest.is_empty():
 			return {}
 		_templates.erase(oldest)
-	_templates[token] = {"scene": packed, "used": Time.get_ticks_msec(), "registration": JSON.stringify([asset["rig"], asset["animations"], asset["physical"], asset["orientation"], asset["groundContact"], asset["materials"], asset["textures"], variant["stats"], variant["bytes"]])}
+	_templates[token] = {"scene": packed, "used": Time.get_ticks_msec(), "registration": _character_registration(asset, variant)}
 	_model_imports += 1
 	return {"asset": asset, "variant": variant, "scene": packed}
 
@@ -370,10 +381,14 @@ func _emit_metrics() -> void:
 	for child in _actor.get_children():
 		if child.is_in_group("preview_character"):
 			live += 1
+	var skinned := 0
+	for mesh: MeshInstance3D in _visual.find_children("*", "MeshInstance3D", true, false):
+		if mesh.skin != null and mesh.is_visible_in_tree():
+			skinned += 1
 	_send({"type": "client.character-metrics", "metrics": {
 		"presentationVersion": "0.0.1", "characterId": "preview-traveler", "authority": "local-presentation-only", "assetId": _character_asset["assetId"], "revision": int(_character_asset["revision"]), "modelHash": _character_variant["sha256"], "quality": _character_variant["quality"],
 		"position": [_actor.position.x, _actor.position.y, _actor.position.z], "yaw": _actor.rotation.y, "speedMps": _motion.velocity.length(), "desiredDirection": {"x": _motion.desired.x, "z": _motion.desired.y}, "gait": _motion.gait, "animation": _animator.player.current_animation, "animationTime": _animator.player.current_animation_position, "poseHash": _hash(JSON.stringify(records).to_utf8_buffer()),
-		"bones": _skeleton.get_bone_count(), "skinnedMeshes": _visual.find_children("*", "MeshInstance3D", true, false).size(), "triangles": int(_character_variant["stats"]["triangles"]), "modelBytes": int(_character_variant["bytes"]), "initializationMs": _initialization_ms, "modelDownloads": _model_downloads, "modelImports": _model_imports, "creations": _creations, "disposals": _disposals, "liveCharacters": live, "templateCacheEntries": _templates.size(), "cameraMode": _camera_mode, "followingErrorM": _camera_point.distance_to(Vector2(_actor.position.x, _actor.position.z - .8)), "blocked": _motion.blocked, "animationEnabled": _animator.enabled, "leftAnkleY": left.y, "rightAnkleY": right.y
+		"bones": _skeleton.get_bone_count(), "skinnedMeshes": skinned, "triangles": int(_character_variant["stats"]["triangles"]), "modelBytes": int(_character_variant["bytes"]), "initializationMs": _initialization_ms, "modelDownloads": _model_downloads, "modelImports": _model_imports, "creations": _creations, "disposals": _disposals, "liveCharacters": live, "templateCacheEntries": _templates.size(), "cameraMode": _camera_mode, "followingErrorM": _camera_point.distance_to(Vector2(_actor.position.x, _actor.position.z - .8)), "blocked": _motion.blocked, "animationEnabled": _animator.enabled, "leftAnkleY": left.y, "rightAnkleY": right.y
 	}})
 
 func _exit_tree() -> void:

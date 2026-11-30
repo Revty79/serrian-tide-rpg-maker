@@ -1,12 +1,26 @@
 # Communication contracts
 
-Current application: **0.0.3**; game probe protocol: **0.0.0**; website bridge:
-**0.0.3**; character asset:**4**/local presentation:**0.0.1**;
+Current application: **0.0.4**; game probe protocol: **0.0.0**; website bridge:
+**0.0.4**; appearance catalog:**5**/selection-intent-definition:**0.0.2**;
+character asset:**4**/local presentation:**0.0.1**;
 retained preview PNG schema:**2**/catalog:**1**; environmental asset:
 **3**/catalog-world-chunk:**1**. Source:
 `packages/contracts/src/index.ts`; generated portable schemas: `schema/`; golden
 messages: `fixtures/handshake.json`. Both directions reject unknown properties.
 Neither TS nor JSON Schema is an authoritative rules implementation.
+
+V0.0.4 adds GET /appearance/catalog and /appearance/models/<registered>.glb
+through bounded same-origin /api/appearance proxies. Catalog metadata is no-store;
+registered immutable model responses allow private1h cache. Exact rig/rest/bind,
+mesh/statistics/hash/provenance checks apply before native import and cached reuse.
+host.appearance carries registered palette/slot IDs, carry mode and monotonic
+sequence. client.appearance-metrics reports actual visible meshes, native shared
+ownership, material signature, sockets, geometry, total scene draws and bounded
+source-cache estimates. Appearance-scoped status distinguishes loading/retained
+failure/success. Unknown inventory, authority and GOD fields fail strict parsing.
+All operations are local unsaved presentation; the game probe retains empty
+capabilities. Future AI/human equipment actions require separately reviewed server
+permissions, mechanics and accepted campaign state. See APPEARANCE-PIPELINE.md.
 
 V0.0.3 adds read-only /character/manifest and /character/models/<registered>.glb
 through /api/character. Schemas/registration enforce bytes/hash, safe paths,

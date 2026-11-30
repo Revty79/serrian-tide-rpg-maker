@@ -1,10 +1,12 @@
 import { z } from "./configured-zod.js";
 import { environmentAssetSchema, environmentMetricsSchema } from "./environment.js";
 import { characterAssetSchema, characterIntentSchema, characterMetricsSchema } from "./character.js";
+import { appearanceCatalogSchema, appearanceIntentSchema, appearanceMetricsSchema } from "./appearance.js";
 export * from "./environment.js";
 export * from "./character.js";
+export * from "./appearance.js";
 
-export const APP_VERSION = "0.0.3" as const;
+export const APP_VERSION = "0.0.4" as const;
 export const PROTOCOL_VERSION = "0.0.0" as const;
 export const MAX_MESSAGE_BYTES = 4096;
 
@@ -42,7 +44,7 @@ export const modelAssetManifestSchema = z.strictObject({
   licenseRecord: z.string().min(1),
 });
 
-export const BRIDGE_VERSION = "0.0.3" as const;
+export const BRIDGE_VERSION = "0.0.4" as const;
 export const MAX_ARTWORK_BYTES = 8 * 1024 * 1024;
 const finiteOffset = z.number().min(-32).max(32);
 export const artworkManifestSchema = z.strictObject({
@@ -62,7 +64,7 @@ export const artworkManifestSchema = z.strictObject({
 }).superRefine((asset, context) => {
   if ((asset.renderingType === "ground" && (asset.physical.depth <= 0 || asset.physical.height !== 0)) || (asset.renderingType === "cutout" && asset.physical.height <= 0)) context.addIssue({ code: "custom", message: "Invalid physical dimensions for rendering type" });
 });
-export const assetManifestSchema = z.discriminatedUnion("schemaVersion", [modelAssetManifestSchema, artworkManifestSchema, environmentAssetSchema, characterAssetSchema]);
+export const assetManifestSchema = z.discriminatedUnion("schemaVersion", [modelAssetManifestSchema, artworkManifestSchema, environmentAssetSchema, characterAssetSchema, appearanceCatalogSchema]);
 export const previewCatalogSchema = z.strictObject({
   schemaVersion: z.literal(1),
   catalogId: z.literal("serrian.preview.garden"),
@@ -94,6 +96,7 @@ export const hostMessageSchema = z.discriminatedUnion("type", [
   z.strictObject({ ...bridgeBase, type: z.literal("host.navigate"), x: z.number().min(-1000000).max(1000000), z: z.number().min(-1000000).max(1000000) }),
   characterIntentSchema.extend({ ...bridgeBase, type: z.literal("host.character-intent") }),
   z.strictObject({ ...bridgeBase, type: z.literal("host.character-command"), action: z.enum(["follow", "inspect", "release", "reload", "walk", "run", "animation-on", "animation-off"]) }),
+  appearanceIntentSchema.extend({ ...bridgeBase, type: z.literal("host.appearance") }),
 ]);
 export const previewMetricsSchema = z.strictObject({
   fps: z.number().min(0).max(1000), frameP50Ms: z.number().min(0).max(60000), frameP95Ms: z.number().min(0).max(60000),
@@ -107,10 +110,11 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.strictObject({ ...bridgeBase, type: z.literal("client.ready") }),
   z.strictObject({ ...bridgeBase, type: z.literal("client.return-focus") }),
   z.strictObject({ ...bridgeBase, type: z.literal("client.error"), code: z.enum(["ENGINE", "GRAPHICS", "ARTWORK", "BRIDGE", "CHARACTER"]), message: z.string().min(1).max(240) }),
-  z.strictObject({ ...bridgeBase, type: z.literal("client.status"), scope: z.enum(["artwork", "server", "character"]), state: z.enum(["loading", "ok", "error"]), message: z.string().max(240) }),
+  z.strictObject({ ...bridgeBase, type: z.literal("client.status"), scope: z.enum(["artwork", "server", "character", "appearance"]), state: z.enum(["loading", "ok", "error"]), message: z.string().max(240) }),
   z.strictObject({ ...bridgeBase, type: z.literal("client.metrics"), metrics: previewMetricsSchema }),
   z.strictObject({ ...bridgeBase, type: z.literal("client.environment-metrics"), metrics: environmentMetricsSchema }),
   z.strictObject({ ...bridgeBase, type: z.literal("client.character-metrics"), metrics: characterMetricsSchema }),
+  z.strictObject({ ...bridgeBase, type: z.literal("client.appearance-metrics"), metrics: appearanceMetricsSchema }),
 ]);
 export type PreviewMetrics = z.infer<typeof previewMetricsSchema>;
 export type HostMessage = z.infer<typeof hostMessageSchema>;

@@ -1,11 +1,18 @@
 # Acceptance criteria
 
+Supplement 003 now authorizes unattended V0.0.3→V0.0.4 progression, superseding
+historical intermediate stop statements below. It does not grant artistic,
+gameplay, camera, hardware or mass-production acceptance. AfterV0.0.4, prepare a
+V0.0.5 recommendation and stop before implementation. All ten combined graphical
+owner criteria remain Pending until the owner records their decision.
+
 V0.0.0 and Supplement 001 were approved for V0.0.1. The foundation receipts below
 are historical, dated 2026-11-29. V0.0.1 is implemented for owner review; see its
 matrix below, COMPLETION-V0.0.1.md and DEVELOPMENT-LEDGER.md. Technical checks do
 not replace owner visual/camera acceptance. The later V0.0.2 request authorizes
 its bounded environmental implementation from9e14685. V0.0.3 is now authorized
-from2925478 for the bounded character slice; stop before V0.0.4.
+from2925478 for the bounded character slice. Supplement 003 authorizes the queued
+V0.0.4 slice; stop before V0.0.5 implementation.
 
 ## V0.0.0 historical receipts
 
@@ -99,7 +106,28 @@ idle/walk/run, normalized focused input, candidate following camera, signed chun
 travel, stable quality/revision coordinates and independent runtime content.
 See COMPLETION-V0.0.3.md and the browser receipts for pass/failure/unavailable
 details. This does not change any owner's Pending status in the ten-item gate.
-Owner checks are in WINDOWS-V0.0.3.md; stop beforeV0.0.4 without explicit approval.
+Owner checks are in WINDOWS-V0.0.3.md. Supplement 003 supplies the later explicit
+V0.0.4 authorization; the earlier technical/artistic receipts remain historical.
+
+## V0.0.4 implementation acceptance
+
+Supplement 003 authorizes technical completion and publication. Owner judgment of
+art, fit, gait, perspective and gameplay remains pending independently of tests.
+
+| Requirement | Evidence to review | Limit |
+| --- | --- | --- |
+| Preserved foundation | V003 baseline reproduction; all earlier assets preserved; original three routes and regression suites | No foreign app, database or Atlas dependency |
+| Versioned noncanonical appearance | Catalog5, selection/definition0.0.2, strict messages, both quality/body-fit files and provenance; schema review before code | No inventory, rules, eligibility, protection or weapon reach |
+| Real modular bodies and clothes | Adult male/female fit IDs, segmented bases/underwear/chest wrap, fitted linen/trousers/chest armor and shared boots/hair; native checks and real browser coverage/restoration | Two fitted bodies on one exact53-bone profile; no retargeting/full creator |
+| Interchangeable visible props | Actual hand/back/head props plus native waist/shoulder standards, sword/staff/shield/cap and animated position/orientation checks | Simple open-hand grip; no combat or IK |
+| Continuity and ownership | Movement during valid2400ms component delay; latest queued request,20 swaps, one live skeleton/player/group, paused-phase quality change | Cache source-byte estimates are not total RAM/VRAM |
+| Independent content updates | New immutable bronze material revision with identical12 selected app/export/server hashes | Trusted local operator only; no upload/write API |
+| Portable reconstruction | Bounded JSON export/reconstruct with body/profile/selection/revisions/hashes/palettes; same native look restored, unavailable revisions rejected | No production account/campaign persistence |
+| Failure and lifecycle | Invalid/cached metadata, corrupt/missing parts, retained old look, explicit recovery, initial teardown/retry,390px layout and navigation | Physical mobile/touch and actual Safari unavailable |
+| Validation and delivery | Completion/performance reports, Windows guide, screenshots/actual gameplay clip, fresh-checkout receipt and Git checkpoint | Hardware/art acceptance remains pending; V005 plan only |
+
+See COMPLETION-V0.0.4.md and PERFORMANCE-V0.0.4.md for actual passed, failed,
+excluded and unavailable receipts. Do not treat this matrix as owner acceptance.
 
 The owner approved the hybrid direction through Supplement 001 and subsequently
 authorized V0.0.1 through its implementation request. Final camera/full graphical

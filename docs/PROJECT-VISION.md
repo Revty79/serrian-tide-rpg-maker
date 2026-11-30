@@ -87,9 +87,18 @@ targets; actual cross-browser and hardware evidence remains a continuing gate.
 The AI supplement is preserved in
 [specifications/ARCHITECTURAL-SUPPLEMENT-002.md](specifications/ARCHITECTURAL-SUPPLEMENT-002.md);
 it does not supersede the current graphical review/authorization boundaries.
-The later [V0.0.2 request](specifications/V0.0.2-REQUEST.md) authorizes progression
+Historical progression: the later [V0.0.2 request](specifications/V0.0.2-REQUEST.md) authorizes progression
 from9e14685 into the bounded environmental rendering/asset/chunk study and its
 checkpoint push. It preserves both supplements and excludes full editors,
 characters, gameplay/persistence, AI and public deployment. Stop after V0.0.2 for
 owner review; final graphical/camera/hardware/production-asset approval and V0.0.3
 authorization remain separate.
+
+The subsequent V0.0.3 request and Architectural Supplement 003 authorize the
+bounded animated character and modular appearance demonstrations. Supplement 003
+explicitly removes the intermediate V0.0.3 to V0.0.4 approval stop, delegates
+reversible technical choices and requires separate reproducible GitHub checkpoints.
+It preserves hybrid rendering, authoritative mechanics, future optional campaign-
+isolated AI, standalone application/data and the full owner graphical gate.
+Current stop is after V0.0.4 and its provisional V0.0.5 recommendation, before
+V0.0.5 implementation. Owner artistic/gameplay/hardware acceptance remains pending.

@@ -1,10 +1,13 @@
 # Master roadmap
 
-Architectural Supplement 001 supplies the revised early sequence. Only
-**V0.0.3** is authorized by docs/specifications/V0.0.3-REQUEST.md, from review
-baseline2925478. Preserve completed V0.0.1/V0.0.2 work and both supplements. Each
-later build needs its own approved scope; progression does not grant final visual,
-camera, hardware or production-asset acceptance.
+Architectural Supplement 001 supplies the revised early sequence. Supplement 003
+authorizes unattended completion through **V0.0.4** without an intermediate owner
+approval between V0.0.3 and V0.0.4. V0.0.3 is preserved at 735a841/tag v0.0.3-review.
+V0.0.4 follows the bounded queued plan; after it, recommend V0.0.5 and stop before
+implementation. Reversible technical decisions are delegated; art/gameplay,
+camera, hardware and production-asset acceptance remain reserved for the owner.
+Preserve prior work, standalone boundaries and Supplements 001/002. Later builds
+need their own authorization; numbering alone grants none.
 Version numbers describe outcomes, not permission, dates or capability claims.
 Architectural Supplement 002 adds the required AI milestones and incremental
 prerequisites below. It authorizes planning only; the approved hybrid direction,
@@ -16,8 +19,8 @@ current graphical review boundary and each later build's approval gate remain in
 | V0.0.1 | Browser-based hybrid rendering environment: illustrated assets and 3D geometry inside the website, runtime art revisions, zoom and bounded transport | Implemented for owner review; COMPLETION-V0.0.1.md; no animation/customization system implied |
 | V0.0.2 | Detailed environmental rendering and asset foundation | Generic PNG assets/instances, blended repeating terrain, prepared quality variants, bounded chunk loading/cache, panning and independent art/scene updates; technical evidence and owner review in COMPLETION-V0.0.2.md |
 | V0.0.3 | Animated 3D character movement | Implemented bounded 53-bone runtime GLBs, idle/walk/run, local movement, follow camera and signed chunk travel; COMPLETION-V0.0.3.md; artistic acceptance pending, no invented RPG movement rules |
-| V0.0.4 | Character customization and equipment swapping | Provisional V0.0.4-PLAN.md; explicit owner review/authorization required; rigged base bodies, removable/layered equipment, fit/coverage/attachments; appearance separate from progression |
-| V0.0.5 | Environmental collision, lighting, depth and occlusion | Browser-tested mixed-asset perspective, transparency, ground contact, stairs/elevation, interiors and navigation; reviewed authority boundaries |
+| V0.0.4 | Modular character customization and equipment foundation | Implemented under Supplement 003 and the formal request from735a841: adult male/female fit profiles, independent layers/props, shared live rig, strict JSON reconstruction, seven anchors and runtime resource validation; COMPLETION-V0.0.4.md separates technical evidence and pending owner art/gameplay acceptance |
+| V0.0.5 | Environmental collision, lighting, depth and occlusion | Recommendation only after V0.0.4; no implementation under Supplement 003. Browser-tested perspective, transparency, ground contact, stairs/elevation, interiors/navigation and reviewed authority boundaries |
 | V0.0.6 | Polished playable demonstration village | Assemble bounded approved test assets and previous systems; this is not mass production or full Creator Studio |
 | V0.0.7 | Browser performance and graphical quality validation | Named hardware/browser matrix, texture/quality settings, download/memory/frame-time measurements and simultaneous animated characters |
 | V0.0.8 | Multiplayer demonstration | Reviewed identity/session/permission and synchronization contracts, limited persistence as needed, reconnection and measured load; demo is not production-session acceptance |

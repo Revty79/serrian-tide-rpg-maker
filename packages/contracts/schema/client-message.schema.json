@@ -6,7 +6,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -36,7 +36,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -60,7 +60,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -84,7 +84,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -108,7 +108,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -149,7 +149,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -165,7 +165,8 @@
           "enum": [
             "artwork",
             "server",
-            "character"
+            "character",
+            "appearance"
           ]
         },
         "state": {
@@ -196,7 +197,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -287,7 +288,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -602,7 +603,7 @@
       "properties": {
         "bridgeVersion": {
           "type": "string",
-          "const": "0.0.3"
+          "const": "0.0.4"
         },
         "instanceId": {
           "type": "string",
@@ -840,6 +841,426 @@
             "animationEnabled",
             "leftAnkleY",
             "rightAnkleY"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "bridgeVersion",
+        "instanceId",
+        "type",
+        "metrics"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bridgeVersion": {
+          "type": "string",
+          "const": "0.0.4"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "type": {
+          "type": "string",
+          "const": "client.appearance-metrics"
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "presentationVersion": {
+              "type": "string",
+              "const": "0.0.2"
+            },
+            "authority": {
+              "type": "string",
+              "const": "local-presentation-only"
+            },
+            "catalogRevision": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "selection": {
+              "type": "object",
+              "properties": {
+                "body": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                },
+                "skin": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                },
+                "cloth": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                },
+                "hairColor": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                },
+                "slots": {
+                  "type": "object",
+                  "properties": {
+                    "hair": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "inner": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "outer": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "legs": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "feet": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "head": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "right": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "left": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "hair",
+                    "inner",
+                    "outer",
+                    "legs",
+                    "feet",
+                    "head",
+                    "right",
+                    "left"
+                  ],
+                  "additionalProperties": false
+                },
+                "carry": {
+                  "type": "string",
+                  "enum": [
+                    "hand",
+                    "back"
+                  ]
+                }
+              },
+              "required": [
+                "body",
+                "skin",
+                "cloth",
+                "hairColor",
+                "slots",
+                "carry"
+              ],
+              "additionalProperties": false
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 9007199254740991
+            },
+            "activeResources": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "liveSkeletons": {
+              "type": "number",
+              "const": 1
+            },
+            "livePlayers": {
+              "type": "number",
+              "const": 1
+            },
+            "componentGroups": {
+              "type": "number",
+              "const": 1
+            },
+            "renderedMeshes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "triangles": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 200000
+            },
+            "drawCalls": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "componentCreations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "componentDisposals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "templateEntries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "templateSourceBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 33554432
+            },
+            "downloads": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "imports": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "lastSwapMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "visibleBase": {
+              "maxItems": 24,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+              }
+            },
+            "visibleComponents": {
+              "maxItems": 40,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+              }
+            },
+            "sockets": {
+              "maxItems": 3,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "resource": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+                  },
+                  "bone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "position": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    }
+                  }
+                },
+                "required": [
+                  "resource",
+                  "bone",
+                  "position"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "materialHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "skeletonInstance": {
+              "type": "string",
+              "pattern": "^[0-9]{1,20}$"
+            },
+            "playerInstance": {
+              "type": "string",
+              "pattern": "^[0-9]{1,20}$"
+            },
+            "bodyCreations": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "bodyDisposals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "bodyGroups": {
+              "type": "number",
+              "const": 1
+            },
+            "anchors": {
+              "minItems": 7,
+              "maxItems": 7,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "main-hand",
+                      "off-hand",
+                      "head",
+                      "back",
+                      "waist",
+                      "left-shoulder",
+                      "right-shoulder"
+                    ]
+                  },
+                  "bone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "position": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "bone",
+                  "position"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "presentationVersion",
+            "authority",
+            "catalogRevision",
+            "selection",
+            "sequence",
+            "activeResources",
+            "liveSkeletons",
+            "livePlayers",
+            "componentGroups",
+            "renderedMeshes",
+            "triangles",
+            "drawCalls",
+            "componentCreations",
+            "componentDisposals",
+            "templateEntries",
+            "templateSourceBytes",
+            "downloads",
+            "imports",
+            "lastSwapMs",
+            "visibleBase",
+            "visibleComponents",
+            "sockets",
+            "materialHash",
+            "skeletonInstance",
+            "playerInstance",
+            "bodyCreations",
+            "bodyDisposals",
+            "bodyGroups",
+            "anchors"
           ],
           "additionalProperties": false
         }

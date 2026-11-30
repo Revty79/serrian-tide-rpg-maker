@@ -148,7 +148,7 @@ export function parseCharacterGlb(bytes: Uint8Array) {
   for (const image of d.images ?? []) { const b = d.bufferViews[image.bufferView]!, at = binStart + (b.byteOffset ?? 0); ensure(b.byteLength >= 33 && view.getUint32(at) === 0x89504e47 && view.getUint32(at + 4) === 0x0d0a1a0a && view.getUint32(at + 16) <= 1024 && view.getUint32(at + 20) <= 1024 && view.getUint32(at + 16) > 0 && view.getUint32(at + 20) > 0, "Invalid embedded PNG dimensions"); }
   return { ...result, read };
 }
-export function matchCharacterDocument(result: ReturnType<typeof inspectCharacterDocument>, asset: CharacterAsset, variant: CharacterVariant) {
+export function matchCharacterDocument(result: ReturnType<typeof inspectCharacterDocument>, asset: Pick<CharacterAsset, "rig" | "materials" | "textures" | "animations" | "physical">, variant: CharacterVariant) {
   ensure(JSON.stringify(result.stats) === JSON.stringify(variant.stats), "Character statistics differ from registration");
   ensure(JSON.stringify(result.rig) === JSON.stringify(asset.rig.bones), "Character rest hierarchy differs from profile");
   ensure(JSON.stringify(result.document.materials.map(m => m.name)) === JSON.stringify(asset.materials), "Character materials differ from registration");

@@ -1,5 +1,17 @@
 # Development and Git checkpoint procedures
 
+Current authorization is Supplement 003: finish and push the bounded V0.0.4
+checkpoint, prepare V0.0.5-PLAN.md and stop before implementation. Earlier dated
+version stops below are historical and superseded only for this authorized queue.
+Owner art/gameplay acceptance and the mass-assets/full-creator gate remain pending.
+WINDOWS-V0.0.4.md contains current launch and sequential four-browser commands.
+APPEARANCE-PIPELINE.md defines the optional authoring/registration workflow.
+`appearance:check` is read-only; `appearance:test`, `character:test`,
+`environment:test` and `preview:test` temporarily mutate local fixture data and
+must run sequentially with exact registry recovery. `PREVIEW_EVIDENCE_ROOT` can
+separate current regression receipts from earlier milestones; defaults preserve
+each original evidence location. Do not build, author or record during timings.
+
 ## Prerequisites and environment
 
 Install the pinned Node/npm and Godot Standard versions from TOOLCHAIN.md. Use

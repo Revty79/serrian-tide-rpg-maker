@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "body": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+    },
+    "skin": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+    },
+    "cloth": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+    },
+    "hairColor": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+    },
+    "slots": {
+      "type": "object",
+      "properties": {
+        "hair": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inner": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "legs": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feet": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "head": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "right": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "left": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "hair",
+        "inner",
+        "outer",
+        "legs",
+        "feet",
+        "head",
+        "right",
+        "left"
+      ],
+      "additionalProperties": false
+    },
+    "carry": {
+      "type": "string",
+      "enum": [
+        "hand",
+        "back"
+      ]
+    }
+  },
+  "required": [
+    "body",
+    "skin",
+    "cloth",
+    "hairColor",
+    "slots",
+    "carry"
+  ],
+  "additionalProperties": false
+}

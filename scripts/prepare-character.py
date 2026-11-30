@@ -39,6 +39,24 @@ activate(body)
 if body.data.shape_keys:
     bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
 body.data.update()
+
+# Modular-only second core shape. Keep the reviewed V003 authoring path intact.
+# Capture source vertex correspondence before helper masks remove vertices.
+female_source_coordinates = None
+if "--modular" in sys.argv:
+    female_macro = dict(macro)
+    female_macro.update(gender=0.0, muscle=0.45)
+    female_source = HumanService.create_human(macro_detail_dict=female_macro)
+    activate(female_source)
+    if female_source.data.shape_keys:
+        bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+    female_height = max(v.co.z for v in female_source.data.vertices[:13380])
+    female_source_coordinates = [v.co.copy() * (1.82 / female_height) for v in female_source.data.vertices]
+    assert len(female_source_coordinates) == len(body.data.vertices)
+    bpy.data.objects.remove(female_source, do_unlink=True)
+    source_indices = body.data.attributes.new("SerrianSourceIndex", "INT", "POINT")
+    for i, value in enumerate(source_indices.data):
+        value.value = i
 height = max(v.co.z for v in body.data.vertices[:13380])
 scale = 1.82 / height
 for vertex in body.data.vertices:
@@ -119,6 +137,10 @@ def shell(name, selected, mat, offset=0, rigid=None, expand_hem=False):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(coordinates, [], [[remap[i] for i in p.vertices] for p in polygons])
     mesh.update()
+    if "--modular" in sys.argv:
+        source_map = mesh.attributes.new("SerrianBodyVertex", "INT", "POINT")
+        for value, index in zip(source_map.data, indices):
+            value.value = index
     # Smooth semantic cut boundaries rather than publishing the stair-step outline
     # made by selecting complete source polygons. Weights remain on the same verts.
     bm = bmesh.new()
@@ -152,6 +174,14 @@ for mod in list(body.modifiers):
         bpy.ops.object.modifier_apply(modifier=mod.name)
 body.data.update()
 original_weights = [weights(v, body) for v in body.data.vertices]
+female_body_coordinates = None
+if female_source_coordinates is not None:
+    female_body_coordinates = []
+    for vertex, index, influences in zip(body.data.vertices, body.data.attributes["SerrianSourceIndex"].data, original_weights):
+        # Preserve shared head/hands/feet and their exact socket/ground frames.
+        # Blend compatible trunk/upper-limb shape changes using existing weights.
+        amount = sum(w for name, w in influences if name.startswith(("spine", "pelvis", "thigh", "clavicle", "upperarm")))
+        female_body_coordinates.append(vertex.co + (female_source_coordinates[index.value] - vertex.co) * amount)
 body.data.materials.clear()
 body.data.materials.append(skin)
 
@@ -319,6 +349,13 @@ report = {"blender": bpy.app.version_string, "mpfb": "2.0.18", "upstreamCommit":
     "macro": macro, "heightMetres": 1.82, "bodySourceVertices": len(body.data.vertices),
     "rig": [{"name": b.name, "parent": b.parent.name if b.parent else None, "head": list(b.head_local), "tail": list(b.tail_local)} for b in rig.data.bones],
     "parts": [obj.name for obj in meshes], "exportSettings": settings, "outputs": []}
+if "--modular" in sys.argv:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("serrian_modular", ROOT / "scripts/prepare-appearance.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.prepare(globals())
+    raise SystemExit(0)
 for quality in ["standard", "low"]:
     if quality == "low":
         for obj in meshes:

@@ -1,5 +1,15 @@
 # Architecture
 
+Current authorized queue: Supplement 003 delegates reversible technical decisions
+through V0.0.4 without intermediate approval, preserving all protected architecture
+and canon boundaries. V0.0.3 checkpoint735a841 remains reproducible. V0.0.4 adds a
+bounded nonpersistent appearance catalog/selection and separate visual resources;
+it does not introduce canonical equipment/inventory, eligibility, protection,
+reach, progression, AI or database state. Future authoritative character/equipment
+definitions will reference visual IDs and separately supplied reviewed mechanics.
+Stop after V0.0.4 and a provisional V0.0.5 plan. Owner artistic acceptance remains
+separate from technical validation.
+
 V0.0.3 extends the existing environment with one actual rigged runtime GLB actor.
 See [CHARACTER-PIPELINE.md](CHARACTER-PIPELINE.md) for schema4/profile, preparation,
 export/import, bounded delivery and failure policies. Input intentions, local
@@ -7,23 +17,24 @@ movement state, native skeletal animation and chunk-independent rendering are
 separate. The preview is explicitly local presentation only; the game server
 does not accept canonical movement, authenticate a player or persist a campaign.
 
-The new /character route shares the existing website/iframe lifecycle. /environment
-and /preview retain earlier studies. Models are independently served through
+The primary /appearance route shares the existing website/iframe lifecycle.
+/character, /environment and /preview retain earlier studies. Models are independently served through
 registered read-only routes and validated in server/bridge before native Godot
 GLTFDocument import. One live model/two templates are bounded; quality/revision
 updates preserve coordinates. Follow/inspect remain candidate orthographic~35°.
 
 Future human, deterministic NPC, intelligent NPC and GOD controllers must request
 actions through the authoritative server. Accepted state then drives the common
-movement/animation presentation interface. Current0.0.1 intentions and0.0.3 bridge
-messages confer no such authority. Supplement002 campaign isolation, knowledge/
+movement/animation presentation interface. Current0.0.1 intentions and0.0.4 bridge
+messages confer no such authority. Supplement 002 campaign isolation, knowledge/
 epistemic filtering, optional inference/providers and human continuity requirements
 remain in force; no AI system is implemented during this milestone.
 
-Status: V0.0.3 character foundation, for owner review. Its preserved request
-authorizes progression from2925478; decisions are
-numbered in DECISION-REGISTER.md. Stop before V0.0.4. Camera/visual/hardware and
-production-asset acceptance remain separate.
+Status: V0.0.4 modular appearance foundation, for owner review under Supplement 003.
+See APPEARANCE-PIPELINE.md for catalog5, shared-rig extraction, coverage, socket,
+cache and atomic failure details. Decisions are numbered in DECISION-REGISTER.md.
+Stop before V0.0.5 implementation. Camera/visual/hardware and production-asset
+acceptance remain separate.
 Architectural Supplement 001 governs the visual direction and early milestone
 sequence. Compatible component, authority and isolation decisions remain in force.
 Supplement 002 adds required future AI capabilities and the planning boundaries
@@ -369,7 +380,8 @@ its primitive 3D marker is not an animated/customizable character. See
 ACCEPTANCE-CRITERIA.md and MASTER-ROADMAP.md. Foundation approval authorized
 V0.0.1. The subsequent V0.0.2 request authorizes its environmental slice only;
 the subsequent V0.0.3 request authorizes its bounded character slice; the current
-stop is before V0.0.4. Full graphical owner acceptance remains separate.
+stop, superseded by Supplement 003, is now before V0.0.5 implementation. Full
+graphical owner acceptance remains separate.
 
 ## V0.0.1 concrete implementation choices
 
@@ -483,5 +495,5 @@ to the local data files, with provenance first and index/catalog publication las
 No HTTP write/upload endpoint is added. The website's Reload environment reads
 updated validated data without rebuilding Godot/Next/server. See
 [WINDOWS-V0.0.2.md](WINDOWS-V0.0.2.md) for preparation, registration, backup/recovery
-and exact owner tests. Supplements001/002 and the full graphical approval gate
+and exact owner tests. Supplements 001/002 and the full graphical approval gate
 remain in force.
