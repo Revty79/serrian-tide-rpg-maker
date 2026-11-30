@@ -372,8 +372,24 @@ hardware readiness is attributed solely to image resolution. Current original
 study frame samples were also lower than the initial reproduction, particularly
 Firefox; no isolated cause is established by these short workstation runs.
 
-The source candidate is followed by a clean-checkout publication rehearsal and
-its executed receipt before the requested final checkpoint/tag push.
+Clean-checkout publication rehearsal: source candidate
+`fd567e92630d341833c2fb7d23909a4e893ba581`, detached isolated worktree. `npm ci`
+installed the locked dependencies; `npm run validate` passed lint, strict types,
+22/22 behavioral tests, schema drift, server compile and production Next build.
+With the verified pinned editor selected through GODOT_BIN, Godot import,
+original/environment headless execution and matching-template Web export passed.
+`npm audit --omit=dev --audit-level=high` found zero vulnerabilities. Tracked and
+untracked source remained clean. Installation emitted the existing ESLint 9.39.5
+support/deprecation notice; approved dependency pins were retained.
+
+Publication scope asserted exactly 184 task paths. Staged bytes preserved all
+39 PNG hashes, 64 chunk hashes, the exact owner attachment and five reviewed
+captures. Credential-value/pattern checks passed without printing credentials;
+private env, SDKs, exports, bulk receipts and caches were excluded. The final
+receipt commit changes documentation only; no measured runtime/data artifact is
+altered. Final resolved tag/remote SHA and GitHub CI are verified at delivery.
+The checkpoint is v0.0.2-review; source publication grants no deployment or next
+milestone permission.
 
 Corrected failures and excluded development receipts:
 

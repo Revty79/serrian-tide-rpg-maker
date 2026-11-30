@@ -10,7 +10,7 @@ and detailed implementation choices remain deferred to reviewed builds.
 
 | ID | Risk / dependency | Present evidence and next resolution |
 | --- | --- | --- |
-| R-01 | Browser WASM/WebGL2 startup, memory and context loss on low-end devices | Actual Web export/engine lifecycle tested; named browser measurements in V0.0.1 report. Low-end/context-loss/device coverage remains limited |
+| R-01 | Browser WASM/WebGL2 startup, memory and context loss on low-end devices | Actual Web export/engine lifecycle tested; named browser measurements in V0.0.1/V0.0.2 reports. Low-end/context-loss/device coverage remains limited |
 | R-02 | ~4 GB RAM / integrated GPU target may be below practical browser needs | Aspirational; choose reference hardware and record runtime memory/frame time; dev-machine needs differ |
 | R-03 | Single-thread CPU limits vs multithread COOP/COEP integration costs | Single-thread baseline; measure before enabling threads |
 | R-04 | Safari/mobile rendering, audio, memory, focus and browser lifecycle | Windows Chrome/Edge/Firefox and supporting WebKit results recorded separately. Actual Safari/macOS/iOS/physical mobile remain unverified |

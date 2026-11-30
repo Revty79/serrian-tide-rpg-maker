@@ -72,3 +72,9 @@ next-env.d.ts as generated and recommends removing it from Git. V0.0.2 does so;
 development and production generate their own references, and typecheck still
 generates route declarations before strict tsc. This resolves9e14685's generated
 reference churn without deleting includes or bypassing build validation.
+
+The fresh V0.0.2 locked install emitted npm's support/deprecation notice for the
+existing ESLint 9.39.5 pin. Installation and lint succeeded with that pin; it was
+retained alongside the compatible plugins. Full validation and the separate
+production dependency audit passed. Neither result extends upstream support or
+establishes future security status.

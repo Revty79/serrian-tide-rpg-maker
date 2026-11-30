@@ -137,11 +137,15 @@ and other license/format families remain future reviewed work.
   paths. Installed Next 16.4.6 docs require ignoring/untracking next-env.d.ts.
   Development→production→development HTTP/typegen/strict tsc/build workflows were
   exercised; tracked web tsconfig/AGENTS remained unchanged. No validation bypass.
-- Current full validation: lint, strict shared/app/tool/test types,22 behavioral
+- Current full validation: lint, strict shared/app/tool/test types, 22 behavioral
   tests, portable schema drift, server compile and production Next build. Godot
   check now also executes the environmental scene headlessly; actual export and
   browser rendering remain separate evidence. Operator check validates all 39
   PNGs/provenance and 64 canonical chunk files.
+- Fresh isolated checkout of source candidate `fd567e9`: locked installation,
+  full validation with 22/22 tests, Godot import/original/environment scene checks,
+  matching Web export and production dependency audit passed. The checkout
+  remained clean. The final receipt commit changes documentation only.
 - Final named-browser tests cover real rendering/server probe, zoom, signed
   navigation, stable actual mesh/anchor transforms, shared resources/cache reuse,
   chunk candidates, independent quality and cold-low entry, new registration/
