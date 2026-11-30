@@ -1,0 +1,118 @@
+{
+  "milestone": "0.0.6",
+  "validatedSourceCommit": "79d42289c2df54900bb585eceb4fb2ab1509ccd2",
+  "method": "Independent detached worktree from committed tracked files. No private environment/configuration, dependency copy, build output or project cache copied. npm ci installs dependencies; only the exact pinned external Godot SDK and matching global export templates are reused via GODOT_BIN. This receipt follows a successful exit of the checked sequential helper.",
+  "checks": {
+    "npmCi": {
+      "passed": true,
+      "installedPackages": 390
+    },
+    "validate": {
+      "tests": 49,
+      "passed": 49,
+      "failed": 0,
+      "lint": true,
+      "strictTypes": true,
+      "schemaDriftCheck": true,
+      "productionBuild": true
+    },
+    "villageRecipe": {
+      "jsonArtifacts": 130,
+      "passed": true
+    },
+    "native": {
+      "physicalAssertions": 37,
+      "modularFiles": 30,
+      "fitPlans": 16,
+      "anchorsPerBodyQuality": 7,
+      "villageAssertions": 68,
+      "lifecycleAssertions": 6,
+      "animationAssertions": 17353,
+      "steppedPoses": 6480,
+      "matchedCarryPoses": 480,
+      "passed": true
+    },
+    "webExport": true,
+    "animationSchemaHashLicenseAndRigCheck": true,
+    "productionAuditVulnerabilities": 0,
+    "trackedWorkingTreeClean": true
+  },
+  "sourceStaging": {
+    "paths": 268,
+    "explicitAllowlist": true,
+    "baselineAssetsPreserved": 229,
+    "whitespaceCheck": "Passed except the deliberately retained publisher license copy: upstream trailing space on line3 and final blank line. Its reviewed LF bytes/hash are pinned; no project source whitespace errors."
+  },
+  "toolchain": {
+    "node": "v24.18.0",
+    "npm": "12.2.1",
+    "godot": "4.7.2.stable.official.ed1daf0bf"
+  },
+  "logs": [
+    {
+      "kind": "ci",
+      "path": ".local/v006-fresh-ci.log",
+      "bytes": 281,
+      "sha256": "348faa04e77a51ca60042534dfb27fb18bb6d2af260e7ad67dabac8f86791325"
+    },
+    {
+      "kind": "validate",
+      "path": ".local/v006-fresh-validate.log",
+      "bytes": 8471,
+      "sha256": "d0b45c59a8947b938b51cd6afaba88382c9719b9c19778ad3e2dfd79f290dce6"
+    },
+    {
+      "kind": "godot-check",
+      "path": ".local/v006-fresh-godot-check.log",
+      "bytes": 6798,
+      "sha256": "59d0431596c6643bf08b23147d6d3d0ebebcded1b1d52984ddf736633c636e97"
+    },
+    {
+      "kind": "godot-export",
+      "path": ".local/v006-fresh-godot-export.log",
+      "bytes": 8633,
+      "sha256": "38d443fdb9955370fb10b5cf027f265e31b148d3055ff93c4c9d09af254a8309"
+    },
+    {
+      "kind": "village-check",
+      "path": ".local/v006-fresh-village-check.log",
+      "bytes": 223,
+      "sha256": "79f15b6c79f376121c4c105b557b0407e4d95b6389241836297435fe74b87486"
+    },
+    {
+      "kind": "animation",
+      "path": ".local/v006-fresh-animation.log",
+      "bytes": 113,
+      "sha256": "9f35695b1cf1132086fa619f1d74b1af086d81deab5ce3d4d3db80048fb39b5f"
+    },
+    {
+      "kind": "audit",
+      "path": ".local/v006-fresh-audit.json",
+      "bytes": 364,
+      "sha256": "930bc666e398576782957975faf42afceab3c1052ce22c0e63c7df632a8ee07c"
+    }
+  ],
+  "freshGeneratedArtifacts": {
+    "index.pck": {
+      "bytes": 190704,
+      "sha256": "0ddcdfc3021cd7ecaf8dfef7fab4f3f4486d17979f7f4598f94426e63ad83bca"
+    },
+    "index.wasm": {
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    },
+    "index.js": {
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    "preview-bridge.js": {
+      "bytes": 516869,
+      "sha256": "95a9da7ca8986032b7ba7adced2e0b8c90090f87393758ef90d03ccbfa496a17"
+    },
+    "preview-config.js": {
+      "bytes": 285,
+      "sha256": "86f7278539df8a4ad4353842434e3ca9a6a3ef42547c1cf7d46435c8f9de93a5"
+    }
+  },
+  "limits": "Fresh source/install/build/import/export proof only. Timings, actual browser rendering and saved media use the separately fingerprinted A/B cohorts. Generated build identities need not match those timed artifacts. No DB/original-app execution, deployment, physical mobile/Apple/4GB/integrated-GPU or owner artistic/gameplay acceptance."
+}

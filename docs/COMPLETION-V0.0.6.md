@@ -132,3 +132,19 @@ remain provisional. Human-led campaigns must remain playable without AI.
 Use [the exact Windows guide](WINDOWS-V0.0.6.md) for launch/review and explicit
 failure recovery. [V0.0.7-PLAN.md](V0.0.7-PLAN.md) is a recommendation only.
 Stop after V006 Git delivery, before V007 or canonical implementation.
+
+## Independent checkout checkpoint
+
+Source commit `79d42289c2df54900bb585eceb4fb2ab1509ccd2` passed the independent
+detached-checkout installation, complete 49-test validation/build, native checks,
+Web export, exact 130-artifact village reproduction, animation registration/rig
+check and production audit with zero vulnerabilities. The worktree remained
+clean. No private configuration, dependencies or project caches were copied;
+only the pinned Godot SDK and matching global templates were reused. This proves
+reproduction from tracked source, separately from the timed A/B browser builds.
+
+The final receipt commit changes this report, the ledger and
+`evidence/v0.0.6/fresh-checkout.json` only. The annotated `v0.0.6-review` tag
+identifies that review checkpoint; the runtime and media remain those of the
+validated source commit. Earlier review tags are preserved. Preview services are
+stopped after evidence collection; use the Windows guide to start a local review.

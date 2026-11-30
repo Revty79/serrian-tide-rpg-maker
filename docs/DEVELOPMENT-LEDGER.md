@@ -38,6 +38,18 @@ authorized rules foundation before dependent multiplayer. All ten owner gates
 remain Pending. Stop before V007/canonical implementation; preserve optional,
 campaign-isolated server-authoritative AI planning and provisional subversions.
 
+V006 source `79d42289c2df54900bb585eceb4fb2ab1509ccd2` then passed an independent
+detached checkout: clean `npm ci` (390 packages), lint/types, all 49 tests, schema
+drift, production builds, complete native checks (37 physical, 68 village,
+6 lifecycle and 17,353 animation assertions / 6,480 stepped plus 480 matched carry
+poses), Web export, 130-artifact village reproduction, animation checks and a
+zero-vulnerability production audit. No private environment, dependency tree or
+project cache was copied. The tracked tree remained clean. The SDK/global
+templates were the only reused external tooling. See the fresh-checkout receipt
+for log hashes and newly generated artifact identities, separate from timed A/B.
+The final commit adds only that receipt and report/ledger prose; the review tag
+is `v0.0.6-review`. Stop before V007 and canonical implementation.
+
 ## V0.0.5 physical world and canonical preparation
 
 The explicit V005 request supersedes the earlier V004 stop only for its bounded
