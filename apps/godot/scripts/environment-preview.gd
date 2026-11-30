@@ -119,6 +119,18 @@ func _evict_for(bytes: int) -> bool:
 		_textures.erase(oldest)
 	return true
 
+func _environment_api() -> String:
+	return "/api/environment"
+
+func _validate_environment_catalog(json: String) -> String:
+	return str(_bridge.validate_environment_catalog(json))
+
+func _validate_environment_world(json: String, catalog: String) -> String:
+	return str(_bridge.validate_environment_world(json,catalog))
+
+func _validate_environment_chunk(json: String, catalog: String, world: String, _file: String) -> String:
+	return str(_bridge.validate_environment_chunk(json,catalog,world))
+
 func _texture(asset: Dictionary, quality: String) -> Texture2D:
 	var variant := _variant(asset, quality)
 	var token: String = variant["sha256"]
@@ -134,7 +146,7 @@ func _texture(asset: Dictionary, quality: String) -> Texture2D:
 	if not _evict_for(cost):
 		return null
 	var request_started := Time.get_ticks_msec()
-	var response := await _http_get("/api/environment/artwork/" + str(variant["file"]), MAX_IMAGE_BYTES, false)
+	var response := await _http_get(_environment_api()+"/artwork/" + str(variant["file"]), MAX_IMAGE_BYTES, false)
 	_image_wait_ms += Time.get_ticks_msec() - request_started
 	if response.is_empty():
 		return null
@@ -177,17 +189,17 @@ func _chunk(ref: Dictionary, catalog_json: String, world_json: String) -> Dictio
 		data = _chunk_cache[token]["data"]
 	else:
 		_chunk_requests += 1
-		var response := await _http_get("/api/environment/chunks/" + str(ref["file"]), 32768)
+		var response := await _http_get(_environment_api()+"/chunks/" + str(ref["file"]), 32768)
 		if response.is_empty():
 			return {}
 		var bytes: PackedByteArray = response["body"]
 		if _hash(bytes) != token:
 			return {}
-		var valid := str(_bridge.validate_environment_chunk(bytes.get_string_from_utf8(), catalog_json, world_json))
+		var valid := _validate_environment_chunk(bytes.get_string_from_utf8(), catalog_json, world_json,str(ref["file"]))
 		if valid.is_empty():
 			return {}
 		data = JSON.parse_string(valid)
-	if str(_bridge.validate_environment_chunk(JSON.stringify(data), catalog_json, world_json)).is_empty():
+	if _validate_environment_chunk(JSON.stringify(data), catalog_json, world_json,str(ref["file"])).is_empty():
 		return {}
 	if _chunk_cache.size() >= 64 and not _chunk_cache.has(token):
 		var oldest := ""
@@ -221,22 +233,22 @@ func _refresh(wanted: Vector2, quality: String, reload: bool) -> void:
 	var catalog := _catalog
 	var world := _world
 	if reload or catalog.is_empty():
-		var catalog_response := await _http_get("/api/environment/catalog", 262144)
+		var catalog_response := await _http_get(_environment_api()+"/catalog", 262144)
 		if catalog_response.is_empty():
 			_fail_environment({})
 			return
 		var catalog_bytes: PackedByteArray = catalog_response["body"]
-		var catalog_valid := str(_bridge.validate_environment_catalog(catalog_bytes.get_string_from_utf8()))
+		var catalog_valid := _validate_environment_catalog(catalog_bytes.get_string_from_utf8())
 		if catalog_valid.is_empty():
 			_fail_environment({})
 			return
 		catalog = JSON.parse_string(catalog_valid)
-		var world_response := await _http_get("/api/environment/world", 131072)
+		var world_response := await _http_get(_environment_api()+"/world", 131072)
 		if world_response.is_empty():
 			_fail_environment({})
 			return
 		var world_bytes: PackedByteArray = world_response["body"]
-		var world_valid := str(_bridge.validate_environment_world(world_bytes.get_string_from_utf8(), catalog_valid))
+		var world_valid := _validate_environment_world(world_bytes.get_string_from_utf8(), catalog_valid)
 		if world_valid.is_empty():
 			_fail_environment({})
 			return

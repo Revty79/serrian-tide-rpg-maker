@@ -1,0 +1,108 @@
+{
+  "id": "ANIMATION-001",
+  "publisher": "Quaternius",
+  "collaboratorsAcknowledgedByPublisher": [
+    "Gonzalo Furnier"
+  ],
+  "license": "CC0-1.0",
+  "sourceUrl": "https://quaternius.itch.io/universal-animation-library",
+  "officialUrl": "https://quaternius.com/packs/universalanimationlibrary.html",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceArchive": {
+    "filename": "Universal Animation Library[Standard].zip",
+    "bytes": 15904933,
+    "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+    "pricePaid": 0
+  },
+  "originalSource": {
+    "filename": "Unreal-Godot/UAL1_Standard_RM.glb",
+    "bytes": 7620504,
+    "sha256": "be684571ed655a1b892c2c07e6e2aeca053b606c442d34004adaf1d944090d01"
+  },
+  "selectedSource": {
+    "filename": "ual-selected-r1.glb",
+    "bytes": 956004,
+    "sha256": "e38c880f740e7e415fdecaa9341c69b5bf48952e35341de57d9640a94d7fd433",
+    "clips": [
+      "Idle_Loop",
+      "Walk_Loop",
+      "Jog_Fwd_Loop",
+      "Sprint_Loop",
+      "Sword_Idle",
+      "Idle_Torch_Loop"
+    ]
+  },
+  "publisherLicense": {
+    "filename": "ANIMATION-SOURCE-CC0.txt",
+    "bytes": 320,
+    "sha256": "d77329b05c4c206e76c83285ecdd1e5f2b3df2350ec80657ebdb5a706a0fc0de",
+    "normalization": "Publisher text CRLF converted to LF; wording unchanged"
+  },
+  "availableSourceClips": [
+    "A_TPose",
+    "Crouch_Fwd_Loop",
+    "Crouch_Idle_Loop",
+    "Dance_Loop",
+    "Death01",
+    "Driving_Loop",
+    "Fixing_Kneeling",
+    "Hit_Chest",
+    "Hit_Head",
+    "Idle_Loop",
+    "Idle_Talking_Loop",
+    "Idle_Torch_Loop",
+    "Interact",
+    "Jog_Fwd_Loop",
+    "Jump_Land",
+    "Jump_Loop",
+    "Jump_Start",
+    "PickUp_Table",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up",
+    "Pistol_Idle_Loop",
+    "Pistol_Reload",
+    "Pistol_Shoot",
+    "Punch_Cross",
+    "Punch_Jab",
+    "Push_Loop",
+    "Roll",
+    "Sitting_Enter",
+    "Sitting_Exit",
+    "Sitting_Idle_Loop",
+    "Sitting_Talking_Loop",
+    "Spell_Simple_Enter",
+    "Spell_Simple_Exit",
+    "Spell_Simple_Idle_Loop",
+    "Spell_Simple_Shoot",
+    "Sprint_Loop",
+    "Swim_Fwd_Loop",
+    "Swim_Idle_Loop",
+    "Sword_Attack",
+    "Sword_Idle",
+    "Walk_Formal_Loop",
+    "Walk_Loop"
+  ],
+  "runtime": {
+    "file": "village-motion-r1.json",
+    "revision": 1,
+    "sha256": "109b4e6004137b2d3f7b4420a15b86b89eb3caa34c970a8dab9fd8c9df84dfb6",
+    "bytes": 215276
+  },
+  "torsoRestCorrection": {
+    "angleDegrees": 12.259980385629555,
+    "maximumAllowedDegrees": 15,
+    "method": "One constant upper-body pitch, median compensation across24 sampled source/target references; original relative authored rotations remain unchanged below spine_01"
+  },
+  "preparationScript": "scripts/prepare-village-animation.py",
+  "animationAuthorship": "Authored upstream animation. No motion-capture or production-quality acceptance claim.",
+  "modifications": [
+    "Bounded channel-only extraction with no mannequin meshes/materials",
+    "53-bone physical-axis retarget preserving existing rest, inverse binds and wardrobe",
+    "Constant bounded torso-rest offset compensation calibrated over24 source/target reference poses; relative authored joint motion preserved",
+    "In-place root, pelvis/flat-ground contact calibration and cadence from measured foot travel",
+    "Jog ankle fore/aft excursion scaled0.58 with unchanged limb lengths; bounded offline contact correction retained only if measured RMS improves",
+    "Upper-body carry pose samples; runtime blends, visual pelvis clearance and noncanonical presentation lean"
+  ],
+  "ownerArtisticAcceptance": "Pending"
+}

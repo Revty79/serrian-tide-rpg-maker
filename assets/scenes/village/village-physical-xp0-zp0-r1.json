@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "x": 0,
+  "z": 0,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "village-ground",
+      "bounds": {
+        "minX": 0,
+        "maxX": 16,
+        "minZ": 0,
+        "maxZ": 16
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    },
+    {
+      "id": "store-support",
+      "floorId": "store-floor",
+      "bounds": {
+        "minX": 13.66,
+        "maxX": 22.34,
+        "minZ": 2.16,
+        "maxZ": 9.95
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0.04,
+      "endY": 0.04
+    }
+  ],
+  "barriers": [
+    {
+      "id": "store-west",
+      "bounds": {
+        "minX": 13.5,
+        "maxX": 13.7,
+        "minZ": 2,
+        "maxZ": 10
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "store-north",
+      "bounds": {
+        "minX": 13.5,
+        "maxX": 22.5,
+        "minZ": 2,
+        "maxZ": 2.2
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "store-front-west",
+      "bounds": {
+        "minX": 13.5,
+        "maxX": 17.15,
+        "minZ": 9.85,
+        "maxZ": 10.15
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "store-shelf-solid",
+      "bounds": {
+        "minX": 13.9,
+        "maxX": 14.700000000000001,
+        "minZ": 2.8999999999999995,
+        "maxZ": 6.3
+      },
+      "minY": 0.04,
+      "maxY": 1.84
+    },
+    {
+      "id": "well-ring",
+      "bounds": {
+        "minX": -1.25,
+        "maxX": 1.25,
+        "minZ": -1.1,
+        "maxZ": 1.1
+      },
+      "minY": 0,
+      "maxY": 1.25
+    },
+    {
+      "id": "lantern-2",
+      "bounds": {
+        "minX": 15.78,
+        "maxX": 16.22,
+        "minZ": 11.78,
+        "maxZ": 12.22
+      },
+      "minY": 0,
+      "maxY": 1.8
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [],
+  "floors": [
+    {
+      "id": "village-ground",
+      "space": "outdoor",
+      "bounds": {
+        "minX": 0,
+        "maxX": 16,
+        "minZ": 0,
+        "maxZ": 16
+      },
+      "y": 0
+    },
+    {
+      "id": "store-floor",
+      "space": "interior",
+      "bounds": {
+        "minX": 13.66,
+        "maxX": 22.34,
+        "minZ": 2.16,
+        "maxZ": 9.95
+      },
+      "y": 0.04
+    }
+  ],
+  "furniture": [
+    {
+      "id": "store-shelf",
+      "kind": "shelf",
+      "position": {
+        "x": 14.3,
+        "z": 4.6,
+        "y": 0.04
+      },
+      "size": {
+        "x": 0.8,
+        "y": 1.8,
+        "z": 3.4
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "store-floor"
+    }
+  ]
+}

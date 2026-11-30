@@ -1,6 +1,7 @@
 import { BRIDGE_VERSION, clientMessageSchema, hostMessageSchema, previewCatalogSchema, serverHelloSchema, environmentCatalogSchema, environmentWorldSchema, environmentChunkSchema, validateEnvironmentChunk, validateEnvironmentWorld, characterAssetSchema, characterVariantSchema, inspectCharacterDocument, matchCharacterDocument } from "@serrian/contracts";
 import { appearanceCatalogSchema, appearanceModelDescriptor, matchAppearanceDocument, resolveAppearance, appearanceVariantSchema, type AppearanceCatalog } from "@serrian/contracts";
 import { physicalWorldSchema, physicalChunkSchema, validatePhysicalChunk } from "@serrian/contracts";
+import {villageCatalogSchema,villageEnvironmentWorldSchema,villageEnvironmentChunkSchema,villagePhysicalWorldSchema,villagePhysicalChunkSchema,validateVillageEnvironmentWorld,validateVillageEnvironmentChunk,validateVillagePhysicalChunk,animationManifestSchema,animationPackageSchema} from "@serrian/contracts";
 
 type RuntimeEngine = { startGame(options: { canvas: HTMLCanvasElement; onProgress(current: number, total: number): void }): Promise<void> };
 type EngineType = { new(config: object): RuntimeEngine; getMissingFeatures(options: { threads: boolean }): string[] };
@@ -17,6 +18,7 @@ let initialized = false;
 let environmentPair: { catalogText: string; worldText: string; catalog: ReturnType<typeof environmentCatalogSchema.parse>; world: ReturnType<typeof environmentWorldSchema.parse> } | undefined;
 let metadataPairParses = 0;
 let metadataPairHits = 0;
+let villagePair: {catalogText:string;worldText:string;catalog:ReturnType<typeof villageCatalogSchema.parse>;world:ReturnType<typeof villageEnvironmentWorldSchema.parse>}|undefined;
 let appearanceCache: { text: string; catalog: AppearanceCatalog } | undefined;
 function appearanceCatalog(text: string) {
   if (!appearanceCache || appearanceCache.text !== text) appearanceCache = { text, catalog: appearanceCatalogSchema.parse(JSON.parse(text)) };
@@ -35,7 +37,7 @@ function fail(code: "ENGINE" | "GRAPHICS" | "BRIDGE", message: string) {
 runtime.SerrianPreview = {
   register(fn: (json: string) => void) { callback = fn; send({ type: "client.booted" }); },
   get_origin() { return location.origin; },
-  get_mode() { const mode = new URLSearchParams(location.search).get("scene"); return mode === "physical" || mode === "character" || mode === "appearance" || mode === "environment" ? mode : "legacy"; },
+  get_mode() { const mode = new URLSearchParams(location.search).get("scene"); return mode === "village" || mode === "physical" || mode === "character" || mode === "appearance" || mode === "environment" ? mode : "legacy"; },
   is_canvas_focused() { return document.activeElement === canvas && document.hasFocus(); },
   get_chunk_parallelism() { return 4; },
   environment_validation_counts() { return JSON.stringify({ parses: metadataPairParses, hits: metadataPairHits }); },
@@ -47,6 +49,16 @@ runtime.SerrianPreview = {
   validate_physical_world(json: string) {
     try { return JSON.stringify(physicalWorldSchema.parse(JSON.parse(json))); } catch { return ""; }
   },
+  validate_village_catalog(json:string){try{return JSON.stringify(villageCatalogSchema.parse(JSON.parse(json)));}catch{return "";}},
+  validate_village_world(json:string,catalog:string){try{return JSON.stringify(validateVillageEnvironmentWorld(villageCatalogSchema.parse(JSON.parse(catalog)),villageEnvironmentWorldSchema.parse(JSON.parse(json))));}catch{return "";}},
+  validate_village_chunk(json:string,catalog:string,world:string,file:string){try{
+    if(!villagePair||villagePair.catalogText!==catalog||villagePair.worldText!==world){const c=villageCatalogSchema.parse(JSON.parse(catalog)),w=villageEnvironmentWorldSchema.parse(JSON.parse(world));validateVillageEnvironmentWorld(c,w);villagePair={catalogText:catalog,worldText:world,catalog:c,world:w};metadataPairParses++;}else metadataPairHits++;
+    return JSON.stringify(validateVillageEnvironmentChunk(villagePair.catalog,villagePair.world,villageEnvironmentChunkSchema.parse(JSON.parse(json)),file));
+  }catch{return "";}},
+  validate_village_physical_world(json:string){try{return JSON.stringify(villagePhysicalWorldSchema.parse(JSON.parse(json)));}catch{return "";}},
+  validate_village_physical_chunk(json:string,world:string,file:string){try{return JSON.stringify(validateVillagePhysicalChunk(villagePhysicalWorldSchema.parse(JSON.parse(world)),villagePhysicalChunkSchema.parse(JSON.parse(json)),file));}catch{return "";}},
+  validate_animation_manifest(json:string){try{return JSON.stringify(animationManifestSchema.parse(JSON.parse(json)));}catch{return "";}},
+  validate_animation_package(json:string,manifest:string){try{const m=animationManifestSchema.parse(JSON.parse(manifest)),p=animationPackageSchema.parse(JSON.parse(json));if(p.revision!==m.package.revision||p.rigProfile!==m.rigProfile)return "";return JSON.stringify(p);}catch{return "";}},
   validate_physical_chunk(json: string, world: string, file: string) {
     try {
       const parsed = physicalWorldSchema.parse(JSON.parse(world)), ref = parsed.chunks.find(c => c.file === file);
@@ -108,7 +120,7 @@ window.addEventListener("message", (event) => {
     initialized = true;
   } else if (!initialized) return;
   callback(JSON.stringify(parsed.data));
-  if ((parsed.data.type === "host.command" && parsed.data.action === "focus") || (parsed.data.type === "host.character-command" && ["follow", "inspect", "walk", "run"].includes(parsed.data.action)) || (parsed.data.type === "host.physical" && parsed.data.action === "destination")) canvas.focus();
+  if ((parsed.data.type === "host.command" && parsed.data.action === "focus") || (parsed.data.type === "host.character-command" && ["follow", "inspect", "walk", "run"].includes(parsed.data.action)) || ((parsed.data.type === "host.physical"||parsed.data.type==="host.village") && parsed.data.action === "destination")) canvas.focus();
 });
 canvas.addEventListener("blur", () => {
   if (initialized && callback) {

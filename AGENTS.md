@@ -2,6 +2,16 @@
 
 ## Authorized boundary
 
+- The later docs/specifications/V0.0.6-REQUEST.md authorizes unattended V006
+  after the completed/pushed V005 checkpoint895e963. It supersedes the earlier
+  stop only for a bounded explorable village, substantially improved natural
+  animation/equipment presentation, browser evidence and integration planning.
+  Preserve earlier previews/assets; use only clear free rights without purchases.
+  Stop after V006 and its recommended V007 plan. No V007, canonical mechanics,
+  full Creator/mass assets, persistent NPC/AI, original-app/DB changes or deployment.
+  Owner rejected the earlier procedural gait as production animation; technical
+  passes do not grant artistic/gameplay/camera/hardware acceptance.
+
 - The later docs/specifications/V0.0.5-REQUEST.md explicitly authorizes V0.0.5
   from baseline55d224c: physical graphical interaction and a read-only canonical
   mechanics audit, rules integration proposal and proposed dependency roadmap.
@@ -63,7 +73,7 @@
   and removable/layered equipment without invented character-class restrictions.
 - A fixed/restricted elevated camera with zoom is a recommendation, not a final
   specification. Do not assume free rotation or finalize projection/occlusion.
-- Only database operator scripts may use PostgreSQL through V0.0.5. The server and
+- Only database operator scripts may use PostgreSQL through V0.0.6. The server and
   website have no database dependency or connection string.
 - Godot Standard 4.7.2 stable and exactly matching 4.7.2.stable export templates.
   Compatibility renderer, GDScript, single-thread Web preset. No .NET builds.

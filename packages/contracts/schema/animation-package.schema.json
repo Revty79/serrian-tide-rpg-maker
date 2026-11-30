@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "packageId": {
+      "type": "string",
+      "const": "serrian.animation.village"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "rigProfile": {
+      "type": "string",
+      "const": "serrian.humanoid.mh-game.v1"
+    },
+    "restPose": {
+      "type": "string",
+      "const": "makehuman-a-v1"
+    },
+    "rootMotion": {
+      "type": "string",
+      "const": "in-place"
+    },
+    "coordinateSystem": {
+      "type": "string",
+      "const": "gltf-local-absolute"
+    },
+    "sampleRate": {
+      "type": "number",
+      "const": 30
+    },
+    "rigRestSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rig": {
+      "minItems": 53,
+      "maxItems": 53,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "translation": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              }
+            ],
+            "items": false,
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "scale": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0.999,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": 0.999,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": 0.999,
+                "maximum": 1.001
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "name",
+          "parent",
+          "translation",
+          "rotation",
+          "scale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "clips": {
+      "minItems": 3,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "walk",
+              "run"
+            ]
+          },
+          "sourceClip": {
+            "type": "string",
+            "enum": [
+              "Idle_Loop",
+              "Walk_Loop",
+              "Jog_Fwd_Loop"
+            ]
+          },
+          "durationSeconds": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 8
+          },
+          "nominalSpeedMps": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "strideMetres": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "times": {
+            "minItems": 2,
+            "maxItems": 241,
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          "rotations": {
+            "minItems": 53,
+            "maxItems": 53,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "values": {
+                  "minItems": 1,
+                  "maxItems": 241,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": -1.001,
+                        "maximum": 1.001
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1.001,
+                        "maximum": 1.001
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1.001,
+                        "maximum": 1.001
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1.001,
+                        "maximum": 1.001
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 4,
+                    "maxItems": 4
+                  }
+                }
+              },
+              "required": [
+                "bone",
+                "values"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "pelvisTranslations": {
+            "minItems": 2,
+            "maxItems": 241,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -3,
+                  "maximum": 3
+                },
+                {
+                  "type": "number",
+                  "minimum": -3,
+                  "maximum": 3
+                },
+                {
+                  "type": "number",
+                  "minimum": -3,
+                  "maximum": 3
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "contacts": {
+            "type": "object",
+            "properties": {
+              "left": {
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "right": {
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "left",
+              "right"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "state",
+          "sourceClip",
+          "durationSeconds",
+          "nominalSpeedMps",
+          "strideMetres",
+          "times",
+          "rotations",
+          "pelvisTranslations",
+          "contacts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "carryPoses": {
+      "minItems": 2,
+      "maxItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "sword-shield",
+              "staff"
+            ]
+          },
+          "sourceClip": {
+            "type": "string",
+            "enum": [
+              "Sword_Idle",
+              "Idle_Torch_Loop"
+            ]
+          },
+          "rotations": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "value": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -1.001,
+                      "maximum": 1.001
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -1.001,
+                      "maximum": 1.001
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -1.001,
+                      "maximum": 1.001
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -1.001,
+                      "maximum": 1.001
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              },
+              "required": [
+                "bone",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "sourceClip",
+          "rotations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "packageId",
+    "revision",
+    "rigProfile",
+    "restPose",
+    "rootMotion",
+    "coordinateSystem",
+    "sampleRate",
+    "rigRestSha256",
+    "rig",
+    "clips",
+    "carryPoses"
+  ],
+  "additionalProperties": false
+}

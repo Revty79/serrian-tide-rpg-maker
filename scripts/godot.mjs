@@ -45,6 +45,9 @@ if (mode === "open") {
   if (mode === "check") {
     runs.push(["--headless", "--path", project, "res://scenes/physical.tscn", "--quit-after", "2"]);
     runs.push(["--headless", "--path", project, "--script", "res://scripts/physical-check.gd", "--", resolve("assets/scenes/physical")]);
+    runs.push(["--headless", "--path", project, "--script", "res://scripts/village-lifecycle-check.gd"]);
+    runs.push(["--headless", "--path", project, "--script", "res://scripts/village-check.gd", "--", resolve("assets/scenes/village")]);
+    runs.push(["--headless", "--path", project, "--script", "res://scripts/village-animation-check.gd", "--", resolve("assets")]);
   }
   mkdirSync(".local", { recursive: true });
   for (const args of runs) {
@@ -52,7 +55,7 @@ if (mode === "open") {
     process.stdout.write(result.stdout ?? "");
     process.stderr.write(result.stderr ?? "");
     if (result.error || result.status !== 0 || /(?:SCRIPT ERROR:|ERROR:)/.test(`${result.stdout}\n${result.stderr}`)) {
-      console.error("Godot validation failed. Exports require the matching 4.7.2.stable Standard templates.");
+      console.error(`Godot ${mode} step failed: ${JSON.stringify(args)}; status=${result.status}; signal=${result.signal}; error=${result.error?.message ?? "none"}. Exports require matching 4.7.2.stable Standard templates.`);
       process.exit(1);
     }
   }

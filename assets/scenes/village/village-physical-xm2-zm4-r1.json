@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "x": -2,
+  "z": -4,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "village-ground",
+      "bounds": {
+        "minX": -32,
+        "maxX": -16,
+        "minZ": -64,
+        "maxZ": -48
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    }
+  ],
+  "barriers": [],
+  "nonwalkable": [],
+  "doors": [],
+  "floors": [
+    {
+      "id": "village-ground",
+      "space": "outdoor",
+      "bounds": {
+        "minX": -32,
+        "maxX": -16,
+        "minZ": -64,
+        "maxZ": -48
+      },
+      "y": 0
+    }
+  ],
+  "furniture": []
+}

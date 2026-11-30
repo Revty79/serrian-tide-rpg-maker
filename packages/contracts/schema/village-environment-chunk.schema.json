@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "worldId": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+    },
+    "chunkId": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "x": {
+      "type": "integer",
+      "minimum": -1000000,
+      "maximum": 1000000
+    },
+    "z": {
+      "type": "integer",
+      "minimum": -1000000,
+      "maximum": 1000000
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "instances": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "instanceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "asset": {
+            "type": "object",
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "assetId",
+              "revision"
+            ],
+            "additionalProperties": false
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "y": {
+                "type": "number",
+                "minimum": -32,
+                "maximum": 32
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "additionalProperties": false
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 2
+          },
+          "yaw": {
+            "type": "number",
+            "const": 0
+          }
+        },
+        "required": [
+          "instanceId",
+          "asset",
+          "position",
+          "scale",
+          "yaw"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "geometry": {
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "instanceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "y": {
+                "type": "number",
+                "minimum": -32,
+                "maximum": 32
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "additionalProperties": false
+          },
+          "size": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16
+              },
+              "y": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16
+              },
+              "z": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "additionalProperties": false
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[a-f0-9]{6}$"
+          }
+        },
+        "required": [
+          "instanceId",
+          "position",
+          "size",
+          "color"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "worldId",
+    "chunkId",
+    "x",
+    "z",
+    "revision",
+    "instances",
+    "geometry"
+  ],
+  "additionalProperties": false
+}

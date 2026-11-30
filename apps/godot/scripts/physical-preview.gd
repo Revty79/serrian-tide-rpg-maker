@@ -419,6 +419,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _emit_metrics() -> void:
 	super._emit_metrics()
+	_emit_physical_metrics()
+
+func _emit_physical_metrics() -> void:
 	if _physical_world.is_empty(): return
 	var path: Array = []
 	for p: Vector3 in _full_path: path.append([p.x,p.y,p.z])

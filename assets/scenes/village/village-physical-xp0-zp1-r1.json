@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "x": 0,
+  "z": 1,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "village-ground",
+      "bounds": {
+        "minX": 0,
+        "maxX": 16,
+        "minZ": 16,
+        "maxZ": 32
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    }
+  ],
+  "barriers": [
+    {
+      "id": "south-fence-solid",
+      "bounds": {
+        "minX": 1,
+        "maxX": 7,
+        "minZ": 24.92,
+        "maxZ": 25.08
+      },
+      "minY": 0,
+      "maxY": 0.95
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [],
+  "floors": [
+    {
+      "id": "village-ground",
+      "space": "outdoor",
+      "bounds": {
+        "minX": 0,
+        "maxX": 16,
+        "minZ": 16,
+        "maxZ": 32
+      },
+      "y": 0
+    }
+  ],
+  "furniture": [
+    {
+      "id": "south-fence",
+      "kind": "fence",
+      "position": {
+        "x": 4,
+        "z": 25,
+        "y": 0
+      },
+      "size": {
+        "x": 6,
+        "y": 0.95,
+        "z": 0.16
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "village-ground"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.village.demo",
+  "chunkId": "serrian.village.demo:2:-3",
+  "x": 2,
+  "z": -3,
+  "revision": 1,
+  "instances": [
+    {
+      "instanceId": "serrian.village.demo:2:-3/oak-5-0",
+      "asset": {
+        "assetId": "serrian.environment.oak",
+        "revision": 1
+      },
+      "position": {
+        "x": 37,
+        "y": 0,
+        "z": -39
+      },
+      "scale": 0.85,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:2:-3/fern-5-0",
+      "asset": {
+        "assetId": "serrian.environment.fern",
+        "revision": 1
+      },
+      "position": {
+        "x": 39,
+        "y": 0,
+        "z": -38
+      },
+      "scale": 0.9,
+      "yaw": 0
+    }
+  ],
+  "geometry": []
+}

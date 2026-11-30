@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "x": 0,
+  "z": -1,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "village-ground",
+      "bounds": {
+        "minX": 0,
+        "maxX": 16,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    },
+    {
+      "id": "workshop-support",
+      "floorId": "workshop-floor",
+      "bounds": {
+        "minX": 5.96,
+        "maxX": 12.04,
+        "minZ": -11.84,
+        "maxZ": -5.05
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0.04,
+      "endY": 0.04
+    }
+  ],
+  "barriers": [
+    {
+      "id": "workshop-west",
+      "bounds": {
+        "minX": 5.8,
+        "maxX": 6,
+        "minZ": -12,
+        "maxZ": -5
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "workshop-east",
+      "bounds": {
+        "minX": 12,
+        "maxX": 12.2,
+        "minZ": -12,
+        "maxZ": -5
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "workshop-north",
+      "bounds": {
+        "minX": 5.8,
+        "maxX": 12.2,
+        "minZ": -12,
+        "maxZ": -11.8
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "workshop-front-west",
+      "bounds": {
+        "minX": 5.8,
+        "maxX": 8.15,
+        "minZ": -5.15,
+        "maxZ": -4.85
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "workshop-front-east",
+      "bounds": {
+        "minX": 9.85,
+        "maxX": 12.2,
+        "minZ": -5.15,
+        "maxZ": -4.85
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "workshop-bench-solid",
+      "bounds": {
+        "minX": 10.4,
+        "maxX": 11.6,
+        "minZ": -10.85,
+        "maxZ": -7.15
+      },
+      "minY": 0.04,
+      "maxY": 1.04
+    },
+    {
+      "id": "workshop-crate-solid",
+      "bounds": {
+        "minX": 6.225,
+        "maxX": 7.375,
+        "minZ": -11.2,
+        "maxZ": -10.2
+      },
+      "minY": 0.04,
+      "maxY": 0.9400000000000001
+    },
+    {
+      "id": "workshop-shelf-solid",
+      "bounds": {
+        "minX": 6.625,
+        "maxX": 7.375,
+        "minZ": -8.6,
+        "maxZ": -6.8
+      },
+      "minY": 0.04,
+      "maxY": 1.94
+    },
+    {
+      "id": "well-ring",
+      "bounds": {
+        "minX": -1.25,
+        "maxX": 1.25,
+        "minZ": -1.1,
+        "maxZ": 1.1
+      },
+      "minY": 0,
+      "maxY": 1.25
+    },
+    {
+      "id": "lantern-1",
+      "bounds": {
+        "minX": 6.78,
+        "maxX": 7.22,
+        "minZ": -2.22,
+        "maxZ": -1.78
+      },
+      "minY": 0,
+      "maxY": 1.8
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [
+    {
+      "id": "workshop-door",
+      "structureId": "workshop",
+      "barrier": {
+        "id": "workshop-closed-leaf",
+        "bounds": {
+          "minX": 8.15,
+          "maxX": 9.85,
+          "minZ": -5.12,
+          "maxZ": -4.88
+        },
+        "minY": 0,
+        "maxY": 2.15
+      },
+      "openBarrier": {
+        "id": "workshop-open-leaf",
+        "bounds": {
+          "minX": 8.02,
+          "maxX": 8.22,
+          "minZ": -6.72,
+          "maxZ": -5.05
+        },
+        "minY": 0,
+        "maxY": 2.15
+      },
+      "interaction": {
+        "x": 9,
+        "z": -2.7
+      },
+      "radiusM": 2.8,
+      "initiallyOpen": false
+    }
+  ],
+  "floors": [
+    {
+      "id": "village-ground",
+      "space": "outdoor",
+      "bounds": {
+        "minX": 0,
+        "maxX": 16,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "y": 0
+    },
+    {
+      "id": "workshop-floor",
+      "space": "interior",
+      "bounds": {
+        "minX": 5.96,
+        "maxX": 12.04,
+        "minZ": -11.84,
+        "maxZ": -5.05
+      },
+      "y": 0.04
+    }
+  ],
+  "furniture": [
+    {
+      "id": "workshop-bench",
+      "kind": "counter",
+      "position": {
+        "x": 11,
+        "z": -9,
+        "y": 0.04
+      },
+      "size": {
+        "x": 1.2,
+        "y": 1,
+        "z": 3.7
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "workshop-floor"
+    },
+    {
+      "id": "workshop-crate",
+      "kind": "crate",
+      "position": {
+        "x": 6.8,
+        "z": -10.7,
+        "y": 0.04
+      },
+      "size": {
+        "x": 1.15,
+        "y": 0.9,
+        "z": 1
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "workshop-floor"
+    },
+    {
+      "id": "workshop-shelf",
+      "kind": "shelf",
+      "position": {
+        "x": 7,
+        "z": -7.7,
+        "y": 0.04
+      },
+      "size": {
+        "x": 0.75,
+        "y": 1.9,
+        "z": 1.8
+      },
+      "yaw": 0,
+      "color": "#775338",
+      "floorId": "workshop-floor"
+    }
+  ]
+}

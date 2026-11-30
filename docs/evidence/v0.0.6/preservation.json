@@ -1,0 +1,14 @@
+{
+  "baseline": "895e963e8e04d76a930898ec1ead1c5790beb294",
+  "trackedAssetsChecked": 229,
+  "workingBytes": 77833010,
+  "byteExact": 226,
+  "lineEndingOnly": [
+    "assets/licenses/CHARACTER-SOURCE-CC0.txt",
+    "assets/source/appearance/preparation-report.json",
+    "assets/source/character/preparation-report.json"
+  ],
+  "failures": [],
+  "requestSha256": "6aeec87c1bd2438bf2ed0f5ba7a7ce39c8961a980848c9815b4a13111e83855c",
+  "method": "Read every baseline asset Git blob and working file. Three pre-existing text working copies use CRLF; canonical Git bytes remain unchanged. Binary images/GLBs exact. New artifacts are additional; no old tracked asset changed."
+}

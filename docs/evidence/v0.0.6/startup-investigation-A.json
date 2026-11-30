@@ -1,0 +1,263 @@
+{
+  "cohort": "A before side-specific carry follow-up; diagnostic startup investigation, not final B Village measurements",
+  "browser": "chrome",
+  "version": "134.0.6998.166",
+  "applicationArtifactSha256": {
+    "apps/web/public/game/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "apps/web/public/game/index.pck": "6afbd3b16957af207ead32699a951fbdbe08ed10af3b9b9ecc96a284bb2ac789",
+    "apps/web/public/game/preview-bridge.js": "95a9da7ca8986032b7ba7adced2e0b8c90090f87393758ef90d03ccbfa496a17",
+    "apps/web/public/game/preview-config.js": "3ed6255026ab609e81e4e3671396bf67bb0cdcbc26c3135133978009a2feec0c",
+    "apps/web/.next/BUILD_ID": "959102a381a599550fef38d26d18c3e09429c01e3ec16ea91c222649f169f33a",
+    "apps/server/dist/village.js": "422575412e40b7ce6f5fabef3df69e35f61c5105a3574090243b23aaf022e17b",
+    "apps/server/dist/animation.js": "7b0ffd610378c5ec020535ce6dd6a0cd2d3c1b0371c8ed0baf045b69eedaedc7"
+  },
+  "coldStartup": {
+    "kind": "cold-new-context",
+    "wallMs": 27029
+  },
+  "loadPhases": {
+    "metadataMs": 247,
+    "chunkMs": 906,
+    "imageWaitMs": 13792,
+    "validationDecodeUploadMs": 394,
+    "metadataPairParses": 1,
+    "metadataPairHits": 49,
+    "chunkParallelism": 4
+  },
+  "lastEnvironmentLoadMs": 15355,
+  "characterInitializationMs": 1374,
+  "physicalLoadMs": 904,
+  "timeline": [
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "animation",
+      "state": "loading",
+      "message": "Validating the village movement library...",
+      "at": 4377.899999976158
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "character",
+      "state": "loading",
+      "message": "Loading the compatible body and modular appearance…",
+      "at": 4378.100000023842
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "appearance",
+      "state": "loading",
+      "message": "Preparing and validating visual layers…",
+      "at": 4378.299999952316
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "artwork",
+      "state": "loading",
+      "message": "Loading nearby landscape and validating its artwork…",
+      "at": 4378.299999952316
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "server",
+      "state": "loading",
+      "message": "Checking the independent game server…",
+      "at": 4378.5
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "server",
+      "state": "ok",
+      "message": "Website ↔ Godot ↔ independent server verified · protocol 0.0.0",
+      "at": 4421.100000023842
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "appearance",
+      "state": "ok",
+      "message": "Appearance verified · visual layers and sockets · no inventory or mechanics",
+      "at": 10123.299999952316
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "character",
+      "state": "ok",
+      "message": "Traveler verified · idle, walk and run · local presentation only",
+      "at": 10123.5
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "animation",
+      "state": "ok",
+      "message": "Movement library verified; improved gait and equipment carry enabled.",
+      "at": 10123.5
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "artwork",
+      "state": "ok",
+      "message": "Environment verified · 25 nearby chunks · standard artwork",
+      "at": 23157.299999952316
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "physical",
+      "state": "loading",
+      "message": "Validating village floors, furniture and doorways...",
+      "at": 23159.799999952316
+    },
+    {
+      "bridgeVersion": "0.0.6",
+      "instanceId": "68b80362-0489-45d2-a688-7aefc3c09f3a",
+      "type": "client.status",
+      "scope": "physical",
+      "state": "ok",
+      "message": "Village physical world verified; approach a door and press E. Local demonstration only.",
+      "at": 26496
+    }
+  ],
+  "resources": [
+    {
+      "path": "/game/index.wasm",
+      "encodedBytes": 10185394,
+      "transferBytes": 10185694,
+      "durationMs": 861.6999999284744
+    },
+    {
+      "path": "/game/index.pck",
+      "encodedBytes": 186740,
+      "transferBytes": 187040,
+      "durationMs": 2.899999976158142
+    },
+    {
+      "path": "/api/animation/manifest",
+      "encodedBytes": 202,
+      "transferBytes": 502,
+      "durationMs": 13.800000071525574
+    },
+    {
+      "path": "/api/animation/packages/village-motion-r1.json",
+      "encodedBytes": 58289,
+      "transferBytes": 58589,
+      "durationMs": 53.299999952316284
+    },
+    {
+      "path": "/api/village/environment/artwork/grass-r1-standard.png",
+      "encodedBytes": 2451578,
+      "transferBytes": 2451878,
+      "durationMs": 56.60000002384186
+    },
+    {
+      "path": "/api/village/environment/artwork/dirt-r1-standard.png",
+      "encodedBytes": 2242932,
+      "transferBytes": 2243232,
+      "durationMs": 77.60000002384186
+    },
+    {
+      "path": "/api/village/environment/artwork/stone-r1-standard.png",
+      "encodedBytes": 2644030,
+      "transferBytes": 2644330,
+      "durationMs": 60.39999997615814
+    },
+    {
+      "path": "/api/village/environment/artwork/sand-r1-standard.png",
+      "encodedBytes": 2235354,
+      "transferBytes": 2235654,
+      "durationMs": 59.39999997615814
+    },
+    {
+      "path": "/api/village/environment/artwork/cottage-r1-standard.png",
+      "encodedBytes": 2080343,
+      "transferBytes": 2080643,
+      "durationMs": 27.700000047683716
+    },
+    {
+      "path": "/api/village/environment/artwork/oak-r1-standard.png",
+      "encodedBytes": 2122057,
+      "transferBytes": 2122357,
+      "durationMs": 59.700000047683716
+    },
+    {
+      "path": "/api/village/environment/artwork/fern-r1-standard.png",
+      "encodedBytes": 1814661,
+      "transferBytes": 1814961,
+      "durationMs": 29.700000047683716
+    },
+    {
+      "path": "/api/village/environment/artwork/bush-r1-standard.png",
+      "encodedBytes": 1637157,
+      "transferBytes": 1637457,
+      "durationMs": 33.300000071525574
+    },
+    {
+      "path": "/api/village/environment/artwork/flowers-r1-standard.png",
+      "encodedBytes": 1612579,
+      "transferBytes": 1612879,
+      "durationMs": 46.39999997615814
+    },
+    {
+      "path": "/api/village/environment/artwork/boulder-r1-standard.png",
+      "encodedBytes": 1512122,
+      "transferBytes": 1512422,
+      "durationMs": 24.399999976158142
+    },
+    {
+      "path": "/api/village/environment/artwork/tavern-r1-standard.png",
+      "encodedBytes": 1711485,
+      "transferBytes": 1711785,
+      "durationMs": 22.799999952316284
+    },
+    {
+      "path": "/api/village/environment/artwork/lantern-r1-standard.png",
+      "encodedBytes": 741167,
+      "transferBytes": 741467,
+      "durationMs": 25.799999952316284
+    },
+    {
+      "path": "/api/village/environment/artwork/workshop-r1-standard.png",
+      "encodedBytes": 2117794,
+      "transferBytes": 2118094,
+      "durationMs": 60.300000071525574
+    },
+    {
+      "path": "/api/village/environment/artwork/well-r1-standard.png",
+      "encodedBytes": 1293545,
+      "transferBytes": 1293845,
+      "durationMs": 19
+    },
+    {
+      "path": "/api/village/environment/artwork/fallen-log-r1-standard.png",
+      "encodedBytes": 744035,
+      "transferBytes": 744335,
+      "durationMs": 29.700000047683716
+    },
+    {
+      "path": "/api/village/environment/artwork/store-r1-standard.png",
+      "encodedBytes": 1529303,
+      "transferBytes": 1529603,
+      "durationMs": 15.700000047683716
+    }
+  ],
+  "inference": "Serialized await-texture loop plus native request completion/polling/scheduling appears more important than loopback wire time or measured decode/upload in this sample. Counters have different scopes and must not be added as a full wall-clock accounting. No isolated engine/compiler/driver cause proven."
+}

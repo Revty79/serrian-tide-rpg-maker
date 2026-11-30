@@ -1,0 +1,6 @@
+import{ANIMATION_LIMITS,animationManifestSchema,animationPackageSchema}from'@serrian/contracts';import{previewUpstream}from'../../../../lib/preview-upstream';
+export const dynamic='force-dynamic';
+export async function GET(_request:Request,{params}:{params:Promise<{path:string[]}>}){
+ const path=(await params).path.join('/');if(!/^(?:manifest|packages\/[a-z0-9-]+\.json)$/.test(path))return new Response(null,{status:404});const limit=path==='manifest'?ANIMATION_LIMITS.manifestBytes:ANIMATION_LIMITS.packageBytes;
+ try{const r=await fetch(previewUpstream('/animation/'+path),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});if(!r.ok||r.headers.get('content-type')!=='application/json'||Number(r.headers.get('content-length')??Infinity)>limit)throw Error('Invalid response');const bytes=await r.arrayBuffer();if(bytes.byteLength>limit)throw Error('Oversized motion');(path==='manifest'?animationManifestSchema:animationPackageSchema).parse(JSON.parse(new TextDecoder().decode(bytes)));return new Response(bytes,{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch{return Response.json({error:'Animation is missing or invalid. Restore registered data and retry.'},{status:422});}
+}

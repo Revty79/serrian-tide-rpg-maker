@@ -1,6 +1,21 @@
 # Numbered decision register
 
-All entries recorded 2026-11-29. “Adopted foundation” means an implementation
+V006 additions below follow the later explicit unattended village/animation
+request. Earlier dated authorization stops are historical; the current stop is
+after V006, before V007 or canonical mechanics. Owner graphical acceptance is
+reserved independently of technical validation.
+
+| ID | Decision | Rationale and limit |
+| --- | --- | --- |
+| ADR-105 | Independent village profiles and preserved previews | Add village graphical catalog/world and physical schema2; reuse virtual loader/query foundations with unchanged legacy defaults. Data-defined95m example bounds do not constrain future worlds. |
+| ADR-106 | Free authored animation retarget on unchanged rig | Quaternius free Standard CC0, pinned archive and selected source, scripted Blender preparation; retain all earlier GLBs/rests/skins. Source is authored, not claimed mocap. No purchased/unclear-rights assets. |
+| ADR-107 | Speed-following motion and bounded carry overlays | Strip root motion; actual presentation speed controls cadence. Three loops, two carry references, pose blends/lean and limited pelvis clearance; no attacks, canonical allowances or per-foot terrain IK. Legacy comparison is explicit. |
+| ADR-108 | Three furnished per-ID interiors | Independent door state/floor/cutaway, separate furniture visuals/footprints. Stage validated nodes transactionally; actual JSON-float yaw regression gets JSON round-trip coverage. No building editor. |
+| ADR-109 | Bounded deterministic background travelers | 0/1/3 clones with shared immutable motion/resources and separate playback; mirror wardrobe, designated routes/pauses and freeze off-support. No inference, personality, persistence or actor-actor collision. |
+| ADR-110 | Minimal additional art and candid review evidence | Reuse13 definitions plus3 original cutouts; procedural furniture. Real browser stills/videos, matched gait comparison and named-browser measurements; ten owner gates remain Pending. |
+| ADR-111 | Early canonical foundation recommendation only | Review CAN-001–012; propose independent TypeScript reviewed facts/units/identities/action interfaces before dependent multiplayer. No copied executable rules, invented resolutions or original-app/DB changes. V007 plan and detailed AI subversions remain provisional. |
+
+Initial foundation entries recorded 2026-11-29. “Adopted foundation” means an implementation
 default under the owner's V0.0.0 authorization; it does not mean owner review has
 occurred. “Owner-approved direction” records Architectural Supplement 001, not
 approval of the final camera, visual demonstration, foundation or next build.

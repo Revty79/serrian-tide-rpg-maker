@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "catalogId": "serrian.village.art",
+  "chunkSizeM": 16,
+  "inspectionBounds": {
+    "minX": -48,
+    "maxX": 48,
+    "minZ": -48,
+    "maxZ": 48
+  },
+  "inspectionInstanceId": "serrian.village.demo:-1:-1/tavern",
+  "camera": {
+    "home": {
+      "x": 0,
+      "z": 6
+    },
+    "initialZoom": 16
+  },
+  "terrain": {
+    "layers": [
+      {
+        "assetId": "serrian.environment.grass",
+        "revision": 1
+      },
+      {
+        "assetId": "serrian.environment.dirt",
+        "revision": 1
+      },
+      {
+        "assetId": "serrian.environment.stone",
+        "revision": 1
+      },
+      {
+        "assetId": "serrian.environment.sand",
+        "revision": 1
+      }
+    ],
+    "tileMetres": 4,
+    "pathWidthMetres": 3,
+    "plazaRadiusMetres": 7,
+    "sandEdgeZ": 1000
+  },
+  "chunks": [
+    {
+      "chunkId": "serrian.village.demo:-4:-4",
+      "x": -4,
+      "z": -4,
+      "revision": 1,
+      "file": "village-xm4-zm4-r1.json",
+      "sha256": "9db164cb92bbfc2cdc37d7abcb46291ce397f0ccd0a469e809b9cb0f6b638a27"
+    },
+    {
+      "chunkId": "serrian.village.demo:-4:-3",
+      "x": -4,
+      "z": -3,
+      "revision": 1,
+      "file": "village-xm4-zm3-r1.json",
+      "sha256": "4e24d5bbaa37701807914ffe18e228f825028b3782ff6595a939305c75611771"
+    },
+    {
+      "chunkId": "serrian.village.demo:-4:-2",
+      "x": -4,
+      "z": -2,
+      "revision": 1,
+      "file": "village-xm4-zm2-r1.json",
+      "sha256": "28c9da4b17d512e242b7d33afdc2af5fa2a9c7f192082013e0a5f2141f308665"
+    },
+    {
+      "chunkId": "serrian.village.demo:-4:-1",
+      "x": -4,
+      "z": -1,
+      "revision": 1,
+      "file": "village-xm4-zm1-r1.json",
+      "sha256": "4d201db864319c76562dd75fb59810153b779af822792e80510986ac5f26b91f"
+    },
+    {
+      "chunkId": "serrian.village.demo:-4:0",
+      "x": -4,
+      "z": 0,
+      "revision": 1,
+      "file": "village-xm4-zp0-r1.json",
+      "sha256": "863a83dd3947955d91a4d21eee2d2339a801250d1a6a9e3a6c44a6c18e739fdc"
+    },
+    {
+      "chunkId": "serrian.village.demo:-4:1",
+      "x": -4,
+      "z": 1,
+      "revision": 1,
+      "file": "village-xm4-zp1-r1.json",
+      "sha256": "62850ce2d5bc42c4fd68959f50931a64a48b004ce15645ff05df9a801f0828cf"
+    },
+    {
+      "chunkId": "serrian.village.demo:-4:2",
+      "x": -4,
+      "z": 2,
+      "revision": 1,
+      "file": "village-xm4-zp2-r1.json",
+      "sha256": "139b2c1fa1b903bcfc310db287021b8547de740b51ccb1854f79c1a9591370de"
+    },
+    {
+      "chunkId": "serrian.village.demo:-4:3",
+      "x": -4,
+      "z": 3,
+      "revision": 1,
+      "file": "village-xm4-zp3-r1.json",
+      "sha256": "4be7a04b93990a222a44f711af4e21a4487e23b8115e66b43412f7c7b49f72b5"
+    },
+    {
+      "chunkId": "serrian.village.demo:-3:-4",
+      "x": -3,
+      "z": -4,
+      "revision": 1,
+      "file": "village-xm3-zm4-r1.json",
+      "sha256": "90c865b0117e15faf78164fafd45d16be664fa7c766e28aece58852c97fdbf73"
+    },
+    {
+      "chunkId": "serrian.village.demo:-3:-3",
+      "x": -3,
+      "z": -3,
+      "revision": 1,
+      "file": "village-xm3-zm3-r1.json",
+      "sha256": "2e9772df5f26436408df339fa73cd48a5361ae6935b008c5ac90dbfb3537bce6"
+    },
+    {
+      "chunkId": "serrian.village.demo:-3:-2",
+      "x": -3,
+      "z": -2,
+      "revision": 1,
+      "file": "village-xm3-zm2-r1.json",
+      "sha256": "82652c60f0a57d70620841deaa0856441098185155639dff54f7ce54f0db0ffa"
+    },
+    {
+      "chunkId": "serrian.village.demo:-3:-1",
+      "x": -3,
+      "z": -1,
+      "revision": 1,
+      "file": "village-xm3-zm1-r1.json",
+      "sha256": "96b071fe5f7a194e750d2d3fb30441b93034d60705309ab6b43252ac2cfbedcc"
+    },
+    {
+      "chunkId": "serrian.village.demo:-3:0",
+      "x": -3,
+      "z": 0,
+      "revision": 1,
+      "file": "village-xm3-zp0-r1.json",
+      "sha256": "7acf41bd9d12ae392f9b5da6cc6ee86988b07374ac4463e6e9e95a08e8cd6666"
+    },
+    {
+      "chunkId": "serrian.village.demo:-3:1",
+      "x": -3,
+      "z": 1,
+      "revision": 1,
+      "file": "village-xm3-zp1-r1.json",
+      "sha256": "40151d14f54ea3914205d8368d328430e6a45a29a18610ae359d3bde70c73ebf"
+    },
+    {
+      "chunkId": "serrian.village.demo:-3:2",
+      "x": -3,
+      "z": 2,
+      "revision": 1,
+      "file": "village-xm3-zp2-r1.json",
+      "sha256": "8fed5669406e34622217bcc337e72c3bec7fdfc963db930f22385e71b0617717"
+    },
+    {
+      "chunkId": "serrian.village.demo:-3:3",
+      "x": -3,
+      "z": 3,
+      "revision": 1,
+      "file": "village-xm3-zp3-r1.json",
+      "sha256": "0e6c3a8214bf5b80d427c201a254782667d7a63f33a4c7147aed067678ad9d9b"
+    },
+    {
+      "chunkId": "serrian.village.demo:-2:-4",
+      "x": -2,
+      "z": -4,
+      "revision": 1,
+      "file": "village-xm2-zm4-r1.json",
+      "sha256": "8f189f49768db0efc0d72ec27ffe5f4c078736ae526731748460b8b4d3e3efc8"
+    },
+    {
+      "chunkId": "serrian.village.demo:-2:-3",
+      "x": -2,
+      "z": -3,
+      "revision": 1,
+      "file": "village-xm2-zm3-r1.json",
+      "sha256": "a72c903b68ebb1c55323a4b017ef7efeb53db6d48987d0b45982331b7fb756eb"
+    },
+    {
+      "chunkId": "serrian.village.demo:-2:-2",
+      "x": -2,
+      "z": -2,
+      "revision": 1,
+      "file": "village-xm2-zm2-r1.json",
+      "sha256": "b58d3fd3aa2943455a68e7a1e041dd55890f953984c6d814e303e199fdb25d0c"
+    },
+    {
+      "chunkId": "serrian.village.demo:-2:-1",
+      "x": -2,
+      "z": -1,
+      "revision": 1,
+      "file": "village-xm2-zm1-r1.json",
+      "sha256": "81b6963fa329748d7d9f23ae0d51c689be8518abd39e75ac8cb6072e21684bc2"
+    },
+    {
+      "chunkId": "serrian.village.demo:-2:0",
+      "x": -2,
+      "z": 0,
+      "revision": 1,
+      "file": "village-xm2-zp0-r1.json",
+      "sha256": "a338bc028f352aa46ed09d72b46cf223703bd50cbb2e00144231d83b8bb0982f"
+    },
+    {
+      "chunkId": "serrian.village.demo:-2:1",
+      "x": -2,
+      "z": 1,
+      "revision": 1,
+      "file": "village-xm2-zp1-r1.json",
+      "sha256": "be26f3535200341a0228d2e13a385cb910a87f661b3fccf329013e890005a12d"
+    },
+    {
+      "chunkId": "serrian.village.demo:-2:2",
+      "x": -2,
+      "z": 2,
+      "revision": 1,
+      "file": "village-xm2-zp2-r1.json",
+      "sha256": "80f26efceb4fbebbc058ffc3de6c422364408ef94df197badcc9f2b32636dd05"
+    },
+    {
+      "chunkId": "serrian.village.demo:-2:3",
+      "x": -2,
+      "z": 3,
+      "revision": 1,
+      "file": "village-xm2-zp3-r1.json",
+      "sha256": "96c378b28c10d35e369b5e4a6f91536019b951fc6e3e8f5fe8de790dfc333dc1"
+    },
+    {
+      "chunkId": "serrian.village.demo:-1:-4",
+      "x": -1,
+      "z": -4,
+      "revision": 1,
+      "file": "village-xm1-zm4-r1.json",
+      "sha256": "3604b62ac883747f144777527b507784e439ba218b130345ebd0a36dd5beb740"
+    },
+    {
+      "chunkId": "serrian.village.demo:-1:-3",
+      "x": -1,
+      "z": -3,
+      "revision": 1,
+      "file": "village-xm1-zm3-r1.json",
+      "sha256": "260644b4138acf8069d8682623830055e5689e65d70198daf9423ad10f43e6ec"
+    },
+    {
+      "chunkId": "serrian.village.demo:-1:-2",
+      "x": -1,
+      "z": -2,
+      "revision": 1,
+      "file": "village-xm1-zm2-r1.json",
+      "sha256": "002488056d7f7db622c8b95d11553dc58891fa4daf2e5e1f87d785c2936833b2"
+    },
+    {
+      "chunkId": "serrian.village.demo:-1:-1",
+      "x": -1,
+      "z": -1,
+      "revision": 1,
+      "file": "village-xm1-zm1-r1.json",
+      "sha256": "fc476f063e8cb2f7041bd5610744ac2a98a5f8ab311de19a7cc9b074e54a4296"
+    },
+    {
+      "chunkId": "serrian.village.demo:-1:0",
+      "x": -1,
+      "z": 0,
+      "revision": 1,
+      "file": "village-xm1-zp0-r1.json",
+      "sha256": "fdbeebd8e0b3f82755fc237690f47b4a435f326ff18aba3abd7928f06d101ad7"
+    },
+    {
+      "chunkId": "serrian.village.demo:-1:1",
+      "x": -1,
+      "z": 1,
+      "revision": 1,
+      "file": "village-xm1-zp1-r1.json",
+      "sha256": "ccc965b6d55b5d24894b0197f3af4a912480698b85e8a6583374279508b15136"
+    },
+    {
+      "chunkId": "serrian.village.demo:-1:2",
+      "x": -1,
+      "z": 2,
+      "revision": 1,
+      "file": "village-xm1-zp2-r1.json",
+      "sha256": "68bc401b2a8a4f84a1f3018c2b2cb764b41563c6b284bc4fd73841e1fe53682c"
+    },
+    {
+      "chunkId": "serrian.village.demo:-1:3",
+      "x": -1,
+      "z": 3,
+      "revision": 1,
+      "file": "village-xm1-zp3-r1.json",
+      "sha256": "1506e558d3c309f5d13214fe4417fefbe171e9e0309bf4b0d5157a401b0a24b3"
+    },
+    {
+      "chunkId": "serrian.village.demo:0:-4",
+      "x": 0,
+      "z": -4,
+      "revision": 1,
+      "file": "village-xp0-zm4-r1.json",
+      "sha256": "87e6ed93f9cbbee362b707719e3e71cfc96a92052f39720757174b96519a6acc"
+    },
+    {
+      "chunkId": "serrian.village.demo:0:-3",
+      "x": 0,
+      "z": -3,
+      "revision": 1,
+      "file": "village-xp0-zm3-r1.json",
+      "sha256": "16a01dfc6415cf130e4e3363f84f3dce9a06525c2062f1e9695ee32d79907939"
+    },
+    {
+      "chunkId": "serrian.village.demo:0:-2",
+      "x": 0,
+      "z": -2,
+      "revision": 1,
+      "file": "village-xp0-zm2-r1.json",
+      "sha256": "dc6e3070d7468e5675f0184fbfa607e1017cdfedcb3fb813670365806e587cd1"
+    },
+    {
+      "chunkId": "serrian.village.demo:0:-1",
+      "x": 0,
+      "z": -1,
+      "revision": 1,
+      "file": "village-xp0-zm1-r1.json",
+      "sha256": "2e9930f6a0d1ef633f0e940e1e5f24f318843c144e106afd811b7a040d002590"
+    },
+    {
+      "chunkId": "serrian.village.demo:0:0",
+      "x": 0,
+      "z": 0,
+      "revision": 1,
+      "file": "village-xp0-zp0-r1.json",
+      "sha256": "aa3d43625014ac9c3008fd3c783f23171f1d89f3d6d935830bb9b7aad0a68350"
+    },
+    {
+      "chunkId": "serrian.village.demo:0:1",
+      "x": 0,
+      "z": 1,
+      "revision": 1,
+      "file": "village-xp0-zp1-r1.json",
+      "sha256": "cd84d12bb646a286bd3fd8ab76fa880a1052debad096ba9b9c877b519e9cabf8"
+    },
+    {
+      "chunkId": "serrian.village.demo:0:2",
+      "x": 0,
+      "z": 2,
+      "revision": 1,
+      "file": "village-xp0-zp2-r1.json",
+      "sha256": "6fae45d0aacc7654a5a559a34c6fbf029e6bcc1bfd834a67d58c126e22a9e568"
+    },
+    {
+      "chunkId": "serrian.village.demo:0:3",
+      "x": 0,
+      "z": 3,
+      "revision": 1,
+      "file": "village-xp0-zp3-r1.json",
+      "sha256": "1afb37daeb233bba0995e2fed55475e570ac2465b8d730e03152b17aa3c3a1a3"
+    },
+    {
+      "chunkId": "serrian.village.demo:1:-4",
+      "x": 1,
+      "z": -4,
+      "revision": 1,
+      "file": "village-xp1-zm4-r1.json",
+      "sha256": "4799f883a9035423ec25c662b24bdcd36067492645544b9712efcc57ef06f6fc"
+    },
+    {
+      "chunkId": "serrian.village.demo:1:-3",
+      "x": 1,
+      "z": -3,
+      "revision": 1,
+      "file": "village-xp1-zm3-r1.json",
+      "sha256": "53e1a2b6da080235c1a3e6d067480d09462a4daf217437e5a99a8c1c85e74aa1"
+    },
+    {
+      "chunkId": "serrian.village.demo:1:-2",
+      "x": 1,
+      "z": -2,
+      "revision": 1,
+      "file": "village-xp1-zm2-r1.json",
+      "sha256": "b22e8e7c79ec9928b378b9ee095ac6c6be4359e8480fbf458c7d6bc502987e0f"
+    },
+    {
+      "chunkId": "serrian.village.demo:1:-1",
+      "x": 1,
+      "z": -1,
+      "revision": 1,
+      "file": "village-xp1-zm1-r1.json",
+      "sha256": "ea28ea2918986e5d7ecd4d5de3821bdffc9f1caa50535bd1aff8d7d3ef6bbbc0"
+    },
+    {
+      "chunkId": "serrian.village.demo:1:0",
+      "x": 1,
+      "z": 0,
+      "revision": 1,
+      "file": "village-xp1-zp0-r1.json",
+      "sha256": "b521d59460fba387caa39d9b7b4a328fd490d012d2e6a853dac20f879738284d"
+    },
+    {
+      "chunkId": "serrian.village.demo:1:1",
+      "x": 1,
+      "z": 1,
+      "revision": 1,
+      "file": "village-xp1-zp1-r1.json",
+      "sha256": "d394e5a15b130a76c0ef5bfcadfb72a8e5aa906f28591f3cdc89178782583330"
+    },
+    {
+      "chunkId": "serrian.village.demo:1:2",
+      "x": 1,
+      "z": 2,
+      "revision": 1,
+      "file": "village-xp1-zp2-r1.json",
+      "sha256": "35a216f843e0a0d688887c4d0838a2220479d2a8e75cd8a4c58b4ac241d542b6"
+    },
+    {
+      "chunkId": "serrian.village.demo:1:3",
+      "x": 1,
+      "z": 3,
+      "revision": 1,
+      "file": "village-xp1-zp3-r1.json",
+      "sha256": "8fff072dffddac25680b529decded8fdf1eda21237232f701b720ed57804e09b"
+    },
+    {
+      "chunkId": "serrian.village.demo:2:-4",
+      "x": 2,
+      "z": -4,
+      "revision": 1,
+      "file": "village-xp2-zm4-r1.json",
+      "sha256": "828ccedaa25eb2f53699240413eacbb304dec9491041f8af6b58e7ef93c577d3"
+    },
+    {
+      "chunkId": "serrian.village.demo:2:-3",
+      "x": 2,
+      "z": -3,
+      "revision": 1,
+      "file": "village-xp2-zm3-r1.json",
+      "sha256": "d0ddb321d8c416c9f8a801b82bd602b4b3bc3332f124da7cfd3864d18021df48"
+    },
+    {
+      "chunkId": "serrian.village.demo:2:-2",
+      "x": 2,
+      "z": -2,
+      "revision": 1,
+      "file": "village-xp2-zm2-r1.json",
+      "sha256": "a8b1a1a20aac02f18912853da20c2fc700a1cc681b32e555136f71fe0452bae4"
+    },
+    {
+      "chunkId": "serrian.village.demo:2:-1",
+      "x": 2,
+      "z": -1,
+      "revision": 1,
+      "file": "village-xp2-zm1-r1.json",
+      "sha256": "715fa347cff4c23100ae67f77a517f2435f7b1b4450d6d403e4949c728cbb468"
+    },
+    {
+      "chunkId": "serrian.village.demo:2:0",
+      "x": 2,
+      "z": 0,
+      "revision": 1,
+      "file": "village-xp2-zp0-r1.json",
+      "sha256": "92ba9dadb7cb0cbd38d0b9e2bdb0897b09b833c5c328ebfd4ee13ac731f9a4ae"
+    },
+    {
+      "chunkId": "serrian.village.demo:2:1",
+      "x": 2,
+      "z": 1,
+      "revision": 1,
+      "file": "village-xp2-zp1-r1.json",
+      "sha256": "e9bfe99fb55771df78b11ddf7a595b1816d3855deadd6c28c064d8ad39b4f03f"
+    },
+    {
+      "chunkId": "serrian.village.demo:2:2",
+      "x": 2,
+      "z": 2,
+      "revision": 1,
+      "file": "village-xp2-zp2-r1.json",
+      "sha256": "315b4500c5dec056b85b021320e9040773b088feb807fa91f48ad5829b3e271e"
+    },
+    {
+      "chunkId": "serrian.village.demo:2:3",
+      "x": 2,
+      "z": 3,
+      "revision": 1,
+      "file": "village-xp2-zp3-r1.json",
+      "sha256": "dff2de7a9818fb1b7c0166204a12b5d60666a8bc549cc426f85728d51272c12e"
+    },
+    {
+      "chunkId": "serrian.village.demo:3:-4",
+      "x": 3,
+      "z": -4,
+      "revision": 1,
+      "file": "village-xp3-zm4-r1.json",
+      "sha256": "055e478b44e7aac4504afe370a4fa328da991e141d8472b3625c209dd7bed343"
+    },
+    {
+      "chunkId": "serrian.village.demo:3:-3",
+      "x": 3,
+      "z": -3,
+      "revision": 1,
+      "file": "village-xp3-zm3-r1.json",
+      "sha256": "e7fadb920ac916f9e0891da9edda05c9ad12df889063257f76b8c5361961afb4"
+    },
+    {
+      "chunkId": "serrian.village.demo:3:-2",
+      "x": 3,
+      "z": -2,
+      "revision": 1,
+      "file": "village-xp3-zm2-r1.json",
+      "sha256": "148d1313012dd5f95c89cac7e33d4d88d3b0ee85c0b462c10461a8ca1c066652"
+    },
+    {
+      "chunkId": "serrian.village.demo:3:-1",
+      "x": 3,
+      "z": -1,
+      "revision": 1,
+      "file": "village-xp3-zm1-r1.json",
+      "sha256": "d28eb4284b2026b89bebdce7c3c1c57cd592e2754aa667525e93ffd0e9d562dd"
+    },
+    {
+      "chunkId": "serrian.village.demo:3:0",
+      "x": 3,
+      "z": 0,
+      "revision": 1,
+      "file": "village-xp3-zp0-r1.json",
+      "sha256": "a586e38d45f4e004cd640b5f876ed41912342c5ba019a5a82d40873075e8e2b0"
+    },
+    {
+      "chunkId": "serrian.village.demo:3:1",
+      "x": 3,
+      "z": 1,
+      "revision": 1,
+      "file": "village-xp3-zp1-r1.json",
+      "sha256": "141e6dc37fe58d64b24079234286d80e7385ad8cc62ad80918abe67cb38f8055"
+    },
+    {
+      "chunkId": "serrian.village.demo:3:2",
+      "x": 3,
+      "z": 2,
+      "revision": 1,
+      "file": "village-xp3-zp2-r1.json",
+      "sha256": "91f43533b0481d0e95f68fed385c7e2fd3fb1f6e7b8c5104c9aea773d5dae47f"
+    },
+    {
+      "chunkId": "serrian.village.demo:3:3",
+      "x": 3,
+      "z": 3,
+      "revision": 1,
+      "file": "village-xp3-zp3-r1.json",
+      "sha256": "d2a0b56317d1e999a552b7a65d9c3ed97327b1e8946a25d46c6b0245bb75540d"
+    }
+  ],
+  "roads": [
+    {
+      "a": {
+        "x": -45,
+        "z": 5
+      },
+      "b": {
+        "x": -32,
+        "z": 5
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": -32,
+        "z": 5
+      },
+      "b": {
+        "x": -30,
+        "z": 11
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": -30,
+        "z": 11
+      },
+      "b": {
+        "x": -20,
+        "z": 11
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": -20,
+        "z": 11
+      },
+      "b": {
+        "x": -17,
+        "z": 5
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": -17,
+        "z": 5
+      },
+      "b": {
+        "x": 11.5,
+        "z": 5
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": 11.5,
+        "z": 5
+      },
+      "b": {
+        "x": 11.5,
+        "z": 13
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": 11.5,
+        "z": 13
+      },
+      "b": {
+        "x": 25,
+        "z": 13
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": 25,
+        "z": 13
+      },
+      "b": {
+        "x": 25,
+        "z": 5
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": 25,
+        "z": 5
+      },
+      "b": {
+        "x": 40,
+        "z": 5
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": -12,
+        "z": -5
+      },
+      "b": {
+        "x": -12,
+        "z": 5
+      },
+      "width": 2.3,
+      "surface": "stone"
+    },
+    {
+      "a": {
+        "x": 9,
+        "z": -5
+      },
+      "b": {
+        "x": 9,
+        "z": 5
+      },
+      "width": 2.3,
+      "surface": "stone"
+    },
+    {
+      "a": {
+        "x": 18,
+        "z": 10
+      },
+      "b": {
+        "x": 18,
+        "z": 13
+      },
+      "width": 2.3,
+      "surface": "stone"
+    },
+    {
+      "a": {
+        "x": -25,
+        "z": 8
+      },
+      "b": {
+        "x": -25,
+        "z": 11
+      },
+      "width": 2,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": -11,
+        "z": 25
+      },
+      "b": {
+        "x": -5,
+        "z": 20
+      },
+      "width": 2,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": 0,
+        "z": 5
+      },
+      "b": {
+        "x": 0,
+        "z": -40
+      },
+      "width": 2.8,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": 0,
+        "z": -20
+      },
+      "b": {
+        "x": 21,
+        "z": -25
+      },
+      "width": 2,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": 0,
+        "z": -20
+      },
+      "b": {
+        "x": -25,
+        "z": -24
+      },
+      "width": 2,
+      "surface": "dirt"
+    },
+    {
+      "a": {
+        "x": -5,
+        "z": 21
+      },
+      "b": {
+        "x": 1,
+        "z": 5
+      },
+      "width": 2.3,
+      "surface": "dirt"
+    }
+  ]
+}

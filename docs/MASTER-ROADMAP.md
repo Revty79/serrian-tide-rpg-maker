@@ -1,8 +1,9 @@
 # Master roadmap
 
-Current authorization: [V0.0.5](specifications/V0.0.5-REQUEST.md) explicitly extends
-the completed V004 checkpoint55d224c to physical interaction plus a read-only
-canonical audit and planning. Stop after V005 and its recommended V006 plan.
+Current authorization: [V0.0.6](specifications/V0.0.6-REQUEST.md) extends the
+completed/pushed V005 checkpoint895e963 to a bounded explorable village,
+meaningfully improved animation, browser evidence and canonical dependency review.
+Stop after V006 and its recommended V007 plan; no canonical implementation.
 The [proposed dependency changes](PROPOSED-DEPENDENCY-ROADMAP.md) introduce an early
 rules foundation for owner review; they do not renumber or authorize later builds.
 
@@ -27,7 +28,7 @@ current graphical review boundary and each later build's approval gate remain in
 | V0.0.3 | Animated 3D character movement | Implemented bounded 53-bone runtime GLBs, idle/walk/run, local movement, follow camera and signed chunk travel; COMPLETION-V0.0.3.md; artistic acceptance pending, no invented RPG movement rules |
 | V0.0.4 | Modular character customization and equipment foundation | Implemented under Supplement 003 and the formal request from735a841: adult male/female fit profiles, independent layers/props, shared live rig, strict JSON reconstruction, seven anchors and runtime resource validation; COMPLETION-V0.0.4.md separates technical evidence and pending owner art/gameplay acceptance |
 | V0.0.5 | Physical interaction, collision, lighting, depth and canonical integration preparation | Explicitly authorized from55d224c: independent physical definitions, grounded elevation/door/interior/navigation presentation, browser evidence and read-only canonical audit/proposals. No canonical implementation; stop after this checkpoint and V006 recommendation |
-| V0.0.6 | Polished playable demonstration village | Assemble bounded approved test assets and previous systems; this is not mass production or full Creator Studio |
+| V0.0.6 | Playable demonstration village and animation quality | Bounded three-interior village, licensed retargeted animation/carry, deterministic background actors and browser evidence; owner graphical acceptance pending. See COMPLETION-V0.0.6.md; no mass production/full Creator |
 | V0.0.7 | Browser performance and graphical quality validation | Named hardware/browser matrix, texture/quality settings, download/memory/frame-time measurements and simultaneous animated characters |
 | V0.0.8 | Multiplayer demonstration | Reviewed identity/session/permission and synchronization contracts, limited persistence as needed, reconnection and measured load; demo is not production-session acceptance |
 | V0.1.0 | Production accounts, campaigns and session foundation | Hardened identity, invitations/readiness, authorization, durable state/reconnect, audit, backup/restore and operational acceptance |
@@ -119,7 +120,7 @@ original roadmap remain required:
 | Expansion and release | Larger expandable worlds, browser and desktop play, adjustable quality, distribution licensing, security/restore/operations and explicitly authorized deployment |
 
 No experimental 2D prototype, existing website/database or Atlas integration is
-introduced. Current implementation stop is after V0.0.5; no V0.0.6 or canonical
+introduced. Current implementation stop is after V0.0.6; no V0.0.7 or canonical
 mechanics implementation without explicit owner authorization.
 Supplement 002 is preserved in
 [specifications/ARCHITECTURAL-SUPPLEMENT-002.md](specifications/ARCHITECTURAL-SUPPLEMENT-002.md).

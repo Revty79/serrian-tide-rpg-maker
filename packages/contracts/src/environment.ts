@@ -80,12 +80,13 @@ export type EnvironmentCatalog = z.infer<typeof environmentCatalogSchema>;
 export type EnvironmentWorld = z.infer<typeof environmentWorldSchema>;
 export type EnvironmentChunk = z.infer<typeof environmentChunkSchema>;
 export type EnvironmentVariant = z.infer<typeof environmentVariantSchema>;
-export function validateEnvironmentWorld(catalog: EnvironmentCatalog, world: EnvironmentWorld) {
+type CatalogReferences = Pick<EnvironmentCatalog,"catalogId"> & {assets:Pick<EnvironmentAsset,"assetId"|"revision"|"renderingType"|"permittedOrientations">[]};
+export function validateEnvironmentWorld(catalog: CatalogReferences, world: EnvironmentWorld) {
   if (world.catalogId !== catalog.catalogId) throw new Error("World catalog mismatch");
   for (const ref of world.terrain.layers) if (!catalog.assets.some(a => a.assetId === ref.assetId && a.revision === ref.revision && a.renderingType === "terrain")) throw new Error("Unknown terrain material");
   return world;
 }
-export function validateEnvironmentChunk(catalog: EnvironmentCatalog, world: EnvironmentWorld, chunk: EnvironmentChunk) {
+export function validateEnvironmentChunk(catalog: CatalogReferences, world: EnvironmentWorld, chunk: EnvironmentChunk) {
   const ref = world.chunks.find(c => c.chunkId === chunk.chunkId);
   if (chunk.worldId !== world.worldId || !ref || ref.revision !== chunk.revision || ref.x !== chunk.x || ref.z !== chunk.z) throw new Error("Chunk revision/owner mismatch");
   for (const instance of [...chunk.instances, ...chunk.geometry]) if (Math.floor(instance.position.x / world.chunkSizeM) !== chunk.x || Math.floor(instance.position.z / world.chunkSizeM) !== chunk.z) throw new Error("Instance anchor is outside its owner chunk");

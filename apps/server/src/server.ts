@@ -8,6 +8,8 @@ import { readEnvironmentArtwork, readEnvironmentCatalog, readEnvironmentChunk, r
 import { readCharacterAsset, readCharacterModel } from "./character.js";
 import { readAppearanceCatalog, readAppearanceModel } from "./appearance.js";
 import { readPhysicalWorld, readPhysicalChunk } from "./physical.js";
+import {readVillageCatalog,readVillageWorld,readVillageChunk,readVillageArtwork,readVillagePhysicalWorld,readVillagePhysicalChunk} from "./village.js";
+import {readAnimationManifest,readAnimationPackage} from "./animation.js";
 
 export function createFoundationServer(config: ServerConfig) {
   const server = createServer((request, response) => {
@@ -103,6 +105,17 @@ export function createFoundationServer(config: ServerConfig) {
         }
       })();
       return;
+    }
+    if(request.method==="GET"&&/^\/village\/(?:environment\/(?:catalog|world|chunks\/[a-z0-9-]+\.json|artwork\/[a-z0-9-]+\.png)|physical\/(?:world|chunks\/village-physical-x[mp]\d-z[mp]\d-r\d+\.json))$/.test(request.url??"")){
+      void(async()=>{try{
+        const path=request.url!,image=path.includes('/artwork/');
+        const result=image?await readVillageArtwork(path.split('/').at(-1)!):path==='/village/environment/catalog'?await readVillageCatalog():path==='/village/environment/world'?await readVillageWorld():path==='/village/physical/world'?await readVillagePhysicalWorld():path.includes('/physical/')?await readVillagePhysicalChunk(path.split('/').at(-1)!):await readVillageChunk(path.split('/').at(-1)!);
+        const bytes=Buffer.isBuffer(result)?result:'bytes' in result?result.bytes:Buffer.from(JSON.stringify(result));
+        response.writeHead(200,{'Content-Type':image?'image/png':'application/json','Content-Length':bytes.length,'Cache-Control':image?'private, max-age=3600, immutable':'no-store'});response.end(bytes);
+      }catch{response.writeHead(422,{'Content-Type':'application/json'});response.end(JSON.stringify({error:'Village resource is missing or invalid. Restore its registered definition and reload.'}));}})();return;
+    }
+    if(request.method==="GET"&&/^\/animation\/(?:manifest|packages\/[a-z0-9-]+\.json)$/.test(request.url??"")){
+      void(async()=>{try{const result=request.url==='/animation/manifest'?await readAnimationManifest():await readAnimationPackage(request.url!.split('/').at(-1)!);const bytes='bytes' in result?result.bytes:Buffer.from(JSON.stringify(result));response.writeHead(200,{'Content-Type':'application/json','Content-Length':bytes.length});response.end(bytes);}catch{response.writeHead(422,{'Content-Type':'application/json'});response.end(JSON.stringify({error:'Registered animation is missing or invalid. Restore it and retry.'}));}})();return;
     }
     response.writeHead(404);
     response.end();

@@ -1,0 +1,1191 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "serrian.village.art",
+  "revision": 1,
+  "assets": [
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.grass",
+      "revision": 1,
+      "category": "ground",
+      "displayName": "grass",
+      "format": "png",
+      "source": {
+        "file": "grass-r1.png",
+        "sha256": "41244e29c716bb03f1df2c6c4491c9403b24f9d91c7a869e2b7facd5d8f5a6fb",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 3544975
+        }
+      },
+      "variants": [
+        {
+          "file": "grass-r1-standard.png",
+          "sha256": "8432dc01ed4d52154c4082329a074578c4339ab49093ca293bdce7885adaac99",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 2451578
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "grass-r1-low.png",
+          "sha256": "40b8aeee695881d95a14fe239291624b7b35ab7bec3e89ef7f635eda1468a551",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 325237
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 4,
+        "height": 0,
+        "depth": 4
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.5
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "terrain",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 4,
+        "depth": 4
+      },
+      "transparency": "opaque",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.dirt",
+      "revision": 1,
+      "category": "ground",
+      "displayName": "dirt",
+      "format": "png",
+      "source": {
+        "file": "dirt-r1.png",
+        "sha256": "898dc1e1ef94d9f51a81cca303a113a1c2a80221917d06951f16e0e0fd1ce259",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 3036329
+        }
+      },
+      "variants": [
+        {
+          "file": "dirt-r1-standard.png",
+          "sha256": "c0feb1fe20fdd720aaf70cfc144d556c89dfda73c9046ef469d0f60f196154ce",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 2242932
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "dirt-r1-low.png",
+          "sha256": "794327dcf373032eb171c68a26a3583924b388165e67b4dad1f6c6e4f5d458f6",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 301915
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 4,
+        "height": 0,
+        "depth": 4
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.5
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "terrain",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 4,
+        "depth": 4
+      },
+      "transparency": "opaque",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.stone",
+      "revision": 1,
+      "category": "ground",
+      "displayName": "stone",
+      "format": "png",
+      "source": {
+        "file": "stone-r1.png",
+        "sha256": "396d61fbe5e9db6bd1a2acbec4340cb3a36b70abe5cf86e16587222f614d0d28",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 3718623
+        }
+      },
+      "variants": [
+        {
+          "file": "stone-r1-standard.png",
+          "sha256": "bf5a85512980668d67a125917f5e5ca5b792a3c25bab18efbb4e15ec9b256332",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 2644030
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "stone-r1-low.png",
+          "sha256": "9653e009c1e4c6a711e32b43d7bb63324305628fd4ec1cc3e98a35e998f37616",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 357618
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 4,
+        "height": 0,
+        "depth": 4
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.5
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "terrain",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 4,
+        "depth": 4
+      },
+      "transparency": "opaque",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.sand",
+      "revision": 1,
+      "category": "ground",
+      "displayName": "sand",
+      "format": "png",
+      "source": {
+        "file": "sand-r1.png",
+        "sha256": "8c978c771d3e5db3bc147b8a33e60ca98f9be99e923a32a13b017584b2db174e",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 3154606
+        }
+      },
+      "variants": [
+        {
+          "file": "sand-r1-standard.png",
+          "sha256": "a6336873ef0c05500879a95899e24b4df525470e52f1ec994692fb003ce7fbf0",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 2235354
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "sand-r1-low.png",
+          "sha256": "94992a54f6a7772de4f4bae5234d8a50b1cf64c39f9724eb786fe9803096ecd2",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 284153
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 4,
+        "height": 0,
+        "depth": 4
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.5
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "terrain",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 4,
+        "depth": 4
+      },
+      "transparency": "opaque",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.oak",
+      "revision": 1,
+      "category": "tree",
+      "displayName": "oak",
+      "format": "png",
+      "source": {
+        "file": "oak-r1.png",
+        "sha256": "77e28a57ec78e237e8d96193cb22b2d33ceee6c3695ca58c2679bb27d22e2e41",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 2537827
+        }
+      },
+      "variants": [
+        {
+          "file": "oak-r1-standard.png",
+          "sha256": "4d515195d18c78609428d53a8cf2921e3e6c982ea703e1afec3ef070a4f349c2",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 2122057
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "oak-r1-low.png",
+          "sha256": "98fbc81865a3fba00c66ffc42053898343868bc3413f118723d62382712c0f9b",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 306058
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 6.4,
+        "height": 8,
+        "depth": 4.8
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.985
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "ellipse",
+        "width": 3.6,
+        "depth": 3.6
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.bush",
+      "revision": 1,
+      "category": "vegetation",
+      "displayName": "bush",
+      "format": "png",
+      "source": {
+        "file": "bush-r1.png",
+        "sha256": "46dc316db46cac5ffa5bfc07a9a0f54cbc6d919436374047437ad77c7ce1c4b9",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 1857468
+        }
+      },
+      "variants": [
+        {
+          "file": "bush-r1-standard.png",
+          "sha256": "26727743d837a9a410dda9c16c37432386eaf5aa66a5f18b6329a06c00393e10",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1637157
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "bush-r1-low.png",
+          "sha256": "d86a23dc32da7ddf8cd626cbaa6952ed6ab11f64d8e6ac069aeeb1f1b70d18dc",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 239674
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 3.2,
+        "height": 2.3,
+        "depth": 2.6
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.85
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "ellipse",
+        "width": 2.4,
+        "depth": 1.7
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.fern",
+      "revision": 1,
+      "category": "vegetation",
+      "displayName": "fern",
+      "format": "png",
+      "source": {
+        "file": "fern-r1.png",
+        "sha256": "8e1a9cb0db7f5deb449c84e9871347a03fc128bd2795559c99a03a90f44db790",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 2344308
+        }
+      },
+      "variants": [
+        {
+          "file": "fern-r1-standard.png",
+          "sha256": "0dd41333c508d962b2290118ad7627506b3e870f849c4f5359913d0799b7953e",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1814661
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "fern-r1-low.png",
+          "sha256": "6715c02fcc5dc3fdda9822a276423157ca2b2ff8264a6db8970153a6391aaf80",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 265476
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 2,
+        "height": 1.7,
+        "depth": 1.8
+      },
+      "anchor": {
+        "u": 0.48,
+        "v": 0.915
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "ellipse",
+        "width": 1,
+        "depth": 0.8
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.boulder",
+      "revision": 1,
+      "category": "natural",
+      "displayName": "boulder",
+      "format": "png",
+      "source": {
+        "file": "boulder-r1.png",
+        "sha256": "adb06ac939ea479dde7e1330159c325606efc0d75f37368b74d15df4db74e702",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 1878721
+        }
+      },
+      "variants": [
+        {
+          "file": "boulder-r1-standard.png",
+          "sha256": "dbb3059b07076270fae6e3bb91e5ac6fcb0370f3a715b8e70298f087e12c4c16",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1512122
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "boulder-r1-low.png",
+          "sha256": "5b489045650c69f6e75e20db27665eac31cde0e1a5d5868a7c393a31a84edc16",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 212533
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 3.6,
+        "height": 2.6,
+        "depth": 3
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.83
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "ellipse",
+        "width": 2.8,
+        "depth": 2.3
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.fallen-log",
+      "revision": 1,
+      "category": "natural",
+      "displayName": "fallen log",
+      "format": "png",
+      "source": {
+        "file": "fallen-log-r1.png",
+        "sha256": "8df9332481e588368abda60834f308aaa5e727d92a1546b52fa4924b0681f34f",
+        "image": {
+          "width": 1774,
+          "height": 887,
+          "bytes": 1894105
+        }
+      },
+      "variants": [
+        {
+          "file": "fallen-log-r1-standard.png",
+          "sha256": "0366ab567ead32d89fd3d6176fbda8e77e13068b459076e34a9f2bcb41184aff",
+          "image": {
+            "width": 1024,
+            "height": 512,
+            "bytes": 744035
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "fallen-log-r1-low.png",
+          "sha256": "9c13e8dc34393eb34ff80397ecebf02ad421fbf32793a73a908837520e51efe0",
+          "image": {
+            "width": 384,
+            "height": 192,
+            "bytes": 108525
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 5,
+        "height": 2.5,
+        "depth": 2
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.825
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "ellipse",
+        "width": 4.4,
+        "depth": 1.3
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.cottage",
+      "revision": 1,
+      "category": "building",
+      "displayName": "cottage",
+      "format": "png",
+      "source": {
+        "file": "cottage-r1.png",
+        "sha256": "3c598afecd7ea5b876013d2cb8afea40fc0efc29d430c06f015e3fbcac82b429",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 2460426
+        }
+      },
+      "variants": [
+        {
+          "file": "cottage-r1-standard.png",
+          "sha256": "2073438fa6e09f09e3a8e8df0fc920b0a1b7aac273b91f8ea96b6c0cdb938e8b",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 2080343
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "cottage-r1-low.png",
+          "sha256": "7ae8d0d864867b488c751d86e901fbd0e0c9d0c3267062b6caea10bcc43f4686",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 295432
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 8,
+        "height": 8,
+        "depth": 7
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.99
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 7.1,
+        "depth": 5.6
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.workshop",
+      "revision": 1,
+      "category": "building",
+      "displayName": "workshop",
+      "format": "png",
+      "source": {
+        "file": "workshop-r1.png",
+        "sha256": "ef2d1f20b5bc003ac0dcee5d706f3be73acffb9e8ea980b1fe1d50a2806bb3a7",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 2534274
+        }
+      },
+      "variants": [
+        {
+          "file": "workshop-r1-standard.png",
+          "sha256": "6a49147a9788175a2db82b9096e015a58f62212bce851be6d69358d4e19e35d6",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 2117794
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "workshop-r1-low.png",
+          "sha256": "80092dc0533e1ca1b3ba27ac4340be3324f193d34c08164757e75ff5fdcc30dc",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 299857
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 7,
+        "height": 7,
+        "depth": 6
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.93
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 6,
+        "depth": 5
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.flowers",
+      "revision": 1,
+      "category": "terrain-detail",
+      "displayName": "flowers",
+      "format": "png",
+      "source": {
+        "file": "flowers-r1.png",
+        "sha256": "9f7491a6c399e27aa52d59383e70613a4fc162ceb32db0268ebb6814a913a5d3",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 1917817
+        }
+      },
+      "variants": [
+        {
+          "file": "flowers-r1-standard.png",
+          "sha256": "13b1ab801f4211e651628e23109bd58eacce39065422509edb99e430af055d2d",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1612579
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "flowers-r1-low.png",
+          "sha256": "3a7a664de29490184a2065ec795294341ce5f69437d5de80e2ecfe9244cb2b5c",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 241913
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 2.4,
+        "height": 0,
+        "depth": 2.4
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.5
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "overlay",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "ellipse",
+        "width": 2.2,
+        "depth": 2.2
+      },
+      "transparency": "alpha-blend",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.environment.lantern",
+      "revision": 1,
+      "category": "decoration",
+      "displayName": "lantern",
+      "format": "png",
+      "source": {
+        "file": "lantern-r1.png",
+        "sha256": "1d94ad74233516a1a31ccf4121e77f93c97cb5b3fd6c141e739e00c4d622e9f9",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 813654
+        }
+      },
+      "variants": [
+        {
+          "file": "lantern-r1-standard.png",
+          "sha256": "ac0ea90ab78aa5b36added14bc8ee7d0881623764ad931bffbb83aab9d8cfe2b",
+          "image": {
+            "width": 1024,
+            "height": 1024,
+            "bytes": 741167
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "lantern-r1-low.png",
+          "sha256": "d40f4a7707c43d3e0deba74b0af1921452fab111db8e9bdf7131fe504f1fa218",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 109587
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 1.3,
+        "height": 1.3,
+        "depth": 1
+      },
+      "anchor": {
+        "u": 0.45,
+        "v": 0.98
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "ellipse",
+        "width": 0.8,
+        "depth": 0.8
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "ENVIRONMENT-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/environment-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.village.tavern",
+      "revision": 1,
+      "category": "building",
+      "displayName": "tavern",
+      "format": "png",
+      "source": {
+        "file": "tavern-r1.png",
+        "sha256": "5602bb1e8259b7da88ef0b1a6eb3f17d05d2e4b07515c1d6a7407a7272caa096",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 2616669
+        }
+      },
+      "variants": [
+        {
+          "file": "tavern-r1-standard.png",
+          "sha256": "df9af7f6435d4c3f60ba9534100219a3c88a83bbe31d90a4ce8179834921a8ac",
+          "image": {
+            "width": 896,
+            "height": 896,
+            "bytes": 1711485
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "tavern-r1-low.png",
+          "sha256": "54bc823ad40e565bd29e00cd66bcfaa0339f555bc1704efbacafac6f0bc1c736",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 319740
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 9.8,
+        "height": 9.8,
+        "depth": 8.5
+      },
+      "anchor": {
+        "u": 0.44,
+        "v": 0.962
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 8.5,
+        "depth": 8.5
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "VILLAGE-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/village-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.village.store",
+      "revision": 1,
+      "category": "building",
+      "displayName": "store",
+      "format": "png",
+      "source": {
+        "file": "store-r1.png",
+        "sha256": "91f33af726e4272be75e0c2909af8c2bc60968f972d8b691879c2ef026401ed5",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 2330320
+        }
+      },
+      "variants": [
+        {
+          "file": "store-r1-standard.png",
+          "sha256": "e0225781e6633ac63ed5f0b84daf181489423d8123aaee5613da0b3d28b04d63",
+          "image": {
+            "width": 896,
+            "height": 896,
+            "bytes": 1529303
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "store-r1-low.png",
+          "sha256": "1464698880caefcf1d9dc33b4cff353b02c173eb9d7d4828625f5fc2316c74a1",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 287561
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 9.8,
+        "height": 9.8,
+        "depth": 8
+      },
+      "anchor": {
+        "u": 0.58,
+        "v": 0.911
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 8,
+        "depth": 8
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "VILLAGE-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/village-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "assetId": "serrian.village.well",
+      "revision": 1,
+      "category": "decoration",
+      "displayName": "well",
+      "format": "png",
+      "source": {
+        "file": "well-r1.png",
+        "sha256": "fff66c06e3f15b527976e45bd858f322de53aa99fb185304c687bd7d578b1de7",
+        "image": {
+          "width": 1254,
+          "height": 1254,
+          "bytes": 2037261
+        }
+      },
+      "variants": [
+        {
+          "file": "well-r1-standard.png",
+          "sha256": "6bf2b4ffc5aa5b18056f3ccd6d8a92f7cf46935267a85feecc8dc3a0d222d94b",
+          "image": {
+            "width": 896,
+            "height": 896,
+            "bytes": 1293545
+          },
+          "quality": "standard"
+        },
+        {
+          "file": "well-r1-low.png",
+          "sha256": "ec6c62e6efc48a3b8deeb873214602530052a68b4a680c581ffe5f5cce87d712",
+          "image": {
+            "width": 384,
+            "height": 384,
+            "bytes": 244015
+          },
+          "quality": "low"
+        }
+      ],
+      "physical": {
+        "width": 3.4,
+        "height": 3.4,
+        "depth": 2.5
+      },
+      "anchor": {
+        "u": 0.5,
+        "v": 0.984
+      },
+      "visualOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "renderingType": "cutout",
+      "permittedOrientations": [
+        0
+      ],
+      "footprint": {
+        "shape": "rectangle",
+        "width": 2.5,
+        "depth": 2.5
+      },
+      "transparency": "alpha-cutout",
+      "license": {
+        "recordId": "VILLAGE-001",
+        "status": "project-unlicensed-test-only",
+        "provenance": "ai-generated-original-test-art",
+        "promptRecord": "assets/source/village-art-prompts.md"
+      },
+      "compatibility": {
+        "renderer": "godot-compatibility",
+        "camera": "elevated-35-fixed",
+        "loaderVersion": "0.0.2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "tool": "Blender 4.5.17 LTS",
+  "sourceFile": "ual-selected-r1.glb",
+  "sourceSha256": "e38c880f740e7e415fdecaa9341c69b5bf48952e35341de57d9640a94d7fd433",
+  "availableSourceClips": [
+    "Idle_Loop",
+    "Walk_Loop",
+    "Jog_Fwd_Loop",
+    "Sprint_Loop",
+    "Sword_Idle",
+    "Idle_Torch_Loop"
+  ],
+  "selectedSourceClips": [
+    "Idle_Loop",
+    "Walk_Loop",
+    "Jog_Fwd_Loop",
+    "Sprint_Loop",
+    "Sword_Idle",
+    "Idle_Torch_Loop"
+  ],
+  "aliases": {
+    "Root": "root",
+    "head": "Head"
+  },
+  "targetProfile": "serrian.humanoid.mh-game.v1",
+  "targetRestSha256": "0e8dda307b9d34f2f352826f1e0f4587450f388d11b110317e021831f60eebd5",
+  "targetBoneCount": 53,
+  "legScale": 1.0684106595318288,
+  "retarget": "Per-bone physical-axis T alignment and constant bounded torso-rest segment correction, followed by authored global-rotation transfer to unchanged target local rest offsets; in-place root, source-relative pelvis sway/bob and bounded flat-ground contact calibration. Runtime overlays use sampled authored carry hand poses.",
+  "torsoRestCorrection": {
+    "root": "spine_01",
+    "quaternion": [
+      -0.1067848,
+      -0.0,
+      -0.0,
+      0.9942822
+    ],
+    "angleDegrees": 12.259980385629555,
+    "maximumAllowedDegrees": 15,
+    "method": "One constant upper-body pitch, median compensation across24 sampled source/target references; original relative authored rotations remain unchanged below spine_01",
+    "referenceCorrectionRangeDegrees": [
+      -17.288514152169228,
+      -11.386219486594198
+    ],
+    "observations": [
+      {
+        "state": "idle",
+        "phase": 0,
+        "sourceLeanDegrees": 8.4525,
+        "priorRetargetLeanDegrees": 18.9912,
+        "correctedLeanDegrees": 8.4408
+      },
+      {
+        "state": "idle",
+        "phase": 0.125,
+        "sourceLeanDegrees": 7.6962,
+        "priorRetargetLeanDegrees": 17.8281,
+        "correctedLeanDegrees": 7.2761
+      },
+      {
+        "state": "idle",
+        "phase": 0.25,
+        "sourceLeanDegrees": 9.8504,
+        "priorRetargetLeanDegrees": 20.4121,
+        "correctedLeanDegrees": 9.8621
+      },
+      {
+        "state": "idle",
+        "phase": 0.5,
+        "sourceLeanDegrees": 8.4248,
+        "priorRetargetLeanDegrees": 18.9296,
+        "correctedLeanDegrees": 8.3791
+      },
+      {
+        "state": "idle",
+        "phase": 0.75,
+        "sourceLeanDegrees": 9.8757,
+        "priorRetargetLeanDegrees": 20.4695,
+        "correctedLeanDegrees": 9.9196
+      },
+      {
+        "state": "walk",
+        "phase": 0,
+        "sourceLeanDegrees": 11.9344,
+        "priorRetargetLeanDegrees": 21.7385,
+        "correctedLeanDegrees": 11.1844
+      },
+      {
+        "state": "walk",
+        "phase": 0.125,
+        "sourceLeanDegrees": 12.9841,
+        "priorRetargetLeanDegrees": 23.2648,
+        "correctedLeanDegrees": 12.7119
+      },
+      {
+        "state": "walk",
+        "phase": 0.25,
+        "sourceLeanDegrees": 13.3569,
+        "priorRetargetLeanDegrees": 23.8267,
+        "correctedLeanDegrees": 13.2711
+      },
+      {
+        "state": "walk",
+        "phase": 0.5,
+        "sourceLeanDegrees": 11.9134,
+        "priorRetargetLeanDegrees": 21.7145,
+        "correctedLeanDegrees": 11.1613
+      },
+      {
+        "state": "walk",
+        "phase": 0.75,
+        "sourceLeanDegrees": 13.3497,
+        "priorRetargetLeanDegrees": 23.8113,
+        "correctedLeanDegrees": 13.2562
+      },
+      {
+        "state": "run",
+        "phase": 0,
+        "sourceLeanDegrees": 27.5139,
+        "priorRetargetLeanDegrees": 39.8339,
+        "correctedLeanDegrees": 29.3143
+      },
+      {
+        "state": "run",
+        "phase": 0.125,
+        "sourceLeanDegrees": 24.6614,
+        "priorRetargetLeanDegrees": 37.7417,
+        "correctedLeanDegrees": 27.1824
+      },
+      {
+        "state": "run",
+        "phase": 0.25,
+        "sourceLeanDegrees": 29.7186,
+        "priorRetargetLeanDegrees": 44.5566,
+        "correctedLeanDegrees": 34.0187
+      },
+      {
+        "state": "run",
+        "phase": 0.5,
+        "sourceLeanDegrees": 25.6635,
+        "priorRetargetLeanDegrees": 37.207,
+        "correctedLeanDegrees": 26.7032
+      },
+      {
+        "state": "run",
+        "phase": 0.75,
+        "sourceLeanDegrees": 26.0755,
+        "priorRetargetLeanDegrees": 38.7915,
+        "correctedLeanDegrees": 28.2427
+      }
+    ]
+  },
+  "analysis": [
+    {
+      "state": "idle",
+      "sourceClip": "Idle_Loop",
+      "durationSeconds": 2.5,
+      "frames": 76,
+      "spatialStrideScale": 1.0,
+      "nominalSpeedMps": 0,
+      "sourceRootDisplacementMetres": 0.0,
+      "beforeContactCorrection": {
+        "samples": 148,
+        "rmsMetresPerSecond": 0.000591,
+        "maximumMetresPerSecond": 0.001359
+      },
+      "afterContactCorrection": {
+        "samples": 148,
+        "rmsMetresPerSecond": 0.000591,
+        "maximumMetresPerSecond": 0.001359
+      },
+      "contactCorrection": {
+        "correctedSamples": 0,
+        "maximumAnkleZCorrectionMetres": 0
+      },
+      "soleHeightRange": {
+        "l": [
+          -5.960464477539063e-08,
+          0.0001645907759666443
+        ],
+        "r": [
+          -1.1920928955078125e-07,
+          4.8741698265075684e-05
+        ]
+      }
+    },
+    {
+      "state": "walk",
+      "sourceClip": "Walk_Loop",
+      "durationSeconds": 1.3333333730697632,
+      "frames": 41,
+      "spatialStrideScale": 1.0,
+      "nominalSpeedMps": 0.999607414018888,
+      "sourceRootDisplacementMetres": 1.2999999303084135,
+      "beforeContactCorrection": {
+        "samples": 48,
+        "rmsMetresPerSecond": 0.462231,
+        "maximumMetresPerSecond": 1.473847
+      },
+      "afterContactCorrection": {
+        "samples": 48,
+        "rmsMetresPerSecond": 0.462231,
+        "maximumMetresPerSecond": 1.473847
+      },
+      "contactCorrection": {
+        "attempted": true,
+        "retained": false,
+        "reason": "Broad ankle-slip metric increased; correction rejected rather than represented as improvement"
+      },
+      "soleHeightRange": {
+        "l": [
+          -1.4156103134155273e-07,
+          0.19580237567424774
+        ],
+        "r": [
+          -2.9802322387695312e-08,
+          0.1993265300989151
+        ]
+      }
+    },
+    {
+      "state": "run",
+      "sourceClip": "Jog_Fwd_Loop",
+      "durationSeconds": 0.9333333373069763,
+      "frames": 29,
+      "spatialStrideScale": 0.58,
+      "nominalSpeedMps": 3.265103311346671,
+      "sourceRootDisplacementMetres": 5.0,
+      "beforeContactCorrection": {
+        "samples": 8,
+        "rmsMetresPerSecond": 0.148268,
+        "maximumMetresPerSecond": 0.2773
+      },
+      "afterContactCorrection": {
+        "samples": 8,
+        "rmsMetresPerSecond": 0.117792,
+        "maximumMetresPerSecond": 0.23026
+      },
+      "contactCorrection": {
+        "correctedSamples": 6,
+        "maximumAnkleZCorrectionMetres": 0.002173,
+        "method": "Bounded offline two-bone contact correction; no runtime slope/terrain IK",
+        "retained": true
+      },
+      "soleHeightRange": {
+        "l": [
+          -5.21540641784668e-07,
+          0.40057042241096497
+        ],
+        "r": [
+          -5.587935447692871e-07,
+          0.4002237617969513
+        ]
+      }
+    }
+  ],
+  "packageBytes": 215276,
+  "packageSha256": "109b4e6004137b2d3f7b4420a15b86b89eb3caa34c970a8dab9fd8c9df84dfb6",
+  "limitations": [
+    "Authored source animations, not represented as motion capture.",
+    "Contact correction is offline for the test body on flat ground; no individual runtime stair/slope IK.",
+    "Cadence uses measured planted-foot travel; source RM distances are recorded but do not establish canonical motion.",
+    "Start/stop and turns use runtime blending/lean, not a combat or transition-animation library.",
+    "Torso correction removes a measured rest-offset bias for this profile; it does not prove owner-approved posture or support arbitrary rigs."
+  ]
+}

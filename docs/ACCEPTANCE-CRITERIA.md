@@ -1,5 +1,23 @@
 # Acceptance criteria
 
+## V0.0.6 review boundary
+
+The explicit V006 request supersedes the previous V005 stop only for the bounded
+village/animation milestone. The current stop is before V007/canonical mechanics.
+See COMPLETION-V0.0.6.md for technical results, GRAPHICAL-REVIEW-V0.0.6.md for
+the ten-item evidence matrix, PERFORMANCE-V0.0.6.md for actual browser/hardware
+limits, and WINDOWS-V0.0.6.md for review steps. All ten owner statuses below remain
+Pending. In particular the former procedural gait was rejected as production;
+the new authored retarget still requires the owner's visual decision.
+
+V006 technical review covers three distinct furnished interiors, per-ID doors,
+bounded physical/graphical chunk ownership, ramp/stairs/collision/navigation,
+modular body/equipment reconstruction, meaningful motion replacement, matched
+before/after and exploration evidence, deterministic1/2/4-actor measurements,
+resource failure/recovery, earlier-preview regressions, reproducible licensed
+assets and canonical integration recommendations. Missing hardware and artistic
+judgments must remain explicit, not converted to successful tests.
+
 Supplement 003 authorized unattended V0.0.3→V0.0.4 progression, superseding
 historical intermediate stop statements below. It does not grant artistic,
 gameplay, camera, hardware or mass-production acceptance. Its earlier V004 stop

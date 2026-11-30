@@ -1,5 +1,21 @@
 # Hybrid asset standards
 
+## V0.0.6 village and animation subsets
+
+Village catalog/profile remains separate from preserved environment catalog3.
+It registers13 exact reused definitions and3 new original test cutouts with
+immutable source/standard/low PNGs, hashes, dimensions, contact anchors and
+VILLAGE-001 provenance. Floor/door/collision/furniture records remain independent
+of artwork. See VILLAGE-INVENTORY.md; no mass production or permanent canon.
+
+Animation manifest/package1 is an external, immutable, hash/byte referenced
+animation-only resource. It must match every named rest/parent in the existing
+53-bone rig and reject foreign profiles/authority. CC0 source, six retained source
+clips, three runtime loops, two upper-body references and the exact preparation
+report are inventoried in ANIMATION-001.md and ANIMATION-PIPELINE.md. Keep source
+motion, adapted motion and residual foot/grip limitations distinct. Never replace
+earlier GLBs to update movement. The original technical gait remains available.
+
 ## V0.0.5 physical presentation profile
 
 The explicit V005 request supersedes the earlier implementation stop for this

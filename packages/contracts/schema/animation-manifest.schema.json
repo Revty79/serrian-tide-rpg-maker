@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "catalogId": {
+      "type": "string",
+      "const": "serrian.animation.village"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "rigProfile": {
+      "type": "string",
+      "const": "serrian.humanoid.mh-game.v1"
+    },
+    "package": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^village-motion-r[1-9]\\d*\\.json$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2097152
+        }
+      },
+      "required": [
+        "file",
+        "revision",
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "catalogId",
+    "revision",
+    "rigProfile",
+    "package"
+  ],
+  "additionalProperties": false
+}

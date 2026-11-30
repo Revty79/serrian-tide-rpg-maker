@@ -1,0 +1,84 @@
+{
+  "browser": "134.0.6998.166",
+  "method": "Actual final-B Godot Web canvas screenshots or decoded saved WebM frames. No generated or composited frames. Allocated actors are not necessarily all visible in a crop. Images show a technical candidate; all ten owner gates remain Pending.",
+  "applicationArtifactSha256": {
+    "index.pck": "d5a87140449be3724cbcfe3a15ad9df65b23625411962d4c3ce59f397f521f11",
+    "preview-bridge.js": "95a9da7ca8986032b7ba7adced2e0b8c90090f87393758ef90d03ccbfa496a17",
+    "preview-config.js": "86f7278539df8a4ad4353842434e3ca9a6a3ef42547c1cf7d46435c8f9de93a5",
+    "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+  },
+  "captures": [
+    {
+      "file": "square.png",
+      "bytes": 1136446,
+      "sha256": "6bf038edb8c59701b338c4cf1edcfa93d7daa0d78c4fb4e053ba6d8d5ad70a86",
+      "width": 964,
+      "height": 724,
+      "caption": "Standard village plaza and well; actual browser scene, initial camera."
+    },
+    {
+      "file": "tavern-interior.png",
+      "bytes": 1055910,
+      "sha256": "f3c7419f622d84410358b80c6290592dd71f1ccaebcfc3ede1f2408c462e7726",
+      "width": 964,
+      "height": 724,
+      "caption": "Tavern cutaway, furnished floor and independently operated doorway."
+    },
+    {
+      "file": "workshop-interior.png",
+      "bytes": 1099570,
+      "sha256": "7a1e3f04799e7d50b122fa8bfc4ae5707cc90ef15e331d8c06ee9c32dfd7e30e",
+      "width": 964,
+      "height": 724,
+      "caption": "Workshop cutaway and bounded procedural furniture."
+    },
+    {
+      "file": "store-interior.png",
+      "bytes": 1054990,
+      "sha256": "89a059a0f6438d7dd0bbc08e404e1bfca4f742aa49b5126a0bc6e4bd479b8307",
+      "width": 964,
+      "height": 724,
+      "caption": "Store cutaway, shelving, counter, crate and barrel."
+    },
+    {
+      "file": "terrace.png",
+      "bytes": 1098828,
+      "sha256": "b77b1ea3ac0d9a53bbd456e174ee9a5567d8713c4a83461924fb7324f43b8b18",
+      "width": 964,
+      "height": 724,
+      "caption": "Raised terrace/ramp/stairs at standard quality."
+    },
+    {
+      "file": "terrace-low.png",
+      "bytes": 941271,
+      "sha256": "63429f3ac2611d73e103ca455f10023a4e8744201c3ec2c66be3f55becfd5d96",
+      "width": 964,
+      "height": 724,
+      "caption": "Raised terrace at reduced quality; a separate observed frame."
+    },
+    {
+      "file": "gait-original-decoded.png",
+      "bytes": 830978,
+      "sha256": "e9ab20dea0439da69a1e920fb85c0ada7e887916d3647e54058aadf221056952",
+      "width": 964,
+      "height": 724,
+      "caption": "Decoded frame sought from the saved original procedural-gait recording."
+    },
+    {
+      "file": "gait-improved-decoded.png",
+      "bytes": 939025,
+      "sha256": "9345dca04f1ad5a8472ba7162de10bd1508a349e37779ed0b6a193077a7e010f",
+      "width": 964,
+      "height": 724,
+      "caption": "Decoded frame sought from the saved improved authored-retarget recording; phase is observed, not an identical frame match."
+    },
+    {
+      "file": "staff-shield-close.png",
+      "bytes": 1065341,
+      "sha256": "a02c496fb4287d9503af91c6bc0181d88718e85a11c66f18270597e88a4e8195",
+      "width": 964,
+      "height": 724,
+      "caption": "Final side view of staff/right-hand and shield/left-arm carry, camera 8 m. Grip, finger contact and head clearance remain owner review concerns."
+    }
+  ]
+}

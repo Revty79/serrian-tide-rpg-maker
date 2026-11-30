@@ -1,0 +1,45 @@
+{
+  "recordId": "VILLAGE-001",
+  "sourceTool": "OpenAI imagegen built-in",
+  "promptRecord": "assets/source/village-art-prompts.md",
+  "rightsStatus": "project-unlicensed-test-only",
+  "preparation": "sharp-0.35.6-lanczos3-png-standard896-low384",
+  "artifacts": [
+    {
+      "file": "tavern-r1.png",
+      "sha256": "5602bb1e8259b7da88ef0b1a6eb3f17d05d2e4b07515c1d6a7407a7272caa096"
+    },
+    {
+      "file": "tavern-r1-standard.png",
+      "sha256": "df9af7f6435d4c3f60ba9534100219a3c88a83bbe31d90a4ce8179834921a8ac"
+    },
+    {
+      "file": "tavern-r1-low.png",
+      "sha256": "54bc823ad40e565bd29e00cd66bcfaa0339f555bc1704efbacafac6f0bc1c736"
+    },
+    {
+      "file": "store-r1.png",
+      "sha256": "91f33af726e4272be75e0c2909af8c2bc60968f972d8b691879c2ef026401ed5"
+    },
+    {
+      "file": "store-r1-standard.png",
+      "sha256": "e0225781e6633ac63ed5f0b84daf181489423d8123aaee5613da0b3d28b04d63"
+    },
+    {
+      "file": "store-r1-low.png",
+      "sha256": "1464698880caefcf1d9dc33b4cff353b02c173eb9d7d4828625f5fc2316c74a1"
+    },
+    {
+      "file": "well-r1.png",
+      "sha256": "fff66c06e3f15b527976e45bd858f322de53aa99fb185304c687bd7d578b1de7"
+    },
+    {
+      "file": "well-r1-standard.png",
+      "sha256": "6bf2b4ffc5aa5b18056f3ccd6d8a92f7cf46935267a85feecc8dc3a0d222d94b"
+    },
+    {
+      "file": "well-r1-low.png",
+      "sha256": "ec6c62e6efc48a3b8deeb873214602530052a68b4a680c581ffe5f5cce87d712"
+    }
+  ]
+}

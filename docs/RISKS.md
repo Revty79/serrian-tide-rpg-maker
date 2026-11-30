@@ -1,5 +1,40 @@
 # Technical risks and unresolved decisions
 
+## V006 additions
+
+- The pinned Windows native engine can intermittently exit with0xC0000005 when
+  forced to quit while the village scene remains loaded; both2/8frame attempts
+  reproduced it. Native animation and pure construction tests exit normally.
+  The validation driver now explicitly loads, processes, queues disposal and
+  verifies a balanced root before engine exit; six repeated checked runs passed.
+  The exact stack/cause is unproven. [Upstream resource-lifetime discussion](https://github.com/godotengine/godot/issues/119279)
+  provides related context, not identification of this Windows fault. Native
+  desktop play and total memory reclamation are not claimed by these checks.
+- Retargeted authored motion is a substantial candidate change, not owner
+  acceptance. Residual foot sliding, slope/stair foot placement, carry contact,
+  turn/stop blending and low-poly fit require visual review. Whole-pelvis blend
+  clearance is bounded and is not individual terrain IK.
+- Illustrations have baked perspective/light; lit procedural furniture is less
+  detailed. Binary-alpha foliage and whole-facade cutaways are bounded techniques,
+  not final roof/floor/depth artwork. Furniture shapes have authored rectangular
+  presentation collision, not mesh-derived gameplay contact.
+- Background actors mirror the foreground wardrobe, use designated deterministic
+  paths and have no actor-actor collision. Allocated actor counts may include
+  hidden/frozen actors outside loaded support. This is not multiplayer/NPC AI.
+- Browser startup, frame pacing and memory need actual measurements; driver/shader
+  caches vary even in new contexts. Partial engine/JS counters omit residency.
+  Windows WebKit is not actual Safari or an Apple-device test. Low-end4GB,
+  integrated GPU and physical mobile/native touch remain unvalidated.
+- Physical adapter staging must reject invalid furniture before mutating the
+  active tree. Native JSON numbers are floats: exact int-only membership rejected
+  all16 initial furniture descriptors in a real browser; finite0/90 checks and
+  actual JSON round-trip coverage now guard this path.
+- Failed initial animation prevents launch. A failed later refresh retains the
+  previously validated library with explicit feedback; it must not claim the new
+  resource loaded. Physical failure remains latched until explicit valid reload.
+- All ten owner graphical gates remain Pending. No V007, canonical mechanics,
+  deployment, full Creator, mass artwork or AI is authorized by this checkpoint.
+
 ## V005 additions
 
 - Circle/rectangle support queries are presentation geometry, not racial size,

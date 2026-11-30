@@ -1,5 +1,43 @@
 # Development ledger
 
+## V0.0.6 village and animation quality
+
+The later explicit request authorizes this milestone from the completed/pushed
+V005 checkpoint895e963/tagv0.0.5-review. Its existing Chrome physical baseline
+was reproduced from an isolated checkout. The canonical audit and CAN-001–012
+remain planning inputs, with no new canon or original-application/DB access.
+
+Added the village route, separate strict graphical/physical profiles,130 scene
+JSON definitions, three per-ID furnished interiors, four solid cottages, well,
+woodland,18 road segments, data-defined demonstration edge and ramp/stairs.
+Reused13 exact artwork definitions and added only3 original test cutouts with
+standard/low derivatives. Existing PNGs/GLBs remain unchanged. Furniture is a
+bounded eight-kind procedural mesh helper with independent authored footprints.
+
+Replaced the village's procedural gait with a pinned free CC0 authored-animation
+retarget on the unchanged53-bone profile. Root motion is stripped; actual local
+speed drives cadence. Six carry modes use existing registered right/left sockets;
+back carry frees the right-hand overlay. Preserve the original reference toggle.
+0/1/3 deterministic background travelers share resources and mirror wardrobe;
+they have separate real rigs/players, with no AI, persistence or actor collision.
+
+Browser-led development found and corrected JSON-float furniture rejection and
+null-child WASM failure, incorrect carry slot names, excess retarget torso lean,
+and a rounded navigation-origin cell inside a contacted cottage. Native JSON,
+carry, pose/posture and contact-route regression coverage records those fixes.
+Failed hidden-control/stale-metrics assertions were harness issues; preliminary
+receipts and pre-correction captures are not final acceptance or measurements.
+Village-only supports now reuse illustrated stone and roads detour around solids.
+
+See COMPLETION-V0.0.6.md, PERFORMANCE-V0.0.6.md and the committed evidence for
+final source/native/browser/fresh-checkout/Git results and unavailable hardware.
+ANIMATION-PIPELINE.md, VILLAGE-INVENTORY.md, GRAPHICAL-REVIEW-V0.0.6.md and
+WINDOWS-V0.0.6.md provide reproduction and owner review. ADR105–111 document the
+bounded decisions; the canonical dependency review recommends an independently
+authorized rules foundation before dependent multiplayer. All ten owner gates
+remain Pending. Stop before V007/canonical implementation; preserve optional,
+campaign-isolated server-authoritative AI planning and provisional subversions.
+
 ## V0.0.5 physical world and canonical preparation
 
 The explicit V005 request supersedes the earlier V004 stop only for its bounded

@@ -1,5 +1,45 @@
 # Architecture
 
+Current extension: V006 adds an independent village scene profile and an
+animation-only package. The V005 discussion below describes preserved history;
+the later V006 request authorizes this extension and a stop before V007/canon.
+
+The website launches `/village`, sends strict versioned local presentation
+intents and retains the previous five routes. The independent server validates
+registered file paths, real paths, byte limits, SHA256, schemas, provenance and
+exact rig rests before serving read-only village/animation resources. Godot
+validates returned bytes and requested chunk ownership again, including cache
+hits. These interfaces grant no future campaign/gameplay permission.
+
+Village graphical and physical worlds have separate revisions and hashes.
+Physical schema2 adds per-ID doors, structures/floors, furniture descriptors,
+bounded background routes and data-defined demonstration edges. The example's
+64 signed16m chunks and 95m square do not limit future worlds. Supports and
+barriers are independent of PNGs/GLBs. Four-request physical batches stage a
+complete stable generation before replacing adapters; failure latches travel
+and preserves the last validated actor floor/cutaway until explicit recovery.
+
+Three furnished structures use matching facade cutaways and lightweight lit
+geometry. Artwork is reused from the approved hybrid pipeline plus three bounded
+new cutouts. Deterministic background travelers clone compatible visual state,
+share immutable resources and own separate rigs/playback/controllers; 0/1/3 are
+selectable. They mirror the selected wardrobe and have no persistent identity,
+personality, dialogue or AI. Actor-actor collision is not implemented.
+
+The CC0 animation-only package retargets authored Idle/Walk/Jog and two carry
+references onto the unchanged53-bone profile. Actual local controller speed
+drives cadence; root motion is stripped. Bounded pose transitions, lean and
+whole-pelvis blend clearance support starts/stops/turns. No per-foot terrain IK,
+attacks or canonical speeds are introduced. Invalid initial motion data prevents
+launch; failed later motion refresh retains the validated last-good library and
+reports the error. See ANIMATION-PIPELINE.md and ANIMATION-V0.0.6.md.
+
+The canonical dependency review recommends a separately authorized independent
+TypeScript rules foundation before mechanically dependent multiplayer. It does
+not resolve CAN-001–012 or implement extracted rules. The optional AI roadmap
+and campaign-scoped authoritative permission/knowledge boundaries below remain
+unchanged; detailed AI subversions remain provisional.
+
 Current extension: V005 adds the bounded presentation geometry described in
 [PHYSICAL-WORLD.md](PHYSICAL-WORLD.md). Its independent registered physical world
 has no artwork dependency. The independent server serves validated read-only

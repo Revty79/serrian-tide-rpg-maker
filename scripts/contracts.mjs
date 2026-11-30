@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { appearanceCatalogSchema, appearanceSelectionSchema, appearanceIntentSchema, appearanceProvenanceSchema, appearanceDefinitionSchema } from "@serrian/contracts";
 import { physicalWorldSchema, physicalChunkSchema, physicalIntentSchema } from "@serrian/contracts";
+import { villageCatalogSchema,villageProvenanceSchema,villageEnvironmentWorldSchema,villageEnvironmentChunkSchema,villagePhysicalWorldSchema,villagePhysicalChunkSchema,villageIntentSchema,animationManifestSchema,animationPackageSchema } from "@serrian/contracts";
 import { z } from "zod";
 import { clientHelloSchema, serverHelloSchema, healthSchema, assetManifestSchema, artworkManifestSchema, previewCatalogSchema, previewProvenanceSchema, hostMessageSchema, clientMessageSchema, environmentAssetSchema, environmentCatalogSchema, environmentProvenanceSchema, environmentWorldSchema, environmentChunkSchema, characterAssetSchema, characterProvenanceSchema, characterIntentSchema } from "@serrian/contracts";
 
@@ -8,6 +9,7 @@ const schemas = { "client-hello": clientHelloSchema, "server-hello": serverHello
 Object.assign(schemas, { "character-asset": characterAssetSchema, "character-provenance": characterProvenanceSchema, "character-intent": characterIntentSchema });
 Object.assign(schemas, { "appearance-catalog": appearanceCatalogSchema, "appearance-selection": appearanceSelectionSchema, "appearance-intent": appearanceIntentSchema, "appearance-provenance": appearanceProvenanceSchema, "appearance-definition": appearanceDefinitionSchema });
 Object.assign(schemas, { "physical-world": physicalWorldSchema, "physical-chunk": physicalChunkSchema, "physical-intent": physicalIntentSchema });
+Object.assign(schemas,{"village-catalog":villageCatalogSchema,"village-provenance":villageProvenanceSchema,"village-environment-world":villageEnvironmentWorldSchema,"village-environment-chunk":villageEnvironmentChunkSchema,"village-physical-world":villagePhysicalWorldSchema,"village-physical-chunk":villagePhysicalChunkSchema,"village-intent":villageIntentSchema,"animation-manifest":animationManifestSchema,"animation-package":animationPackageSchema});
 let stale = false;
 await mkdir("packages/contracts/schema", { recursive: true });
 for (const [name, schema] of Object.entries(schemas)) {

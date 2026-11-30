@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "chunkSizeM": 16,
+  "demonstrationBounds": {
+    "minX": -47.5,
+    "maxX": 47.5,
+    "minZ": -47.5,
+    "maxZ": 47.5
+  },
+  "structures": [
+    {
+      "id": "tavern",
+      "name": "The Lantern Tavern",
+      "floorId": "tavern-floor",
+      "doorId": "tavern-door",
+      "instanceId": "serrian.village.demo:-1:-1/tavern",
+      "bounds": {
+        "minX": -16.5,
+        "maxX": -7.5,
+        "minZ": -14,
+        "maxZ": -5
+      },
+      "doorstep": {
+        "x": -12,
+        "z": -2.7
+      }
+    },
+    {
+      "id": "workshop",
+      "name": "Village workshop",
+      "floorId": "workshop-floor",
+      "doorId": "workshop-door",
+      "instanceId": "serrian.village.demo:0:-1/workshop",
+      "bounds": {
+        "minX": 5.8,
+        "maxX": 12.2,
+        "minZ": -12,
+        "maxZ": -5
+      },
+      "doorstep": {
+        "x": 9,
+        "z": -2.7
+      }
+    },
+    {
+      "id": "store",
+      "name": "General store",
+      "floorId": "store-floor",
+      "doorId": "store-door",
+      "instanceId": "serrian.village.demo:1:0/store",
+      "bounds": {
+        "minX": 13.5,
+        "maxX": 22.5,
+        "minZ": 2,
+        "maxZ": 10
+      },
+      "doorstep": {
+        "x": 18,
+        "z": 12.3
+      }
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "village-walker",
+      "points": [
+        {
+          "x": -4,
+          "z": 5
+        },
+        {
+          "x": -18,
+          "z": 5
+        }
+      ],
+      "pauseSeconds": 2,
+      "speedMps": 1.25,
+      "carry": "traveler-selection"
+    },
+    {
+      "id": "village-carrier",
+      "points": [
+        {
+          "x": 4,
+          "z": 7
+        },
+        {
+          "x": 12,
+          "z": 7
+        }
+      ],
+      "pauseSeconds": 3,
+      "speedMps": 1.15,
+      "carry": "traveler-selection"
+    },
+    {
+      "id": "village-guard",
+      "points": [
+        {
+          "x": 2,
+          "z": -2
+        },
+        {
+          "x": 2,
+          "z": -13
+        }
+      ],
+      "pauseSeconds": 4,
+      "speedMps": 1.2,
+      "carry": "traveler-selection"
+    }
+  ],
+  "chunks": [
+    {
+      "x": -4,
+      "z": -4,
+      "revision": 1,
+      "file": "village-physical-xm4-zm4-r1.json",
+      "sha256": "7467337384b6f33aa65d277edfa8728f335d7367f2230a10583f0529868949ff"
+    },
+    {
+      "x": -4,
+      "z": -3,
+      "revision": 1,
+      "file": "village-physical-xm4-zm3-r1.json",
+      "sha256": "a90c531200bcdeb3645ff37f21df26c4f588f2a12ad02531130c0f8573ba622b"
+    },
+    {
+      "x": -4,
+      "z": -2,
+      "revision": 1,
+      "file": "village-physical-xm4-zm2-r1.json",
+      "sha256": "5912b3e2b268de174dd6f89b91a9a85d282d3adac837a68e68f4b52a9ee0ef28"
+    },
+    {
+      "x": -4,
+      "z": -1,
+      "revision": 1,
+      "file": "village-physical-xm4-zm1-r1.json",
+      "sha256": "e0d1ddff37a326cd45befc757bd9ee604dcab40db9fa7fd98563e7fff69e634c"
+    },
+    {
+      "x": -4,
+      "z": 0,
+      "revision": 1,
+      "file": "village-physical-xm4-zp0-r1.json",
+      "sha256": "e6b07f291aaea4c319ed6e4cb199fb63a23eca5180c2a8600a05dfdabc5cf0b2"
+    },
+    {
+      "x": -4,
+      "z": 1,
+      "revision": 1,
+      "file": "village-physical-xm4-zp1-r1.json",
+      "sha256": "2cf07b5f3542ad1cfb257d12ab9324146555ccfdef61c7d7a58c14d73eea2ecd"
+    },
+    {
+      "x": -4,
+      "z": 2,
+      "revision": 1,
+      "file": "village-physical-xm4-zp2-r1.json",
+      "sha256": "d9e73694da0979f89d5e64f66be92cbc4dcc721ece748df36bf818419c7ad278"
+    },
+    {
+      "x": -4,
+      "z": 3,
+      "revision": 1,
+      "file": "village-physical-xm4-zp3-r1.json",
+      "sha256": "fa9b61122a38a373f0f34e5d5e309ee1390e418cf3f39365af911fe42ccafc32"
+    },
+    {
+      "x": -3,
+      "z": -4,
+      "revision": 1,
+      "file": "village-physical-xm3-zm4-r1.json",
+      "sha256": "721e3a260e7e7356e37179b442c18377de29762a101674078ac4c521c33eed4d"
+    },
+    {
+      "x": -3,
+      "z": -3,
+      "revision": 1,
+      "file": "village-physical-xm3-zm3-r1.json",
+      "sha256": "bda4c0aac87ea4cdaa9483ce4d4c9de62e7236832d6ba95d10e36b251a1f697f"
+    },
+    {
+      "x": -3,
+      "z": -2,
+      "revision": 1,
+      "file": "village-physical-xm3-zm2-r1.json",
+      "sha256": "75530bde967665141194a93ec61b734761a2b15299bcda628714dd3b481c210c"
+    },
+    {
+      "x": -3,
+      "z": -1,
+      "revision": 1,
+      "file": "village-physical-xm3-zm1-r1.json",
+      "sha256": "1513a96a95e381e2d616faad2c972824d016278c913300d0ba960ef4dd96ccae"
+    },
+    {
+      "x": -3,
+      "z": 0,
+      "revision": 1,
+      "file": "village-physical-xm3-zp0-r1.json",
+      "sha256": "152cf5bef0283a57d271cb28690bc728093cef8f3caf906f0aa7cb898d971053"
+    },
+    {
+      "x": -3,
+      "z": 1,
+      "revision": 1,
+      "file": "village-physical-xm3-zp1-r1.json",
+      "sha256": "23e2ae78748a9ce43507fda72adf2ab1ddddd69647eabb8f0c59ab8b19a1f843"
+    },
+    {
+      "x": -3,
+      "z": 2,
+      "revision": 1,
+      "file": "village-physical-xm3-zp2-r1.json",
+      "sha256": "1af8c1242ed2272fcc762715b9cddeac2308109126cf5d4a6c624d71d082b8fd"
+    },
+    {
+      "x": -3,
+      "z": 3,
+      "revision": 1,
+      "file": "village-physical-xm3-zp3-r1.json",
+      "sha256": "8795d6d7e809885daf1fc8c827f5e8713d39713350c712878adc2257814ad1c6"
+    },
+    {
+      "x": -2,
+      "z": -4,
+      "revision": 1,
+      "file": "village-physical-xm2-zm4-r1.json",
+      "sha256": "9afb74c6797195decf3749e519066f1e4eb5291e01712c41d9b4f6ae3283a6bc"
+    },
+    {
+      "x": -2,
+      "z": -3,
+      "revision": 1,
+      "file": "village-physical-xm2-zm3-r1.json",
+      "sha256": "f31cf377b91485830ba5deb18bbb847fa088cea68933867c165ccdf6ff3f4464"
+    },
+    {
+      "x": -2,
+      "z": -2,
+      "revision": 1,
+      "file": "village-physical-xm2-zm2-r1.json",
+      "sha256": "7a221d949bd1cd7740b7432d219752d794c696d596f5bdc2cad91e879519e0c4"
+    },
+    {
+      "x": -2,
+      "z": -1,
+      "revision": 1,
+      "file": "village-physical-xm2-zm1-r1.json",
+      "sha256": "ce6471bcdceecee918ffd33d4f50d9b5a56db61dd34a382bf0fd3aa3590c6fc9"
+    },
+    {
+      "x": -2,
+      "z": 0,
+      "revision": 1,
+      "file": "village-physical-xm2-zp0-r1.json",
+      "sha256": "7b2384548ccd7576c5ae539d30bd94e38f574464e5bd0005e70fcbe556590f0b"
+    },
+    {
+      "x": -2,
+      "z": 1,
+      "revision": 1,
+      "file": "village-physical-xm2-zp1-r1.json",
+      "sha256": "a22158401241314c0f8f07a6333b6e766a3131e86e8481258e91847422c1f150"
+    },
+    {
+      "x": -2,
+      "z": 2,
+      "revision": 1,
+      "file": "village-physical-xm2-zp2-r1.json",
+      "sha256": "324fdd2c71f07cfba01ab04fb335c14a1858be5dc2f1782a1603612307742e8d"
+    },
+    {
+      "x": -2,
+      "z": 3,
+      "revision": 1,
+      "file": "village-physical-xm2-zp3-r1.json",
+      "sha256": "6ccaf84a1c218a3a63c92e41ca0fe77f54d1e34966d8f641574ad76bf1e3fca7"
+    },
+    {
+      "x": -1,
+      "z": -4,
+      "revision": 1,
+      "file": "village-physical-xm1-zm4-r1.json",
+      "sha256": "0c88b5a0673221d1703541c077763975853d7191511a95bdda7d8ebbbc284023"
+    },
+    {
+      "x": -1,
+      "z": -3,
+      "revision": 1,
+      "file": "village-physical-xm1-zm3-r1.json",
+      "sha256": "aaafcba0e3bd7ce5aeae471cc73fca83eeb4d6ae785dd77ffc4a219e95069cc9"
+    },
+    {
+      "x": -1,
+      "z": -2,
+      "revision": 1,
+      "file": "village-physical-xm1-zm2-r1.json",
+      "sha256": "1eac717bb93a46f48bf3df2e2282b85b9395190eb8a3a1885fb3b01d26b11f90"
+    },
+    {
+      "x": -1,
+      "z": -1,
+      "revision": 1,
+      "file": "village-physical-xm1-zm1-r1.json",
+      "sha256": "d3bd46416863c618e483b17eade76c7f28e28ba75c1a6344996c8a2678df5e32"
+    },
+    {
+      "x": -1,
+      "z": 0,
+      "revision": 1,
+      "file": "village-physical-xm1-zp0-r1.json",
+      "sha256": "e68a2591fa1d6ce280168ad18d65bd204441e747a9211f32fdb103497c85d4bb"
+    },
+    {
+      "x": -1,
+      "z": 1,
+      "revision": 1,
+      "file": "village-physical-xm1-zp1-r1.json",
+      "sha256": "43466a99d576bf86e64932b2341210e8f041d4c2aac4172901f73a5ace0e599d"
+    },
+    {
+      "x": -1,
+      "z": 2,
+      "revision": 1,
+      "file": "village-physical-xm1-zp2-r1.json",
+      "sha256": "61d8ee9a71aec2f549f2ef4196a50ed640877f535b00c15de592f07e0fe366ac"
+    },
+    {
+      "x": -1,
+      "z": 3,
+      "revision": 1,
+      "file": "village-physical-xm1-zp3-r1.json",
+      "sha256": "641e81e09922de1b0f468b58c9d6d4238c726ff4ba20e23c44c12ea174037f2d"
+    },
+    {
+      "x": 0,
+      "z": -4,
+      "revision": 1,
+      "file": "village-physical-xp0-zm4-r1.json",
+      "sha256": "54ce008b8ba2cc3f76ae08b3d4c9fae4cb6f64c9e53fa0fdeb93f87c9a77e923"
+    },
+    {
+      "x": 0,
+      "z": -3,
+      "revision": 1,
+      "file": "village-physical-xp0-zm3-r1.json",
+      "sha256": "05d4c10ea9ad8dca049e8a92c575ec9001b746765cc9aef8341dc7cca5faf575"
+    },
+    {
+      "x": 0,
+      "z": -2,
+      "revision": 1,
+      "file": "village-physical-xp0-zm2-r1.json",
+      "sha256": "d0c7dfaa4ceecc405a5ad5add479c8efb2af6aa6a36290edda4d46677d24b978"
+    },
+    {
+      "x": 0,
+      "z": -1,
+      "revision": 1,
+      "file": "village-physical-xp0-zm1-r1.json",
+      "sha256": "f0d47fba8de2eb60149de97ec0a6c62ff8eba1b7b5ed75ef7d65fb5ef9e485a1"
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "revision": 1,
+      "file": "village-physical-xp0-zp0-r1.json",
+      "sha256": "2a3162f6d5a7b0d2348891811eed1177cc7da26db9a86e2272342ac91410af62"
+    },
+    {
+      "x": 0,
+      "z": 1,
+      "revision": 1,
+      "file": "village-physical-xp0-zp1-r1.json",
+      "sha256": "e40aad2892fd1776fd2c867e299c1da1981bef52ce7497ace50bba5e4af603c0"
+    },
+    {
+      "x": 0,
+      "z": 2,
+      "revision": 1,
+      "file": "village-physical-xp0-zp2-r1.json",
+      "sha256": "64187727f755faa3362e6f0cf4ed154254d9c8f60626bf3249f2a21da92a5d82"
+    },
+    {
+      "x": 0,
+      "z": 3,
+      "revision": 1,
+      "file": "village-physical-xp0-zp3-r1.json",
+      "sha256": "ed7ced9fc2ce636a847c2961711650ef96e67c34abb950ab8d45f7d2052d8341"
+    },
+    {
+      "x": 1,
+      "z": -4,
+      "revision": 1,
+      "file": "village-physical-xp1-zm4-r1.json",
+      "sha256": "8b229e9701ee90f6a435ce4751fa31a6d1b984f190bf8740f251fbf19ec1271b"
+    },
+    {
+      "x": 1,
+      "z": -3,
+      "revision": 1,
+      "file": "village-physical-xp1-zm3-r1.json",
+      "sha256": "537f7662acc6f29e0531ed1e08761c0d7ab2dbe6dda538f1bea5510fe8afd884"
+    },
+    {
+      "x": 1,
+      "z": -2,
+      "revision": 1,
+      "file": "village-physical-xp1-zm2-r1.json",
+      "sha256": "316ab8780ff3b67a872c4eac802fba21046464f4851633ce2303b90fcf2a908a"
+    },
+    {
+      "x": 1,
+      "z": -1,
+      "revision": 1,
+      "file": "village-physical-xp1-zm1-r1.json",
+      "sha256": "5703dbaf0b8e504c3db9b58a4395abd517198095ebfebe044336c96ca9bcb9ce"
+    },
+    {
+      "x": 1,
+      "z": 0,
+      "revision": 1,
+      "file": "village-physical-xp1-zp0-r1.json",
+      "sha256": "0020023f22ddcf8bfc764565d2871735310c413f1effa9b874c9b47e5a48021e"
+    },
+    {
+      "x": 1,
+      "z": 1,
+      "revision": 1,
+      "file": "village-physical-xp1-zp1-r1.json",
+      "sha256": "a8c0f1a16fef43a8b246ed069803f7ce015e026c07862823129d51af7443a9f3"
+    },
+    {
+      "x": 1,
+      "z": 2,
+      "revision": 1,
+      "file": "village-physical-xp1-zp2-r1.json",
+      "sha256": "4dd861f889f9ecd27c92de2605b0f8162473d253c6a25f860d3f8dccc0f5c710"
+    },
+    {
+      "x": 1,
+      "z": 3,
+      "revision": 1,
+      "file": "village-physical-xp1-zp3-r1.json",
+      "sha256": "d26171c49b5e975aa873d18152fc630f517f261113327f07b4f906712ddb898d"
+    },
+    {
+      "x": 2,
+      "z": -4,
+      "revision": 1,
+      "file": "village-physical-xp2-zm4-r1.json",
+      "sha256": "8c241aa90be3dfc1388abc9446bb7457ab043c51ea30db6a0acbbb76625ecbd1"
+    },
+    {
+      "x": 2,
+      "z": -3,
+      "revision": 1,
+      "file": "village-physical-xp2-zm3-r1.json",
+      "sha256": "3a61d25c60581bf6c9b28b2809291f36a9962b4ee2885f65689bf208962e0e0b"
+    },
+    {
+      "x": 2,
+      "z": -2,
+      "revision": 1,
+      "file": "village-physical-xp2-zm2-r1.json",
+      "sha256": "b6d20b5ef86a5fd6635afdd4af69c930655d3db7dedcabab9de5364b884ea883"
+    },
+    {
+      "x": 2,
+      "z": -1,
+      "revision": 1,
+      "file": "village-physical-xp2-zm1-r1.json",
+      "sha256": "b1dd5297e107cbc97a48fb456d3252ede9db9156811fd5d6a80a36b70f28d955"
+    },
+    {
+      "x": 2,
+      "z": 0,
+      "revision": 1,
+      "file": "village-physical-xp2-zp0-r1.json",
+      "sha256": "d30e6e3787591704d16b51b7eae23e16d2544abe309f3dba2b77e2935aed724d"
+    },
+    {
+      "x": 2,
+      "z": 1,
+      "revision": 1,
+      "file": "village-physical-xp2-zp1-r1.json",
+      "sha256": "224c5a5bcf3cfa39a5eb970e37be632eb932c17b405ae03463f78f501500056f"
+    },
+    {
+      "x": 2,
+      "z": 2,
+      "revision": 1,
+      "file": "village-physical-xp2-zp2-r1.json",
+      "sha256": "705479f71ca25cde003f04be9f8a562eaf434140273a7b0c8500a9a47d3bea33"
+    },
+    {
+      "x": 2,
+      "z": 3,
+      "revision": 1,
+      "file": "village-physical-xp2-zp3-r1.json",
+      "sha256": "4d741d64f1b1885a43e0ff094989d269153ce5cf9999f6890c992201c05a769b"
+    },
+    {
+      "x": 3,
+      "z": -4,
+      "revision": 1,
+      "file": "village-physical-xp3-zm4-r1.json",
+      "sha256": "36ed7cd880cd2ff358650b6134af6f8bea8ec8fe98ac76a835b962f1418f1caf"
+    },
+    {
+      "x": 3,
+      "z": -3,
+      "revision": 1,
+      "file": "village-physical-xp3-zm3-r1.json",
+      "sha256": "c7cc8c7bffc45bb7010801cadfe8ed88f6f8d4cd30a31b09f38ad34f08efdbf4"
+    },
+    {
+      "x": 3,
+      "z": -2,
+      "revision": 1,
+      "file": "village-physical-xp3-zm2-r1.json",
+      "sha256": "99bfc2d6919953f16a41b843faf3c23a83e0b59d8446f9c9088b0c6bb37851bc"
+    },
+    {
+      "x": 3,
+      "z": -1,
+      "revision": 1,
+      "file": "village-physical-xp3-zm1-r1.json",
+      "sha256": "818bd8d51041ee65a99380c59d8e107ac15306e89f72f4368b63cc9e864c543a"
+    },
+    {
+      "x": 3,
+      "z": 0,
+      "revision": 1,
+      "file": "village-physical-xp3-zp0-r1.json",
+      "sha256": "427cccbdb86d8d9e25027cff8ebe8106522ae5033ba842e63d191c18a70941e6"
+    },
+    {
+      "x": 3,
+      "z": 1,
+      "revision": 1,
+      "file": "village-physical-xp3-zp1-r1.json",
+      "sha256": "56304a238edca5fa448a83bc1b35be5e98bea1420f6542b45e934ef7cfd5d65c"
+    },
+    {
+      "x": 3,
+      "z": 2,
+      "revision": 1,
+      "file": "village-physical-xp3-zp2-r1.json",
+      "sha256": "d1fa82f5b3e41a708e5bf38b1e8b76ad54e390d107ce3902c69eec32033c4465"
+    },
+    {
+      "x": 3,
+      "z": 3,
+      "revision": 1,
+      "file": "village-physical-xp3-zp3-r1.json",
+      "sha256": "1b971bbe0aaa59c0ab02dbe40baba35b04f5843d46ad8f558e951a039cc2e38f"
+    }
+  ]
+}

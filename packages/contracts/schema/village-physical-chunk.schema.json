@@ -1,0 +1,608 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 2
+    },
+    "worldId": {
+      "type": "string",
+      "const": "serrian.village.demo"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "x": {
+      "type": "integer",
+      "minimum": -1000000,
+      "maximum": 1000000
+    },
+    "z": {
+      "type": "integer",
+      "minimum": -1000000,
+      "maximum": 1000000
+    },
+    "surfaces": {
+      "minItems": 1,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "floorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "minX": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "maxX": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "minZ": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "maxZ": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "minX",
+              "maxX",
+              "minZ",
+              "maxZ"
+            ],
+            "additionalProperties": false
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "ramp",
+              "stair"
+            ]
+          },
+          "axis": {
+            "type": "string",
+            "enum": [
+              "x",
+              "z"
+            ]
+          },
+          "startY": {
+            "type": "number",
+            "minimum": -32,
+            "maximum": 32
+          },
+          "endY": {
+            "type": "number",
+            "minimum": -32,
+            "maximum": 32
+          }
+        },
+        "required": [
+          "id",
+          "floorId",
+          "bounds",
+          "kind",
+          "axis",
+          "startY",
+          "endY"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "barriers": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "minX": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "maxX": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "minZ": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "maxZ": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "minX",
+              "maxX",
+              "minZ",
+              "maxZ"
+            ],
+            "additionalProperties": false
+          },
+          "minY": {
+            "type": "number",
+            "minimum": -32,
+            "maximum": 32
+          },
+          "maxY": {
+            "type": "number",
+            "minimum": -32,
+            "maximum": 32
+          }
+        },
+        "required": [
+          "id",
+          "bounds",
+          "minY",
+          "maxY"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nonwalkable": {
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "minX": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "maxX": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "minZ": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "maxZ": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "minX",
+              "maxX",
+              "minZ",
+              "maxZ"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "bounds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "doors": {
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "structureId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "barrier": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "bounds": {
+                "type": "object",
+                "properties": {
+                  "minX": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "maxX": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "minZ": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "maxZ": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "minX",
+                  "maxX",
+                  "minZ",
+                  "maxZ"
+                ],
+                "additionalProperties": false
+              },
+              "minY": {
+                "type": "number",
+                "minimum": -32,
+                "maximum": 32
+              },
+              "maxY": {
+                "type": "number",
+                "minimum": -32,
+                "maximum": 32
+              }
+            },
+            "required": [
+              "id",
+              "bounds",
+              "minY",
+              "maxY"
+            ],
+            "additionalProperties": false
+          },
+          "openBarrier": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "bounds": {
+                "type": "object",
+                "properties": {
+                  "minX": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "maxX": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "minZ": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "maxZ": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "minX",
+                  "maxX",
+                  "minZ",
+                  "maxZ"
+                ],
+                "additionalProperties": false
+              },
+              "minY": {
+                "type": "number",
+                "minimum": -32,
+                "maximum": 32
+              },
+              "maxY": {
+                "type": "number",
+                "minimum": -32,
+                "maximum": 32
+              }
+            },
+            "required": [
+              "id",
+              "bounds",
+              "minY",
+              "maxY"
+            ],
+            "additionalProperties": false
+          },
+          "interaction": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "x",
+              "z"
+            ],
+            "additionalProperties": false
+          },
+          "radiusM": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "initiallyOpen": {
+            "type": "boolean",
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "structureId",
+          "barrier",
+          "openBarrier",
+          "interaction",
+          "radiusM",
+          "initiallyOpen"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "floors": {
+      "minItems": 1,
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "space": {
+            "type": "string",
+            "enum": [
+              "outdoor",
+              "interior",
+              "raised"
+            ]
+          },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "minX": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "maxX": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "minZ": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "maxZ": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "minX",
+              "maxX",
+              "minZ",
+              "maxZ"
+            ],
+            "additionalProperties": false
+          },
+          "y": {
+            "type": "number",
+            "minimum": -32,
+            "maximum": 32
+          }
+        },
+        "required": [
+          "id",
+          "space",
+          "bounds",
+          "y"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "furniture": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "table",
+              "chair",
+              "counter",
+              "shelf",
+              "bed",
+              "crate",
+              "barrel",
+              "fence"
+            ]
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "y": {
+                "type": "number",
+                "minimum": -32,
+                "maximum": 32
+              }
+            },
+            "required": [
+              "x",
+              "z",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "size": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10
+              },
+              "y": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 5
+              },
+              "z": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "additionalProperties": false
+          },
+          "yaw": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 0
+              },
+              {
+                "type": "number",
+                "const": 90
+              }
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[a-f0-9]{6}$"
+          },
+          "floorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "position",
+          "size",
+          "yaw",
+          "color",
+          "floorId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "worldId",
+    "revision",
+    "x",
+    "z",
+    "surfaces",
+    "barriers",
+    "nonwalkable",
+    "doors",
+    "floors",
+    "furniture"
+  ],
+  "additionalProperties": false
+}

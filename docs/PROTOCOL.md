@@ -1,13 +1,26 @@
 # Communication contracts
 
-Current application: **0.0.5**; game probe protocol: **0.0.0**; website bridge:
-**0.0.5**; appearance catalog:**5**/selection-intent-definition:**0.0.2**;
+Current application: **0.0.6**; game probe protocol: **0.0.0**; website bridge:
+**0.0.6**; appearance catalog:**5**/selection-intent-definition:**0.0.2**;
 character asset:**4**/local presentation:**0.0.1**;
 retained preview PNG schema:**2**/catalog:**1**; environmental asset:
 **3**/catalog-world-chunk:**1**. Source:
 `packages/contracts/src/index.ts`; generated portable schemas: `schema/`; golden
 messages: `fixtures/handshake.json`. Both directions reject unknown properties.
 Neither TS nor JSON Schema is an authoritative rules implementation.
+
+V006 adds village catalog/environment-world1, preserved graphical chunk1,
+physical world/chunk2 and strict local village intentions0.0.1. `host.village`
+accepts exactly one action payload: destination, cancel, door, reload,
+backgrounds0/1/3 or animation-reference. Source/origin/instance/version/sequence
+checks and unknown-field rejection precede native dispatch; authority fields
+are forbidden. Animation manifest/package1 is hash/byte/profile referenced and
+requires exact named53-bone rests. Metrics identify local presentation only and
+distinguish foreground appearance counts from whole-village actor allocations.
+GET `/village/environment/{catalog,world,chunks/*,artwork/*}`,
+`/village/physical/{world,chunks/*}` and `/animation/{manifest,packages/*}` use
+bounded same-origin proxies and read-only registered server resources. There
+is no upload, campaign write, DB access, AI capability or gameplay authority.
 
 V005 adds physical world/chunk schema1 and local physical intentions0.0.1:
 GET /physical/world and /physical/chunks/<registered>.json through bounded

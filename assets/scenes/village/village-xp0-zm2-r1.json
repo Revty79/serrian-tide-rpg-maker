@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.village.demo",
+  "chunkId": "serrian.village.demo:0:-2",
+  "x": 0,
+  "z": -2,
+  "revision": 1,
+  "instances": [
+    {
+      "instanceId": "serrian.village.demo:0:-2/oak-3-1",
+      "asset": {
+        "assetId": "serrian.environment.oak",
+        "revision": 1
+      },
+      "position": {
+        "x": 9,
+        "y": 0,
+        "z": -24
+      },
+      "scale": 0.85,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:0:-2/fern-3-1",
+      "asset": {
+        "assetId": "serrian.environment.fern",
+        "revision": 1
+      },
+      "position": {
+        "x": 11,
+        "y": 0,
+        "z": -23
+      },
+      "scale": 0.9,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:0:-2/shrub-3",
+      "asset": {
+        "assetId": "serrian.environment.bush",
+        "revision": 1
+      },
+      "position": {
+        "x": 5,
+        "y": 0,
+        "z": -19
+      },
+      "scale": 1,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:0:-2/flowers-3",
+      "asset": {
+        "assetId": "serrian.environment.flowers",
+        "revision": 1
+      },
+      "position": {
+        "x": 6,
+        "y": 0.015,
+        "z": -17
+      },
+      "scale": 1,
+      "yaw": 0
+    }
+  ],
+  "geometry": []
+}

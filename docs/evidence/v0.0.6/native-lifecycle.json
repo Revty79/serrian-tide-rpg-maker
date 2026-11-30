@@ -1,0 +1,52 @@
+{
+  "sdk": "Godot4.7.2.stable.official.ed1daf0bf Windows Standard",
+  "failedFullRun": ".local/v006-native-B.log",
+  "forcedLiveSceneExit": {
+    "twoFrames": [
+      0,
+      -1073741819,
+      0
+    ],
+    "eightFrames": [
+      -1073741819,
+      0,
+      0
+    ],
+    "code": "0xC0000005 /3221225477unsigned"
+  },
+  "minimalScriptChecks": {
+    "animatorPreload": 0,
+    "animatorInstance": 0,
+    "previewScriptPreload": 0,
+    "previewScriptInstance": 0
+  },
+  "explicitLifecycle": {
+    "prototypeExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "checkedExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "assertionsPerCheckedRun": 6,
+    "source": "apps/godot/scripts/village-lifecycle-check.gd",
+    "method": "Load native scaffold, verify root ownership and unique camera after3process frames, queue disposal, process3more frames, verify invalidated scene/balanced root, drop PackedScene reference before engine quit."
+  },
+  "finalFullNativeLog": ".local/v006-native-B-lifecycle.log",
+  "animationAssertions": 17353,
+  "steppedPoses": 6480,
+  "matchedCarryPoses": 480,
+  "villageAssertions": 68,
+  "physicalAssertions": 37,
+  "scope": "Native scaffold/rig/mesh/lifecycle evidence; Web assets/gameplay require actual browser tests. Forced live-scene native exit remains intermittent; exact native stack/cause unproven. No native desktop acceptance or total memory reclamation claim.",
+  "relatedUpstream": "https://github.com/godotengine/godot/issues/119279"
+}

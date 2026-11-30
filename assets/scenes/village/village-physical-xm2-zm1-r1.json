@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "worldId": "serrian.village.demo",
+  "revision": 1,
+  "x": -2,
+  "z": -1,
+  "surfaces": [
+    {
+      "id": "ground",
+      "floorId": "village-ground",
+      "bounds": {
+        "minX": -32,
+        "maxX": -16,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0,
+      "endY": 0
+    },
+    {
+      "id": "tavern-support",
+      "floorId": "tavern-floor",
+      "bounds": {
+        "minX": -16.34,
+        "maxX": -7.66,
+        "minZ": -13.84,
+        "maxZ": -5.05
+      },
+      "kind": "flat",
+      "axis": "x",
+      "startY": 0.04,
+      "endY": 0.04
+    }
+  ],
+  "barriers": [
+    {
+      "id": "tavern-west",
+      "bounds": {
+        "minX": -16.5,
+        "maxX": -16.3,
+        "minZ": -14,
+        "maxZ": -5
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "tavern-north",
+      "bounds": {
+        "minX": -16.5,
+        "maxX": -7.5,
+        "minZ": -14,
+        "maxZ": -13.8
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "tavern-front-west",
+      "bounds": {
+        "minX": -16.5,
+        "maxX": -12.85,
+        "minZ": -5.15,
+        "maxZ": -4.85
+      },
+      "minY": 0,
+      "maxY": 2.5
+    },
+    {
+      "id": "west-oak-trunk",
+      "bounds": {
+        "minX": -30.4,
+        "maxX": -29.6,
+        "minZ": -7.4,
+        "maxZ": -6.6
+      },
+      "minY": 0,
+      "maxY": 2.5
+    }
+  ],
+  "nonwalkable": [],
+  "doors": [],
+  "floors": [
+    {
+      "id": "village-ground",
+      "space": "outdoor",
+      "bounds": {
+        "minX": -32,
+        "maxX": -16,
+        "minZ": -16,
+        "maxZ": 0
+      },
+      "y": 0
+    },
+    {
+      "id": "tavern-floor",
+      "space": "interior",
+      "bounds": {
+        "minX": -16.34,
+        "maxX": -7.66,
+        "minZ": -13.84,
+        "maxZ": -5.05
+      },
+      "y": 0.04
+    }
+  ],
+  "furniture": []
+}

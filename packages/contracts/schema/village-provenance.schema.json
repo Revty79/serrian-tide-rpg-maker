@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "recordId": {
+      "type": "string",
+      "const": "VILLAGE-001"
+    },
+    "sourceTool": {
+      "type": "string",
+      "const": "OpenAI imagegen built-in"
+    },
+    "promptRecord": {
+      "type": "string",
+      "const": "assets/source/village-art-prompts.md"
+    },
+    "rightsStatus": {
+      "type": "string",
+      "const": "project-unlicensed-test-only"
+    },
+    "preparation": {
+      "type": "string",
+      "const": "sharp-0.35.6-lanczos3-png-standard896-low384"
+    },
+    "artifacts": {
+      "minItems": 9,
+      "maxItems": 9,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.png$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "file",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "recordId",
+    "sourceTool",
+    "promptRecord",
+    "rightsStatus",
+    "preparation",
+    "artifacts"
+  ],
+  "additionalProperties": false
+}

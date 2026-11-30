@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "worldId": "serrian.village.demo",
+  "chunkId": "serrian.village.demo:1:-2",
+  "x": 1,
+  "z": -2,
+  "revision": 1,
+  "instances": [
+    {
+      "instanceId": "serrian.village.demo:1:-2/cottage-northeast",
+      "asset": {
+        "assetId": "serrian.environment.cottage",
+        "revision": 1
+      },
+      "position": {
+        "x": 21,
+        "y": 0,
+        "z": -25
+      },
+      "scale": 0.95,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:1:-2/oak-4-1",
+      "asset": {
+        "assetId": "serrian.environment.oak",
+        "revision": 1
+      },
+      "position": {
+        "x": 22,
+        "y": 0,
+        "z": -21
+      },
+      "scale": 0.85,
+      "yaw": 0
+    },
+    {
+      "instanceId": "serrian.village.demo:1:-2/fern-4-1",
+      "asset": {
+        "assetId": "serrian.environment.fern",
+        "revision": 1
+      },
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": -20
+      },
+      "scale": 0.9,
+      "yaw": 0
+    }
+  ],
+  "geometry": []
+}

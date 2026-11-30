@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "serrian.animation.village",
+  "revision": 1,
+  "rigProfile": "serrian.humanoid.mh-game.v1",
+  "package": {
+    "file": "village-motion-r1.json",
+    "revision": 1,
+    "sha256": "109b4e6004137b2d3f7b4420a15b86b89eb3caa34c970a8dab9fd8c9df84dfb6",
+    "bytes": 215276
+  }
+}

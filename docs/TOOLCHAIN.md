@@ -1,5 +1,16 @@
 # Verified toolchain
 
+V0.0.6 retains the runtime SDK/framework/tool pins. The authored-animation
+retarget uses the already pinned optional Blender4.5.17 toolchain; players use
+the registered JSON animation package and unchanged runtime GLBs. No new AI
+provider, account, paid asset or runtime service dependency is introduced.
+Actual installed browser versions and hardware belong to the V006 evidence,
+not an assertion that these pinned versions are the latest available.
+The village native scaffold uses an explicit load/process/dispose lifecycle
+check. Forced engine exit with a live scene intermittently faults on this pinned
+Windows SDK; see RISKS.md. The lifecycle check supplements real native rig/mesh
+tests and browser validation; it does not establish native desktop acceptance.
+
 V0.0.4 reuses the existing runtime and authoring pins unchanged. Modular preparation
 uses the same optional offline Blender/MPFB toolchain; players use checked-in GLBs.
 No new SDK/provider, paid asset or framework/engine upgrade was introduced.

@@ -1,6 +1,20 @@
 # Serrian Tide RPG Maker
 
-**V0.0.5 — physical world interaction and canonical integration preparation.**
+**V0.0.6 — explorable village and improved character animation.**
+
+Open [the village](http://127.0.0.1:3100/village) after following the
+[Windows build and launch guide](docs/WINDOWS-V0.0.6.md). Explore three furnished
+buildings, surrounding paths and a raised terrace; change bodies, clothing and
+equipment, and compare the original gait with the licensed retargeted animation.
+The earlier five previews remain available. See the
+[completion report](docs/COMPLETION-V0.0.6.md),
+[browser measurements](docs/PERFORMANCE-V0.0.6.md) and
+[graphical review matrix](docs/GRAPHICAL-REVIEW-V0.0.6.md).
+
+The [V006 request](docs/specifications/V0.0.6-REQUEST.md) supersedes the earlier
+V005 stop only for this milestone. Stop after this checkpoint and its
+[V007 recommendation](docs/V0.0.7-PLAN.md). Owner artistic acceptance remains
+pending; canonical mechanics, deployment and V007 implementation are excluded.
 
 A browser-first interactive virtual tabletop and RPG creation platform with
 fully animated, customizable **3D characters in predominantly 2D illustrated
@@ -8,14 +22,13 @@ environments**, supported by lightweight 3D geometry in a 3D coordinate space.
 The website is the main application; Godot renders the world. The independent
 server validates registered resources and will own authoritative gameplay; this
 preview's movement and interactions are local presentation. This repository implements foundation
-infrastructure, a data-driven embedded environment and one rigged moving character
+infrastructure, data-driven embedded environments and reusable rigged characters
 with two selectable bodies, removable clothes, armor, hair and visible props.
 The physical study adds collision/sliding, ramps/stairs, an interactable doorway,
 interior cutaway, spatial foliage depth, lighting and deterministic destination
 travel. Canonical play, authentication and campaign persistence remain future work.
-The explicit V005 request extends the completed V004 checkpoint55d224c; preserve
-all earlier checkpoints. Stop after V005 and its V006 recommendation. Artistic,
-camera, gameplay and hardware acceptance remain pending.
+The V005 physical/audit checkpoint is preserved at895e963/tagv0.0.5-review.
+Artistic, camera, gameplay and hardware acceptance remain pending.
 
 [Architectural Supplement 001](docs/specifications/ARCHITECTURAL-SUPPLEMENT-001.md)
 is the approved rendering direction. It supersedes fully modeled environmental
@@ -52,13 +65,14 @@ npm run dev
 ```
 
 Website: http://127.0.0.1:3100. Server: http://127.0.0.1:4100/healthz.
-Graphical preview: http://127.0.0.1:3100/physical. Launch it from the website.
+Village: http://127.0.0.1:3100/village. Launch it from the website.
 Try Traveler, Base layers, Armor study and Staff study, then individual colors, slots
 and hand/back carry. Export/reconstruct a bounded appearance JSON definition.
 These choices create no inventory or stats.
 Click Control traveler, use WASD/arrows and Shift or Run mode; Escape releases
 keyboard control. Inspect environment pans separately; Follow traveler returns.
-The demo uses noncanonical 1.8/3.6 m/s values and flat ground only.
+The village uses noncanonical1.4/3.2m/s presentation speeds, with ramps/stairs and
+furnished interiors. Earlier character/physical previews retain1.8/3.6m/s.
 The V0.0.3 movement reference remains at /character; the environment at /environment.
 The original V0.0.1 reference study remains at /preview.
 The Windows bootstrap verifies and installs the pinned build editor and matching
@@ -215,18 +229,18 @@ migration/container checks are recorded as unverified, not passed.
 
 ## Review and checkpoints
 
-Review [V0.0.5 completion evidence](docs/COMPLETION-V0.0.5.md),
-[Windows launch and owner tests](docs/WINDOWS-V0.0.5.md),
+Review [V0.0.6 completion evidence](docs/COMPLETION-V0.0.6.md),
+[Windows launch and owner tests](docs/WINDOWS-V0.0.6.md),
 [physical world architecture](docs/PHYSICAL-WORLD.md),
 [modular appearance pipeline](docs/APPEARANCE-PIPELINE.md),
-[browser performance](docs/PERFORMANCE-V0.0.5.md),
+[browser performance](docs/PERFORMANCE-V0.0.6.md),
 [canonical source audit](docs/CANONICAL-MECHANICS-AUDIT.md),
 [rules integration proposal](docs/RULES-INTEGRATION-PLAN.md),
 [proposed dependency roadmap](docs/PROPOSED-DEPENDENCY-ROADMAP.md),
 [acceptance criteria](docs/ACCEPTANCE-CRITERIA.md), the
 [decision register](docs/DECISION-REGISTER.md), and the
-[provisional V0.0.6 plan](docs/V0.0.6-PLAN.md).
-V0.0.5 extends the preserved browser hybrid foundation. The complete
+[provisional V0.0.7 plan](docs/V0.0.7-PLAN.md).
+V0.0.6 extends the preserved browser hybrid foundation. The complete
 graphical demonstration spans later milestones and must be approved
 before mass asset production or full Creator Studio development.
 
